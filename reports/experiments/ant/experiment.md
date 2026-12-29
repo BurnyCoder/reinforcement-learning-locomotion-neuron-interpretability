@@ -1,5 +1,7 @@
 # One controller, two destinations
 
+**Held-out goal use.** The [frozen inputs](../../../results/ant-sb3/freeze.json) preceded the [matched tests](../../../results/ant-sb3/test/summary.json). The correct target sharply increased first arrivals over shuffled targets. The [review](../../reviews/09-goal-use.md) documents the failed trip, trajectory checks and dependence of the paired interval on the goal permutation. The [full curves](../../../docs/first-hits.svg) show the entire horizon. The effect of giving the policy the right goal does not identify which neurons implement it.
+
 **Gemma calibration.** The [exact-rule check](../../../results/ant-sb3/audit/calibration.json) failed both the required accuracy and the advantage over an explicitly reversed rule. The no-description accuracy fell within its tolerance. The [raw record](../../../results/ant-sb3/language/calibrate/) retains all request and answer batches. [H2](../../preregistration.md#h2--do-words-predict-activity) stays inconclusive even if later pair accuracy favors the descriptions. [Further investigation of format](reader-diagnostic.md) is exploratory. The separate simulator and mathematical tests proceed as planned.
 
 **Current version.** The [SB3 reference checks](../../../results/reference/) and [corrected study](../../../results/ant-sb3/) supersede the historical engineering data below. The [correction](../../amendment-01.md) kept the original weights and test threshold. The [comparison procedure](../../../docs/reference.md) uses the upstream implementation in its own simulator.
