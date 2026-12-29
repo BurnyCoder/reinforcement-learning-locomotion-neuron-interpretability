@@ -33,3 +33,7 @@ Every discovery start supported a [matched-state comparison](../../results/trans
 ## Signed validation pairs
 
 The [failed full-sample design](../../results/transfer/pointmass/validation/calibration-design.json) was detected before any PointMass reader answer. Both position pairs printed identically and both velocities printed as signed zeros. Treating opposite signs on a displayed zero as a numerical ordering would be a measurement error. [Amendment 02](../amendment-02.md) fixes the early part of every validation trip as the source for this synthetic check. The original balanced generator then succeeds on all fields. The new input distribution can change difficulty, so performance must be described as conditional on this window. A separate [test](../../tests/test_pointmass_calibration.py) rejects indistinguishable pairs. The test split is still closed.
+
+## After calibration, before the test split
+
+The [revised validation log](../../results/transfer/pointmass/language/calibrate/calibration.json) preserves the signed tests and responses. Reconstructing the compared states at displayed precision gave distinct values and identical labels under each rule, balanced within each panel. Reversing the rule changed only a minority of the reader's choices. Accuracy under the correct rule improved over the two controls but still failed the calibration criterion. Preserve that failure for the language result. The [freeze](../../results/transfer/pointmass/freeze.json) binds the amendment and both model identities along with the choices and prompts.

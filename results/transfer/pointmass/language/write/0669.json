@@ -1,0 +1,50 @@
+{
+  "request": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "A point mass moves toward the origin in a plane. Its position is (x, y). The signed velocities along those axes are vx and vy. Compare named fields directly.\nx=0.00449 y=0.00824 vx=0.01304 vy=-0.00764 response=0\nx=-0.21970 y=0.07621 vx=0.08732 vy=-0.05323 response=0\nx=0.00465 y=0.00493 vx=0.00000 vy=0.00000 response=0\nx=0.00465 y=0.00496 vx=0.00010 vy=-0.00004 response=0\nx=0.00465 y=0.00493 vx=-0.00000 vy=0.00000 response=0\nx=0.00465 y=0.00493 vx=-0.00000 vy=-0.00000 response=0\nx=0.00465 y=0.00493 vx=0.00000 vy=0.00000 response=0\nx=0.02386 y=0.20094 vx=0.00000 vy=0.00000 response=0\nx=0.00465 y=0.00492 vx=-0.00004 vy=0.00002 response=0\nx=0.10431 y=0.13069 vx=0.00000 vy=0.00000 response=0\nx=0.00467 y=0.00495 vx=0.00004 vy=-0.00010 response=0\nx=0.06869 y=-0.04399 vx=-0.03755 vy=0.00865 response=0\nThe last column is one hidden response. Give a short physical rule for when it is larger or smaller. Use the actual field names and signs. Give exceptions and a prediction for a new observation. State 'no discernible pattern' when appropriate. Avoid causal claims and references to row numbers. Use at most 60 words total. State uncertainty about weak patterns. Return a JSON object with three short strings named rule, exceptions and prediction."
+      }
+    ],
+    "model": "ant-qwen",
+    "format": {
+      "type": "object",
+      "properties": {
+        "rule": {
+          "type": "string",
+          "minLength": 1
+        },
+        "exceptions": {
+          "type": "string",
+          "minLength": 1
+        },
+        "prediction": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "rule",
+        "exceptions",
+        "prediction"
+      ],
+      "additionalProperties": false
+    },
+    "stream": true,
+    "think": false,
+    "keep_alive": "5m",
+    "options": {
+      "temperature": 0,
+      "seed": 20261229,
+      "num_ctx": 8192,
+      "num_predict": 256
+    }
+  },
+  "text": "{\n\"exceptions\": \"Zero velocity or near-zero position yields zero response; sign of response matches sign of vx when vy is negligible.\",\n\"prediction\": \"Response increases with positive vx and decreases with negative vy.\",\n\"rule\": \"Response is larger when vx is positive and vy is negative, smaller otherwise, assuming non-zero position.\"\n}",
+  "finish": "stop",
+  "usage": {
+    "prompt_tokens": 616,
+    "completion_tokens": 73
+  },
+  "seconds": 1.4369999999980791
+}

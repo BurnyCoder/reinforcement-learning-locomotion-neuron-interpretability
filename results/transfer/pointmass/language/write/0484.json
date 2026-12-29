@@ -1,0 +1,50 @@
+{
+  "request": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "A point mass moves toward the origin in a plane. Its position is (x, y). The signed velocities along those axes are vx and vy. Compare named fields directly.\nx=0.00465 y=0.00493 vx=-0.00000 vy=-0.00000 response=0\nx=0.00465 y=0.00493 vx=0.00000 vy=0.00000 response=0\nx=0.00465 y=0.00493 vx=0.00000 vy=-0.00000 response=0\nx=0.07691 y=-0.04642 vx=-0.03074 vy=0.01138 response=0\nx=-0.23534 y=-0.13347 vx=0.08732 vy=0.08732 response=0\nx=0.01898 y=-0.02094 vx=-0.07527 vy=0.03240 response=0\nx=0.00459 y=0.00491 vx=0.00000 vy=0.00031 response=0\nx=0.00468 y=0.05010 vx=-0.00995 vy=-0.09839 response=0\nx=0.00466 y=0.00492 vx=-0.00005 vy=-0.00001 response=0\nx=0.10239 y=-0.07468 vx=-0.02390 vy=0.08262 response=0\nx=0.00465 y=0.00490 vx=-0.00015 vy=0.00003 response=0\nx=0.00467 y=0.00494 vx=0.00000 vy=-0.00009 response=0\nThe last column is one hidden response. Give a short physical rule for when it is larger or smaller. Use the actual field names and signs. Give exceptions and a prediction for a new observation. State 'no discernible pattern' when appropriate. Avoid causal claims and references to row numbers. Use at most 60 words total. State uncertainty about weak patterns. Return a JSON object with three short strings named rule, exceptions and prediction."
+      }
+    ],
+    "model": "ant-qwen",
+    "format": {
+      "type": "object",
+      "properties": {
+        "rule": {
+          "type": "string",
+          "minLength": 1
+        },
+        "exceptions": {
+          "type": "string",
+          "minLength": 1
+        },
+        "prediction": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "rule",
+        "exceptions",
+        "prediction"
+      ],
+      "additionalProperties": false
+    },
+    "stream": true,
+    "think": false,
+    "keep_alive": "5m",
+    "options": {
+      "temperature": 0,
+      "seed": 20261229,
+      "num_ctx": 8192,
+      "num_predict": 256
+    }
+  },
+  "text": "{\n\"exceptions\": \"Zero velocity components yield zero response regardless of position.\",\n\"prediction\": \"Response increases when vx and vy are non-zero and point toward the origin.\",\n\"rule\": \"Response is non-zero only when velocities have non-zero magnitude; otherwise it is zero.\"\n}",
+  "finish": "stop",
+  "usage": {
+    "prompt_tokens": 616,
+    "completion_tokens": 62
+  },
+  "seconds": 1.1409999999959837
+}

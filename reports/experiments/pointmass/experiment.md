@@ -1,5 +1,5 @@
 <!-- run-record -->
-# PointMass · Writing
+# PointMass · Inputs frozen
 
 [Checkpoint](https://huggingface.co/qgallouedec/ddpg-PointMassDMC-v0/tree/6e0c4d931208fa66bff14ae1a24aaab30092df7e) · [Raw records](../../../results/transfer/pointmass/) · [Protocol and design choices](../../transfer-protocol.md) · [Resource use](../../progress.md) · [Interpretation](learnings.md)
 
@@ -35,5 +35,7 @@ In the intact pilot, 3.51% of motor values were exactly at a command limit. The 
 
 Discovery yielded 279 varying and 221 constant responses. All retain individual records.
 
-Qwen provided 422 descriptions with all required fields in 422 requests, including the control panel. 29 exceeded the word limit. No entry is filtered on length.
+Qwen provided 1000 descriptions with all required fields in 1000 requests, including the control panel. 66 exceeded the word limit. No entry is filtered on length.
+
+Gemma failed calibration. Accuracy was 60.9% for a known rule, 49.2% for its reversal and 51.6% without a description.
 <!-- end-run-record -->

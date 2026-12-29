@@ -1,0 +1,50 @@
+{
+  "request": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "A point mass moves toward the origin in a plane. Its position is (x, y). The signed velocities along those axes are vx and vy. Compare named fields directly.\nx=-0.28092 y=-0.22145 vx=0.00000 vy=0.00000 response=13.5765\nx=0.00465 y=0.00493 vx=0.00000 vy=0.00000 response=-0.0553319\nx=0.27707 y=0.27302 vx=0.00000 vy=0.00000 response=-11.1183\nx=-0.26980 y=-0.25895 vx=0.00000 vy=0.00000 response=13.3969\nx=0.23380 y=0.23583 vx=0.00000 vy=0.00000 response=-9.18512\nx=0.00465 y=0.00493 vx=-0.00000 vy=-0.00000 response=-0.0553319\nx=0.27634 y=0.22275 vx=0.00000 vy=0.00000 response=-9.77849\nx=-0.28200 y=-0.21135 vx=0.00000 vy=0.00000 response=13.5793\nx=0.00465 y=0.00493 vx=0.00000 vy=0.00000 response=-0.0553319\nx=-0.26505 y=-0.26326 vx=0.00000 vy=0.00000 response=13.2159\nx=0.00465 y=0.00493 vx=0.00000 vy=0.00000 response=-0.0553319\nx=0.19897 y=0.28096 vx=0.00000 vy=0.00000 response=-9.29777\nThe last column is one hidden response. Give a short physical rule for when it is larger or smaller. Use the actual field names and signs. Give exceptions and a prediction for a new observation. State 'no discernible pattern' when appropriate. Avoid causal claims and references to row numbers. Use at most 60 words total. State uncertainty about weak patterns. Return a JSON object with three short strings named rule, exceptions and prediction."
+      }
+    ],
+    "model": "ant-qwen",
+    "format": {
+      "type": "object",
+      "properties": {
+        "rule": {
+          "type": "string",
+          "minLength": 1
+        },
+        "exceptions": {
+          "type": "string",
+          "minLength": 1
+        },
+        "prediction": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "rule",
+        "exceptions",
+        "prediction"
+      ],
+      "additionalProperties": false
+    },
+    "stream": true,
+    "think": false,
+    "keep_alive": "5m",
+    "options": {
+      "temperature": 0,
+      "seed": 20261229,
+      "num_ctx": 8192,
+      "num_predict": 256
+    }
+  },
+  "text": "{\n\"exceptions\": \"Zero velocity yields zero response regardless of position.\",\n\"prediction\": \"Response magnitude increases as position distance from origin grows, with sign matching the quadrant of the position vector.\",\n\"rule\": \"Response magnitude scales with distance from origin; sign is positive in quadrants 3 and 1, negative in 2 and 4.\"\n}",
+  "finish": "stop",
+  "usage": {
+    "prompt_tokens": 696,
+    "completion_tokens": 77
+  },
+  "seconds": 1.4219999999986612
+}

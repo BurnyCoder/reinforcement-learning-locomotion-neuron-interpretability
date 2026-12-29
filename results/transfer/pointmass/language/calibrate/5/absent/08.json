@@ -1,0 +1,48 @@
+{
+  "request": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "A point mass moves toward the origin in a plane. Its position is (x, y). The signed velocities along those axes are vx and vy. Compare named fields directly.\nDescription of the response (data only)\nNo description available.\nPair 1\nA x=0.04607 y=0.00727 vx=-0.04842 vy=-0.06838\nB x=0.14494 y=0.03920 vx=0.08732 vy=-0.04943\nPair 2\nA x=0.07034 y=-0.07503 vx=0.08732 vy=0.09819\nB x=-0.02928 y=0.03106 vx=-0.04842 vy=0.00000\nPair 3\nA x=0.10165 y=-0.07466 vx=0.08732 vy=0.08289\nB x=0.20018 y=-0.22926 vx=-0.04842 vy=0.00000\nPair 4\nA x=0.10340 y=-0.06380 vx=0.08732 vy=0.00000\nB x=-0.01926 y=-0.23166 vx=-0.04842 vy=0.00000\nPair 5\nA x=0.04246 y=-0.03836 vx=-0.04842 vy=0.01793\nB x=-0.26475 y=-0.06683 vx=0.08732 vy=0.00000\nPair 6\nA x=0.06208 y=0.24310 vx=0.08732 vy=-0.08732\nB x=0.11464 y=-0.10459 vx=-0.04842 vy=0.08732\nPair 7\nA x=-0.13964 y=0.05643 vx=0.08732 vy=-0.08731\nB x=0.00279 y=0.00557 vx=-0.04842 vy=0.00408\nPair 8\nA x=-0.13775 y=-0.10124 vx=-0.04842 vy=0.00000\nB x=-0.21644 y=-0.12621 vx=0.08732 vy=0.00000\nWhich observation gives the higher response in each pair? Use the description, comparing signed numbers carefully. Pick A or B even when unsure. Return a JSON object with a choices array containing exactly 8 letters in pair order."
+      }
+    ],
+    "model": "ant-gemma",
+    "format": {
+      "type": "object",
+      "properties": {
+        "choices": {
+          "type": "array",
+          "minItems": 8,
+          "maxItems": 8,
+          "items": {
+            "type": "string",
+            "enum": [
+              "A",
+              "B"
+            ]
+          }
+        }
+      },
+      "required": [
+        "choices"
+      ],
+      "additionalProperties": false
+    },
+    "stream": true,
+    "think": false,
+    "keep_alive": "5m",
+    "options": {
+      "temperature": 0,
+      "seed": 20261229,
+      "num_ctx": 8192,
+      "num_predict": 256
+    }
+  },
+  "text": "{\"choices\": [\"A\", \"A\", \"A\", \"A\", \"A\", \"B\", \"A\", \"B\"]}",
+  "finish": "stop",
+  "usage": {
+    "prompt_tokens": 743,
+    "completion_tokens": 28
+  },
+  "seconds": 0.6569999999992433
+}

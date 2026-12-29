@@ -78,6 +78,10 @@ def read_posture(root):
         if "replicate" not in result.get("audit", {}):
             raise ValueError("Check independent posture evidence before releasing movies")
         result["movies"] = validate_clips(root, result["replicate"])
+        if (root / "highlights.json").exists():
+            from .highlights import validate
+
+            result["highlights"] = validate(root.parent)
     return result
 
 
@@ -230,10 +234,11 @@ def summary(r, data):
     r.text(
         "Support measures the mean fraction of edited steps where any coordinate in the selected "
         "layer lies outside its discovery range. It can be high even for an intervention within "
-        "the selected scalar's range. Matching length cannot ensure typical neural activity."
+        "the selected scalar's range. Matching length cannot ensure typical neural activity. "
+        "Dose is the mean across trips of the root mean square activation change during the actual hold."
     )
     r.table(
-        ["Outcome", "Identity", "Full", "Peer", "Random", "Matched dose RMS"],
+        ["Outcome", "Identity", "Full", "Peer", "Random", "Full dose"],
         [
             [
                 label(row["candidate"]),
@@ -261,6 +266,14 @@ def summary(r, data):
                 ]
                 for row in general["outcomes"]
             ],
+        )
+        r.text(
+            "The lowered torso and hip change retained clear effects across directions. The tilt "
+            "weakened. The intervals for foot height and lateral travel crossed zero. These averages "
+            "can mask effects of opposite sign at different bearings. The increase in one foot's "
+            "height near the tested direction came with lower peak clearance of the whole body. "
+            "The hip intervention also lowered the torso. Assigning each neuron a unique purpose "
+            "would go beyond these measurements."
         )
     if verification := data.get("audit", {}).get("replicate"):
         r.text(

@@ -1,0 +1,50 @@
+{
+  "request": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "A point mass moves toward the origin in a plane. Its position is (x, y). The signed velocities along those axes are vx and vy. Compare named fields directly.\nx=0.00465 y=0.00493 vx=0.00000 vy=-0.00000 response=0.121447\nx=0.12223 y=0.24706 vx=-0.07726 vy=-0.08732 response=-6.55319\nx=-0.24304 y=0.01261 vx=0.08732 vy=0.08732 response=3.69628\nx=0.00465 y=0.00493 vx=0.00000 vy=-0.00000 response=0.121447\nx=0.00465 y=0.00493 vx=0.00000 vy=-0.00000 response=0.121447\nx=-0.15084 y=-0.01919 vx=0.09839 vy=0.08470 response=3.20112\nx=0.00465 y=0.00493 vx=0.00000 vy=-0.00000 response=0.121447\nx=-0.02404 y=0.26444 vx=0.00000 vy=0.00000 response=-6.41923\nx=-0.04201 y=-0.03103 vx=0.09762 vy=0.09762 response=3.18867\nx=-0.23624 y=-0.02325 vx=0.08732 vy=0.08732 response=3.21266\nx=0.06892 y=0.22964 vx=-0.07443 vy=-0.08732 response=-6.43957\nx=0.05560 y=0.23165 vx=-0.05259 vy=-0.08732 response=-6.19436\nThe last column is one hidden response. Give a short physical rule for when it is larger or smaller. Use the actual field names and signs. Give exceptions and a prediction for a new observation. State 'no discernible pattern' when appropriate. Avoid causal claims and references to row numbers. Use at most 60 words total. State uncertainty about weak patterns. Return a JSON object with three short strings named rule, exceptions and prediction."
+      }
+    ],
+    "model": "ant-qwen",
+    "format": {
+      "type": "object",
+      "properties": {
+        "rule": {
+          "type": "string",
+          "minLength": 1
+        },
+        "exceptions": {
+          "type": "string",
+          "minLength": 1
+        },
+        "prediction": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "rule",
+        "exceptions",
+        "prediction"
+      ],
+      "additionalProperties": false
+    },
+    "stream": true,
+    "think": false,
+    "keep_alive": "5m",
+    "options": {
+      "temperature": 0,
+      "seed": 20261229,
+      "num_ctx": 8192,
+      "num_predict": 256
+    }
+  },
+  "text": "{\n\"exceptions\": \"Zero velocity yields positive response; negative velocity yields negative response.\",\n\"prediction\": \"Response increases with positive velocity magnitude and decreases with negative velocity magnitude.\",\n\"rule\": \"Response is positive when vx and vy are positive, negative when both are negative, and positive when both are zero.\"\n}",
+  "finish": "stop",
+  "usage": {
+    "prompt_tokens": 692,
+    "completion_tokens": 68
+  },
+  "seconds": 1.4220000000059372
+}

@@ -1,0 +1,50 @@
+{
+  "request": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "A point mass moves toward the origin in a plane. Its position is (x, y). The signed velocities along those axes are vx and vy. Compare named fields directly.\nx=0.00461 y=0.00487 vx=-0.00019 vy=0.00021 response=0\nx=0.00746 y=0.06037 vx=-0.01936 vy=-0.09839 response=0\nx=0.00465 y=0.00493 vx=0.00001 vy=-0.00000 response=0\nx=0.11606 y=0.00414 vx=-0.09532 vy=-0.06139 response=0\nx=0.00465 y=0.00493 vx=0.00000 vy=0.00000 response=0\nx=0.00463 y=0.00481 vx=-0.00043 vy=0.00024 response=0\nx=0.00465 y=0.00493 vx=-0.00000 vy=0.00000 response=0\nx=0.00465 y=0.00493 vx=-0.00000 vy=0.00000 response=0\nx=0.08683 y=0.01441 vx=-0.09835 vy=-0.09559 response=0\nx=0.00465 y=0.00493 vx=0.00000 vy=-0.00000 response=0\nx=0.04315 y=-0.10986 vx=0.09511 vy=0.09839 response=0\nx=0.07661 y=0.15230 vx=-0.08677 vy=-0.08732 response=0\nThe last column is one hidden response. Give a short physical rule for when it is larger or smaller. Use the actual field names and signs. Give exceptions and a prediction for a new observation. State 'no discernible pattern' when appropriate. Avoid causal claims and references to row numbers. Use at most 60 words total. State uncertainty about weak patterns. Return a JSON object with three short strings named rule, exceptions and prediction."
+      }
+    ],
+    "model": "ant-qwen",
+    "format": {
+      "type": "object",
+      "properties": {
+        "rule": {
+          "type": "string",
+          "minLength": 1
+        },
+        "exceptions": {
+          "type": "string",
+          "minLength": 1
+        },
+        "prediction": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "rule",
+        "exceptions",
+        "prediction"
+      ],
+      "additionalProperties": false
+    },
+    "stream": true,
+    "think": false,
+    "keep_alive": "5m",
+    "options": {
+      "temperature": 0,
+      "seed": 20261229,
+      "num_ctx": 8192,
+      "num_predict": 256
+    }
+  },
+  "text": "{\n\"exceptions\": \"Response is always 0 regardless of field values or signs.\",\n\"prediction\": \"Response remains 0 for any new observation.\",\n\"rule\": \"No discernible pattern; response is constant zero independent of position or velocity signs.\"\n}",
+  "finish": "stop",
+  "usage": {
+    "prompt_tokens": 616,
+    "completion_tokens": 57
+  },
+  "seconds": 1.1559999999954016
+}

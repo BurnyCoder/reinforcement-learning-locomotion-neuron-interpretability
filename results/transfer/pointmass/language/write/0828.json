@@ -1,0 +1,50 @@
+{
+  "request": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "A point mass moves toward the origin in a plane. Its position is (x, y). The signed velocities along those axes are vx and vy. Compare named fields directly.\nx=-0.24933 y=-0.11718 vx=0.00000 vy=0.00000 response=-6.61265\nx=-0.27314 y=-0.17127 vx=0.00000 vy=0.00000 response=-7.19208\nx=-0.27405 y=-0.06105 vx=0.00000 vy=0.00000 response=-7.9506\nx=0.27634 y=0.22275 vx=0.00000 vy=0.00000 response=12.6422\nx=0.27351 y=0.12724 vx=0.00000 vy=0.00000 response=11.6516\nx=0.28243 y=0.04897 vx=0.00000 vy=0.00000 response=12.0951\nx=-0.25129 y=-0.09675 vx=0.00000 vy=0.00000 response=-7.0166\nx=0.00465 y=0.00493 vx=0.00000 vy=0.00000 response=-0.198764\nx=0.00465 y=0.00493 vx=0.00000 vy=0.00000 response=-0.198764\nx=0.27707 y=0.27302 vx=0.00000 vy=0.00000 response=12.3\nx=0.00465 y=0.00493 vx=-0.00000 vy=0.00000 response=-0.198764\nx=0.00465 y=0.00493 vx=-0.00000 vy=-0.00000 response=-0.198764\nThe last column is one hidden response. Give a short physical rule for when it is larger or smaller. Use the actual field names and signs. Give exceptions and a prediction for a new observation. State 'no discernible pattern' when appropriate. Avoid causal claims and references to row numbers. Use at most 60 words total. State uncertainty about weak patterns. Return a JSON object with three short strings named rule, exceptions and prediction."
+      }
+    ],
+    "model": "ant-qwen",
+    "format": {
+      "type": "object",
+      "properties": {
+        "rule": {
+          "type": "string",
+          "minLength": 1
+        },
+        "exceptions": {
+          "type": "string",
+          "minLength": 1
+        },
+        "prediction": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "rule",
+        "exceptions",
+        "prediction"
+      ],
+      "additionalProperties": false
+    },
+    "stream": true,
+    "think": false,
+    "keep_alive": "5m",
+    "options": {
+      "temperature": 0,
+      "seed": 20261229,
+      "num_ctx": 8192,
+      "num_predict": 256
+    }
+  },
+  "text": "{\n\"exceptions\": \"Response is negative in quadrants 2 and 3, positive in 1 and 4. Magnitude increases with distance from origin.\",\n\"prediction\": \"Moving toward origin from quadrant 1 yields positive response; moving from quadrant 3 yields negative response.\",\n\"rule\": \"Response sign matches the quadrant of position (positive for x>0,y>0 or x<0,y<0; negative otherwise). Magnitude grows with distance from origin.\"\n}",
+  "finish": "stop",
+  "usage": {
+    "prompt_tokens": 687,
+    "completion_tokens": 103
+  },
+  "seconds": 1.8439999999973224
+}

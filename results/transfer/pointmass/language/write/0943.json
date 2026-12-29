@@ -1,0 +1,50 @@
+{
+  "request": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "A point mass moves toward the origin in a plane. Its position is (x, y). The signed velocities along those axes are vx and vy. Compare named fields directly.\nx=-0.05607 y=0.13212 vx=0.09839 vy=-0.09839 response=2.04022\nx=0.00465 y=0.00493 vx=0.00000 vy=-0.00000 response=0.186324\nx=-0.23624 y=-0.02325 vx=0.08732 vy=0.08732 response=11.7839\nx=0.00465 y=0.00493 vx=0.00000 vy=-0.00000 response=0.186324\nx=0.00465 y=0.00493 vx=-0.00000 vy=-0.00000 response=0.186324\nx=0.00465 y=0.00493 vx=0.00000 vy=-0.00000 response=0.186324\nx=-0.22724 y=-0.22546 vx=0.08732 vy=0.08732 response=-9.14911\nx=0.27832 y=-0.23761 vx=0.00000 vy=0.00000 response=-17.9809\nx=0.25256 y=-0.25616 vx=0.00000 vy=0.00000 response=-18.164\nx=-0.23200 y=-0.22115 vx=0.08732 vy=0.08732 response=-9.31642\nx=-0.21348 y=-0.05895 vx=0.08732 vy=0.08732 response=6.42847\nx=-0.00383 y=0.18484 vx=-0.03503 vy=-0.08732 response=2.00821\nThe last column is one hidden response. Give a short physical rule for when it is larger or smaller. Use the actual field names and signs. Give exceptions and a prediction for a new observation. State 'no discernible pattern' when appropriate. Avoid causal claims and references to row numbers. Use at most 60 words total. State uncertainty about weak patterns. Return a JSON object with three short strings named rule, exceptions and prediction."
+      }
+    ],
+    "model": "ant-qwen",
+    "format": {
+      "type": "object",
+      "properties": {
+        "rule": {
+          "type": "string",
+          "minLength": 1
+        },
+        "exceptions": {
+          "type": "string",
+          "minLength": 1
+        },
+        "prediction": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "rule",
+        "exceptions",
+        "prediction"
+      ],
+      "additionalProperties": false
+    },
+    "stream": true,
+    "think": false,
+    "keep_alive": "5m",
+    "options": {
+      "temperature": 0,
+      "seed": 20261229,
+      "num_ctx": 8192,
+      "num_predict": 256
+    }
+  },
+  "text": "{\n\"exceptions\": \"Zero velocity yields constant response regardless of position; negative velocity components flip sign near origin.\",\n\"prediction\": \"Response increases as velocity magnitude grows and position approaches origin along diagonal paths.\",\n\"rule\": \"Response scales with velocity magnitude and inversely with distance from origin, changing sign when velocity opposes radial motion.\"\n}",
+  "finish": "stop",
+  "usage": {
+    "prompt_tokens": 691,
+    "completion_tokens": 72
+  },
+  "seconds": 1.4060000000026776
+}

@@ -1,0 +1,50 @@
+{
+  "request": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "A point mass moves toward the origin in a plane. Its position is (x, y). The signed velocities along those axes are vx and vy. Compare named fields directly.\nx=0.00465 y=0.00493 vx=-0.00000 vy=-0.00000 response=-0.172408\nx=0.28027 y=-0.15559 vx=0.00000 vy=0.00000 response=8.18318\nx=-0.28925 y=0.27165 vx=0.00000 vy=0.00000 response=-5.78665\nx=0.27832 y=-0.23761 vx=0.00000 vy=0.00000 response=8.45634\nx=0.25256 y=-0.25616 vx=0.00000 vy=0.00000 response=8.24791\nx=0.00465 y=0.00493 vx=-0.00000 vy=-0.00000 response=-0.172408\nx=0.00465 y=0.00493 vx=-0.00000 vy=-0.00000 response=-0.172408\nx=-0.25233 y=0.28236 vx=0.00000 vy=0.00000 response=-5.26312\nx=-0.25145 y=0.23385 vx=0.08732 vy=-0.08732 response=-14.5618\nx=0.00465 y=0.00493 vx=0.00000 vy=0.00000 response=-0.172408\nx=-0.24435 y=0.20105 vx=0.08732 vy=-0.08732 response=-5.13642\nx=0.27817 y=-0.15783 vx=0.00000 vy=0.00000 response=8.16828\nThe last column is one hidden response. Give a short physical rule for when it is larger or smaller. Use the actual field names and signs. Give exceptions and a prediction for a new observation. State 'no discernible pattern' when appropriate. Avoid causal claims and references to row numbers. Use at most 60 words total. State uncertainty about weak patterns. Return a JSON object with three short strings named rule, exceptions and prediction."
+      }
+    ],
+    "model": "ant-qwen",
+    "format": {
+      "type": "object",
+      "properties": {
+        "rule": {
+          "type": "string",
+          "minLength": 1
+        },
+        "exceptions": {
+          "type": "string",
+          "minLength": 1
+        },
+        "prediction": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "rule",
+        "exceptions",
+        "prediction"
+      ],
+      "additionalProperties": false
+    },
+    "stream": true,
+    "think": false,
+    "keep_alive": "5m",
+    "options": {
+      "temperature": 0,
+      "seed": 20261229,
+      "num_ctx": 8192,
+      "num_predict": 256
+    }
+  },
+  "text": "{\n\"exceptions\": \"Non-zero velocities (vx, vy) drastically reduce response magnitude near origin, while zero velocities yield large magnitudes. Sign flips occur when crossing axes or approaching origin.\",\n\"prediction\": \"Near origin with zero velocities, response remains small negative; with non-zero velocities, it becomes large negative.\",\n\"rule\": \"Response magnitude is large when velocities are zero and small when non-zero. Sign is negative near origin and positive far away along axes.\"\n}",
+  "finish": "stop",
+  "usage": {
+    "prompt_tokens": 692,
+    "completion_tokens": 100
+  },
+  "seconds": 1.7189999999973224
+}

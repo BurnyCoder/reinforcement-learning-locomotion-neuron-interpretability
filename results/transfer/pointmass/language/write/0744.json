@@ -1,0 +1,50 @@
+{
+  "request": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "A point mass moves toward the origin in a plane. Its position is (x, y). The signed velocities along those axes are vx and vy. Compare named fields directly.\nx=0.24338 y=-0.21954 vx=0.00000 vy=0.00000 response=-10.3876\nx=0.05103 y=0.26946 vx=0.00000 vy=0.00000 response=4.78786\nx=0.08567 y=0.26744 vx=0.00000 vy=0.00000 response=4.61162\nx=0.00465 y=0.00493 vx=0.00000 vy=0.00000 response=0.142942\nx=0.00465 y=0.00493 vx=0.00000 vy=0.00000 response=0.142942\nx=0.00465 y=0.00493 vx=0.00000 vy=-0.00000 response=0.142942\nx=0.00465 y=0.00493 vx=0.00000 vy=-0.00000 response=0.142942\nx=0.03205 y=0.25376 vx=0.00000 vy=0.00000 response=4.6317\nx=0.04028 y=0.25969 vx=0.00000 vy=0.00000 response=4.69566\nx=0.27832 y=-0.23761 vx=0.00000 vy=0.00000 response=-12.6824\nx=0.23318 y=-0.21551 vx=0.00000 vy=0.00000 response=-9.777\nx=0.25256 y=-0.25616 vx=0.00000 vy=0.00000 response=-12.4958\nThe last column is one hidden response. Give a short physical rule for when it is larger or smaller. Use the actual field names and signs. Give exceptions and a prediction for a new observation. State 'no discernible pattern' when appropriate. Avoid causal claims and references to row numbers. Use at most 60 words total. State uncertainty about weak patterns. Return a JSON object with three short strings named rule, exceptions and prediction."
+      }
+    ],
+    "model": "ant-qwen",
+    "format": {
+      "type": "object",
+      "properties": {
+        "rule": {
+          "type": "string",
+          "minLength": 1
+        },
+        "exceptions": {
+          "type": "string",
+          "minLength": 1
+        },
+        "prediction": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "rule",
+        "exceptions",
+        "prediction"
+      ],
+      "additionalProperties": false
+    },
+    "stream": true,
+    "think": false,
+    "keep_alive": "5m",
+    "options": {
+      "temperature": 0,
+      "seed": 20261229,
+      "num_ctx": 8192,
+      "num_predict": 256
+    }
+  },
+  "text": "{\n\"exceptions\": \"Response is negative when y is negative; positive when y is positive, regardless of x or vx/vy values.\",\n\"prediction\": \"New observation with y < 0 will yield a negative response; y > 0 yields positive.\",\n\"rule\": \"Response sign matches the sign of y. Magnitude increases as |y| increases.\"\n}",
+  "finish": "stop",
+  "usage": {
+    "prompt_tokens": 689,
+    "completion_tokens": 80
+  },
+  "seconds": 1.5
+}
