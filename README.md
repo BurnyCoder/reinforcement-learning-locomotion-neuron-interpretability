@@ -14,7 +14,7 @@ The controllers have already learned from rewards. We keep their weights fixed. 
 
 **No Ant candidate passed the original five-decision steering test.** Several rules predicted which target would make a neuron more active. Copying that activity changed the motor commands. The ant's path did not reliably shift toward the other target more than it did under the matched controls. [Compare the swaps](https://burnycoder.github.io/reinforcement-learning-locomotion-neuron-interpretability/#causal) with random changes of the same size, from the same pose.
 
-The [sustained intervention study](reports/ant-clamp-protocol.md) asks what happens when we hold one response across several strides and then release it. It tests sideways motion, torso rotation and reduced progress on new starts. Each film will compare the same body, target and simulation clock across the original and manipulated runs.
+The [sustained intervention study](reports/ant-clamp-protocol.md) asks what happens when we hold one response across several strides and then release it. It tests sideways motion, torso rotation and reduced progress on new starts. Each film will compare the same body, target and simulation clock across the original and manipulated runs. [Reproduction guide](docs/ant-holds.md).
 
 **A hill-climbing neuron changed the push.** In the [smallest policy](reports/experiments/car-ars/experiment.md), a neuron responded more on the leftward pass. Swapping its value changed the command toward the one used on the opposite pass more than matched controls did. Holding that neuron at zero delayed arrival. The cars still reached the flag. The [review](reports/reviews/16-car-ars.md) also explains a case where Qwen got the direction backwards.
 

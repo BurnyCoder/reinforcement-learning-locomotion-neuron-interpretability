@@ -25,6 +25,11 @@ def measure(stage, arguments, period=10):
         from supplement.single import SINGLE
 
         root, entry = SINGLE, ["scripts/single_reader.py"]
+    elif stage == "holds":
+        from sustained.design import ROOT as HOLD_ROOT
+
+        root, entry = HOLD_ROOT, ["-I", "scripts/ant_holds.py"]
+        stage, period = arguments[0], 5
     elif stage == "transfer":
         from transfer.actor import KEYS
 

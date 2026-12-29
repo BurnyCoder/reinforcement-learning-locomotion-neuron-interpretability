@@ -166,6 +166,8 @@ With one pair, Gemma chose A on 54.7% of exact, 54.7% of reversed and 27.3% of u
 All checkpoints are pretrained. No hosted inference or GPU rental charges were incurred. Electricity is unmetered. The [run matrix](runs.md) lists the remaining models and circuits. See the [local monitor](http://127.0.0.1:18436/) for live progress.
 <!-- end-measured-progress -->
 
+2026-12-29 19:18:17 UTC · The additional [sustained Ant protocol](ant-clamp-protocol.md) is archived. [Synthetic tests](../tests/test_sustained.py) passed. The [simulator pilot and all-unit screen](../docs/ant-holds.md) come before any new held-out comparisons. The published overall progress count tracks the original roster separately from this supplemental experiment.
+
 2026-12-29 19:09:49 UTC · The [MountainCar ARS neuron study](experiments/car-ars/experiment.md) finished. Its [independent review](reviews/16-car-ars.md) verified the matched-pair motor result and found opposite outcomes for two literal language predictions. The next priority is a separate Ant study of sustained interventions with matched controls and motion videos. The original Ant test, its negative result, the rest of the controller roster and the reserved circuit splits stay intact.
 
 2026-12-29 19:02:30 UTC · Gemma [failed calibration](../results/transfer/car-ars/language/calibrate/calibration.json) despite valid answer formats. The [manual check](reviews/16-car-ars.md) recovered the answer key from the printed observations. Numerical and causal comparisons remain independent. [The lock](../results/transfer/car-ars/freeze.json) precedes test trials. Test runs follow after verification on both hosts.
