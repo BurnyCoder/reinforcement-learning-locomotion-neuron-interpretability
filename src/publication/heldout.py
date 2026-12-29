@@ -420,6 +420,15 @@ def _text(r, h2):
                 f"and {100 * cap['rotated']['bound']:.3f} for the rotation panel. This exploratory calculation "
                 "describes how much predictions vary with the assignment. It cannot evaluate a different reader."
             )
+            a, b = [v["omit_request"] for v in (cap["native"], cap["rotated"])]
+            r.text(
+                "Each batch uses one generated answer array, so errors within it can be dependent. "
+                f"Omitting each of the {len(a)} common batches in turn gave gains ranging from "
+                f"{100 * min(a):+.3f} to {100 * max(a):+.3f} percentage points for neurons and "
+                f"from {100 * min(b):+.3f} to {100 * max(b):+.3f} for the rotation panel. "
+                "These are descriptive deletion ranges. The registered intervals resample pairs "
+                "and can understate uncertainty from dependence within a batch."
+            )
     for name, label in (
         ("native", "Neurons"),
         ("rotated", "Rotation panel"),
