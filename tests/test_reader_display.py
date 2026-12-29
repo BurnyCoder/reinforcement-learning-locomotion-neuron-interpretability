@@ -5,7 +5,27 @@ from xml.etree import ElementTree as ET
 import numpy as np
 import pytest
 
-from publication.reader_display import pack, pattern_chart
+from publication.reader_display import pack, pattern_chart, assignment_limits
+
+
+def test_assignment_ceiling_handles_invalid_and_tied_decisions():
+    from locomotion.language import points, shuffled
+
+    _, labels, choices, _ = fixture()
+    result = assignment_limits(labels, choices, [2])
+    real = points(labels, choices) - shuffled(labels, choices, widths=[2])
+    for k, actual in zip(("native", "rotated"), np.split(real, 2), strict=True):
+        assert result[k]["gain"] == pytest.approx(actual.mean())
+        assert abs(actual.mean()) <= result[k]["bound"] + 1e-12
+    fixed = assignment_limits(labels, np.ones_like(labels), [2])
+    assert fixed["native"]["bound"] == fixed["rotated"]["bound"] == 0
+    assert fixed["native"]["gain"] == fixed["rotated"]["gain"] == 0
+
+
+def test_assignment_bound_is_tight_for_the_best_possible_labels():
+    results = assignment_limits(np.array([[1], [-1], [1], [-1]]), np.array([[1], [-1], [-1], [1]]), [2])
+    assert 0 < results["native"]["bound"] == results["native"]["gain"]
+    assert 0 < results["rotated"]["bound"] == -results["rotated"]["gain"]
 
 
 def fixture():
