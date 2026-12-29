@@ -57,7 +57,7 @@ The remaining 1,536 Qwen targets and 2,536 Gemma panels would use about 1.71 hou
 | MountainCar ARS | Neuron study complete | 16/16 | 32/32 | 32/32 | 127/128 |
 | MountainCar PPO | Neuron study complete | 128/128 | 256/256 | 256/256 | 128/128 |
 | PointMass | Held-out comparisons | 500/500 | 1000/1000 | 0/1000 | 128/128 |
-| Swimmer | Awaiting pilot | 0/128 | 0/256 | 0/256 | — |
+| Swimmer | Pilot complete | 0/128 | 0/256 | 0/256 | — |
 | Hopper | Awaiting pilot | 0/512 | 0/1024 | 0/1024 | — |
 | BipedalWalker | Awaiting pilot | 0/128 | 0/256 | 0/256 | — |
 
@@ -120,6 +120,7 @@ Whole-computer means by transfer phase include other programs and concurrent run
 | PointMass | test | 94 | 76.0% | 77.7% | 56.1% | 32.9% | 5.23% | 1.04% |
 | PointMass | steer-test | 111 | 83.0% | 87.4% | 74.8% | 43.9% | 27.16% | 6.51% |
 | PointMass | score | 10 | 95.3% | 86.9% | 81.8% | 52.1% | 17.45% | 1.00% |
+| Swimmer | pilot | 36 | 52.5% | 91.6% | 69.6% | 59.6% | 5.10% | 1.03% |
 
 ## Ant snapshot from the archived records
 
@@ -239,6 +240,8 @@ With one pair, Gemma chose A on 54.7% of exact, 54.7% of reversed and 27.3% of u
 
 All checkpoints are pretrained. No hosted inference or GPU rental charges were incurred. Electricity is unmetered. The [run matrix](runs.md) lists the remaining models and circuits. See the [local monitor](http://127.0.0.1:18436/) for live progress.
 <!-- end-measured-progress -->
+
+2026-12-29 22:19:10 UTC · Swimmer passed the [original actor replay](../results/transfer/swimmer/pilot/summary.json) and [state audit](../results/transfer/swimmer/audit/pilot.json). The paired controls follow publication. Local Gemma continues reading the PointMass descriptions.
 
 2026-12-29 22:13:20 UTC · PointMass motion, its matched control checks and the rule comparison are archived. Only its local reader panel is still being evaluated. The [forward-motion checks](reviews/24-forward-motion.md) are ready. Swimmer is the next intact pilot. Its CPU-based environment and reference comparison can overlap the independent PointMass reader. No new checkpoint training or cloud resources.
 

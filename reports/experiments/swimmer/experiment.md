@@ -1,0 +1,17 @@
+<!-- run-record -->
+# Swimmer · Pilot complete
+
+[Checkpoint](https://huggingface.co/sb3/ppo-Swimmer-v3/tree/33f1057630e96cd29243427647653bf2179864f4) · [Raw records](../../../results/transfer/swimmer/) · [Protocol and design choices](../../transfer-protocol.md) · [Resource use](../../progress.md) · [Interpretation](learnings.md)
+
+The released PPO controller has widths 9 → 64 → 64 → 2 from input to motor. The archive records 1,001,472 training steps and seed 0. The policy remains fixed.
+
+The Stable Baselines3 1.5.1a8 reference comparison covered 32,000 decisions, 4,096,000 hidden values and 64,000 motor values. Maximum absolute discrepancies were 0 for hidden values and 0 for bounded commands. This checks the adapter on the archived inputs. It does not reproduce the original hardware.
+
+| Phase or arm | Starts | Speed | Steps | Return | Falls | Cap |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| pilot | 32 | 0.2698 | 1000.0 | 269.64 | 0 | 32 |
+
+The offline trajectory audit covered 32,000 commands across the following phases (pilot). It checked arrivals, stops, speed, return totals and the sampling indices from the archives.
+
+In the intact pilot, 48.33% of motor values were exactly at a command limit. The maximum discrepancy from computing the output constraint in double precision was 0.
+<!-- end-run-record -->
