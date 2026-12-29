@@ -2,9 +2,9 @@
 
 import numpy as np
 import pytest
-from publication.steering_audit import audit_bounds, expected_sign, geometry, peer_indices
 
 from locomotion.steering import bounds
+from publication.steering_audit import audit_bounds, expected_sign, geometry, peer_indices
 
 
 def test_discrete_ties_and_null_reversal():
