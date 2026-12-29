@@ -95,14 +95,15 @@ def test_full_start_and_reduction_with_missing_pair(tmp_path):
     h = trial["h0"]
     stats = [{"mean": h.mean(0), "low": h.min(0), "high": h.max(0), "positive": (h > 0).mean(0)}]
     save_json(tmp_path / "rules/layer-0.json", {**stats[0], "std": h.std(0), "rules": [None] * 10})
+    report = {"candidates": []}
     for split in ("discovery", "test"):
         trial = collect(env, actor, split, 0, "actor")
-        selected = [] if split == "discovery" else report["candidates"]
+        selected = report["candidates"]
         labels = list(arms(actor.widths, selected))
         out = tmp_path / "edits" / split
         path = out / "start_000.npz"
 
-        def replay(signature, number=0):
+        def replay(trial, signature, number=0, path=path, out=out, split=split, labels=labels):
             return evaluate(
                 env,
                 actor,
@@ -115,10 +116,10 @@ def test_full_start_and_reduction_with_missing_pair(tmp_path):
                 signature,
             )
 
-        assert replay("abc")
-        assert replay("abc")
+        assert replay(trial, "abc")
+        assert replay(trial, "abc")
         with pytest.raises(ValueError, match="signature"):
-            replay("def")
+            replay(trial, "def")
         report = summarize(tmp_path, env.key, split, [0], actor.widths, stats, selected)
         save_json(out / "summary.json", report)
         assert report["candidates"][0]["unit"] == 0
@@ -126,7 +127,7 @@ def test_full_start_and_reduction_with_missing_pair(tmp_path):
         assert report["units"][0]["sign"] == 0.5
         trial = collect(env, actor, split, 1, "actor")
         trial["obs"][:, 1] = 0
-        assert not replay("abc", 1)
+        assert not replay(trial, "abc", 1)
         with np.load(out / "start_001.npz") as f:
             assert not f["matched"] and f["index"] == 1
     effects = report["candidates"][0]["effects"]["over_random"]

@@ -206,4 +206,5 @@ def both(env, actor, trial, labels, steps, stats, seeds):
     data.update(
         {k: np.asarray(col) for k, col in zip(Arm._fields, zip(*labels, strict=True), strict=True)}
     )
+    data["arm"] = data.pop("name")
     return data
