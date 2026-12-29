@@ -18,6 +18,8 @@ OUTPUTS = (
     "docs/data.json",
     "docs/overview.png",
     "docs/poster.png",
+    "docs/goal-response-discovery.png",
+    "docs/goal-response-test.png",
 )
 
 
