@@ -2,6 +2,8 @@
 
 **Current version.** The [SB3 reference checks](../../../results/reference/) and [corrected study](../../../results/ant-sb3/) supersede the historical engineering data below. The [correction](../../amendment-01.md) kept the original weights and test threshold. The [comparison procedure](../../../docs/reference.md) uses the upstream implementation in its own simulator.
 
+The [downloadable controller](https://huggingface.co/BurnyCoder/GoalReachAnt) includes the complete upstream archive and a deterministic export. The [Hub check](../../../results/reference/hub-download.json) compares this export on all executed actions from the corrected pilot, without reusing the historical action count. A separate simulation checks the first arrival.
+
 The [natural discovery](../../../results/ant-sb3/discovery/summary.json) and [validation](../../../results/ant-sb3/validation/summary.json) samples were regenerated after the correction. These trajectories include time-zero hits and capped misses. The [simulator replay](../../../docs/ant.gif) shows the original controlled body at recorded positions and angles. No policy fitting was performed.
 
 The experiment uses the [Farama actor](https://github.com/Farama-Foundation/Minari-Dataset-Generation-Scripts/blob/a8b7c7736451d422c46843876dccc0e078ec922b/scripts/D4RL/antmaze/train_ant.py) without a maze planner. For the engineering pilot we replay the controller from multiple starting states, then test changes to one hidden value at a time. No policy parameters are optimized.

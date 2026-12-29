@@ -25,7 +25,9 @@ Use a fresh destination for each export. The verification command checks every t
 
 ```powershell
 uv run --frozen python scripts/goalreachant_hub.py artifacts/GoalReachAnt
-hf download BurnyCoder/GoalReachAnt --local-dir artifacts/hub-download
+hf download BurnyCoder/GoalReachAnt --revision 70fa37e7162f2dd750f16b9b4c56c3673b9b6106 --local-dir artifacts/hub-download
 uv run --frozen python scripts/goalreachant_hub.py artifacts/hub-download --verify-against artifacts/GoalReachAnt
 uv run --frozen python artifacts/hub-download/goalreachant.py --rollout
 ```
+
+See the [download receipt](../results/reference/hub-download.json) for the public revision, SHA-256 values and measurement results. These comparisons use the corrected pilot, unlike the historical observations used to quantify the original numerical error.
