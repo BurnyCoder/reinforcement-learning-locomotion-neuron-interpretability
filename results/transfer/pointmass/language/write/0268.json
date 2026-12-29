@@ -1,0 +1,50 @@
+{
+  "request": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "A point mass moves toward the origin in a plane. Its position is (x, y). The signed velocities along those axes are vx and vy. Compare named fields directly.\nx=-0.28215 y=0.23885 vx=0.00000 vy=0.00000 response=13.7801\nx=0.00465 y=0.00493 vx=-0.00000 vy=0.00000 response=-0.146194\nx=-0.25233 y=0.28236 vx=0.00000 vy=0.00000 response=15.1816\nx=-0.24976 y=0.26354 vx=0.00000 vy=0.00000 response=14.2405\nx=0.00465 y=0.00493 vx=-0.00000 vy=-0.00000 response=-0.146194\nx=0.00465 y=0.00493 vx=-0.00000 vy=0.00001 response=-0.146194\nx=-0.28925 y=0.27165 vx=0.00000 vy=0.00000 response=15.4772\nx=0.00465 y=0.00493 vx=0.00000 vy=-0.00000 response=-0.146194\nx=0.06206 y=-0.03843 vx=-0.06817 vy=-0.00835 response=-0.146194\nx=0.00466 y=0.00494 vx=0.00002 vy=-0.00005 response=-0.146194\nx=0.00465 y=0.00493 vx=-0.00000 vy=-0.00000 response=-0.146194\nx=0.00546 y=0.00525 vx=0.00190 vy=-0.00244 response=-0.146194\nThe last column is one hidden response. Give a short physical rule for when it is larger or smaller. Use the actual field names and signs. Give exceptions and a prediction for a new observation. State 'no discernible pattern' when appropriate. Avoid causal claims and references to row numbers. Use at most 60 words total. State uncertainty about weak patterns. Return a JSON object with three short strings named rule, exceptions and prediction."
+      }
+    ],
+    "model": "ant-qwen",
+    "format": {
+      "type": "object",
+      "properties": {
+        "rule": {
+          "type": "string",
+          "minLength": 1
+        },
+        "exceptions": {
+          "type": "string",
+          "minLength": 1
+        },
+        "prediction": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "rule",
+        "exceptions",
+        "prediction"
+      ],
+      "additionalProperties": false
+    },
+    "stream": true,
+    "think": false,
+    "keep_alive": "5m",
+    "options": {
+      "temperature": 0,
+      "seed": 20261229,
+      "num_ctx": 8192,
+      "num_predict": 256
+    }
+  },
+  "text": "{\n\"exceptions\": \"Response is consistently negative near origin regardless of velocity signs, while positive at larger distances. Weak correlation with velocity magnitude exists but is masked by position dominance.\",\n\"prediction\": \"Response remains negative for points near origin even with non-zero velocities, and positive for points further away.\",\n\"rule\": \"Response increases with distance from origin; velocity signs and magnitudes have negligible effect compared to position.\"\n}",
+  "finish": "stop",
+  "usage": {
+    "prompt_tokens": 696,
+    "completion_tokens": 89
+  },
+  "seconds": 1.625
+}

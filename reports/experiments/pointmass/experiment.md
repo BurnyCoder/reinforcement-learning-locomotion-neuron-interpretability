@@ -1,5 +1,5 @@
 <!-- run-record -->
-# PointMass · Rules fitted
+# PointMass · Writing
 
 [Checkpoint](https://huggingface.co/qgallouedec/ddpg-PointMassDMC-v0/tree/6e0c4d931208fa66bff14ae1a24aaab30092df7e) · [Raw records](../../../results/transfer/pointmass/) · [Protocol and design choices](../../transfer-protocol.md) · [Resource use](../../progress.md) · [Interpretation](learnings.md)
 
@@ -34,4 +34,6 @@ The offline trajectory audit covered 480,000 commands across the following phase
 In the intact pilot, 3.51% of motor values were exactly at a command limit. The maximum discrepancy from computing the output constraint in double precision was 8.89e-08.
 
 Discovery yielded 279 varying and 221 constant responses. All retain individual records.
+
+Qwen provided 422 descriptions with all required fields in 422 requests, including the control panel. 29 exceeded the word limit. No entry is filtered on length.
 <!-- end-run-record -->

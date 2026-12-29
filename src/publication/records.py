@@ -219,6 +219,18 @@ def notebooks(base, data):
             insert(
                 base / "README.md", showcase(holds), "**Short rules worked better", label="ant-films"
             )
+    if posture := data["ledger"].get("posture"):
+        from .posture import summary as posture_summary
+
+        r = Results()
+        posture_summary(r, posture)
+        intro = (
+            "# Ant posture and leg motion\n\n"
+            "[Protocol](../../ant-posture-protocol.md) · [Raw records](../../../results/ant-posture/) · "
+            "[Reproduction](../../../docs/ant-posture.md) · [Review](../../reviews/23-ant-posture.md)"
+        )
+        insert(notebook / "ant-posture/experiment.md", "\n\n".join([intro, *r.md[1:]]))
+        lessons.append("- [Ant posture and leg motion](ant-posture/learnings.md)")
     if car and car.get("clip"):
         from .car_control import showcase as car_showcase
 

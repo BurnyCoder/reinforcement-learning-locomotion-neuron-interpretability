@@ -1,0 +1,50 @@
+{
+  "request": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "A point mass moves toward the origin in a plane. Its position is (x, y). The signed velocities along those axes are vx and vy. Compare named fields directly.\nx=0.00465 y=0.00493 vx=-0.00000 vy=0.00000 response=-0.0109838\nx=-0.27801 y=0.17967 vx=0.00000 vy=0.00000 response=-4.7978\nx=0.27351 y=0.12724 vx=0.00000 vy=0.00000 response=7.07197\nx=-0.28092 y=-0.22145 vx=0.00000 vy=0.00000 response=-4.7978\nx=0.00465 y=0.00493 vx=-0.00000 vy=0.00000 response=-0.0109838\nx=0.00465 y=0.00493 vx=0.00000 vy=-0.00000 response=-0.0109838\nx=-0.23238 y=0.00535 vx=0.00000 vy=0.00000 response=-4.7978\nx=0.23380 y=0.23583 vx=0.00000 vy=0.00000 response=7.0913\nx=0.27707 y=0.27302 vx=0.00000 vy=0.00000 response=8.37854\nx=0.00465 y=0.00493 vx=-0.00000 vy=-0.00000 response=-0.0109838\nx=-0.15729 y=-0.15878 vx=0.00000 vy=0.00000 response=-4.7978\nx=0.27634 y=0.22275 vx=0.00000 vy=0.00000 response=7.93906\nThe last column is one hidden response. Give a short physical rule for when it is larger or smaller. Use the actual field names and signs. Give exceptions and a prediction for a new observation. State 'no discernible pattern' when appropriate. Avoid causal claims and references to row numbers. Use at most 60 words total. State uncertainty about weak patterns. Return a JSON object with three short strings named rule, exceptions and prediction."
+      }
+    ],
+    "model": "ant-qwen",
+    "format": {
+      "type": "object",
+      "properties": {
+        "rule": {
+          "type": "string",
+          "minLength": 1
+        },
+        "exceptions": {
+          "type": "string",
+          "minLength": 1
+        },
+        "prediction": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "rule",
+        "exceptions",
+        "prediction"
+      ],
+      "additionalProperties": false
+    },
+    "stream": true,
+    "think": false,
+    "keep_alive": "5m",
+    "options": {
+      "temperature": 0,
+      "seed": 20261229,
+      "num_ctx": 8192,
+      "num_predict": 256
+    }
+  },
+  "text": "{\n\"exceptions\": \"Response is constant (-0.0109838) when vx and vy are non-zero, regardless of position. It is constant (-4.7978 or 7.07197) when velocities are zero, varying only by quadrant sign.\",\n\"prediction\": \"Response remains constant for any non-zero velocity pair at the origin's vicinity, and flips sign based on the quadrant of the zero-velocity position.\",\n\"rule\": \"Response equals a fixed magnitude when velocities are zero, determined by the position quadrant's sign. When velocities are non-zero, response is a fixed negative value independent of position.\"\n}",
+  "finish": "stop",
+  "usage": {
+    "prompt_tokens": 691,
+    "completion_tokens": 140
+  },
+  "seconds": 2.25
+}

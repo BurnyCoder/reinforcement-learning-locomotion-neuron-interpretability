@@ -1,0 +1,50 @@
+{
+  "request": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "A point mass moves toward the origin in a plane. Its position is (x, y). The signed velocities along those axes are vx and vy. Compare named fields directly.\nx=-0.03705 y=-0.08800 vx=0.09979 vy=0.09981 response=0\nx=0.00458 y=0.00532 vx=0.00182 vy=-0.00064 response=0\nx=0.00465 y=0.00493 vx=-0.00000 vy=0.00000 response=0\nx=0.00465 y=0.00493 vx=-0.00000 vy=0.00000 response=0\nx=0.00465 y=0.00493 vx=-0.00000 vy=0.00000 response=0\nx=0.09059 y=-0.05679 vx=-0.02867 vy=0.03234 response=0\nx=-0.07493 y=0.12151 vx=0.09839 vy=-0.09839 response=0\nx=-0.23138 y=0.06666 vx=0.08732 vy=-0.01860 response=0\nx=0.00389 y=0.00445 vx=-0.00225 vy=0.00278 response=0\nx=0.00465 y=0.00493 vx=0.00001 vy=0.00001 response=0\nx=0.00465 y=0.00493 vx=-0.00000 vy=0.00000 response=0\nx=0.00465 y=0.00493 vx=0.00000 vy=-0.00000 response=0\nThe last column is one hidden response. Give a short physical rule for when it is larger or smaller. Use the actual field names and signs. Give exceptions and a prediction for a new observation. State 'no discernible pattern' when appropriate. Avoid causal claims and references to row numbers. Use at most 60 words total. State uncertainty about weak patterns. Return a JSON object with three short strings named rule, exceptions and prediction."
+      }
+    ],
+    "model": "ant-qwen",
+    "format": {
+      "type": "object",
+      "properties": {
+        "rule": {
+          "type": "string",
+          "minLength": 1
+        },
+        "exceptions": {
+          "type": "string",
+          "minLength": 1
+        },
+        "prediction": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "rule",
+        "exceptions",
+        "prediction"
+      ],
+      "additionalProperties": false
+    },
+    "stream": true,
+    "think": false,
+    "keep_alive": "5m",
+    "options": {
+      "temperature": 0,
+      "seed": 20261229,
+      "num_ctx": 8192,
+      "num_predict": 256
+    }
+  },
+  "text": "{\n\"exceptions\": \"Zero velocity or near-origin points yield zero response regardless of direction.\",\n\"prediction\": \"Response increases when velocity vectors point directly toward the origin (vx and vy have opposite signs relative to position quadrants).\",\n\"rule\": \"Response is non-zero only when the point mass moves radially inward toward the origin; otherwise it is zero.\"\n}",
+  "finish": "stop",
+  "usage": {
+    "prompt_tokens": 616,
+    "completion_tokens": 79
+  },
+  "seconds": 1.4219999999986612
+}

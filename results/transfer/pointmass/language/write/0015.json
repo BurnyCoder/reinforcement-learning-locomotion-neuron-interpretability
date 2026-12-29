@@ -1,0 +1,50 @@
+{
+  "request": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "A point mass moves toward the origin in a plane. Its position is (x, y). The signed velocities along those axes are vx and vy. Compare named fields directly.\nx=0.00467 y=0.00495 vx=0.00005 vy=-0.00012 response=0\nx=0.00465 y=0.00493 vx=-0.00000 vy=0.00000 response=0\nx=0.00465 y=0.00493 vx=-0.00000 vy=-0.00000 response=0\nx=0.00465 y=0.00493 vx=0.00000 vy=0.00000 response=0\nx=0.00465 y=0.00493 vx=-0.00000 vy=0.00000 response=0\nx=0.00465 y=0.00493 vx=-0.00000 vy=0.00000 response=0\nx=0.00465 y=0.00493 vx=-0.00000 vy=-0.00000 response=0\nx=0.00465 y=0.00493 vx=0.00000 vy=0.00000 response=0\nx=0.00465 y=0.00493 vx=0.00000 vy=-0.00000 response=0\nx=0.00465 y=0.00493 vx=-0.00000 vy=-0.00000 response=0\nx=0.08724 y=-0.05293 vx=-0.02651 vy=0.02213 response=0\nx=0.00465 y=0.00493 vx=0.00000 vy=-0.00000 response=0\nThe last column is one hidden response. Give a short physical rule for when it is larger or smaller. Use the actual field names and signs. Give exceptions and a prediction for a new observation. State 'no discernible pattern' when appropriate. Avoid causal claims and references to row numbers. Use at most 60 words total. State uncertainty about weak patterns. Return a JSON object with three short strings named rule, exceptions and prediction."
+      }
+    ],
+    "model": "ant-qwen",
+    "format": {
+      "type": "object",
+      "properties": {
+        "rule": {
+          "type": "string",
+          "minLength": 1
+        },
+        "exceptions": {
+          "type": "string",
+          "minLength": 1
+        },
+        "prediction": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "rule",
+        "exceptions",
+        "prediction"
+      ],
+      "additionalProperties": false
+    },
+    "stream": true,
+    "think": false,
+    "keep_alive": "5m",
+    "options": {
+      "temperature": 0,
+      "seed": 20261229,
+      "num_ctx": 8192,
+      "num_predict": 256
+    }
+  },
+  "text": "{\n\"exceptions\": \"Response is zero when velocities are zero or nearly zero, regardless of position.\",\n\"prediction\": \"Response remains zero unless a non-zero velocity component exists.\",\n\"rule\": \"Response is non-zero only when at least one signed velocity (vx or vy) is non-zero; otherwise it is zero.\"\n}",
+  "finish": "stop",
+  "usage": {
+    "prompt_tokens": 616,
+    "completion_tokens": 71
+  },
+  "seconds": 1.2189999999973224
+}

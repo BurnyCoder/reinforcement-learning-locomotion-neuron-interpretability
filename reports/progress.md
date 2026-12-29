@@ -19,24 +19,36 @@ Completed stages include Pilot, Discovery, Replication, Full circle. This is an 
 
 The first four percentages cover the entire machine. The last two isolate the simulation and descendants. Simulation uses CPU. Unrelated programs contribute to whole-machine GPU and memory. Short phases may lack a stable CPU sample.
 
+### Additional Ant videos
+
+Completed stages include pilot. See the [posture tests](experiments/ant-posture/experiment.md) and [criteria](ant-posture-protocol.md).
+
+| Stage | CPU | RAM | GPU | VRAM | Simulation CPU | Simulation RAM |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| pilot | 69.53% | 71.65% | 47.25% | 66.83% | — | 0.81% |
+
+Device totals include concurrent local language work. The Ant simulator and deterministic actor use CPU.
+
 ### Sustained MountainCar follow-up
 
 [Supplementary results](experiments/car-hold/experiment.md) · Replay worker CPU 21.1% and RAM 2.2%. Machine CPU 42.8%, RAM 59.8%, GPU 20.9% and VRAM 22.0%. Controls worker CPU 20.6% and RAM 3.1%. Machine CPU 48.7%, RAM 59.6%, GPU 15.0% and VRAM 25.9%.
 
 The [plan](plan.md) has three stages for each controller, covering individual neurons, circuit analysis and reconstruction. Counting these equally gives 3 of 21 completed controller stages (14.3%). Circuit runs have yet to start. This coarse count assigns no partial credit to work underway.
 
-The remaining 2,536 Qwen targets and 2,536 Gemma panels would use about 2.18 hours of local inference at the latest sampled rates (1.53 and 1.56 seconds per target). Prompt sizes differ by controller. Calibration, startup, simulation, estimates, reviews and publication take additional time. No fixed waiting period is scheduled between stages.
+The remaining 2,114 Qwen targets and 2,536 Gemma panels would use about 1.90 hours of local inference at the latest sampled rates (1.37 and 1.56 seconds per target). Prompt sizes differ by controller. Calibration, startup, simulation, estimates, reviews and publication take additional time. No fixed waiting period is scheduled between stages.
 
 | Later policy | Stage | Rules | Qwen | Gemma | Matched starts |
 | --- | --- | ---: | ---: | ---: | ---: |
 | MountainCar ARS | Neuron study complete | 16/16 | 32/32 | 32/32 | 127/128 |
 | MountainCar PPO | Neuron study complete | 128/128 | 256/256 | 256/256 | 128/128 |
-| PointMass | Rules fitted | 500/500 | 0/1000 | 0/1000 | — |
+| PointMass | Writing | 500/500 | 422/1000 | 0/1000 | — |
 | Swimmer | Awaiting pilot | 0/128 | 0/256 | 0/256 | — |
 | Hopper | Awaiting pilot | 0/512 | 0/1024 | 0/1024 | — |
 | BipedalWalker | Awaiting pilot | 0/128 | 0/256 | 0/256 | — |
 
 Rules count native neurons. Language counts include a second panel with rotated responses and constant placeholders. Matches refer to held-out interventions. A dash means the measurement is unavailable. See the [run matrix](runs.md) for phase order.
+
+PointMass has about 0.22 hours of Qwen calls left at the recent rate.
 
 The Windows samples below isolate the dedicated model runner’s busiest GPU engine over the entire interval and its mean dedicated video allocation. CPU covers the local model server, runner and client as a share of total capacity. RAM is the sum of their working sets at the end and can count shared pages twice. An invalid GPU timer suppresses utilization for the window. The count in parentheses records how many failed.
 
@@ -47,6 +59,7 @@ The Windows samples below isolate the dedicated model runner’s busiest GPU eng
 | MountainCar ARS | judge | 2026-12-29T19:05:12 | 32.4 | 45.9% | 21.7% | 6.9% | 11.5% |
 | MountainCar PPO | write | 2026-12-29T20:07:17 | 62.6 | 68.6% | 39.5% | 6.9% | 6.2% |
 | MountainCar PPO | judge | 2026-12-29T20:20:52 | 62.7 | 47.0% | 21.7% | 7.0% | 11.5% |
+| PointMass | write | 2026-12-29T20:54:39 | 77.8 | 69.0% | 39.5% | 6.8% | 6.5% |
 
 Whole-computer means by transfer phase include other programs and concurrent runs. Worker means cover the stage process and its descendants. They exclude the separate inference server. Worker CPU samples require unchanged process membership. Working sets can include shared pages. A short phase can lack any eligible interval.
 
@@ -86,6 +99,7 @@ Whole-computer means by transfer phase include other programs and concurrent run
 | PointMass | validation | 37 | 38.9% | 59.0% | 16.0% | 23.4% | 5.94% | 1.00% |
 | PointMass | fit | 6 | 34.5% | 58.9% | 13.7% | 24.1% | 10.17% | 0.72% |
 | PointMass | steer-discovery | 5 | 37.0% | 60.7% | 14.8% | 22.8% | 29.89% | 3.84% |
+| PointMass | llm-write | 59 | 54.2% | 67.3% | 72.6% | 63.1% | 0.54% | 1.12% |
 
 ## Ant snapshot from the archived records
 
@@ -103,7 +117,7 @@ Whole-computer means by transfer phase include other programs and concurrent run
 | Paired steering test | 128 | 128 | Both directions per reset, with matched controls |
 | Sensitivity analysis | 1 | 1 | Alternative rules, inputs and random features |
 
-100.0% of Ant writer requests and 47.9% of projected study writer requests are archived.
+100.0% of Ant writer requests and 56.6% of projected study writer requests are archived.
 
 Latest resource sample at 2026-12-29T18:38:46.004568+00:00. Values below are sample means for the whole computer, including unrelated applications. Missing GPU samples are excluded.
 
@@ -205,6 +219,8 @@ With one pair, Gemma chose A on 54.7% of exact, 54.7% of reversed and 27.3% of u
 
 All checkpoints are pretrained. No hosted inference or GPU rental charges were incurred. Electricity is unmetered. The [run matrix](runs.md) lists the remaining models and circuits. See the [local monitor](http://127.0.0.1:18436/) for live progress.
 <!-- end-measured-progress -->
+
+2026-12-29 21:04:04 UTC · The Ant identity pilot passed in every hidden layer. Independent world-space endpoints and the analytical calculation agreed to floating-point precision. Next is the full screen for additional videos. The PointMass writer continues locally. Its current snapshot covers part of the planned explanations and includes a separate process measurement.
 
 2026-12-29 20:56:38 UTC · Additional Ant films are the immediate priority. The added protocol distinguishes torso posture, joint motion and whole-body flight. PointMass explanation writing is running locally on the GPU. The two PointMass bundles passed independent download and per-episode verification. No paid inference or policy training.
 

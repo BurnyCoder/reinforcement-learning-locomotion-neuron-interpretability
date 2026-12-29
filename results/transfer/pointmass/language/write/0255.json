@@ -1,0 +1,50 @@
+{
+  "request": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "A point mass moves toward the origin in a plane. Its position is (x, y). The signed velocities along those axes are vx and vy. Compare named fields directly.\nx=0.00469 y=0.00492 vx=-0.00006 vy=-0.00016 response=-0.157779\nx=0.00465 y=0.00493 vx=0.00000 vy=0.00000 response=-0.157779\nx=-0.28200 y=-0.21135 vx=0.00000 vy=0.00000 response=13.7509\nx=0.00465 y=0.00493 vx=0.00000 vy=0.00000 response=-0.157779\nx=-0.26505 y=-0.26326 vx=0.00000 vy=0.00000 response=13.799\nx=0.00441 y=-0.00919 vx=-0.02745 vy=0.04568 response=-0.157779\nx=0.00465 y=0.00493 vx=-0.00000 vy=0.00000 response=-0.157779\nx=0.00471 y=0.00495 vx=0.00003 vy=-0.00032 response=-0.157779\nx=0.00465 y=0.00493 vx=0.00000 vy=-0.00000 response=-0.157779\nx=-0.28092 y=-0.22145 vx=0.00000 vy=0.00000 response=13.8619\nx=0.00446 y=0.00500 vx=0.00035 vy=0.00064 response=-0.157779\nx=-0.26980 y=-0.25895 vx=0.00000 vy=0.00000 response=13.9485\nThe last column is one hidden response. Give a short physical rule for when it is larger or smaller. Use the actual field names and signs. Give exceptions and a prediction for a new observation. State 'no discernible pattern' when appropriate. Avoid causal claims and references to row numbers. Use at most 60 words total. State uncertainty about weak patterns. Return a JSON object with three short strings named rule, exceptions and prediction."
+      }
+    ],
+    "model": "ant-qwen",
+    "format": {
+      "type": "object",
+      "properties": {
+        "rule": {
+          "type": "string",
+          "minLength": 1
+        },
+        "exceptions": {
+          "type": "string",
+          "minLength": 1
+        },
+        "prediction": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "rule",
+        "exceptions",
+        "prediction"
+      ],
+      "additionalProperties": false
+    },
+    "stream": true,
+    "think": false,
+    "keep_alive": "5m",
+    "options": {
+      "temperature": 0,
+      "seed": 20261229,
+      "num_ctx": 8192,
+      "num_predict": 256
+    }
+  },
+  "text": "{\n\"exceptions\": \"Large negative response occurs near origin; large positive response occurs far from origin. Small velocities do not change the large response value.\",\n\"prediction\": \"A point far from origin with zero velocity will yield a large positive response.\",\n\"rule\": \"Response is large positive when distance from origin is large; large negative when near origin. Velocity magnitude does not affect this threshold behavior.\"\n}",
+  "finish": "stop",
+  "usage": {
+    "prompt_tokens": 695,
+    "completion_tokens": 86
+  },
+  "seconds": 1.5780000000013388
+}

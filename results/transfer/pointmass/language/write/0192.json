@@ -1,0 +1,50 @@
+{
+  "request": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "A point mass moves toward the origin in a plane. Its position is (x, y). The signed velocities along those axes are vx and vy. Compare named fields directly.\nx=0.00465 y=0.00493 vx=-0.00000 vy=0.00000 response=-0.0137704\nx=0.00465 y=0.00493 vx=0.00000 vy=-0.00000 response=-0.0137704\nx=0.00465 y=0.00493 vx=0.00002 vy=0.00001 response=-0.0137704\nx=0.00465 y=0.00493 vx=-0.00002 vy=-0.00000 response=-0.0137704\nx=0.00465 y=0.00493 vx=0.00000 vy=-0.00000 response=-0.0137704\nx=-0.24435 y=0.20105 vx=0.08732 vy=-0.08732 response=26.1345\nx=0.00450 y=0.00531 vx=0.00199 vy=-0.00038 response=-0.0137704\nx=-0.04955 y=-0.10046 vx=0.09981 vy=0.09981 response=-0.0137704\nx=0.00465 y=0.00493 vx=0.00000 vy=-0.00000 response=-0.0137704\nx=0.00466 y=0.00492 vx=-0.00008 vy=-0.00002 response=-0.0137704\nx=-0.25145 y=0.23385 vx=0.08732 vy=-0.08732 response=86.6455\nx=0.00465 y=0.00493 vx=0.00000 vy=-0.00000 response=-0.0137704\nThe last column is one hidden response. Give a short physical rule for when it is larger or smaller. Use the actual field names and signs. Give exceptions and a prediction for a new observation. State 'no discernible pattern' when appropriate. Avoid causal claims and references to row numbers. Use at most 60 words total. State uncertainty about weak patterns. Return a JSON object with three short strings named rule, exceptions and prediction."
+      }
+    ],
+    "model": "ant-qwen",
+    "format": {
+      "type": "object",
+      "properties": {
+        "rule": {
+          "type": "string",
+          "minLength": 1
+        },
+        "exceptions": {
+          "type": "string",
+          "minLength": 1
+        },
+        "prediction": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "rule",
+        "exceptions",
+        "prediction"
+      ],
+      "additionalProperties": false
+    },
+    "stream": true,
+    "think": false,
+    "keep_alive": "5m",
+    "options": {
+      "temperature": 0,
+      "seed": 20261229,
+      "num_ctx": 8192,
+      "num_predict": 256
+    }
+  },
+  "text": "{\n\"exceptions\": \"Response is large only when position and velocity are large and aligned radially toward origin; near origin response is negligible regardless of velocity direction.\",\n\"prediction\": \"Response remains negligible for small positions even with non-zero velocities, unless position magnitude increases significantly.\",\n\"rule\": \"Response magnitude scales with position and velocity magnitudes, peaking when vectors align radially inward; near origin, response is effectively zero.\"\n}",
+  "finish": "stop",
+  "usage": {
+    "prompt_tokens": 708,
+    "completion_tokens": 92
+  },
+  "seconds": 1.6559999999954016
+}

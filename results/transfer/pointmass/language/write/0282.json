@@ -1,0 +1,50 @@
+{
+  "request": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "A point mass moves toward the origin in a plane. Its position is (x, y). The signed velocities along those axes are vx and vy. Compare named fields directly.\nx=0.00465 y=0.00493 vx=-0.00000 vy=0.00000 response=0\nx=0.07351 y=-0.04536 vx=-0.03513 vy=0.00971 response=0\nx=0.00465 y=0.00493 vx=0.00000 vy=0.00000 response=0\nx=0.17986 y=-0.13913 vx=-0.09823 vy=0.09839 response=0\nx=0.00465 y=0.00493 vx=-0.00000 vy=0.00000 response=0\nx=0.00465 y=0.00493 vx=0.00000 vy=0.00000 response=0\nx=-0.09306 y=0.01738 vx=0.09981 vy=-0.05515 response=0\nx=0.00478 y=0.00487 vx=-0.00037 vy=-0.00063 response=0\nx=0.00537 y=0.00397 vx=-0.00728 vy=-0.00060 response=0\nx=0.00465 y=0.00493 vx=0.00000 vy=0.00000 response=0\nx=-0.00525 y=0.00493 vx=0.05089 vy=-0.00777 response=0\nx=0.00465 y=0.00493 vx=-0.00001 vy=0.00001 response=0\nThe last column is one hidden response. Give a short physical rule for when it is larger or smaller. Use the actual field names and signs. Give exceptions and a prediction for a new observation. State 'no discernible pattern' when appropriate. Avoid causal claims and references to row numbers. Use at most 60 words total. State uncertainty about weak patterns. Return a JSON object with three short strings named rule, exceptions and prediction."
+      }
+    ],
+    "model": "ant-qwen",
+    "format": {
+      "type": "object",
+      "properties": {
+        "rule": {
+          "type": "string",
+          "minLength": 1
+        },
+        "exceptions": {
+          "type": "string",
+          "minLength": 1
+        },
+        "prediction": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "rule",
+        "exceptions",
+        "prediction"
+      ],
+      "additionalProperties": false
+    },
+    "stream": true,
+    "think": false,
+    "keep_alive": "5m",
+    "options": {
+      "temperature": 0,
+      "seed": 20261229,
+      "num_ctx": 8192,
+      "num_predict": 256
+    }
+  },
+  "text": "{\n\"exceptions\": \"Zero velocity or origin proximity yields zero response regardless of field signs.\",\n\"prediction\": \"Response remains zero unless both vx and vy are non-zero and point toward the origin.\",\n\"rule\": \"Response is non-zero only when signed velocities (vx, vy) are non-zero and directed toward the origin; otherwise it is zero.\"\n}",
+  "finish": "stop",
+  "usage": {
+    "prompt_tokens": 616,
+    "completion_tokens": 77
+  },
+  "seconds": 1.4060000000026776
+}

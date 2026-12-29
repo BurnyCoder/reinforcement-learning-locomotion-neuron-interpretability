@@ -1,0 +1,50 @@
+{
+  "request": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "A point mass moves toward the origin in a plane. Its position is (x, y). The signed velocities along those axes are vx and vy. Compare named fields directly.\nx=0.27707 y=0.27302 vx=0.00000 vy=0.00000 response=11.6966\nx=0.00446 y=0.00500 vx=0.00035 vy=0.00064 response=-0.145181\nx=0.00405 y=0.00496 vx=0.00058 vy=0.00231 response=-0.145181\nx=0.00465 y=0.00494 vx=0.00005 vy=0.00000 response=-0.145181\nx=-0.03639 y=-0.13224 vx=0.00000 vy=0.00000 response=-0.145181\nx=0.00465 y=0.00493 vx=0.00001 vy=0.00001 response=-0.145181\nx=0.19897 y=0.28096 vx=0.00000 vy=0.00000 response=12.1353\nx=0.00465 y=0.00493 vx=0.00000 vy=-0.00000 response=-0.145181\nx=0.00459 y=0.00494 vx=0.00012 vy=0.00023 response=-0.145181\nx=0.00379 y=0.00487 vx=0.00032 vy=0.00257 response=-0.145181\nx=-0.25233 y=0.28236 vx=0.00000 vy=0.00000 response=12.2227\nx=0.14303 y=0.28486 vx=0.00000 vy=0.00000 response=12.3516\nThe last column is one hidden response. Give a short physical rule for when it is larger or smaller. Use the actual field names and signs. Give exceptions and a prediction for a new observation. State 'no discernible pattern' when appropriate. Avoid causal claims and references to row numbers. Use at most 60 words total. State uncertainty about weak patterns. Return a JSON object with three short strings named rule, exceptions and prediction."
+      }
+    ],
+    "model": "ant-qwen",
+    "format": {
+      "type": "object",
+      "properties": {
+        "rule": {
+          "type": "string",
+          "minLength": 1
+        },
+        "exceptions": {
+          "type": "string",
+          "minLength": 1
+        },
+        "prediction": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "rule",
+        "exceptions",
+        "prediction"
+      ],
+      "additionalProperties": false
+    },
+    "stream": true,
+    "think": false,
+    "keep_alive": "5m",
+    "options": {
+      "temperature": 0,
+      "seed": 20261229,
+      "num_ctx": 8192,
+      "num_predict": 256
+    }
+  },
+  "text": "{\n\"exceptions\": \"Large magnitude responses occur when velocities are zero near the origin; small responses appear when velocities are non-zero.\",\n\"prediction\": \"Zero-velocity points near the origin will yield large positive responses, while non-zero velocities yield small negative responses.\",\n\"rule\": \"Response magnitude increases as velocities approach zero near the origin; response becomes negative when velocities are non-zero.\"\n}",
+  "finish": "stop",
+  "usage": {
+    "prompt_tokens": 696,
+    "completion_tokens": 83
+  },
+  "seconds": 1.5939999999973224
+}

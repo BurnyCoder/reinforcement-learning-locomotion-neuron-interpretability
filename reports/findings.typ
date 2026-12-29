@@ -365,6 +365,13 @@ Narrow sector. Excluding start 16 (+651.9 degrees) gives a mean of +50.8 degrees
 Full circle. Excluding start 22 (+374.9 degrees) gives a mean of -1.5 degrees. Restricting to the 60 starts with a stable original gives -0.9 degrees.
 
 #pagebreak()
+= More Ant interventions and changes in posture
+
+One leftward lead came from the earlier Ant screen. The other comparisons use a new screen. We exclude each of the three previously illustrated units. Torso tilt, the height of one foot and the clearance of the entire robot are separate quantities. Inversion is an adverse outcome.
+
+On 2 new pilot starts, identity reinsertion in each of 4 hidden layers left the full motor sequence and trajectory unchanged. The largest absolute discrepancy between analytic kinematics and MuJoCo pose transformations was 5.55e-16.
+
+#pagebreak()
 = Transfer to other policies
 
 These are descriptive tests on different controllers and tasks. A transfer swap copies one response from another state of the same intact trip. The command projection measures movement toward that state's bounded motor command. The controller continues from the recipient's unchanged physical state. This quantity has different units from the Ant displacement. Intervals use whole starts.
@@ -545,6 +552,8 @@ The offline trajectory audit covered 480,000 commands across the following phase
 In the intact pilot, 3.51% of motor values were exactly at a command limit. The maximum discrepancy from computing the output constraint in double precision was 8.89e-08.
 
 Discovery yielded 279 varying and 221 constant responses. All retain individual records.
+
+Qwen provided 422 descriptions with all required fields in 422 requests, including the control panel. 29 exceeded the word limit. No entry is filtered on length.
 
 #pagebreak()
 = Sustained MountainCar comparisons

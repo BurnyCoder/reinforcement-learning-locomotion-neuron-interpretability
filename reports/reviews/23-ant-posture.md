@@ -11,3 +11,7 @@ A doubled level is an artificial intervention. Highlight it directly on the vide
 The first implementation of the analytical ankle rotations failed the [test against MuJoCo](../../tests/test_posture.py). The third and fourth legs had the wrong vertical sign. The [XML ankle axes](https://github.com/Farama-Foundation/Gymnasium/blob/v0.29.1/gymnasium/envs/mujoco/assets/ant.xml#L27-L63) are proportional to (−sx sy, 1, 0) for leg diagonal (sx, sy, 0). The normalized axis crossed with that diagonal gives vertical component −√2 sx. After correcting that term, arbitrary poses and a symmetric bent-leg case agreed with the simulator. No new Ant trial had started. Keep an independent comparison for the actual trajectories.
 
 The selection tests cover exclusion of prior units, refusal of unstable choices for ordinary outcomes, an explicit outside-range flag, refusal of an effect tied with the direction control, and the adverse-outcome exception. Full simulator trials still need to establish exact state restoration. Any camera overlay must follow the named joint ID in the [measurement code](../../src/posture/geometry.py).
+
+## Pilot result
+
+In the [new pilot](../../results/ant-posture/pilot/summary.json), all four identity interventions reproduced the original state sequence, commands and arrival in each archived reset. Geometry was verified on the original trajectories with a separate MuJoCo data object, without perturbing the solver state used by the policy. This permits the prespecified screen. It is not a test of steering efficacy.
