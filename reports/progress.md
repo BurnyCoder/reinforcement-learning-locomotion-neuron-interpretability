@@ -3,7 +3,7 @@
 <!-- measured-progress -->
 ## Study coverage
 
-Rules cover 1,796 of the 2,436 planned neurons (73.7%). 4 of 7 policies have completed the neuron comparisons. These counts describe coverage. They do not measure elapsed or remaining compute.
+Rules cover 2,308 of the 2,436 planned neurons (94.7%). 5 of 7 policies have completed the neuron comparisons. These counts describe coverage. They do not measure elapsed or remaining compute.
 
 ### Sustained Ant follow-up
 
@@ -48,17 +48,17 @@ Verified stages include pilot, screen, replicate. See [results](experiments/poin
 
 [Supplementary results](experiments/car-hold/experiment.md) · Replay worker CPU 21.1% and RAM 2.2%. Machine CPU 42.8%, RAM 59.8%, GPU 20.9% and VRAM 22.0%. Controls worker CPU 20.6% and RAM 3.1%. Machine CPU 48.7%, RAM 59.6%, GPU 15.0% and VRAM 25.9%.
 
-The [plan](plan.md) has three stages for each controller, covering individual neurons, circuit analysis and reconstruction. Counting these equally gives 4 of 21 completed controller stages (19.0%). Circuit runs have yet to start. This coarse count assigns no partial credit to work underway.
+The [plan](plan.md) has three stages for each controller, covering individual neurons, circuit analysis and reconstruction. Counting these equally gives 5 of 21 completed controller stages (23.8%). Circuit runs have yet to start. This coarse count assigns no partial credit to work underway.
 
-The remaining 1,280 Qwen targets and 1,536 Gemma panels would use about 1.73 hours of local inference at the latest sampled rates (2.09 and 2.31 seconds per target). Prompt sizes differ by controller. Calibration, startup, simulation, estimates, reviews and publication take additional time. No fixed waiting period is scheduled between stages.
+The remaining 1,280 Qwen targets and 1,280 Gemma panels would use about 1.79 hours of local inference at the latest sampled rates (2.09 and 2.94 seconds per target). Prompt sizes differ by controller. Calibration, startup, simulation, estimates, reviews and publication take additional time. No fixed waiting period is scheduled between stages.
 
 | Later policy | Stage | Rules | Qwen | Gemma | Matched starts |
 | --- | --- | ---: | ---: | ---: | ---: |
 | MountainCar ARS | Neuron study complete | 16/16 | 32/32 | 32/32 | 127/128 |
 | MountainCar PPO | Neuron study complete | 128/128 | 256/256 | 256/256 | 128/128 |
 | PointMass | Neuron study complete | 500/500 | 1000/1000 | 1000/1000 | 128/128 |
-| Swimmer | Inputs frozen | 128/128 | 256/256 | 0/256 | — |
-| Hopper | Controls complete | 0/512 | 0/1024 | 0/1024 | — |
+| Swimmer | Neuron study complete | 128/128 | 256/256 | 256/256 | 128/128 |
+| Hopper | Rules fitted | 512/512 | 0/1024 | 0/1024 | — |
 | BipedalWalker | Awaiting pilot | 0/128 | 0/256 | 0/256 | — |
 
 Rules count native neurons. Language counts include a second panel with rotated responses and constant placeholders. Matches refer to held-out interventions. A dash means the measurement is unavailable. See the [run matrix](runs.md) for phase order.
@@ -76,6 +76,8 @@ The Windows samples below isolate the dedicated model runner’s busiest GPU eng
 | PointMass | judge | 2026-12-29T21:54:15 | 78.0 | 3.6% | 18.4% | 1.0% | 10.7% |
 | PointMass | judge | 2026-12-29T21:55:57 | 78.8 | 26.4% | 21.8% | 6.2% | 11.7% |
 | Swimmer | write | 2026-12-29T23:01:56 | 77.9 | 52.8% | 39.6% | 6.4% | 6.1% |
+| Swimmer | judge | 2026-12-29T23:23:32 | 77.9 | invalid (1) | 21.9% | 6.7% | 11.5% |
+| Swimmer | judge | 2026-12-29T23:24:58 | 123.5 | 45.3% | 21.9% | 6.4% | 11.5% |
 
 Whole-computer means by transfer phase include other programs and concurrent runs. Worker means cover the stage process and its descendants. They exclude the separate inference server. Worker CPU samples require unchanged process membership. Working sets can include shared pages. A short phase can lack any eligible interval.
 
@@ -132,8 +134,17 @@ Whole-computer means by transfer phase include other programs and concurrent run
 | Swimmer | llm-write | 202 | 44.9% | 76.5% | 58.6% | 58.3% | 0.19% | 0.93% |
 | Swimmer | llm-calibrate | 5 | 41.3% | 78.1% | 43.8% | 59.6% | 1.73% | 0.73% |
 | Swimmer | freeze | 5 | 46.5% | 80.8% | 21.0% | 53.6% | 5.66% | 0.62% |
+| Swimmer | test | 58 | 42.3% | 66.4% | 21.6% | 33.4% | 5.63% | 0.87% |
+| Swimmer | llm-judge | 76 | 65.0% | 76.0% | 74.0% | 54.4% | 0.49% | 0.95% |
+| Swimmer | steer-test | 48 | 76.8% | 76.4% | 63.9% | 52.8% | 28.37% | 5.88% |
+| Swimmer | score | 7 | 68.6% | 76.4% | 71.0% | 56.8% | 22.27% | 0.85% |
+| Swimmer | llm-score | 2 | 36.0% | 75.4% | 46.5% | 56.8% | 5.66% | 0.48% |
 | Hopper | pilot | 35 | 47.3% | 79.7% | 89.8% | 70.9% | 5.65% | 1.07% |
 | Hopper | controls | 5 | 52.4% | 78.4% | 67.0% | 70.6% | 4.82% | 0.61% |
+| Hopper | discovery | 80 | 46.2% | 65.2% | 23.0% | 33.9% | 5.71% | 0.92% |
+| Hopper | validation | 45 | 71.2% | 71.6% | 52.2% | 48.6% | 5.81% | 0.89% |
+| Hopper | fit | 11 | 90.0% | 76.7% | 49.5% | 53.5% | 14.42% | 0.96% |
+| Hopper | steer-discovery | 7 | 90.3% | 81.1% | 82.1% | 56.1% | 20.89% | 3.67% |
 
 ## Ant snapshot from the archived records
 
@@ -253,6 +264,8 @@ With one pair, Gemma chose A on 54.7% of exact, 54.7% of reversed and 27.3% of u
 
 All checkpoints are pretrained. No hosted inference or GPU rental charges were incurred. Electricity is unmetered. The [run matrix](runs.md) lists the remaining models and circuits. See the [local monitor](http://127.0.0.1:18436/) for live progress.
 <!-- end-measured-progress -->
+
+2026-12-29 23:37:09 UTC · [Swimmer](experiments/swimmer/experiment.md) completed all comparisons. Individual responses were easier to predict with short trees than rotated mixtures. Both selected swaps sped up the initial motion without a clear longer-term speed gain. Gemma failed calibration and the [prospective observation test](experiments/rule-fields/experiment.md) missed its target. [Hopper](experiments/hopper/experiment.md) completed discovery, validation and the intervention screen. Its local language study comes next. The [sampling audit](experiments/activity-sampling/experiment.md) preserves the primary masks and identifies activity outside the sampled frames.
 
 2026-12-29 23:17:14 UTC · Swimmer’s [Qwen inventory](../results/transfer/swimmer/language/frozen.json) and [observation choices](../results/rule-fields/swimmer/freeze.json) are locked. Gemma [failed calibration](../results/transfer/swimmer/language/calibrate/calibration.json). The language test will remain inconclusive. The [physical readout audit](reviews/28-transfer-motion.md) now checks the short motor response and the resulting motion separately for completed transfer policies.
 

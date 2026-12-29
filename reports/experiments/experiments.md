@@ -12,8 +12,8 @@
 | [MountainCar ARS](car-ars/experiment.md) | Neuron study complete | 16 | 32 | 32 | +0.0628 | inconclusive |
 | [MountainCar PPO](car-ppo/experiment.md) | Neuron study complete | 128 | 256 | 256 | -0.0079 | inconclusive |
 | [PointMass](pointmass/experiment.md) | Neuron study complete | 500 | 1,000 | 1,000 | +0.0038 | inconclusive |
-| [Swimmer](swimmer/experiment.md) | Inputs frozen | 128 | 256 | 0 | — | inconclusive |
-| [Hopper](hopper/experiment.md) | Controls complete | 512 | 0 | 0 | — | — |
+| [Swimmer](swimmer/experiment.md) | Neuron study complete | 128 | 256 | 256 | +0.0129 | inconclusive |
+| [Hopper](hopper/experiment.md) | Rules fitted | 512 | 0 | 0 | — | — |
 | BipedalWalker | Awaiting pilot | 128 | 0 | 0 | — | — |
 
 Qwen counts saved descriptions and Gemma counts completed question panels, including the rotated controls and failed attempts. The tree gap is test prediction skill for neurons minus skill for rotations. A dash means no estimate. An inconclusive language result can follow from reader calibration alone. Completing a test does not imply support for its hypothesis.
@@ -22,5 +22,7 @@ Qwen counts saved descriptions and Gemma counts completed question panels, inclu
 
 Depth-three tree prediction skill for neurons minus random rotations. Each row uses a single pretrained controller. Car refers to MountainCar. Bars give pointwise 95% intervals over test starts and rotations. Positive values favor the original neurons. Different policies and tasks do not isolate the effect of a training algorithm.
 
-**Which observations did Qwen pick?** The designated Swimmer comparison is pending. Here a simple predictor learns the sign from recorded trips. This leaves the original language result unchanged. [Estimates and limitations](rule-fields/experiment.md) · [Inspect each rule and its fields](https://burnycoder.github.io/reinforcement-learning-locomotion-neuron-interpretability/#rule-fields)
+**Did we miss any activity?** 99 Ant neurons stayed constant in the discovery sample. 10 changed between sampled frames on those same trips. On new test trips we saw 7 change in the sample and 12 in the full recordings. Across discovery, validation and test, 16 distinct neurons changed from their sampled value. [All checked policies and recording counts](activity-sampling/experiment.md)
+
+**Which observations did Qwen pick?** On Swimmer, prediction accuracy was 65.58% with the observations named for each neuron and 66.02% with shuffled lists. The difference was −0.44 percentage points (95% interval −0.89 to +0.01). The point estimate goes against the prediction. The interval includes zero. Here a simple predictor learns the sign from recorded trips. This leaves the original language result unchanged. [Estimates and limitations](rule-fields/experiment.md) · [Inspect each rule and its fields](https://burnycoder.github.io/reinforcement-learning-locomotion-neuron-interpretability/#rule-fields)
 <!-- end-run-record -->

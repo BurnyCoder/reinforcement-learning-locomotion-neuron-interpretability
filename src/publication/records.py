@@ -104,6 +104,14 @@ def matrix(data, prefix):
 
         link = {"": "../../", "experiments/": "../", "reports/experiments/": ""}[prefix]
         panel = f"\n\n![{CAPTION}]({link}docs/policies.svg)\n\n{CAPTION}"
+    if ant := data.get("activity_sampling", {}).get("ant-sb3"):
+        from .activity_report import finding as sampling
+
+        panel += (
+            "\n\n**Did we miss any activity?** "
+            + sampling(ant)
+            + f" [All checked policies and recording counts]({prefix}activity-sampling/experiment.md)"
+        )
     if fields := data.get("field_checks"):
         from .field_report import finding
 
@@ -199,6 +207,18 @@ def notebooks(base, data):
     insert(reports / "runs.md", matrix(data, "experiments/"), "## Milestones and checks")
     insert(notebook / "experiments.md", matrix(data, ""))
     lessons = []
+    if samples := data.get("activity_sampling"):
+        from .activity_report import describe as describe_activity
+
+        r = Results()
+        describe_activity(r, samples)
+        intro = (
+            "# Activity between sampled frames\n\n"
+            "[Interpretation](learnings.md) · [Audit](../../reviews/29-constant-responses.md) · "
+            "[Per-neuron observations](../../../results/activity-sampling/) · [Reproduction](../../../docs/activity-sampling.md)"
+        )
+        insert(notebook / "activity-sampling/experiment.md", "\n\n".join([intro, *r.md[1:]]))
+        lessons.append("- [Activity between sampled frames](activity-sampling/learnings.md)")
     if fields := data.get("field_checks"):
         from .field_report import describe as describe_fields
 

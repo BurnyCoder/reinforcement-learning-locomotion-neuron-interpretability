@@ -1,0 +1,48 @@
+{
+  "request": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "A jointed swimmer moves along the x axis in a plane. The front orientation and joint angles are in radians. Rates are their angular velocities. The planar velocity is (vx, vy). time_left is the remaining fraction of the episode. Compare named fields directly.\nDescription of the response (data only)\nresponse is negative when front_angle is negative and joint_2 is positive; positive when both are negative. When front_angle is negative and joint_2 is negative, response is positive; otherwise it is negative. For front_angle near -1.6 and joint_2 near 0.85, response will be approximately -1.935.\nPair 1\nA front_angle=-1.05635 joint_1=0.60243 joint_2=1.76736 vx=-0.97793 vy=-1.20432 front_rate=1.82389 rate_1=-3.13764 rate_2=-0.31934 time_left=0.83900\nB front_angle=-1.73103 joint_1=1.74916 joint_2=0.45975 vx=1.62887 vy=0.08505 front_rate=-2.00289 rate_1=2.21430 rate_2=0.20501 time_left=0.32300\nPair 2\nA front_angle=0.55929 joint_1=-0.52213 joint_2=-1.16474 vx=-0.45973 vy=2.08467 front_rate=-2.33744 rate_1=3.85179 rate_2=-0.55135 time_left=0.74200\nB front_angle=-1.17285 joint_1=1.06899 joint_2=0.05445 vx=1.81381 vy=0.74269 front_rate=-2.36975 rate_1=2.27976 rate_2=1.92823 time_left=0.19400\nPair 3\nA front_angle=-1.58369 joint_1=1.53627 joint_2=0.99503 vx=-1.25001 vy=-0.61524 front_rate=1.61726 rate_1=-3.50703 rate_2=4.21331 time_left=0.71000\nB front_angle=-0.50833 joint_1=-0.82449 joint_2=1.48067 vx=-0.50693 vy=-1.70876 front_rate=1.91159 rate_1=-2.19245 rate_2=-2.28832 time_left=0.16200\nPair 4\nA front_angle=0.22476 joint_1=-0.10177 joint_2=-1.06159 vx=0.07954 vy=2.39503 front_rate=-2.54610 rate_1=3.82312 rate_2=0.47906 time_left=0.93600\nB front_angle=-1.72876 joint_1=1.72844 joint_2=0.80249 vx=-0.06243 vy=-0.03531 front_rate=0.41412 rate_1=-0.87746 rate_2=0.73233 time_left=0.45200\nPair 5\nA front_angle=-1.73033 joint_1=1.74838 joint_2=0.45940 vx=1.63119 vy=0.08515 front_rate=-2.00642 rate_1=2.21614 rate_2=0.21123 time_left=0.32300\nB front_angle=0.46208 joint_1=-1.12016 joint_2=-0.29842 vx=0.83855 vy=-0.84030 front_rate=1.61748 rate_1=-0.28948 rate_2=-4.04027 time_left=0.35500\nPair 6\nA front_angle=-0.89761 joint_1=0.55067 joint_2=1.72687 vx=-0.62593 vy=-1.17211 front_rate=1.62908 rate_1=-2.66081 rate_2=-0.78506 time_left=0.96800\nB front_angle=-1.71381 joint_1=1.74727 joint_2=0.70638 vx=0.62582 vy=-0.13768 front_rate=-0.71997 rate_1=-0.04746 rate_2=2.15969 time_left=0.38800\nPair 7\nA front_angle=0.47652 joint_1=-0.37634 joint_2=-1.17831 vx=-0.38519 vy=2.26705 front_rate=-2.47880 rate_1=3.99121 rate_2=-0.24564 time_left=0.74200\nB front_angle=-1.35114 joint_1=1.07142 joint_2=1.46591 vx=-2.13780 vy=-1.29202 front_rate=2.59196 rate_1=-4.85838 rate_2=3.99037 time_left=0.71000\nPair 8\nA front_angle=-2.01569 joint_1=1.74616 joint_2=0.59188 vx=0.11427 vy=-0.00425 front_rate=-0.04923 rate_1=0.00002 rate_2=0.01546 time_left=0.13000\nB front_angle=0.79730 joint_1=-0.81140 joint_2=-1.10300 vx=-0.39682 vy=1.28885 front_rate=-1.57593 rate_1=2.74069 rate_2=-0.55128 time_left=0.64600\nWhich observation gives the higher response in each pair? Use the description, comparing signed numbers carefully. Pick A or B even when unsure. Return a JSON object with a choices array containing exactly 8 letters in pair order."
+      }
+    ],
+    "model": "ant-gemma",
+    "format": {
+      "type": "object",
+      "properties": {
+        "choices": {
+          "type": "array",
+          "minItems": 8,
+          "maxItems": 8,
+          "items": {
+            "type": "string",
+            "enum": [
+              "A",
+              "B"
+            ]
+          }
+        }
+      },
+      "required": [
+        "choices"
+      ],
+      "additionalProperties": false
+    },
+    "stream": true,
+    "think": false,
+    "keep_alive": "5m",
+    "options": {
+      "temperature": 0,
+      "seed": 20261229,
+      "num_ctx": 8192,
+      "num_predict": 256
+    }
+  },
+  "text": "{\"choices\": [\"A\", \"B\", \"A\", \"B\", \"A\", \"A\", \"A\", \"B\"]}",
+  "finish": "stop",
+  "usage": {
+    "prompt_tokens": 1777,
+    "completion_tokens": 28
+  },
+  "seconds": 0.5469999999986612
+}

@@ -1015,7 +1015,7 @@ The simulator runs to a fixed horizon. The remaining step count is therefore fix
 
 Changes in remaining decisions relative to the original, with paired 95% intervals, were swap +0 (+0 to +0), held zero +0 (+0 to +0), held mean +0 (+0 to +0). The fraction with any activation outside that layer’s discovery ranges was 0.00% for a swap and 100.00% for a matched random perturbation.
 
-[Swimmer](https://huggingface.co/sb3/ppo-Swimmer-v3/tree/33f1057630e96cd29243427647653bf2179864f4) · Inputs frozen
+[Swimmer](https://huggingface.co/sb3/ppo-Swimmer-v3/tree/33f1057630e96cd29243427647653bf2179864f4) · Neuron study complete
 
 ## Swimmer
 
@@ -1030,20 +1030,97 @@ The Stable Baselines3 1.5.1a8 reference comparison covered 32,000 decisions, 4,0
 | random | 32 | -0.0027 | 1000.0 | -2.81 | 0 | 32 |
 | discovery | 256 | 0.2693 | 1000.0 | 269.18 | 0 | 256 |
 | validation | 128 | 0.2688 | 1000.0 | 268.65 | 0 | 128 |
+| test | 256 | 0.2691 | 1000.0 | 268.97 | 0 | 256 |
 
 Zero and uniform random actions use the intact pilot's reset seeds. Contrasts use forward speed. The original minus control estimates with paired 95% intervals are +0.272 (+0.26585 to +0.27785) for zero and +0.27252 (+0.26783 to +0.27709) for random.
 
-The offline trajectory audit covered 480,000 commands across the following phases (pilot, controls, discovery, validation). It checked arrivals, stops, speed, return totals and the sampling indices from the archives.
+The offline trajectory audit covered 736,000 commands across the following phases (pilot, controls, discovery, validation, test). It checked arrivals, stops, speed, return totals and the sampling indices from the archives.
 
 In the intact pilot, 48.33% of motor values were exactly at a command limit. The maximum discrepancy from computing the output constraint in double precision was 0.
 
 Discovery yielded 128 varying and 0 constant responses. All retain individual records.
 
+The primary transfer comparison uses 32 rotations and 256 new starts. The other rules use 4 rotations. Positive gaps favor the native responses. Intervals use crossed resampling of starts and rotation banks.
+
+| Predictor | Native | Rotated | Gap | Low 95% | High 95% |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Depth 3 | 0.94850 | 0.93559 | 0.01291 | 0.01226 | 0.01358 |
+| Depth 2 | 0.88953 | 0.86538 | 0.02415 | 0.02160 | 0.02852 |
+| Depth 4 | 0.97277 | 0.96679 | 0.00599 | 0.00489 | 0.00755 |
+| Linear | 0.95393 | 0.95393 | 0.00000 | -0.00000 | 0.00000 |
+| Formula | 0.85916 | 0.85083 | 0.00832 | 0.00231 | 0.01341 |
+| Mean | 0.00000 | -0.00000 | 0.00000 | -0.00000 | 0.00000 |
+
 Qwen provided 256 descriptions with all required fields in 256 requests, including the control panel. 114 exceeded the word limit. No entry is filtered on length.
 
 Gemma failed calibration. Accuracy was 63.3% for a known rule, 57.0% for its reversal and 62.5% without a description.
 
-[Hopper](https://huggingface.co/sb3/ppo-Hopper-v3/tree/b29cb577cb3a22dd876300081851d47806b24cfa) · Controls complete
+| Basis | Assigned | Shuffled | Gain | Low 95% | High 95% | Untied |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Native | 50.31% | 49.68% | 0.62% | -0.24% | 1.54% | 50.31% |
+| Rotated | 50.17% | 49.48% | 0.69% | 0.17% | 1.30% | 50.17% |
+
+The native description advantage is inconclusive. Gemma produced 63 distinct sequences over 128 native targets. Untied accuracy excludes exact activation ties.
+
+Matching covered 128 of 128 scheduled test starts. The estimates below condition on a match. Both directions count equally within each start.
+
+Commands were identical on 0.0% of matches. Those projections count as zero. Each registered comparison uses the same recipients.
+
+Layer 0, unit 48 was selected in discovery. Mean projected command change was +0.16222 (+0.14233 to +0.18205). Its advantage over same-layer peers was +0.12755 (+0.11073 to +0.14423), and over equal-length random directions +0.15509 (+0.13574 to +0.17457). The rule's sign accuracy gain over shuffling was +0.22793 (+0.19129 to +0.26527). Intervals are pointwise paired 95% intervals.
+
+| Arm | Projection | Motor MAE | Steps | Speed | Fell |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| original | 0.0000 | 0.0000 | 491.7500 | 0.2143 | 0.0000 |
+| peers | 0.0347 | 0.0429 | 491.7500 | 0.2133 | 0.0000 |
+| swap | 0.1622 | 0.1256 | 491.7500 | 0.2125 | 0.0000 |
+| random | 0.0071 | 0.0528 | 491.7500 | 0.2134 | 0.0000 |
+| mean | 0.0394 | 0.0723 | 491.7500 | 0.2135 | 0.0000 |
+| zero | 0.0395 | 0.0731 | 491.7500 | 0.2139 | 0.0000 |
+| held mean | 0.0394 | 0.0723 | 491.7500 | 0.2226 | 0.0000 |
+| held zero | 0.0395 | 0.0731 | 491.7500 | 0.2227 | 0.0000 |
+
+Motor MAE is the mean absolute change per bounded command component. Later outcomes refer to the suffix after the matched state. A held replacement continues until the task ends. Other changes last one decision.
+
+The next table shows the change from the original motion after five decisions or at an earlier stop. Mean x speed uses the elapsed part of that window. Other rows describe the last pose. Each column gives a signed paired mean and a pointwise 95% interval. Opposite changes can cancel across the two directions of a swap. The two differences use the first internal joint minus the second, in radians and radians per second. A single time point cannot establish a change in stroke timing.
+
+| Early change | Donor swap | Random direction |
+| --- | ---: | ---: |
+| Mean x speed | +0.048182 (+0.034296 to +0.062205) | +0.0020546 (-0.0014111 to +0.0056097) |
+| Joint angle difference | +0.0386 (+0.026718 to +0.050715) | +0.0022834 (-0.00071541 to +0.00535) |
+| Joint rate difference | +0.16683 (+0.10005 to +0.24479) | +0.023707 (+0.0041326 to +0.044838) |
+
+For the full remaining trip, paired changes in mean x speed from the original were swap -0.001767 (-0.0037055 to +0.00017059), held zero +0.0084825 (+0.006553 to +0.010424), held mean +0.008302 (+0.0063278 to +0.010259).
+
+Changes in remaining decisions relative to the original, with paired 95% intervals, were swap +0 (+0 to +0), held zero +0 (+0 to +0), held mean +0 (+0 to +0). The fraction with any activation outside that layer’s discovery ranges was 0.39% for a swap and 22.27% for a matched random perturbation.
+
+Layer 1, unit 46 was selected in discovery. Mean projected command change was +0.18426 (+0.16211 to +0.20597). Its advantage over same-layer peers was +0.13622 (+0.11916 to +0.15312), and over equal-length random directions +0.17455 (+0.15408 to +0.19456). The rule's sign accuracy gain over shuffling was +0.25695 (+0.20941 to +0.30543). Intervals are pointwise paired 95% intervals.
+
+| Arm | Projection | Motor MAE | Steps | Speed | Fell |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| original | 0.0000 | 0.0000 | 491.7500 | 0.2143 | 0.0000 |
+| peers | 0.0480 | 0.0598 | 491.7500 | 0.2135 | 0.0000 |
+| swap | 0.1843 | 0.1390 | 491.7500 | 0.2136 | 0.0000 |
+| random | 0.0097 | 0.0806 | 491.7500 | 0.2131 | 0.0000 |
+| mean | 0.0786 | 0.1027 | 491.7500 | 0.2145 | 0.0000 |
+| zero | 0.0792 | 0.1037 | 491.7500 | 0.2134 | 0.0000 |
+| held mean | 0.0786 | 0.1027 | 491.7500 | 0.2139 | 0.0000 |
+| held zero | 0.0792 | 0.1037 | 491.7500 | 0.2143 | 0.0000 |
+
+Motor MAE is the mean absolute change per bounded command component. Later outcomes refer to the suffix after the matched state. A held replacement continues until the task ends. Other changes last one decision.
+
+The next table shows the change from the original motion after five decisions or at an earlier stop. Mean x speed uses the elapsed part of that window. Other rows describe the last pose. Each column gives a signed paired mean and a pointwise 95% interval. Opposite changes can cancel across the two directions of a swap. The two differences use the first internal joint minus the second, in radians and radians per second. A single time point cannot establish a change in stroke timing.
+
+| Early change | Donor swap | Random direction |
+| --- | ---: | ---: |
+| Mean x speed | +0.062252 (+0.047057 to +0.078107) | +0.0019928 (-0.0031299 to +0.0071231) |
+| Joint angle difference | +0.049312 (+0.036144 to +0.062856) | +0.0040445 (-0.00036564 to +0.0084629) |
+| Joint rate difference | +0.23835 (+0.15539 to +0.33421) | +0.031224 (+0.0004814 to +0.062225) |
+
+For the full remaining trip, paired changes in mean x speed from the original were swap -0.00062953 (-0.0023093 to +0.0010896), held zero +4.8352e-05 (-0.0020077 to +0.0020015), held mean -0.00040729 (-0.002368 to +0.0014818).
+
+Changes in remaining decisions relative to the original, with paired 95% intervals, were swap +0 (+0 to +0), held zero +0 (+0 to +0), held mean +0 (+0 to +0). The fraction with any activation outside that layer’s discovery ranges was 0.39% for a swap and 96.78% for a matched random perturbation.
+
+[Hopper](https://huggingface.co/sb3/ppo-Hopper-v3/tree/b29cb577cb3a22dd876300081851d47806b24cfa) · Rules fitted
 
 ## Hopper
 
@@ -1056,12 +1133,16 @@ The Stable Baselines3 1.5.1a8 reference comparison covered 32,000 decisions, 16,
 | pilot | 32 | 1.4098 | 1000.0 | 2409.29 | 0 | 32 |
 | zero | 32 | -0.0425 | 145.7 | 139.84 | 32 | 0 |
 | random | 32 | -0.2057 | 21.5 | 17.23 | 32 | 0 |
+| discovery | 256 | 1.4111 | 1000.0 | 2410.57 | 0 | 256 |
+| validation | 128 | 1.4095 | 1000.0 | 2409.06 | 0 | 128 |
 
 Zero and uniform random actions use the intact pilot's reset seeds. Contrasts use forward speed. The original minus control estimates with paired 95% intervals are +1.4523 (+1.436 to +1.4666) for zero and +1.6155 (+1.5481 to +1.6846) for random.
 
-The offline trajectory audit covered 37,349 commands across the following phases (pilot, controls). It checked arrivals, stops, speed, return totals and the sampling indices from the archives.
+The offline trajectory audit covered 421,349 commands across the following phases (pilot, controls, discovery, validation). It checked arrivals, stops, speed, return totals and the sampling indices from the archives.
 
 In the intact pilot, 4.56% of motor values were exactly at a command limit. The maximum discrepancy from computing the output constraint in double precision was 0.
+
+Discovery yielded 412 varying and 100 constant responses. All retain individual records.
 
 [BipedalWalker](https://huggingface.co/sb3/ppo-BipedalWalker-v3/tree/6f273ce3c816ae9331520c2eb2590e486f2bf7a3) · Awaiting pilot
 
@@ -1143,14 +1224,42 @@ Named counts targets with a literal field. Assigned is the mean accuracy using e
 | Car PPO rotated | 128/128 | 74.82% | 72.90% | 71.70% | +1.92 (+1.36 to +2.47) |
 | PointMass native | 163/500 | 50.80% | 50.52% | 52.27% | +0.28 (+0.12 to +0.43) |
 | PointMass rotated | 197/500 | 51.67% | 50.81% | 52.65% | +0.86 (+0.56 to +1.15) |
+| Swimmer native | 128/128 | 65.58% | 66.02% | 67.02% | −0.44 (−0.89 to +0.01) |
+| Swimmer rotated | 122/128 | 65.76% | 65.33% | 65.70% | +0.43 (−0.11 to +0.99) |
 
-The designated Swimmer comparison is pending.
+On Swimmer, prediction accuracy was 65.58% with the observations named for each neuron and 66.02% with shuffled lists. The difference was −0.44 percentage points (95% interval −0.89 to +0.01). The point estimate goes against the prediction. The interval includes zero.
 
-Native minus rotated gains in percentage points follow. Ant +0.27 (−0.07 to +0.61). Car ARS +0.16 (−1.67 to +2.08). Car PPO +0.42 (−0.10 to +0.96). PointMass −0.58 (−0.81 to −0.34).
+Native minus rotated gains in percentage points follow. Ant +0.27 (−0.07 to +0.61). Car ARS +0.16 (−1.67 to +2.08). Car PPO +0.42 (−0.10 to +0.96). PointMass −0.58 (−0.81 to −0.34). Swimmer −0.87 (−1.53 to −0.17).
 
 Retrospective checks cover Ant, Car ARS, Car PPO, PointMass. Only the Swimmer native comparison has a designated decision. The other estimates are descriptive. All calibration failures still apply.
 
 [Field comparison protocol and limitations](https://github.com/BurnyCoder/reinforcement-learning-locomotion-neuron-interpretability/blob/main/reports/field-protocol.md)
+
+## When can sampling miss a response?
+
+99 Ant neurons stayed constant in the discovery sample. 10 changed between sampled frames on those same trips. On new test trips we saw 7 change in the sample and 12 in the full recordings. Across discovery, validation and test, 16 distinct neurons changed from their sampled value.
+
+Start with the neurons whose sampled discovery responses were exactly constant. Count how many ever differed from that value in each recording. The test sample is a subset of the full test. The last column counts distinct units across all three full splits.
+
+| Actor | Constant | Discovery | Validation | Test sample | Full test | Any |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Ant | 99 | 10 | 6 | 7 | 12 | 16 |
+| Car ARS | 0 | 0 | 0 | 0 | 0 | 0 |
+| Car PPO | 0 | 0 | 0 | 0 | 0 | 0 |
+| PointMass | 221 | 0 | 0 | 0 | 0 | 0 |
+| Swimmer | 0 | 0 | 0 | 0 | 0 | 0 |
+
+Each cell below gives sampled observations / all recorded observations. Trips ending at reset contribute their initial observation. Long trips contribute more to these counts.
+
+| Actor | Discovery | Validation | Test |
+| --- | ---: | ---: | ---: |
+| Ant | 7,470 / 16,616 | 3,717 / 9,922 | 7,466 / 13,149 |
+| Car ARS | 8,192 / 62,336 | 4,096 / 31,983 | 8,192 / 61,981 |
+| Car PPO | 8,192 / 77,511 | 4,096 / 38,060 | 8,192 / 76,906 |
+| PointMass | 8,192 / 256,000 | 4,096 / 128,000 | 8,192 / 256,000 |
+| Swimmer | 8,192 / 256,000 | 4,096 / 128,000 | 8,192 / 256,000 |
+
+This retrospective check leaves every original score and exclusion in place. A quiet sample cannot establish inactivity on other inputs. A single departure does not show that the neuron controls movement.
 
 [Natural trips](../results/ant-sb3/test/) · [All measured units](../docs/data.json) · [Frozen inputs](../results/ant-sb3/freeze.json)
 

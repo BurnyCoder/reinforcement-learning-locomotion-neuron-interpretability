@@ -104,16 +104,19 @@ def finding(studies):
     for study in studies:
         if study["key"] == "swimmer":
             native = study["estimates"]["native"]
-            outcome = (
-                "supports the prediction"
-                if native["ci95"][0] > 0
-                else "contradicts the prediction at the point estimate"
-                if native["gain"] <= 0
-                else "leaves the prediction unresolved"
-            )
+            lo, hi = native["ci95"]
+            if lo > 0:
+                outcome = "This supports the prediction that the specific names help."
+            elif native["gain"] <= 0:
+                outcome = "The point estimate goes against the prediction."
+                if hi >= 0:
+                    outcome += " The interval includes zero."
+            else:
+                outcome = "The interval includes zero, leaving the prediction unresolved."
             return (
-                f"Swimmer’s native gain was {interval(native)} percentage points. "
-                f"This {outcome} that Qwen names variables with useful predictive information for the particular neuron."
+                f"On Swimmer, prediction accuracy was {native['accuracy']:.2%} with the observations named for each neuron "
+                f"and {native['shuffled']:.2%} with shuffled lists. The difference was {pp(native['gain'])} percentage points "
+                f"(95% interval {pp(lo)} to {pp(hi)}). {outcome}"
             )
     return "The designated Swimmer comparison is pending."
 

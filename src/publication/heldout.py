@@ -128,8 +128,11 @@ def attach_steering(folder, inventory, result):
 
 def attach(root, data):
     """Keep the original discovery values visible alongside any held-out evidence."""
+    from .activity_report import load_activity
     from .field_report import load_fields
 
+    if samples := load_activity(root.parent):
+        data["activity_sampling"] = samples
     if fields := load_fields(root.parent / "rule-fields"):
         data["field_checks"] = fields
     if data.get("ledger", {}).get("transfer"):
@@ -688,4 +691,8 @@ def evidence(data):
         from .field_report import describe as describe_fields
 
         describe_fields(r, fields)
+    if samples := data.get("activity_sampling"):
+        from .activity_report import describe as describe_activity
+
+        describe_activity(r, samples)
     return r.md, r.typ
