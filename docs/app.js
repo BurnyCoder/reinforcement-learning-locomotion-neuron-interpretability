@@ -462,6 +462,55 @@ function renderEvidence(data) {
   renderPair(s?.example);
 }
 
+// Display each paired interval directly from the saved joint bootstrap.
+// The difference between the endpoints of two marginal bands is not a paired interval.
+function renderResponse(curves) {
+  const phases = Object.keys(curves || {});
+  show("response", phases.length);
+  if (!phases.length) return;
+  const split = $("response-split"), slider = $("decision");
+  const previousPhase = split.value;
+  split.replaceChildren();
+  for (const phase of phases) {
+    const name = phase === "discovery" ? "Discovery" : "Steering test";
+    node(split, "option", name + " · " + curves[phase].starts).value = phase;
+  }
+  split.value = phases.includes(previousPhase) ? previousPhase : phases.at(-1);
+  // Keep the scale fixed when switching between splits or sliding through time.
+  const peak = Math.max(.00001, ...Object.values(curves).flatMap(d =>
+    [d.pulse, d.held].flatMap(a => [...a.low, ...a.high, ...a.mean].map(Math.abs))));
+  const limit = Math.ceil(peak * 200) / 200;
+  const x = t => 79 + t * 88, y = v => 124 - v * 102 / limit;
+  function draw() {
+    const data = curves[split.value], t = +slider.value;
+    put("decision-number", t);
+    const root = chart("response-plot", 550, 274, "Displacement toward the alternative relative to the original path. Solid green is a one-decision pulse. Dashed orange keeps the goal.");
+    svg(root, "rect", {x:x(t)-21,y:7,width:42,height:235,rx:7,fill:"#e5f1ed"});
+    for (const v of [-limit,-limit/2,0,limit/2,limit]) {
+      line(root,55,y(v),541,y(v),v ? "#bfd2ce" : "#102f35",v ? 1 : 1.8);
+      svg(root,"text",{x:51,y:y(v)+5,"text-anchor":"end",fill:"#50676b","font-size":15},number(v,4));
+    }
+    for (let i=0; i<=5; i++) {
+      svg(root,"text",{x:x(i),y:260,"text-anchor":"middle",fill:"#102f35","font-weight":t===i ? 700 : 400,"font-size":18},i);
+    }
+    for (const [key,color,offset,dash] of [["pulse","#007464",-5,""],["held","#b94318",5,"7 5"]]) {
+      const a = data[key], points = a.mean.map((v,i) => [x(i)+offset,y(v)]);
+      poly(root,points,color,2.7,dash);
+      points.forEach(([cx,cy],i) => {
+        line(root,cx,y(a.low[i]),cx,y(a.high[i]),color,1.8);
+        for (const p of [a.low[i],a.high[i]]) line(root,cx-4,y(p),cx+4,y(p),color,1.8);
+        svg(root,"circle",{cx,cy,r:i===t ? 5.7 : 4.1,fill:color});
+      });
+    }
+    for (const key of ["pulse","held","held_minus_pulse"]) {
+      const a = data[key];
+      put("effect-"+key, a.mean[t].toFixed(6)+" ["+a.low[t].toFixed(6)+", "+a.high[t].toFixed(6)+"]");
+    }
+  }
+  split.onchange = slider.oninput = draw;
+  draw();
+}
+
 function renderStatus(s) {
   show("status", local && s && finite(s.done) && s.planned > 0);
   if (!$("status").hidden) {
@@ -482,6 +531,7 @@ function render(data) {
   setupInventory(data.inventory);
   renderPilot(data.pilot);
   renderEvidence(data);
+  renderResponse(data.response_curves);
 }
 
 // Private data stays in text nodes. No HTML rendering, clipboard writes or browser storage.
