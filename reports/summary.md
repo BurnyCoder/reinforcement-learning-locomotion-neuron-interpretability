@@ -965,7 +965,7 @@ The simulator runs to a fixed horizon. The remaining step count is therefore fix
 
 Changes in remaining decisions relative to the original, with paired 95% intervals, were swap +0 (+0 to +0), held zero +0 (+0 to +0), held mean +0 (+0 to +0). The fraction with any activation outside that layer’s discovery ranges was 0.00% for a swap and 100.00% for a matched random perturbation.
 
-[Swimmer](https://huggingface.co/sb3/ppo-Swimmer-v3/tree/33f1057630e96cd29243427647653bf2179864f4) · Controls complete
+[Swimmer](https://huggingface.co/sb3/ppo-Swimmer-v3/tree/33f1057630e96cd29243427647653bf2179864f4) · Rules fitted
 
 ## Swimmer
 
@@ -978,12 +978,16 @@ The Stable Baselines3 1.5.1a8 reference comparison covered 32,000 decisions, 4,0
 | pilot | 32 | 0.2698 | 1000.0 | 269.64 | 0 | 32 |
 | zero | 32 | -0.0022 | 1000.0 | -2.22 | 0 | 32 |
 | random | 32 | -0.0027 | 1000.0 | -2.81 | 0 | 32 |
+| discovery | 256 | 0.2693 | 1000.0 | 269.18 | 0 | 256 |
+| validation | 128 | 0.2688 | 1000.0 | 268.65 | 0 | 128 |
 
 Zero and uniform random actions use the intact pilot's reset seeds. Contrasts use forward speed. The original minus control estimates with paired 95% intervals are +0.272 (+0.26585 to +0.27785) for zero and +0.27252 (+0.26783 to +0.27709) for random.
 
-The offline trajectory audit covered 96,000 commands across the following phases (pilot, controls). It checked arrivals, stops, speed, return totals and the sampling indices from the archives.
+The offline trajectory audit covered 480,000 commands across the following phases (pilot, controls, discovery, validation). It checked arrivals, stops, speed, return totals and the sampling indices from the archives.
 
 In the intact pilot, 48.33% of motor values were exactly at a command limit. The maximum discrepancy from computing the output constraint in double precision was 0.
+
+Discovery yielded 128 varying and 0 constant responses. All retain individual records.
 
 [Hopper](https://huggingface.co/sb3/ppo-Hopper-v3/tree/b29cb577cb3a22dd876300081851d47806b24cfa) · Awaiting pilot
 
