@@ -1,6 +1,7 @@
 // The opening and findings are generated from the same immutable snapshot.
 #import "opening.typ": measured, arrivals
 #let title = "Which neurons steer a walking agent?"
+#let project = "https://github.com/BurnyCoder/reinforcement-learning-locomotion-neuron-interpretability/blob/main/"
 #let author = "Libor “Burny” Burian"
 #let farama = "https://github.com/Farama-Foundation/Minari-Dataset-Generation-Scripts/blob/a8b7c7736451d422c46843876dccc0e078ec922b/scripts/D4RL/antmaze/"
 #let ink = rgb("#172c40")
@@ -148,7 +149,7 @@ Let $u$ point from the recipient goal to the donor goal with unit length. Score 
 Screen every unit. On 32 discovery starts select at most one positive candidate per layer by mean shift. Freeze candidates and controls before testing. On new starts require an advantage over shuffled tree assignments in predicting the sign of the activation change. Also require positive displacement and gains over eight matched peers and eight random perturbations of equal length. For each contrast, use the lower 0.05/16 quantile of 10,000 paired bootstrap means. This approximate simultaneous procedure accounts for all four layers. Report the full map as exploratory. Record recovery at 25 decisions, falls and first arrival separately for candidates and matched controls.
 
 #pagebreak()
-= Results
+= Ant results
 
 // Start automatic captions after the manually composed diagrams above.
 // https://typst.app/docs/reference/model/figure/#parameters-kind
@@ -156,6 +157,30 @@ Screen every unit. On 32 discovery starts select at most one positive candidate 
 #include "findings.typ"
 
 #set par(leading: 0.47em, spacing: 0.61em)
+= Checking the language measurement
+
+The #link(project + "reports/experiments/ant/reader-diagnostic.md")[single-pair diagnostic] was designed after observing the failed calibration. It kept the validation examples and rules fixed and reduced the number of comparisons per request. This changes their position in the prompt as well as the available context. We preserve the original batched procedure for all registered estimates. The diagnostic uses validation examples only.
+
+*How informative could the contrast be?* The following #link(project + "reports/experiments/ant/reader-display.md")[exploratory calculation] was specified during blinded inference. Let $p$ equal $+1$ for answer A, $-1$ for B and zero for invalid. Let $t$ encode the true ordering with the same signs, using zero for a tie. The score for each decision is $(abs(p) + t p)/2$. The average of $abs(p)$ is unchanged by reassigning the predictions in a layer. Write $m$ for the average signed prediction at each target and pair under the same permutations, and $E$ for the empirical average within one basis. The gain over shuffling therefore satisfies
+
+$ g = 1/2 E[t(p-m)], quad abs(g) <= 1/2 E[abs(p-m)]. $
+
+The right side depends only on the responses and assignments. Identical predictions within each layer force the contrast to zero for every possible answer key. Pair content changes with position, so we cannot attribute repeated choices to position without a separate intervention. #link("https://aclanthology.org/2025.ijcnlp-long.18/")[Shi et al.] investigate how order can influence language-model judgments in a different setting.
+
+= Transfer design
+
+The #link(project + "reports/transfer-protocol.md")[transfer protocol] was written during the Ant run and before the first transfer evaluation. The #link(project + "reports/controller-sources.md")[source inventory] gives the training metadata and exact releases. We use both an ARS and a PPO policy on #link("https://github.com/openai/gym/blob/v0.21.0/gym/envs/classic_control/continuous_mountain_car.py")[MountainCar], a DDPG policy on #link("https://github.com/google-deepmind/dm_control/blob/1.0.14/dm_control/suite/point_mass.py")[PointMass] and PPO policies on Swimmer, Hopper and BipedalWalker. All actor and language weights remain fixed. A proxy rule is fitted independently of the policy.
+
+For each agent we compare every pilot decision against the corresponding policy library, including the hidden outputs, before measuring the zero and random controls on those starts. We use the archived observation statistics and append the remaining fraction of the episode for Swimmer. PointMass uses the easy Control Suite task. The original wrapper is uncertain. Swimmer and Hopper use legacy assets with newer MuJoCo drivers. A valid action comparison cannot establish that the original simulator builds have identical dynamics. See the #link(project + "docs/transfer.md")[compatibility and replay checks].
+
+The numerical comparison uses the same sampling cap, rule budgets and layer weighting as the Ant study, with equal weighting over each agent’s actual number of layers. For the written comparison, each target receives its own description based on the sampled discovery frames. The reader draws from the capped observation sample on new trips for these policies, whereas the Ant reader samples the full pre-action trace. These descriptive comparisons are conditional on the policy and sampling scheme.
+
+*Changing the command.* On the first scheduled discovery and held-out trips, select a pair of observations from the same unedited trip. The #link(project + "src/transfer/matching.py")[matching rule] seeks similar positions and different velocities or contact states. It uses no edited outcome. Episodes without a match stay in the coverage denominator. For the walker only early states are eligible. Let $a$ and $b$ be the original recipient and donor commands after bounding, and $c$ the new recipient command. The primary transfer intervention measurement is
+
+$ ((c-a) dot (b-a)) / norm(b-a), $
+
+set to zero when the two original commands coincide. Replace one response for one decision and run the recipient onward in the simulator. Both directions count equally. Select the largest positive mean projection per layer in discovery. Compare each selected unit with matched units and equal-length random changes on new starts. Also run pulse and sustained clamps at zero and the discovery mean. We report paired, pointwise intervals by reset. Moving a command toward the donor can leave the task outcome unchanged. There is no common physical unit for pooling this projection with Ant’s displacement.
+
 = H4 · Can a simpler circuit reproduce the behavior?
 
 After the neuron studies, begin with a small MountainCar controller. Compare contributions computed directly from the weights with simpler descriptions. Test paths in deeper networks by changing one sender and then restoring a proposed receiver. Compare with random connections matched by layer and weight magnitude. Continue through the remaining agents and return to Ant.
