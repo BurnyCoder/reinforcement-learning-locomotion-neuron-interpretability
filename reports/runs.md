@@ -28,6 +28,8 @@ ARS stands for Augmented Random Search, which adjusts weights using returns. PPO
 
 **Ant first.** Complete all neuron tests for Ant, including controls and an initial results review, before moving to MountainCar. Within each later network qualify the policy first, collect original behavior, then run matched interventions and controls. Keep the primary analysis exclusive to Ant. Other agents test transfer and are reported separately.
 
+**Reader calibration failed.** The [validation run](../results/ant-sb3/language/calibrate/calibration.json) used eight pairs per prompt. The [audit](../results/ant-sb3/audit/calibration.json) reproduced the answer key and scores. The original held-out reading procedure and the decision rule remain fixed. A [supplementary single-pair diagnostic](experiments/ant/reader-diagnostic.md) is a separate exploratory check of format dependence.
+
 ## Milestones and checks
 
 ### 1 · Freeze the research design

@@ -45,7 +45,13 @@ The input audit reconstructed 2,048 writer prompts from 7,470 sampled discovery 
 
 The longest validation pose repeated across an eight-pair text stress check with the longest audited description used 5,764 tokenizer IDs. The local request budget was 8,192 tokens including up to 256 output tokens. This estimate excludes chat formatting and uses the separately released tokenizer.
 
-Across 549 samples, mean CPU utilization was 63.1% and mean RAM use was 76.4%. Peak sampled RAM was 30.81 GiB. Mean GPU utilization was 76.5% and mean video memory use was 69.7%. Peak sampled video memory was 6.47 GiB. These readings include other applications and cover only the logged intervals.
+Across 576 samples, mean CPU utilization was 62.5% and mean RAM use was 76.7%. Peak sampled RAM was 30.81 GiB. Mean GPU utilization was 74.0% and mean video memory use was 68.5%. Peak sampled video memory was 6.47 GiB. These readings include other applications and cover only the logged intervals.
+
+Local Gemma 4 calibration failed, leaving the language evidence inconclusive. On 128 synthetic pairs, accuracy was 49.2% for the exact rule, 50.8% for its reversal and 53.1% without a description. Valid predictions numbered 384.
+
+The reader audit checked 48 raw calibration requests. The server reported 5,525 to 5,539 prompt tokens. Gemma chose A on 50.8% of exact, 50.8% of reversed and 50.0% of undescribed comparisons. Always choosing A would also score 50% on this balanced calibration. The validity gates were kept as specified.
+
+Keeping the example order fixed and reversing the exact rule left 122 of 128 answers unchanged. Without a description, the 16 batches yielded 1 distinct answer sequence(s). In 16 batches the answers alternated at every position. This pattern check was added after observing calibration.
 
 ![Goal response over five decisions, discovery](../docs/goal-response-discovery.png)
 
