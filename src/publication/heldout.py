@@ -664,4 +664,8 @@ def evidence(data):
         md, typ = sections(data)
         r.md.extend(md)
         r.typ.extend(typ)
+    if car := data.get("ledger", {}).get("car_hold"):
+        from .car_control import describe
+
+        describe(r, car)
     return r.md, r.typ

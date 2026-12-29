@@ -1,8 +1,20 @@
 """Tests for additional controls and the recorded MountainCar film."""
 
 import numpy as np
+import pytest
 
 from supplement.car_hold import change, contrasts, median_location, vector
+
+
+def test_car_trajectory_cannot_ignore_arrivals_or_motion_errors():
+    from publication.transfer_audit import car_motion
+
+    q = np.array([[0, 0], [-0.0025, -0.0025]], np.float32)
+    a = np.zeros((1, 1))
+    np.testing.assert_array_equal(car_motion(q, a), [False])
+    q[1, 0] = 0
+    with pytest.raises(AssertionError):
+        car_motion(q, a)
 
 
 def test_random_uses_signed_dose_and_fixed_unit_vector():
