@@ -22,3 +22,15 @@ def test_keep_first_arrival_but_never_manufacture_action():
     last, command = states(q, a, 14)
     np.testing.assert_equal(last, q[-1])
     assert command is None
+
+
+def test_comparison_subtracts_within_each_pass_before_averaging():
+    from publication.car_control import paired_delays
+
+    times = np.zeros((2, 2, 18))
+    times[0, 0, 1] = 9
+    times[0, 1, 1] = 1
+    times[0, 0, 0] = 12
+    times[0, 0, 3] = 16
+    times[1, 1, 17] = 32
+    assert paired_delays([4, 6], times) == [[4, -1.0, 4.0, 5.0], [6, 0.0, 0.0, -2.0]]
