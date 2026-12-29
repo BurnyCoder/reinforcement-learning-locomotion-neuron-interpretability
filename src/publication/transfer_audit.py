@@ -81,6 +81,53 @@ def audit_point(trial, row):
     np.testing.assert_allclose(trial["reward"], proximity * (1 - effort / 5), atol=1e-12, rtol=1e-12)
 
 
+def audit_forward(key, trial):
+    """Rebuild Gym v3 observation, termination and per-decision reward from real states.
+
+    https://github.com/openai/gym/blob/v0.21.0/gym/envs/mujoco/swimmer_v3.py
+    https://github.com/openai/gym/blob/v0.21.0/gym/envs/mujoco/hopper_v3.py
+    https://github.com/Stable-Baselines-Team/stable-baselines3-contrib/blob/v1.5.0/sb3_contrib/common/wrappers/time_feature.py
+    """
+    state, command = trial["state"], trial["action"]
+    n = len(command)
+    np.testing.assert_equal(int(trial["cap"]), 1000)
+    if key == "swimmer":
+        np.testing.assert_equal(state.shape, (n + 1, 10))
+        np.testing.assert_equal(command.shape, (n, 2))
+        # Five positions and five velocities. The wrapper drops both world
+        # translations and appends the remaining fraction, starting at one.
+        clock = 1 - np.arange(n + 1) / 1000
+        obs = np.column_stack((state[:, 2:], clock)).astype(np.float32)
+        fallen = np.zeros(n, bool)
+        dt, living, coefficient = 0.04, 0.0, 1e-4
+    elif key == "hopper":
+        np.testing.assert_equal(state.shape, (n + 1, 12))
+        np.testing.assert_equal(command.shape, (n, 3))
+        obs = np.column_stack((state[:, 1:6], np.clip(state[:, 6:], -10, 10)))
+        # Health tests the unclipped post-step state. All three intervals are open.
+        after = state[1:]
+        fallen = (
+            (after[:, 1] <= 0.7)
+            | (abs(after[:, 2]) >= 0.2)
+            | (np.max(abs(after[:, 2:]), axis=1) >= 100)
+        )
+        # In Gym v3 terminate_when_unhealthy=True makes the bonus unconditional
+        # even on the final step. Requiring it only on healthy steps is a different task.
+        dt, living, coefficient = 0.008, 1.0, 1e-3
+    else:
+        raise ValueError(key)
+    if not np.isfinite(state).all():
+        raise AssertionError("Nonfinite state")
+    np.testing.assert_equal(float(trial["dt"]), dt)
+    np.testing.assert_array_equal(trial["obs"], obs[:-1])
+    np.testing.assert_array_equal(trial["final_obs"], obs[-1])
+    np.testing.assert_array_equal(trial["fell"], np.r_[False, fallen])
+    # Keep float32 squaring and summation, then the scalar promotion in the Gym step.
+    cost = np.sum(command**2, axis=1).astype(float) * coefficient
+    reward = np.diff(state[:, 0]) / dt + living - cost
+    np.testing.assert_allclose(trial["reward"], reward, rtol=1e-11, atol=1e-11)
+
+
 def audit_outcome(key, trial, row):
     """Recompute first entry, stop, speed and return using all original steps."""
     s = trial["state"]
@@ -100,6 +147,7 @@ def audit_outcome(key, trial, row):
         np.testing.assert_array_equal(goal, (s[:, 0] > 190 * (14 / 30)) & ~fall)
     elif key in ("swimmer", "hopper"):
         np.testing.assert_array_equal(goal, np.zeros(n + 1, bool))
+        audit_forward(key, trial)
     else:
         raise ValueError(f"Unknown task {key}")
     np.testing.assert_equal(row["steps"], n)
