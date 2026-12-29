@@ -1,0 +1,217 @@
+"""Display per-policy evidence using one table source for the paper and reports."""
+
+from .transfer import TRIALS
+
+
+def interval(estimate):
+    value = estimate["mean"]
+    if estimate["ci"] is None:
+        return f"{value:+.5g} (insufficient pairs for an interval)"
+    lo, hi = estimate["ci"]
+    return f"{value:+.5g} ({lo:+.5g} to {hi:+.5g})"
+
+
+def _trials(r, row):
+    key = row["key"]
+    forward = key in ("swimmer", "hopper")
+    rows = []
+    for phase in TRIALS:
+        if phase not in row["trials"]:
+            continue
+        record = row["trials"][phase]
+        for arm, a in record["metrics"].items():
+            if phase == "controls" and arm == "actor":
+                continue
+            summary = f"{a['speed']['mean']:.4f}" if forward else f"{a['arrived']}/{a['starts']}"
+            rows.append(
+                [
+                    phase if arm == "actor" else arm,
+                    str(a["starts"]),
+                    summary,
+                    f"{a['steps']['mean']:.1f}",
+                    f"{a['return']['mean']:.2f}",
+                    str(a["fell"]),
+                    str(a["cap"]),
+                ]
+            )
+    if not rows:
+        return
+    r.table(
+        [
+            "Phase or arm",
+            "Starts",
+            "Speed" if forward else "Arrivals",
+            "Steps",
+            "Return",
+            "Falls",
+            "Cap",
+        ],
+        rows,
+    )
+    if "controls" in row["trials"]:
+        a = row["trials"]["controls"]["contrast"]
+        r.text(
+            "Zero and uniform random actions use the intact pilot's reset seeds. "
+            + ("Contrasts use forward speed." if forward else "Contrasts use arrival fractions.")
+            + " The original minus control estimates with paired 95% intervals are "
+            + " and ".join(
+                f"{interval({'mean': a[k]['delta'], 'ci': a[k]['ci']})} for {k}"
+                for k in ("zero", "random")
+            )
+            + "."
+        )
+    if row["failed"]:
+        r.text(
+            "Qualification failed in "
+            + row["failed"]
+            + ". Interpret this result as an implementation or behavior check only."
+        )
+
+
+def _math(r, row, detail):
+    if not row["inventory"]:
+        return
+    r.text(
+        f"Discovery yielded {sum(row['varying'])} varying and "
+        f"{row['n'] - sum(row['varying'])} constant responses. All retain individual records."
+    )
+    if "primary" not in detail:
+        return
+    s = detail["primary"]
+    r.text(
+        f"The primary transfer comparison uses {s['rotations']} rotations and "
+        f"{s['starts']} new starts. The other rules use {detail['secondary']['linear']['rotations']} rotations. "
+        "Positive gaps favor the native responses. Intervals use crossed resampling of starts and rotation banks."
+    )
+    labels = {
+        "depth3": "Depth 3",
+        "depth2": "Depth 2",
+        "depth4": "Depth 4",
+        "symbolic": "Formula",
+        "linear": "Linear",
+        "mean": "Mean",
+    }
+    r.table(
+        ["Predictor", "Native", "Rotated", "Gap", "Low 95%", "High 95%"],
+        [
+            [labels[k], *[f"{v:.5f}" for v in (a["native"], a["rotated"], a["delta"], *a["ci"])]]
+            for k, a in {"depth3": s, **detail["secondary"]}.items()
+        ],
+    )
+
+
+def _language(r, row, detail):
+    q = row["writer"]
+    if not q["count"]:
+        return
+    r.text(
+        f"Qwen provided {q['valid']} descriptions with all required fields in {q['count']} "
+        f"requests, including the control panel. {q['over_budget']} exceeded the word limit. "
+        "No entry is filtered on length."
+    )
+    if c := row.get("calibration"):
+        acc = c["accuracy"]
+        verdict = "passed" if c["passed"] else "failed"
+        r.text(
+            f"Gemma {verdict} calibration. Accuracy was {acc['exact']:.1%} for a known rule, "
+            f"{acc['wrong']:.1%} for its reversal and {acc['absent']:.1%} without a description."
+        )
+    if "language" not in detail:
+        return
+    lang = detail["language"]
+    r.table(
+        ["Basis", "Assigned", "Shuffled", "Gain", "Low 95%", "High 95%", "Untied"],
+        [
+            [
+                k.capitalize(),
+                *[f"{v:.2%}" for v in (a["accuracy"], a["shuffled_accuracy"], a["gain"], *a["ci95"])],
+                f"{a['untied_accuracy']:.2%}" if a["untied_accuracy"] is not None else "—",
+            ]
+            for k in ("native", "rotated")
+            for a in [lang[k]]
+        ],
+    )
+    r.text(
+        f"The native description advantage is {lang['native']['conclusion']}. "
+        f"Gemma produced {lang['native']['profile']['answer_patterns']} distinct sequences "
+        f"over {row['n']} native targets. Untied accuracy excludes exact activation ties."
+    )
+
+
+def _interventions(r, row, detail):
+    if row["matches"] is None:
+        return
+    r.text(
+        f"Matching covered {row['matches']} of {row['budget']} scheduled test starts. "
+        "The estimates below condition on a match. Both directions count equally within each start."
+    )
+    if detail.get("identical") is not None:
+        r.text(
+            f"Commands were identical on {detail['identical']:.1%} of matches. "
+            "Those projections count as zero. Each registered comparison uses the same recipients."
+        )
+    if not detail.get("candidates") or not row["matches"]:
+        r.text("No discovery candidate with a held-out match was available.")
+        return
+    for c in detail["candidates"]:
+        if "effects" not in c:
+            continue
+        data = c["effects"]
+        r.text(
+            f"Layer {c['layer']}, unit {c['unit']} was selected in discovery. "
+            f"Mean projected command change was {interval(data['swap_projection'])}. "
+            f"Its advantage over same-layer peers was {interval(data['over_peers'])}, "
+            f"and over equal-length random directions {interval(data['over_random'])}. "
+            f"The rule's sign accuracy gain over shuffling was {interval(data['sign_gain'])}. "
+            "Intervals are pointwise paired 95% intervals."
+        )
+        forward = row["key"] in ("swimmer", "hopper")
+        arms = c["outcomes"]
+        r.table(
+            ["Arm", "Projection", "Motor MAE", "Steps", "Speed" if forward else "Hit", "Fell"],
+            [
+                [
+                    k.replace("_", " "),
+                    *[
+                        f"{a[name]['mean']:.4f}"
+                        for name in (
+                            "projection",
+                            "action_mae",
+                            "steps",
+                            "speed" if forward else "hit",
+                            "fell",
+                        )
+                    ],
+                ]
+                for k, a in arms.items()
+            ],
+        )
+        r.text(
+            "Motor MAE is the mean absolute change per bounded command component. "
+            "Later outcomes refer to the suffix after the matched state. "
+            "A held replacement continues until the task ends. Other changes last one decision."
+        )
+
+
+def describe(r, row, detail):
+    """Report qualifications before any estimates for each controller."""
+    r.section(row["name"])
+    shape = " → ".join(map(str, row["architecture"]))
+    r.text(
+        f"The released {row['algorithm']} controller has widths {shape} from input to motor. "
+        f"The archive records {row['trained_steps']:,} training steps and seed {row['seed']}. "
+        "The policy remains fixed."
+    )
+    if "pilot" in row["trials"]:
+        ref = row["trials"]["pilot"]["metrics"]["actor"]["reference"]
+        r.text(
+            f"The Stable Baselines3 {row['sb3']} reference comparison covered {ref['decisions']:,} "
+            f"decisions, {ref['hidden_values']:,} hidden values and {ref['motors']:,} motor values. "
+            f"Maximum absolute discrepancies were {ref['max_hidden_error']:.3g} for hidden values "
+            f"and {ref['max_action_error']:.3g} for bounded commands. "
+            "This checks the adapter on the archived inputs. It does not reproduce the original hardware."
+        )
+    _trials(r, row)
+    _math(r, row, detail)
+    _language(r, row, detail)
+    _interventions(r, row, detail)

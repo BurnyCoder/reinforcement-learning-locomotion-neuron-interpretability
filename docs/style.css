@@ -98,6 +98,28 @@ section { margin: clamp(26px, 3.5vw, 44px) 0 }
 .card:not(.track) { background: white }
 .card p { font-size: .88rem; line-height: 1.5; margin-top: .8rem }
 .card:not(.track) p, .study p, footer p { color: var(--muted) }
+#transfer .card { overflow-wrap:anywhere }
+#transfer-architecture, #transfer-counts, #transfer-trials {
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,12.25rem),1fr));
+  gap:.65rem;margin-top:1rem;
+}
+#transfer-architecture > div, #transfer-counts > div, #transfer-trials > div {
+  display:grid; gap:.3rem; padding:.78rem 1rem; border-radius:.55rem;
+  background:#f2f6f3; font-size:.86rem;
+}
+#transfer-architecture > div { background:var(--ink); color:#d5eced }
+#transfer-architecture b { color:var(--mint); font-size:1.13rem }
+#transfer-architecture > div:first-child b, #transfer-architecture > div:last-child b { color:var(--yellow) }
+#transfer-counts progress { width:100%; height:.64rem }
+#transfer .grid { margin-top:1rem }
+#transfer summary { cursor:pointer; font-weight:600; color:var(--teal); margin-top:1rem }
+#transfer-plot svg { width:100%; display:block; margin-top:.7rem }
+#transfer-rule { font-family:var(--mono); white-space:pre-wrap; font-size:.78rem; padding:1rem;
+  color:#e4ffeb; background:var(--ink); border-radius:.55rem; overflow-wrap:anywhere }
+#transfer-step { width:100%; min-width:0 }
+#transfer .player { grid-template-columns:auto minmax(0,1fr) 3rem }
+#transfer .player output { text-align:end }
+#transfer select { max-width:100% }
 .tag { color: var(--teal); font-size: .86rem }
 .track { border-color: var(--ink); display: flex; flex-direction: column }
 .track .tag, .track button { color: var(--mint) }

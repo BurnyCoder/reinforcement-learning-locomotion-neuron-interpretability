@@ -23,6 +23,31 @@ def main():
             page.goto(url, wait_until="domcontentloaded")
         data = expected.value.json()
         page.locator("#response").wait_for(timeout=5500)
+        if data.get("transfer"):
+            for index, row in enumerate(data["ledger"]["transfer"]):
+                page.select_option("#transfer-key", row["key"])
+                assert row["name"] in page.locator("#transfer-title").inner_text()
+                assert row["phase"] in page.locator("#transfer-phase").inner_text()
+                detail = data["transfer"][index]
+                if "example" in detail:
+                    for unit in (0, row["n"] - 1):
+                        page.select_option("#transfer-unit", str(unit))
+                        if detail["units"]:
+                            assert (
+                                page.locator("#transfer-rule").text_content()
+                                == detail["units"][unit]["rule"]
+                            )
+                        assert page.locator("#transfer-plot svg").count() == 1
+                        page.locator("#transfer-step").fill(str(len(detail["example"]["frame"]) - 1))
+                        assert (
+                            str(detail["example"]["frame"][-1])
+                            in page.locator("#transfer-decision").inner_text()
+                        )
+            page.select_option("#transfer-key", data["ledger"]["transfer"][0]["key"])
+            for width in (1360, 390):
+                page.set_viewport_size({"width": width, "height": 920})
+                assert page.evaluate("document.documentElement.scrollWidth") == width
+                page.locator("#transfer").screenshot(path=f"artifacts/transfer-{width}.png")
         if "rules" in data:
             rules = data["rules"]
             assert page.locator("#fit-summary").is_visible()

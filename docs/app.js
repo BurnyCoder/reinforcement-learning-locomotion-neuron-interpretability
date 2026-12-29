@@ -100,10 +100,8 @@ function ground(id, original, goal, frame, edited = [], random = [], donor = nul
 }
 
 // The marks use actual decision numbers, including gaps in the saved sample.
-function trace(id, values, description, w) {
-  const {example, frame} = app;
-  const frames = example.frames;
-  const lo = Math.min(...values, 0), hi = Math.max(...values, 0);
+function trace(id, values, description, w, frames=app.example.frames, frame=app.frame, predicted=[]) {
+  const lo = Math.min(...values, ...predicted, 0), hi = Math.max(...values, ...predicted, 0);
   const x = i => 49 + (w - 64) * (frames[i] - frames[0]) / (frames.at(-1) - frames[0] || 1);
   const y = v => 124 - 109 * (v - lo) / (hi - lo || 1);
   const root = chart(id, w, 156, description + " from " + number(Math.min(...values)) +
@@ -118,6 +116,7 @@ function trace(id, values, description, w) {
     svg(root, "text", {...axis, x:x(i), y:147, "text-anchor":"middle"}, frames[i]);
   }
   poly(root, values.map((value, i) => [x(i), y(value)]), "#007464", 2.7);
+  if (predicted.length) poly(root,predicted.map((v,i)=>[x(i),y(v)]),"#ad481c",2.3,"6 4");
   line(root, x(frame), 10, x(frame), 130, "#c35a1d", 1.5);
   svg(root, "circle", {cx:x(frame), cy:y(values[frame]), r:5, fill:"#c35a1d", stroke:"white"});
 }
@@ -720,6 +719,109 @@ function renderResponse(curves) {
   draw();
 }
 
+// A hidden-unit command swap in one trip differs from changing Ant's target.
+function showTransfer(data) {
+  const rows=data.ledger?.transfer, key=$("transfer-key");
+  show("transfer",rows?.length); show("transfer-nav",rows?.length);
+  if (!rows?.length) return;
+  const question={
+    "car-ars":"An engine pushes a car toward a fixed hilltop. Which responses change its push when the car passes a similar position going the other way?",
+    "car-ppo":"The same hill, with a deeper policy. Does the response to velocity survive a second hidden layer?",
+    pointmass:"The mass targets the origin. At similar distances from the center, does approaching or moving away change the command?",
+    swimmer:"The swimmer moves forward. Compare similar body angles with opposite signs of a joint velocity.",
+    hopper:"The hopper moves forward. How does rising versus falling affect a command at a similar pose?",
+    walker:"The walker aims for the finish. Compare similar early strides where the feet have different contact with the ground."
+  };
+  const previous=key.value;
+  key.replaceChildren();
+  for (const row of rows) node(key,"option",row.name).value=row.key;
+  key.value=previous || rows.findLast(r=>r.trials.pilot)?.key || rows[0].key;
+  function choose() {
+    const r=rows.find(v=>v.key===key.value);
+    const d=data.transfer.find(v=>v.key===key.value);
+    put("transfer-title",r.name.endsWith(r.algorithm)?r.name:r.name+" · "+r.algorithm);
+    put("transfer-question",question[r.key]);
+    put("transfer-phase",r.phase);
+    $("transfer-source").href="https://huggingface.co/"+r.model+"/tree/"+r.revision;
+    const shape=$("transfer-architecture"), counts=$("transfer-counts"), trials=$("transfer-trials");
+    for (const target of [shape,counts,trials]) target.replaceChildren();
+    const activation=["car-ars","pointmass","hopper"].includes(r.key)?"ReLU":"tanh";
+    r.architecture.forEach((v,i)=>{
+      const box=node(shape,"div");
+      node(box,"span",i===0?"Observed state":i===r.architecture.length-1?"Motor output":"Layer "+(i-1));
+      node(box,"b",number(v)+(i===0?" inputs":i===r.architecture.length-1?(v===1?" command":" commands"): " "+activation+" units"));
+    });
+    for (const [label,done,total] of [["Native rules",r.inventory,r.n],["Qwen descriptions",r.writer.count,r.n*2],
+      ["Gemma panels",r.judged,r.n*2],["Matched test pairs",r.matches,r.budget]]) {
+      const box=node(counts,"div");
+      node(box,"span",label);
+      node(box,"strong",finite(done)?number(done)+" / "+number(total):"Awaiting test");
+      if (finite(done)) {
+        const meter=node(box,"progress");
+        meter.max=total; meter.value=done; meter.setAttribute("aria-label",label);
+      }
+    }
+    const ref=r.trials.pilot?.metrics.actor.reference;
+    put("transfer-reference","The publisher recorded "+number(r.trained_steps)+" training steps. "+
+        (ref?"Compared "+number(ref.motors)+" motor values with the reference implementation. Maximum absolute error "+
+          ref.max_action_error.toPrecision(3)+".":"The pilot will check the released controller against its reference implementation.")+
+        " Language counts include rotated controls and constant placeholders.");
+    const forward=["swimmer","hopper"].includes(r.key);
+    const conditions=[["Pilot",r.trials.pilot?.metrics.actor],["Zero",r.trials.controls?.metrics.zero],
+        ["Random",r.trials.controls?.metrics.random],["Test",r.trials.test?.metrics.actor]];
+    for (const [name,v] of conditions) if (v) {
+      const box=node(trials,"div");
+      node(box,"b",name);
+      node(box,"span",forward?"Mean speed "+number(v.speed.mean):number(v.arrived)+" / "+number(v.starts)+" reached");
+      node(box,"span","Mean return "+number(v.return.mean,2));
+      node(box,"span","Mean decisions "+number(v.steps.mean,1));
+    }
+    let findings=[];
+    if (d.primary) findings.push("Tree skill "+number(d.primary.native,5)+" native and "+number(d.primary.rotated,5)+
+      " rotated. Difference "+signed(d.primary.delta,5)+" with 95% interval "+d.primary.ci.map(v=>signed(v,5)).join(" to ")+".");
+    if (r.calibration) findings.push("Reader calibration "+(r.calibration.passed?"passed.":"failed. Language evidence is inconclusive."));
+    if (d.language) findings.push("Assigned descriptions gained "+signed(d.language.native.gain*100,2)+" percentage points over shuffled descriptions.");
+    if (finite(d.identical)) findings.push("The two commands were identical in "+percent(d.identical)+" of matched starts. These pairs count as zero shift.");
+    put("transfer-scores",findings.join(" "));
+    show("transfer-example",d.example);
+    if (!d.example) return;
+    const e=d.example, select=$("transfer-unit"), step=$("transfer-step");
+    select.replaceChildren();
+    r.widths.forEach((width,l)=>{
+      for (let j=0;j<width;j++) {
+        const id=select.options.length;
+        node(select,"option","L"+l+" · U"+j+(d.units[id]?.selected?" · candidate":"")).value=id;
+      }
+    });
+    step.max=e.frame.length-1; step.value=0;
+    function update() {
+      const index=Number(select.value), k=Number(step.value), u=d.units[index];
+      const y=e.hidden.map(v=>v[index]), p=e.pred?.map(v=>v[index]) || [];
+      trace("transfer-plot",y,"Pilot unit activity across sampled decisions",470,e.frame,k,p);
+      put("transfer-decision",number(e.frame[k]));
+      put("transfer-readout","Response "+number(y[k],6)+(p.length?" · tree prediction "+number(p[k],6):""));
+      put("transfer-raw",e.fields.map((name,i)=>name+" "+number(e.obs[k][i],5)).join(" · ")+
+        ". Commands "+e.action[k].map(a=>number(a,5)).join(", ")+".");
+      put("transfer-words",u?.description?"Qwen 3.5 · "+u.description:u?.description===""?"Invalid description.":"Awaiting the frozen writer inventory.");
+      put("transfer-formula",u?"Short formula · "+u.formula:"");
+      show("transfer-tree",u); put("transfer-rule",u?.rule || "");
+      let note=[];
+      if (u?.std===0) note.push("Constant on the discovery sample.");
+      if (finite(u?.skill)) note.push("Held-out tree skill "+number(u.skill,5)+".");
+      if (u?.swap) note.push("The command moved "+signed(u.swap.swap_projection,6)+" along the donor direction. "+
+        "Relative to matched peers "+signed(u.swap.over_peers,6)+", relative to random directions "+signed(u.swap.over_random,6)+
+        ". Positive means toward the donor command. This does not measure reaching the goal.");
+      put("transfer-effect",note.join(" "));
+      put("transfer-reader",u?.language?"Gemma accuracy "+percent(u.language.accuracy)+" versus "+percent(u.language.shuffled_accuracy)+
+        " with reassigned descriptions. "+(r.calibration.passed?"":"Reader calibration failed."):"");
+    }
+    select.onchange=step.oninput=update;
+    update();
+  }
+  key.onchange=choose;
+  choose();
+}
+
 function renderStatus(s) {
   show("status", local && s && finite(s.done) && s.planned > 0);
   if (!$("status").hidden) {
@@ -744,6 +846,7 @@ function render(data) {
   showCausal(data.steering);
   renderEvidence(data);
   renderResponse(data.response_curves);
+  showTransfer(data);
 }
 
 // Private data stays in text nodes. No HTML rendering, clipboard writes or browser storage.

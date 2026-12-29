@@ -2,6 +2,8 @@
 
 **Implementation update.** [Reference checks](../docs/reference.md) now precede discovery under [amendment 01](amendment-01.md). The corrected actor uses the source policy's PyTorch operations. Follow the [progress record](progress.md) and [generated results](summary.md) for what has actually been run.
 
+The [transfer implementation](../docs/transfer.md) includes separate library versions, calibration, frozen discovery inputs and within-trip interventions. The [policy selector](https://burnycoder.github.io/reinforcement-learning-locomotion-neuron-interpretability/#transfer) uses archive metadata until the corresponding pilot has run. The held-out Ant steering result did not support a single-neuron steering label. Keep the primary analysis and all controls intact, including that negative result. [Circuit acceptance](preregistration.md#h4--can-a-smaller-circuit-reproduce-the-behavior) still requires fresh behavioral tests.
+
 Can a simple rule predict when a neuron responds, and does changing that neuron steer the agent as predicted? Start with [GoalReachAnt](https://github.com/Farama-Foundation/Minari-Dataset-Generation-Scripts/blob/a8b7c7736451d422c46843876dccc0e078ec922b/scripts/D4RL/antmaze/GoalReachAnt_model.zip), a four-legged agent that receives the destination relative to its body position. Then test how well the method transfers to simpler agents.
 
 ## In scope

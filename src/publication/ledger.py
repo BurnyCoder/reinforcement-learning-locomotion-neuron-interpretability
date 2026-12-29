@@ -83,13 +83,13 @@ def samples(root):
     return sorted(rows, key=lambda row: row["time"])
 
 
-def writer_stats(root):
+def writer_stats(root, native_size=NATIVE):
     """Separate complete schemas from adherence to the requested word budget."""
     times = []
     native = controls = stopped = verbose = 0
     for path in sorted((root / "language/write").glob("[0-9][0-9][0-9][0-9].json")):
         target = int(path.stem)
-        if target >= TARGETS:
+        if target >= 2 * native_size:
             raise ValueError(f"Unknown writer target in {path}")
         response = read(path)
         times.append(response["seconds"])
@@ -104,8 +104,8 @@ def writer_stats(root):
         if isinstance(answer, dict) and all(
             isinstance(answer.get(k), str) and answer[k].strip() for k in fields
         ):
-            native += int(target < NATIVE)
-            controls += int(target >= NATIVE)
+            native += int(target < native_size)
+            controls += int(target >= native_size)
             verbose += int(sum(len(answer[k].split()) for k in fields) > 60)
     recent = mean(times[-30:]) if times else None
     return {
@@ -117,11 +117,11 @@ def writer_stats(root):
         "over_budget": verbose,
         "mean_seconds": mean(times) if times else None,
         "recent_seconds": recent,
-        "eta_hours": (TARGETS - len(times)) * recent / 3600 if times else None,
+        "eta_hours": (2 * native_size - len(times)) * recent / 3600 if times else None,
     }
 
 
-def reader_timing(complete):
+def reader_timing(complete, targets=TARGETS):
     """Total request seconds per finished target, including optional control batches."""
     recent = complete[-32:]
     if not recent:
@@ -133,12 +133,13 @@ def reader_timing(complete):
         "targets": len(recent),
         "calls": len(times),
         "seconds_per_panel": sum(times) / len(recent),
-        "remaining_hours": (TARGETS - len(complete)) * sum(times) / len(recent) / 3600,
+        "remaining_hours": (targets - len(complete)) * sum(times) / len(recent) / 3600,
     }
 
 
 def rollup(root: Path):
     """Only count fully persisted records, even with multiple active processes."""
+    from .transfer import statuses
 
     def record(path):
         file = root / path
@@ -181,6 +182,7 @@ def rollup(root: Path):
             "process": [process_window(read(f)) for f in (followup / "usage").glob("*.json")],
         }
     return {
+        "transfer": statuses(root.parent),
         "single": single,
         "writer": qwen,
         "audit": max(audits, key=lambda a: a["writer_records"], default=None),
@@ -307,16 +309,25 @@ def operating_notes(stats):
 def progress_table(stats):
     """Use separate denominators for study coverage and completed evaluations."""
     q = stats["writer"]
-    total, n = sum(AGENTS.values()), stats["inventory"]
+    transfer = stats.get("transfer", [])
+    total = sum(AGENTS.values())
+    n = stats["inventory"] + sum(x["inventory"] for x in transfer)
+    completed = int(stats["completed"]) + sum(x["completed"] for x in transfer)
+    written = q["count"] + sum(x["writer"]["count"] for x in transfer)
     parts = [
-        "## Ant snapshot from the archived records",
+        "## Study coverage",
         (
             f"Rules cover {n:,} of the {total:,} planned neurons ({n / total:.1%}). "
-            f"{int(stats['completed'])} of {len(AGENTS)} policies have completed the neuron comparisons. "
+            f"{completed} of {len(AGENTS)} policies have completed the neuron comparisons. "
             "These counts describe coverage. They do not measure elapsed or remaining compute."
         ),
-        "| Phase | Complete | Planned | What it measures |\n| --- | ---: | ---: | --- |",
     ]
+    if transfer:
+        from .transfer import progress
+
+        parts.extend(progress(transfer))
+    parts.append("## Ant snapshot from the archived records")
+    parts.append("| Phase | Complete | Planned | What it measures |\n| --- | ---: | ---: | --- |")
     table = []
     for name, row in stats["trips"].items():
         detail = f"{row['hits']} goals reached in saved original trials" if row["starts"] else "Pending"
@@ -363,8 +374,7 @@ def progress_table(stats):
     if q["count"]:
         parts.append(
             f"{q['count'] / TARGETS:.1%} of Ant writer requests and "
-            f"{q['count'] / (2 * total):.1%} of projected study writer requests are archived. "
-            "Later policies still require archive qualification."
+            f"{written / (2 * total):.1%} of projected study writer requests are archived."
         )
         if q["count"] < TARGETS:
             parts.append(

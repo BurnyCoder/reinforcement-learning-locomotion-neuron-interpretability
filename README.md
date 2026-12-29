@@ -24,6 +24,8 @@ The controllers have already learned from rewards. We keep their weights fixed. 
 
 The [progress ledger](reports/progress.md) separates saved descriptions, tests and controls. Its completion counts and hardware measurements are regenerated from experiment records. The [local monitor](http://127.0.0.1:18436/) shows live progress during inference.
 
+**Other agents.** The [policy selector](https://burnycoder.github.io/reinforcement-learning-locomotion-neuron-interpretability/#transfer) shows each pretrained controller, the observations it receives, its hidden layers and the stage it has reached. The [transfer guide](docs/transfer.md) explains how to replay the same study when the destination is fixed or the objective is forward motion. A change toward the other state's motor command has different units from a change in Ant's travel direction. We keep the results separate.
+
 The [Ant discovery lock](https://github.com/BurnyCoder/reinforcement-learning-locomotion-neuron-interpretability/tree/ant-lock-v1) passed [a clean replay](results/ant-sb3/audit/lock.json) before the held-out trials. The [reproduction guide](docs/protocol.md#reader-verification) also covers a separate check of how grouping questions affects the local language evaluator.
 
 The [source inventory](reports/controller-sources.md) gives the measured layer sizes, training metadata and original publishers’ evaluation returns for the later agents. These source results are separate from our replays. The [transfer setup](docs/transfer.md) reproduces the simulator checks and explains how we test each controller against the saved library version.

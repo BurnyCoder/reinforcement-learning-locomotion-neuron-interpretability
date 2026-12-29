@@ -26,6 +26,7 @@
       <nav aria-label="Research">
         <a id="inventory-nav" href="#inventory" hidden>Neurons</a>
         <a href="#evidence">Evidence</a>
+        <a href="#transfer" id="transfer-nav" hidden>Other agents</a>
         <a href="https://huggingface.co/BurnyCoder/GoalReachAnt">Model ↗</a>
         <a href="https://github.com/BurnyCoder/reinforcement-learning-locomotion-neuron-interpretability/blob/main/reports/plan.md">Plan</a>
         <a href="https://github.com/BurnyCoder/reinforcement-learning-locomotion-neuron-interpretability">GitHub ↗</a>
@@ -391,10 +392,49 @@
         <p id="paired-note"></p>
       </article>
     </section>
+    <section id="transfer" hidden aria-labelledby="transfer-heading">
+      <div class="section-title">
+        <div>
+          <p class="eyebrow">From fixed hilltops to forward movement</p>
+          <h2 id="transfer-heading">Does the pattern transfer?</h2>
+        </div>
+        <label>Policy <select id="transfer-key"></select></label>
+      </div>
+      <div class="card">
+        <div class="row"><h3 id="transfer-title"></h3><span class="tag" id="transfer-phase"></span></div>
+        <p id="transfer-question"></p>
+        <div id="transfer-architecture"></div>
+        <div id="transfer-counts"></div>
+        <p id="transfer-reference"></p>
+        <div id="transfer-trials"></div>
+        <p id="transfer-scores"></p>
+        <p><a id="transfer-source">Pretrained weights ↗</a> ·
+          <a href="https://github.com/BurnyCoder/reinforcement-learning-locomotion-neuron-interpretability/blob/main/reports/transfer-protocol.md">Matching and controls ↗</a>
+        </p>
+      </div>
+      <div class="grid" id="transfer-example" hidden>
+        <article class="card">
+          <div class="row"><h3>First pilot trip</h3><label>Neuron <select id="transfer-unit"></select></label></div>
+          <p>Green shows the observed response. The dashed orange line, when available, shows a tree fitted on separate discovery trips.</p>
+          <div id="transfer-plot"></div>
+          <label class="player">Decision <input type="range" min="0" step="1" id="transfer-step"><output id="transfer-decision"></output></label>
+          <p id="transfer-readout"></p>
+          <details><summary>Inputs and motor commands</summary><p class="mono" id="transfer-raw"></p></details>
+        </article>
+        <article class="card">
+          <h3>What predicts this response?</h3>
+          <p id="transfer-words"></p>
+          <p id="transfer-formula" class="mono"></p>
+          <details id="transfer-tree"><summary>Full decision tree</summary><pre id="transfer-rule"></pre></details>
+          <p id="transfer-effect"></p>
+          <p id="transfer-reader"></p>
+        </article>
+      </div>
+    </section>
   </main>
   <footer>
     <div class="wrap">
-      <p>One pretrained Ant controller. Findings apply to this checkpoint and the simulated conditions tested.</p>
+      <p>Each result applies to its pretrained controller and the simulated conditions tested.</p>
       <nav aria-label="Sources">
         <a href="./data.json">Saved data</a>
         <a href="https://github.com/BurnyCoder/reinforcement-learning-locomotion-neuron-interpretability/blob/main/reports/runs.md">Run matrix</a>
