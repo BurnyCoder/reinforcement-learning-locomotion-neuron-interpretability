@@ -1,6 +1,7 @@
 """Loopback-only monitor. Never serialize private logs into the public snapshot."""
 import csv
 import json
+import math
 import os
 import re
 import subprocess
@@ -10,7 +11,7 @@ from pathlib import Path
 
 import psutil
 
-from .runtime import ROOT, log, read
+from .runtime import COUNT, ROOT, log, read
 
 HOST = "127.0.0.1"
 PUBLIC = {"index.html": "text/html", "style.css": "text/css", "app.js": "text/javascript",
@@ -103,11 +104,32 @@ def logs():
     return {"log": "\n".join(sorted(history)[-40:])[-32768:], "server": server, "request": request}
 
 
+def phase_counts(root):
+    """Track independent workers from atomic filenames without inspecting outcome values."""
+    batch = int(os.getenv("LLAMA_BATCH","8"))
+    # The current active study has four layers and two language bases. The locked
+    # test includes the original actor plus all three control policies per start.
+    plans = (
+        ("write", "Qwen descriptions", "language/write/[0-9][0-9][0-9][0-9].json", 2048),
+        ("calibrate", "Gemma calibration calls", "language/calibrate/?/*/??.json", 8*3*math.ceil(16/batch)),
+        ("test", "Goal-reaching trials", "test/trips/????-*.json", 4*COUNT["test"]),
+        ("rotations", "Tree comparisons", "rules/errors/?-*.npz", 4*32),
+        ("judge", "Gemma targets", "language/judge/????/choices.json", 2048),
+        ("steering", "Steering starts", "steering/test/start_???.npz", 128),
+        ("secondary", "Sensitivity fits", "secondary/basis-?-?.npz", 4*5),
+    )
+    return [
+        {"key":key, "label":label, "done":sum(1 for _ in root.glob(glob)), "planned":n}
+        for key,label,glob,n in plans
+    ]
+
+
 def monitor():
     """Construct an ephemeral response. The publisher never calls this function."""
     data = resources()
     try:
         data.update(logs())
+        data["counts"] = phase_counts(ROOT)
         if (ROOT / "status.json").is_file():
             data["status"] = read(ROOT / "status.json")
     except (OSError, ValueError):
