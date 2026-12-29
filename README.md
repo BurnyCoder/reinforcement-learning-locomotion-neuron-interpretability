@@ -135,6 +135,20 @@ The [training code](https://github.com/Farama-Foundation/Minari-Dataset-Generati
 
 The [run matrix](reports/runs.md) links the weights and gives the layers, interventions, budgets and recovery checks. Begin circuit reconstruction after the neuron studies, starting with the smallest MountainCar controller. Results from one trained controller cannot measure variation across training seeds.
 
+<!-- run-record -->
+| Controller | Stage | Neurons | Qwen | Gemma | Tree gap | Language |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| [GoalReachAnt](reports/experiments/ant/experiment.md) | Ant · held-out evaluation | 1,024 | 2,048 | 1,757 | +0.0599 | inconclusive |
+| MountainCar ARS | Awaiting pilot | 16 | 0 | 0 | — | — |
+| MountainCar PPO | Awaiting pilot | 128 | 0 | 0 | — | — |
+| PointMass | Awaiting pilot | 500 | 0 | 0 | — | — |
+| Swimmer | Awaiting pilot | 128 | 0 | 0 | — | — |
+| Hopper | Awaiting pilot | 512 | 0 | 0 | — | — |
+| BipedalWalker | Awaiting pilot | 128 | 0 | 0 | — | — |
+
+Qwen counts saved descriptions and Gemma counts completed question panels, including the rotated controls and failed attempts. The tree gap is test prediction skill for neurons minus skill for rotations. A dash means no estimate. An inconclusive language result can follow from reader calibration alone. Completing a test does not imply support for its hypothesis.
+<!-- end-run-record -->
+
 ## Prior work and replication
 
 The [Goodfire study](https://www.goodfire.com/research/neurons-as-an-interpretable-basis) and [companion essay](https://already-clean.goodfire.com/) motivate studying the network's own neurons. [Network Dissection](https://openaccess.thecvf.com/content_cvpr_2017/papers/Bau_Network_Dissection_Quantifying_CVPR_2017_paper.pdf#page=5) motivates rotations. [Wang et al.](https://proceedings.mlr.press/v229/wang23c/wang23c.pdf#page=18) and [Rush et al.](https://www.frontiersin.org/journals/robotics-and-ai/articles/10.3389/frobt.2024.1324404/full) provide precedents for interpretable rules and interventions in locomotion.
