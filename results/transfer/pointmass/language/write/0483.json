@@ -1,0 +1,50 @@
+{
+  "request": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "A point mass moves toward the origin in a plane. Its position is (x, y). The signed velocities along those axes are vx and vy. Compare named fields directly.\nx=0.00465 y=0.00493 vx=0.00000 vy=0.00000 response=-0.057886\nx=0.00464 y=0.00493 vx=-0.00002 vy=0.00003 response=-0.057886\nx=0.28798 y=-0.11988 vx=0.00000 vy=0.00000 response=26.1266\nx=0.00465 y=0.00493 vx=0.00000 vy=-0.00000 response=-0.057886\nx=0.28013 y=-0.06172 vx=0.00000 vy=0.00000 response=26.5411\nx=0.00465 y=0.00493 vx=-0.00000 vy=0.00000 response=-0.057886\nx=0.00465 y=0.00493 vx=-0.00000 vy=-0.00000 response=-0.057886\nx=0.00465 y=0.00493 vx=-0.00000 vy=-0.00000 response=-0.057886\nx=0.27899 y=-0.02598 vx=0.00000 vy=0.00000 response=25.9097\nx=0.00465 y=0.00493 vx=-0.00000 vy=-0.00000 response=-0.057886\nx=0.00465 y=0.00493 vx=-0.00000 vy=-0.00000 response=-0.057886\nx=0.28243 y=0.04897 vx=0.00000 vy=0.00000 response=23.0172\nThe last column is one hidden response. Give a short physical rule for when it is larger or smaller. Use the actual field names and signs. Give exceptions and a prediction for a new observation. State 'no discernible pattern' when appropriate. Avoid causal claims and references to row numbers. Use at most 60 words total. State uncertainty about weak patterns. Return a JSON object with three short strings named rule, exceptions and prediction."
+      }
+    ],
+    "model": "ant-qwen",
+    "format": {
+      "type": "object",
+      "properties": {
+        "rule": {
+          "type": "string",
+          "minLength": 1
+        },
+        "exceptions": {
+          "type": "string",
+          "minLength": 1
+        },
+        "prediction": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "rule",
+        "exceptions",
+        "prediction"
+      ],
+      "additionalProperties": false
+    },
+    "stream": true,
+    "think": false,
+    "keep_alive": "5m",
+    "options": {
+      "temperature": 0,
+      "seed": 20261229,
+      "num_ctx": 8192,
+      "num_predict": 256
+    }
+  },
+  "text": "{\n\"exceptions\": \"Non-zero velocities do not alter the response value compared to zero-velocity states at identical positions.\",\n\"prediction\": \"Response remains constant for fixed (x,y) regardless of vx,vy sign or magnitude.\",\n\"rule\": \"Response depends solely on position magnitude; velocity signs and magnitudes have no discernible effect.\"\n}",
+  "finish": "stop",
+  "usage": {
+    "prompt_tokens": 696,
+    "completion_tokens": 75
+  },
+  "seconds": 1.375
+}

@@ -1,0 +1,50 @@
+{
+  "request": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "A point mass moves toward the origin in a plane. Its position is (x, y). The signed velocities along those axes are vx and vy. Compare named fields directly.\nx=0.06565 y=-0.28756 vx=0.00000 vy=0.00000 response=13.0772\nx=0.03085 y=-0.27885 vx=0.00000 vy=0.00000 response=12.1133\nx=0.28243 y=0.04897 vx=0.00000 vy=0.00000 response=-7.56525\nx=0.00465 y=0.00493 vx=0.00000 vy=-0.00000 response=0.00596572\nx=0.06701 y=-0.27546 vx=0.00000 vy=0.00000 response=12.4966\nx=0.00465 y=0.00493 vx=0.00000 vy=0.00000 response=0.00596572\nx=0.27634 y=0.22275 vx=0.00000 vy=0.00000 response=-8.0938\nx=0.24419 y=0.07765 vx=0.00000 vy=0.00000 response=-7.59757\nx=0.00465 y=0.00493 vx=0.00000 vy=0.00000 response=0.00596572\nx=0.07658 y=-0.25211 vx=0.00000 vy=0.00000 response=11.4229\nx=0.27351 y=0.12724 vx=0.00000 vy=0.00000 response=-8.59346\nx=0.00465 y=0.00493 vx=-0.00000 vy=-0.00000 response=0.00596572\nThe last column is one hidden response. Give a short physical rule for when it is larger or smaller. Use the actual field names and signs. Give exceptions and a prediction for a new observation. State 'no discernible pattern' when appropriate. Avoid causal claims and references to row numbers. Use at most 60 words total. State uncertainty about weak patterns. Return a JSON object with three short strings named rule, exceptions and prediction."
+      }
+    ],
+    "model": "ant-qwen",
+    "format": {
+      "type": "object",
+      "properties": {
+        "rule": {
+          "type": "string",
+          "minLength": 1
+        },
+        "exceptions": {
+          "type": "string",
+          "minLength": 1
+        },
+        "prediction": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "rule",
+        "exceptions",
+        "prediction"
+      ],
+      "additionalProperties": false
+    },
+    "stream": true,
+    "think": false,
+    "keep_alive": "5m",
+    "options": {
+      "temperature": 0,
+      "seed": 20261229,
+      "num_ctx": 8192,
+      "num_predict": 256
+    }
+  },
+  "text": "{\n\"exceptions\": \"Zero velocity yields near-zero response regardless of position.\",\n\"prediction\": \"Response increases as position approaches origin along axes.\",\n\"rule\": \"Response is positive when position is closer to origin than when farther, assuming non-zero velocity.\"\n}",
+  "finish": "stop",
+  "usage": {
+    "prompt_tokens": 699,
+    "completion_tokens": 57
+  },
+  "seconds": 1.2189999999973224
+}

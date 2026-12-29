@@ -21,13 +21,15 @@ The first four percentages cover the entire machine. The last two isolate the si
 
 ### Additional Ant videos
 
-Completed stages include pilot, screen. See the [posture tests](experiments/ant-posture/experiment.md) and [criteria](ant-posture-protocol.md).
+Completed stages include pilot, screen, replicate, bearings. See the [posture tests](experiments/ant-posture/experiment.md) and [criteria](ant-posture-protocol.md).
 
 | Stage | CPU | RAM | GPU | VRAM | Simulation CPU | Simulation RAM |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | pilot | 69.53% | 71.65% | 47.25% | 66.83% | — | 0.81% |
 | screen | 84.64% | 77.09% | 72.31% | 64.30% | 34.00% | 5.13% |
 | freeze | 84.65% | 76.76% | 84.00% | 66.83% | 5.50% | 0.21% |
+| replicate | 87.33% | 71.89% | 15.70% | 45.33% | 31.68% | 5.15% |
+| bearings | 73.76% | 67.76% | 12.57% | 23.49% | 21.47% | 2.51% |
 
 Device totals include concurrent local language work. The Ant simulator and deterministic actor use CPU.
 
@@ -37,20 +39,18 @@ Device totals include concurrent local language work. The Ant simulator and dete
 
 The [plan](plan.md) has three stages for each controller, covering individual neurons, circuit analysis and reconstruction. Counting these equally gives 3 of 21 completed controller stages (14.3%). Circuit runs have yet to start. This coarse count assigns no partial credit to work underway.
 
-The remaining 2,114 Qwen targets and 2,536 Gemma panels would use about 1.90 hours of local inference at the latest sampled rates (1.37 and 1.56 seconds per target). Prompt sizes differ by controller. Calibration, startup, simulation, estimates, reviews and publication take additional time. No fixed waiting period is scheduled between stages.
+The remaining 1,536 Qwen targets and 2,536 Gemma panels would use about 1.71 hours of local inference at the latest sampled rates (1.43 and 1.56 seconds per target). Prompt sizes differ by controller. Calibration, startup, simulation, estimates, reviews and publication take additional time. No fixed waiting period is scheduled between stages.
 
 | Later policy | Stage | Rules | Qwen | Gemma | Matched starts |
 | --- | --- | ---: | ---: | ---: | ---: |
 | MountainCar ARS | Neuron study complete | 16/16 | 32/32 | 32/32 | 127/128 |
 | MountainCar PPO | Neuron study complete | 128/128 | 256/256 | 256/256 | 128/128 |
-| PointMass | Writing | 500/500 | 422/1000 | 0/1000 | — |
+| PointMass | Inputs frozen | 500/500 | 1000/1000 | 0/1000 | — |
 | Swimmer | Awaiting pilot | 0/128 | 0/256 | 0/256 | — |
 | Hopper | Awaiting pilot | 0/512 | 0/1024 | 0/1024 | — |
 | BipedalWalker | Awaiting pilot | 0/128 | 0/256 | 0/256 | — |
 
 Rules count native neurons. Language counts include a second panel with rotated responses and constant placeholders. Matches refer to held-out interventions. A dash means the measurement is unavailable. See the [run matrix](runs.md) for phase order.
-
-PointMass has about 0.22 hours of Qwen calls left at the recent rate.
 
 The Windows samples below isolate the dedicated model runner’s busiest GPU engine over the entire interval and its mean dedicated video allocation. CPU covers the local model server, runner and client as a share of total capacity. RAM is the sum of their working sets at the end and can count shared pages twice. An invalid GPU timer suppresses utilization for the window. The count in parentheses records how many failed.
 
@@ -101,7 +101,9 @@ Whole-computer means by transfer phase include other programs and concurrent run
 | PointMass | validation | 37 | 38.9% | 59.0% | 16.0% | 23.4% | 5.94% | 1.00% |
 | PointMass | fit | 6 | 34.5% | 58.9% | 13.7% | 24.1% | 10.17% | 0.72% |
 | PointMass | steer-discovery | 5 | 37.0% | 60.7% | 14.8% | 22.8% | 29.89% | 3.84% |
-| PointMass | llm-write | 59 | 54.2% | 67.3% | 72.6% | 63.1% | 0.54% | 1.12% |
+| PointMass | llm-write | 142 | 67.7% | 72.6% | 72.5% | 63.6% | 0.50% | 1.14% |
+| PointMass | llm-calibrate | 37 | 72.8% | 74.8% | 29.4% | 54.0% | 0.42% | 0.84% |
+| PointMass | freeze | 7 | 62.3% | 84.9% | 65.6% | 49.4% | 5.77% | 0.75% |
 
 ## Ant snapshot from the archived records
 
@@ -119,7 +121,7 @@ Whole-computer means by transfer phase include other programs and concurrent run
 | Paired steering test | 128 | 128 | Both directions per reset, with matched controls |
 | Sensitivity analysis | 1 | 1 | Alternative rules, inputs and random features |
 
-100.0% of Ant writer requests and 56.6% of projected study writer requests are archived.
+100.0% of Ant writer requests and 68.5% of projected study writer requests are archived.
 
 Latest resource sample at 2026-12-29T18:38:46.004568+00:00. Values below are sample means for the whole computer, including unrelated applications. Missing GPU samples are excluded.
 
@@ -221,6 +223,8 @@ With one pair, Gemma chose A on 54.7% of exact, 54.7% of reversed and 27.3% of u
 
 All checkpoints are pretrained. No hosted inference or GPU rental charges were incurred. Electricity is unmetered. The [run matrix](runs.md) lists the remaining models and circuits. See the [local monitor](http://127.0.0.1:18436/) for live progress.
 <!-- end-measured-progress -->
+
+2026-12-29 21:36:31 UTC · Ant posture replication, both failed tests, new directions, kinematic checks and movies are complete. The [gallery](../README.md#more-ant-neurons-in-motion) links every film, its original poses and the combined edit. Local PointMass writing and [amended calibration](amendment-02.md) are complete. Gemma missed the required accuracy. Keep the language claim inconclusive. The next step is to verify the published freeze before opening any PointMass test data. No controller training or paid inference.
 
 2026-12-29 21:16:34 UTC · Completed and independently reproduced the Ant posture screen. The frozen selection includes natural-range settings and intentionally high interventions. Replication will compare them with intact, sham, pulse, halfway, peer and matched-direction controls on fresh starts. The full-circle assessment follows separately.
 

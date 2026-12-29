@@ -1,0 +1,50 @@
+{
+  "request": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "A point mass moves toward the origin in a plane. Its position is (x, y). The signed velocities along those axes are vx and vy. Compare named fields directly.\nx=0.00465 y=0.00493 vx=-0.00000 vy=-0.00000 response=-0.162105\nx=0.24338 y=-0.21954 vx=0.00000 vy=0.00000 response=9.64579\nx=0.25256 y=-0.25616 vx=0.00000 vy=0.00000 response=13.1103\nx=-0.25145 y=0.23385 vx=0.08732 vy=-0.08732 response=-16.4071\nx=-0.24435 y=0.20105 vx=0.08732 vy=-0.08732 response=-3.38026\nx=0.00465 y=0.00493 vx=-0.00000 vy=-0.00000 response=-0.162105\nx=0.04388 y=0.05716 vx=0.00000 vy=0.00000 response=-0.935421\nx=0.24052 y=-0.19981 vx=-0.08732 vy=0.08732 response=8.52977\nx=-0.13573 y=0.01487 vx=0.09839 vy=-0.00493 response=-0.884913\nx=0.00465 y=0.00493 vx=-0.00000 vy=-0.00000 response=-0.162105\nx=0.00465 y=0.00493 vx=-0.00000 vy=0.00000 response=-0.162105\nx=0.27832 y=-0.23761 vx=0.00000 vy=0.00000 response=13.8677\nThe last column is one hidden response. Give a short physical rule for when it is larger or smaller. Use the actual field names and signs. Give exceptions and a prediction for a new observation. State 'no discernible pattern' when appropriate. Avoid causal claims and references to row numbers. Use at most 60 words total. State uncertainty about weak patterns. Return a JSON object with three short strings named rule, exceptions and prediction."
+      }
+    ],
+    "model": "ant-qwen",
+    "format": {
+      "type": "object",
+      "properties": {
+        "rule": {
+          "type": "string",
+          "minLength": 1
+        },
+        "exceptions": {
+          "type": "string",
+          "minLength": 1
+        },
+        "prediction": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "rule",
+        "exceptions",
+        "prediction"
+      ],
+      "additionalProperties": false
+    },
+    "stream": true,
+    "think": false,
+    "keep_alive": "5m",
+    "options": {
+      "temperature": 0,
+      "seed": 20261229,
+      "num_ctx": 8192,
+      "num_predict": 256
+    }
+  },
+  "text": "{\n\"exceptions\": \"Zero velocity yields large positive response near origin; negative response occurs when velocity opposes position vector direction.\",\n\"prediction\": \"Response increases as velocity magnitude grows while pointing away from origin, but drops sharply when velocity aligns with position.\",\n\"rule\": \"Response is positive when velocity opposes position (moving away), negative when velocity aligns with position (moving toward), and undefined at zero velocity.\"\n}",
+  "finish": "stop",
+  "usage": {
+    "prompt_tokens": 694,
+    "completion_tokens": 89
+  },
+  "seconds": 1.6090000000040163
+}

@@ -1,0 +1,50 @@
+{
+  "request": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "A point mass moves toward the origin in a plane. Its position is (x, y). The signed velocities along those axes are vx and vy. Compare named fields directly.\nx=0.00167 y=0.00721 vx=0.01335 vy=0.01809 response=0\nx=-0.17953 y=0.08118 vx=0.09839 vy=-0.09839 response=0\nx=0.00465 y=0.00497 vx=0.00015 vy=-0.00002 response=0\nx=-0.21452 y=0.24455 vx=0.08732 vy=-0.08732 response=0\nx=0.00465 y=0.00493 vx=0.00000 vy=-0.00000 response=0\nx=0.00483 y=0.00487 vx=-0.00036 vy=-0.00063 response=0\nx=0.00478 y=0.00428 vx=-0.00495 vy=0.00367 response=0\nx=0.00256 y=0.00620 vx=0.00464 vy=0.02435 response=0\nx=0.00465 y=0.00493 vx=0.00000 vy=-0.00000 response=0\nx=0.00465 y=0.00493 vx=0.00000 vy=0.00000 response=0\nx=0.00537 y=0.00470 vx=-0.00176 vy=-0.00155 response=0\nx=0.00465 y=0.00493 vx=0.00000 vy=0.00000 response=0\nThe last column is one hidden response. Give a short physical rule for when it is larger or smaller. Use the actual field names and signs. Give exceptions and a prediction for a new observation. State 'no discernible pattern' when appropriate. Avoid causal claims and references to row numbers. Use at most 60 words total. State uncertainty about weak patterns. Return a JSON object with three short strings named rule, exceptions and prediction."
+      }
+    ],
+    "model": "ant-qwen",
+    "format": {
+      "type": "object",
+      "properties": {
+        "rule": {
+          "type": "string",
+          "minLength": 1
+        },
+        "exceptions": {
+          "type": "string",
+          "minLength": 1
+        },
+        "prediction": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "rule",
+        "exceptions",
+        "prediction"
+      ],
+      "additionalProperties": false
+    },
+    "stream": true,
+    "think": false,
+    "keep_alive": "5m",
+    "options": {
+      "temperature": 0,
+      "seed": 20261229,
+      "num_ctx": 8192,
+      "num_predict": 256
+    }
+  },
+  "text": "{\n\"exceptions\": \"Zero velocity components yield zero response; negative velocities do not consistently reduce response.\",\n\"prediction\": \"Response remains zero unless velocity magnitude exceeds a small threshold.\",\n\"rule\": \"Response is zero when velocities are negligible or balanced; no discernible pattern exists for non-zero signed velocities.\"\n}",
+  "finish": "stop",
+  "usage": {
+    "prompt_tokens": 616,
+    "completion_tokens": 67
+  },
+  "seconds": 1.3119999999980791
+}

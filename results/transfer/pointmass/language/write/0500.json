@@ -1,0 +1,50 @@
+{
+  "request": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "A point mass moves toward the origin in a plane. Its position is (x, y). The signed velocities along those axes are vx and vy. Compare named fields directly.\nx=0.00465 y=0.00493 vx=0.00000 vy=-0.00000 response=-0.142238\nx=0.27707 y=0.27302 vx=0.00000 vy=0.00000 response=12.0902\nx=0.00465 y=0.00493 vx=-0.00000 vy=0.00000 response=-0.142238\nx=-0.19581 y=-0.26337 vx=0.00000 vy=0.00000 response=-8.73223\nx=0.00465 y=0.00493 vx=-0.00000 vy=-0.00000 response=-0.142238\nx=0.19897 y=0.28096 vx=0.00000 vy=0.00000 response=10.6659\nx=0.24462 y=0.08677 vx=-0.08728 vy=0.08731 response=10.3579\nx=-0.26505 y=-0.26326 vx=0.00000 vy=0.00000 response=-8.91863\nx=-0.21361 y=-0.26452 vx=0.00000 vy=0.00000 response=-8.80319\nx=-0.26980 y=-0.25895 vx=0.00000 vy=0.00000 response=-8.82161\nx=0.27634 y=0.22275 vx=0.00000 vy=0.00000 response=10.8977\nx=0.00465 y=0.00493 vx=0.00000 vy=-0.00000 response=-0.142238\nThe last column is one hidden response. Give a short physical rule for when it is larger or smaller. Use the actual field names and signs. Give exceptions and a prediction for a new observation. State 'no discernible pattern' when appropriate. Avoid causal claims and references to row numbers. Use at most 60 words total. State uncertainty about weak patterns. Return a JSON object with three short strings named rule, exceptions and prediction."
+      }
+    ],
+    "model": "ant-qwen",
+    "format": {
+      "type": "object",
+      "properties": {
+        "rule": {
+          "type": "string",
+          "minLength": 1
+        },
+        "exceptions": {
+          "type": "string",
+          "minLength": 1
+        },
+        "prediction": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "rule",
+        "exceptions",
+        "prediction"
+      ],
+      "additionalProperties": false
+    },
+    "stream": true,
+    "think": false,
+    "keep_alive": "5m",
+    "options": {
+      "temperature": 0,
+      "seed": 20261229,
+      "num_ctx": 8192,
+      "num_predict": 256
+    }
+  },
+  "text": "{\n\"exceptions\": \"Zero velocity yields large positive or negative responses based on position quadrant; non-zero velocity shows weak correlation with response magnitude.\",\n\"prediction\": \"At x=0.00465, y=0.00493 with vx=0.00000, vy=0.00000, response will be -0.142238.\",\n\"rule\": \"Response is large negative near origin and large positive far away when velocities are zero; weak trends exist with non-zero velocities.\"\n}",
+  "finish": "stop",
+  "usage": {
+    "prompt_tokens": 692,
+    "completion_tokens": 121
+  },
+  "seconds": 1.9369999999980791
+}
