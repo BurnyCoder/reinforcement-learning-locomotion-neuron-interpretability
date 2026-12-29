@@ -84,3 +84,13 @@ uv run --frozen python scripts/traces.py fetch pointmass discovery validation te
 ```
 
 Select only the phases that have a receipt. The other keys are `swimmer`, `hopper` and `walker`. The [checks](../src/publication/traces.py) verify every file and preserve any conflicting local changes. Restoring the raw files is unnecessary for rendering the report. Study maintainers run the same command with `publish` instead of `fetch` to create the two archives and a receipt. The command uploads only the declared actor files.
+
+## What the resource percentages mean
+
+[Whole-machine sampling](../scripts/measure.py) runs throughout each command. A separate [Windows sample](../scripts/measure_engines.ps1) can measure the dedicated GPU model runner in isolation. For one interval, pass the current runner process ID, the controller key and a named group of the three active processes. For example, with `$server`, `$runner` and `$client` set to those integer IDs, use
+
+```powershell
+.\scripts\measure_engines.ps1 -Controller car-ars -RunnerId $runner -Workers @{write=@($server,$runner,$client)} -Seconds 30
+```
+
+Only the GPU commands issued by this runner enter the [busiest engine](https://devblogs.microsoft.com/directx/gpus-in-the-task-manager/) calculation. Use the cumulative [running times](https://learn.microsoft.com/en-us/windows/win32/wmisdk/timer-algorithm-counter-types) at the ends of the window. An out-of-range difference suppresses utilization. Video occupancy is the average dedicated allocation divided by total device memory. CPU measures process-seconds divided by elapsed time and logical processor count. Resident memory adds the three working sets at the end of the window, including any shared pages. A process exit or identity change invalidates the run. A single interval may miss initialization or peaks.

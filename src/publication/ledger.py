@@ -469,6 +469,11 @@ def progress_table(stats):
             if timer["gpu"] is not None
             else f"GPU utilization is unavailable. Invalid engine counters numbered {timer['invalid']}."
         )
+        if "vram" in timer:
+            result += (
+                f" The same interval began at {timer['start']} and averaged "
+                f"{timer['vram']:.1f}% dedicated video memory ({timer['vram_gib']:.2f} GiB)."
+            )
         parts.append(
             f"A separate [Windows counter sample](../results/ant-sb3/timers/) lasted "
             f"{timer['elapsed']:.1f} seconds. {result} This uses the cumulative running times at both ends, "
