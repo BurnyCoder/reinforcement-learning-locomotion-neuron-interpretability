@@ -1109,6 +1109,40 @@ function renderStatus(s) {
   }
 }
 
+// The two studies keep their original, independent row numbers. Match a README
+// link only against the verified names in the current study, never a URL as a file.
+// https://developer.mozilla.org/en-US/docs/Web/API/URLSearchParams/get
+function initialMovie(movies, fallback) {
+  const name=new URLSearchParams(location.search).get("clip");
+  const index=movies.findIndex(clip=>clip.name===name);
+  return index<0 ? fallback : index;
+}
+
+// Each simulation pose occupies two video frames. A finished panel stays on
+// its last pose while the others continue. Use each arm's own stop decision.
+// https://developer.mozilla.org/en-US/docs/Web/API/HTMLMediaElement/currentTime
+function movieClocks(prefix, clip) {
+  const video=$(prefix+"-video"), clocks=$(prefix+"-clocks");
+  const dt=clip.seconds_per_pose ?? clip.bare_seconds_per_pose;
+  const pauseAt=step=>{
+    video.pause();
+    video.currentTime=step*(clip.frames/clip.poses)/clip.fps;
+  };
+  // Both frozen protocols use the same warmup in src/sustained/design.py.
+  $(prefix+"-start").onclick=()=>pauseAt(4);
+  $(prefix+"-release").onclick=()=>pauseAt(clip.still);
+  clocks.replaceChildren();
+  node(clocks,"p","Jump to each panel’s last pose. Times follow the simulation clock. Playback is at half speed.");
+  ["Original","Random","Held neuron"].forEach((label,i)=>{
+    const button=node(clocks,"button"), step=clip.decisions[i];
+    button.type="button";
+    node(button,"strong",label);
+    node(button,"span",clip.arrived[i] ? "Arrived" : "Window ended");
+    node(button,"b",(step*dt).toFixed(2)+" s");
+    button.onclick=()=>pauseAt(step);
+  });
+}
+
 // The labels reflect signed differences fixed in the prospective intervention study.
 // Keep the two angle ranges separate and give both panels the same vertical scale.
 // The registered family has a fixed order. Video labels come from the frozen physical channel.
@@ -1153,8 +1187,7 @@ function showPosture(h) {
     $("post-path").href=raw+"replicate/"+String(clip.start).padStart(3,"0")+".npz";
     put("post-unit","Inspect "+tag+" →");
     $("post-unit").onclick=()=>{app.layer=c.layer; selectUnit(c.unit);};
-    $("post-start").onclick=()=>{player.pause();player.currentTime=4*2/clip.fps;};
-    $("post-release").onclick=()=>{player.pause();player.currentTime=clip.still*2/clip.fps;};
+    movieClocks("post",clip);
     put("post-title",clip.title+" · "+(row.passed?"Met the criteria":"Did not meet the criteria"));
     function refresh() {
       const k=Number(compare.value), phase=k===3?"bearings":"replicate";
@@ -1218,7 +1251,7 @@ function showPosture(h) {
     btn.onclick=()=>choose(i);
   });
   const first=h.replicate.outcomes.findIndex(r=>r.passed && r.name!=="left" && !r.candidate.above);
-  choose(Math.max(0,first));
+  choose(initialMovie(h.movies,Math.max(0,first)));
   if (location.hash==="#posture") $("posture").scrollIntoView();
 }
 
@@ -1433,10 +1466,7 @@ function showFilms(h) {
     $("film-raw").href="https://github.com/BurnyCoder/reinforcement-learning-locomotion-neuron-interpretability/blob/main/"+clip.path;
     put("film-neuron","Inspect "+tag+" →");
     $("film-neuron").onclick=()=>{app.layer=c.layer; selectUnit(c.unit);};
-    $("film-release").onclick=()=>{
-      player.pause();
-      player.currentTime=clip.still*2/clip.fps;
-    };
+    movieClocks("film",clip);
     const seen=["Right relative to the goal direction appears downward on the map.",
       "The arrow tracks the projected torso axis, even when the Ant moves sideways.",
       "The edited Ant stays near the start, then reaches the goal after release."];
@@ -1468,7 +1498,7 @@ function showFilms(h) {
     node(b,"strong",names[j]);
     b.onclick=()=>choose(j);
   });
-  choose(0);
+  choose(initialMovie(h.movies,0));
   if(location.hash==="#films") $("films").scrollIntoView();
 }
 
