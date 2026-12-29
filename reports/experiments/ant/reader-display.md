@@ -21,3 +21,7 @@ Encode A as $+1$, B as $-1$ and invalid as $0$ in the prediction $p$. Use the sa
 $$g = \tfrac12\operatorname{mean}[t(p-m)], \qquad |g| \leq \tfrac12\operatorname{mean}|p-m|.$$
 
 The inequality follows from the triangle inequality and $|t|\leq 1$. For example, identical prediction rows within each layer force a zero contrast for every possible answer key. With binary predictions this bound equals the mean fraction of answer flips under the shuffles. The bound is specific to the observed reader outputs. It says nothing about accuracy attainable by another reader, or what caused any repeated answers. The [implementation](../../../src/publication/reader_display.py) also checks the signed expression against the registered gain.
+
+## Dependence inside each reader request
+
+The registered intervals resample complete observation pairs across all units. Disjoint reset identities do not guarantee independent reader errors. A later choice in the same generated response can depend on previous letters. As an exploratory sensitivity check, omit one entire common request position group at a time and report the minimum and maximum of the resulting gain estimates. Use the existing shuffles and retain all targets. These ranges quantify sensitivity to leaving out a batch and have no confidence level. With so few request groups, avoid treating this as a remedy for failed calibration or as an independent test.
