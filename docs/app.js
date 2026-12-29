@@ -383,19 +383,30 @@ function setupArrivals(data) {
     renderPilot(test ? data.test : data.pilot, test);
     show("arrival-detail", test);
     if (!test) return;
-    $("arrival-chart").src = "./first-hits.svg";
     const {steps} = data.test.audit;
     const tally = $("arrival-tally");
     tally.replaceChildren();
     for (const [arm, label] of Object.entries(labels)) {
       const box = node(tally, "div", label);
       node(box, "output").id = "arrival-" + arm;
+      const graph = svg(box, "svg", {viewBox:"0 0 236 126", role:"img",
+        "aria-label":label + ", fraction that arrived by each decision"});
+      svg(graph, "path", {d:"M10 10H226M10 55H226M10 100H226", stroke:"#bfd0cc"});
+      // Held-out first hits are sorted. Each hit steps up by one full-start weight.
+      const path = steps[arm].map((t, i) =>
+        "H" + (10 + .216*t) + "V" + (100 - 90*(i+1)/data.test.starts)).join("");
+      svg(graph, "path", {d:"M10 100" + path + "H226", stroke:"#007464", "stroke-width":2.5, fill:"none"});
+      svg(graph, "line", {id:"cursor-" + arm, class:"cursor", y1:6, y2:104, stroke:"#bb5109", "stroke-width":2});
+      for (const [x, label, align] of [[10,"0","start"], [118,"500","middle"], [226,"1000","end"]]) {
+        svg(graph, "text", {x, y:120, "text-anchor":align, "font-size":13, fill:"#38565b"}, label);
+      }
     }
     slider.oninput = () => {
       put("arrival-number", slider.value);
       for (const [arm, times] of Object.entries(steps)) {
         const hits = times.filter(t => t <= Number(slider.value)).length;
         put("arrival-" + arm, hits + " / " + data.test.starts);
+        for (const side of ["x1", "x2"]) $("cursor-" + arm).setAttribute(side, 10 + .216 * Number(slider.value));
       }
     };
     slider.oninput();

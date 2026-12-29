@@ -265,9 +265,8 @@
           <label for="arrival-step">Through decision <output id="arrival-number" for="arrival-step"></output></label>
         </div>
         <input id="arrival-step" type="range" min="0" max="1000" value="50" step="1" aria-label="Count arrivals through this decision">
-        <div id="arrival-tally" class="row"></div>
-        <a href="./first-hits.svg" aria-label="Open the full first-arrival curves"><img id="arrival-chart" alt="Four cumulative arrival curves on the same scale"></a>
-        <p>Move the slider to count starts that have reached the goal by then. The chart shows all decisions. A timeout stays in the denominator even after the last decision.</p>
+        <div id="arrival-tally"></div>
+        <p>Move the slider to count the starts that have reached the goal by then. All charts run from 0% to 100%. The orange line marks the selected decision. A timeout stays in the denominator even after the last decision.</p>
       </article>
     </section>
 
