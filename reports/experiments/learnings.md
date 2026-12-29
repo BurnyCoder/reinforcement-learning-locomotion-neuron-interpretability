@@ -14,4 +14,5 @@
 - [PointMass](pointmass/learnings.md)
 - [Swimmer](swimmer/learnings.md)
 - [Hopper](hopper/learnings.md)
+- [BipedalWalker](walker/learnings.md)
 <!-- end-run-record -->
