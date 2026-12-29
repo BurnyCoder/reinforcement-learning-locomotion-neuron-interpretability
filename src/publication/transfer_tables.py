@@ -60,6 +60,10 @@ def _trials(r, row):
             )
             + "."
         )
+        if not forward:
+            from .transfer_motion import rate_note
+
+            r.text(rate_note(row["trials"]["controls"]["metrics"]))
     if row["failed"]:
         r.text(
             "Qualification failed in "

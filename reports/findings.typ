@@ -286,14 +286,18 @@ The Stable Baselines3 1.5.1a8 reference comparison covered 6,987 decisions, 111,
 
 #block(breakable: false)[
 #set text(size: 8.5pt)
-#table(columns: (1.7fr, 1fr, 1fr, 1fr, 1fr, 1fr, 1fr), stroke: 0.4pt + rgb("#95aeb1"), fill: (_, y) => if y == 0 {rgb("#e7f3f1")}, [Phase or arm], [Starts], [Arrivals], [Steps], [Return], [Falls], [Cap], [pilot], [32], [32/32], [218.3], [96.58], [0], [0], [zero], [32], [0/32], [999.0], [0.00], [0], [32], [random], [32], [0/32], [999.0], [-33.07], [0], [32])
+#table(columns: (1.7fr, 1fr, 1fr, 1fr, 1fr, 1fr, 1fr), stroke: 0.4pt + rgb("#95aeb1"), fill: (_, y) => if y == 0 {rgb("#e7f3f1")}, [Phase or arm], [Starts], [Arrivals], [Steps], [Return], [Falls], [Cap], [pilot], [32], [32/32], [218.3], [96.58], [0], [0], [zero], [32], [0/32], [999.0], [0.00], [0], [32], [random], [32], [0/32], [999.0], [-33.07], [0], [32], [discovery], [256], [256/256], [243.5], [96.63], [0], [0], [validation], [128], [128/128], [249.9], [96.75], [0], [0])
 ]
 
 Zero and uniform random actions use the intact pilot's reset seeds. Contrasts use arrival fractions. The original minus control estimates with paired 95% intervals are +1 (+1 to +1) for zero and +1 (+1 to +1) for random.
 
-The offline trajectory audit covered 70,923 commands across the following phases (pilot, controls). It recomputed first arrivals, stops, speed, rewards and the sampling indices from the archives. An independent calculation also reproduced each recorded position, velocity, target crossing and effort cost.
+Supplementary marginal 95% Clopper–Pearson intervals for arrival on independent resets are actor 89.11% to 100.00%, zero 0.00% to 10.89%, random 0.00% to 10.89%. These quantify each rate separately. Identical paired outcomes can give an empirical bootstrap interval of zero width even with uncertain future success.
+
+The offline trajectory audit covered 165,242 commands across the following phases (pilot, controls, discovery, validation). It recomputed first arrivals, stops, speed, rewards and the sampling indices from the archives. An independent calculation also reproduced each recorded position, velocity, target crossing and effort cost.
 
 In the intact pilot, 0.00% of motor values were exactly at a command limit. The maximum discrepancy from computing the output constraint in double precision was 8.93e-08.
+
+Discovery yielded 16 varying and 0 constant responses. All retain individual records.
 
 #figure(image("../docs/goal-response-discovery.png", width: 100%), caption: [Discovery control diagnostic across 32 paired starts. After five decisions the sustained goal change minus the one-action pulse was -0.021141 simulator units (pointwise paired 95% interval -0.036823 to -0.004269). The discovery endpoint was known when this time course was added. The original five-decision test and candidate set are unchanged.])
 
