@@ -26,7 +26,7 @@ def test_reject_late_selection_and_modified_raw_text(tmp_path):
 
 
 def test_inventory_replay_binds_text_and_discovery_before_test(tmp_path, monkeypatch):
-    x = np.arange(48, dtype=np.float32).reshape(6, 8)
+    x = np.arange(54, dtype=np.float32).reshape(6, 9)
     y = x[:, :4].copy()
     starts = np.arange(6)
     monkeypatch.setattr(field_inventory, "arrays", lambda *_: (x, y, starts))
@@ -38,7 +38,6 @@ def test_inventory_replay_binds_text_and_discovery_before_test(tmp_path, monkeyp
         source = {"rule": "vx", "exceptions": "one", "prediction": "two"}
         save_json(root / f"language/write/{i:04d}.json", {"text": json.dumps(source)})
         records.append({"target": i, "description": "vx one two"})
-    x = np.arange(54, dtype=np.float32).reshape(6, 9)
     save_json(
         root / "language/frozen.json",
         {"inputs": {"data_sha256": field_inventory.lm.digest(x, y, starts)}, "entries": records},

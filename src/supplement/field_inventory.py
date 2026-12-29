@@ -62,6 +62,8 @@ def inventory(root):
     else:
         names, widths = FEATURES[root.name], read(root / "rules/summary.json")["widths"]
     obs, y, starts = arrays(root, "discovery")
+    if obs.shape != (len(starts), len(names)) or len(set(names)) != len(names):
+        raise ValueError("Observation vocabulary and archived columns disagree")
     if len(entries) != 2 * sum(widths) or [e["target"] for e in entries] != list(range(y.shape[1])):
         raise ValueError("Missing or reordered targets")
     if frozen["inputs"]["data_sha256"] != lm.digest(obs, y, starts):
