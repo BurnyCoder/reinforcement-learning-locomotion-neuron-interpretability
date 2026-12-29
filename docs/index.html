@@ -240,7 +240,12 @@
     </section>
 
     <section id="pilot" hidden>
-      <div class="section-title"><h2>Does the ant reach its goal?</h2><span id="pilot-count" class="mono"></span></div>
+      <div class="section-title"><h2>Does the ant reach its goal?</h2>
+        <div class="row"><label for="arrival-split">Starts</label>
+          <select id="arrival-split"><option value="test">Held-out test</option><option value="pilot">Pilot</option></select>
+          <span id="pilot-count" class="mono"></span>
+        </div>
+      </div>
       <article class="card compare">
         <div>
           <h3>First arrivals</h3>
@@ -252,8 +257,17 @@
           <div class="value" id="gain"></div>
           <p id="gain-ci"></p>
           <p id="pilot-stats"></p>
-          <p>These engineering trials check the setup. The formal test uses separate starts.</p>
+          <p id="arrival-note"></p>
         </div>
+      </article>
+      <article class="card" id="arrival-detail" hidden>
+        <div class="row"><h3>Arrivals over time</h3>
+          <label for="arrival-step">Through decision <output id="arrival-number" for="arrival-step"></output></label>
+        </div>
+        <input id="arrival-step" type="range" min="0" max="1000" value="50" step="1" aria-label="Count arrivals through this decision">
+        <div id="arrival-tally" class="row"></div>
+        <a href="./first-hits.svg" aria-label="Open the full first-arrival curves"><img id="arrival-chart" alt="Four cumulative arrival curves on the same scale"></a>
+        <p>Move the slider to count starts that have reached the goal by then. The chart shows all decisions. A timeout stays in the denominator even after the last decision.</p>
       </article>
     </section>
 

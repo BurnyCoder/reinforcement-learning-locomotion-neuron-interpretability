@@ -16,6 +16,8 @@ The [source inventory](reports/controller-sources.md) gives the measured layer s
 
 **The first language check failed.** In [calibration](results/ant-sb3/audit/calibration.json), Gemma 4 performed near chance when given even a correct rule. Reversing the rule rarely changed its choices. With no description, it always returned the same alternating sequence. The [registered language result](reports/preregistration.md#h2--do-words-predict-activity) must therefore remain inconclusive. This leaves the accuracy of Qwen’s descriptions unresolved. The numerical and intervention tests use their own evidence.
 
+Asking [one question per prompt](reports/experiments/ant/reader-diagnostic.md) made the reader more responsive to the rule. Its [overall accuracy](results/ant-single/audit/calibration.json) still fell short. The [paired breakdown](reports/progress.md) shows where this change helped and where it hurt.
+
 [Download GoalReachAnt from Hugging Face](https://huggingface.co/BurnyCoder/GoalReachAnt) for the original Stable-Baselines3 archive, a deterministic SafeTensors export and a runnable example. [Source and verification](docs/reference.md#model-mirror) explain how these relate to the training wrapper.
 
 **We checked the controller against Farama.** The original NumPy implementation slightly changed some commands. We corrected it and retired those traces from the main study. The corrected actor reproduced every tested motor value and hidden response in Stable-Baselines3. Its motion and rewards matched Farama through arrival or timeout. See the [measured comparison](reports/summary.md), [rerun instructions](docs/reference.md), [original data](results/ant/) and [amendment](reports/amendment-01.md).

@@ -8,6 +8,18 @@ from locomotion.runtime import save_json
 from publication.ledger import machine, rollup, writer_stats
 
 
+def test_supplement_never_replaces_primary_reader(tmp_path):
+    root = tmp_path / "ant-sb3"
+    followup = tmp_path / "ant-single"
+    save_json(root / "language/calibrate/calibration.json", {"summary": {"passed": False}})
+    save_json(followup / "audit/calibration.json", {"passed": True, "batch": 1})
+    assert not rollup(root)["single"]
+    save_json(followup / "audit/change.json", {"supplement_allowed": True})
+    result = rollup(root)
+    assert result["single"]["calibration"]["passed"]
+    assert not result["calibration"]["passed"]
+
+
 def test_samples_use_real_capacity_and_keep_unknowns():
     """Never infer idle GPU use from a missing device."""
     cpu = {"time": "2026-01-02T03:04:05Z", "cpu": 10, "memory": [15, 20], "gpu": []}

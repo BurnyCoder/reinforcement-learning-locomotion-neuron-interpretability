@@ -163,7 +163,23 @@ def rollup(root: Path):
     audits = [read(f) for f in (root / "audit").glob("writer-*.json")]
     complete = sorted(root.glob("language/judge/????/choices.json"))
     calibration = record("language/calibrate/calibration.json").get("summary")
+    # The validation follow-up can overlap simulator execution. Never double-count
+    # those extra samples when estimating whole-machine use over the main study.
+    single = {}
+    followup = root.with_name("ant-single")
+    if (followup / "audit/change.json").is_file():
+        extra = read(followup / "audit/calibration.json")
+        changes = read(followup / "audit/change.json")
+        if extra["batch"] != 1 or changes["supplement_allowed"] != extra["passed"]:
+            raise ValueError("Inconsistent supplemental reader record")
+        single = {
+            "calibration": extra,
+            "change": changes,
+            "machine": machine(samples(followup)),
+            "process": [process_window(read(f)) for f in (followup / "usage").glob("*.json")],
+        }
     return {
+        "single": single,
         "writer": qwen,
         "audit": max(audits, key=lambda a: a["writer_records"], default=None),
         "judged": len(complete),
@@ -262,6 +278,27 @@ def operating_notes(stats):
                 f"answer sequence(s). In {a['absent_alternating']} batches the answers alternated "
                 "at every position. This pattern check was added after observing calibration."
             )
+    if single := stats.get("single"):
+        a = single["calibration"]
+        change = single["change"]
+        signs = change["reversal_changes"]
+        result = "passed" if a["passed"] else "failed"
+        yield (
+            f"In a separate exploratory check, the same reader received one pair per request. "
+            f"Exact accuracy was {a['accuracy']['exact']:.1%} "
+            f"({100 * change['exact_change']:+.1f} percentage points relative to batching), "
+            f"reversed accuracy was {a['accuracy']['wrong']:.1%} and accuracy without a rule was "
+            f"{a['accuracy']['absent']:.2%}. Reversing the rule changed {signs['single']} "
+            f"answers versus {signs['original']} with batching. The single-pair reader {result} "
+            "the same thresholds. This diagnostic leaves the original language result inconclusive."
+        )
+        side = a["a_fraction"]
+        yield (
+            f"With one pair, Gemma chose A on {side['exact']:.1%} of exact, {side['wrong']:.1%} "
+            f"of reversed and {side['absent']:.1%} of undescribed pairs. Invalid positions numbered "
+            f"{change['invalid_positions']['single']} in this diagnostic. The same poses were used. "
+            "Prompt length, answer length and the position of each comparison changed together."
+        )
 
 
 def progress_table(stats):
@@ -389,6 +426,37 @@ def progress_table(stats):
                     "entire process utilization estimate for that interval. Raw values are retained. "
                     "VRAM, CPU, RAM and whole-machine readings use separate counters."
                 )
+    if single := stats.get("single"):
+        parts.append(
+            "The [single-pair diagnostic](experiments/ant/reader-diagnostic.md) is exploratory. "
+            "The following rows compare exact-rule accuracy on identical validation pairs."
+        )
+        groups = single["change"]["groups"]
+        parts.append(
+            "| Signed field | Rule | Batched | Single | Difference (pp) |\n"
+            "| --- | --- | ---: | ---: | ---: |\n"
+            + "\n".join(
+                f"| {g['field']} | {g['higher_for']} | {g['original']:.2%} | "
+                f"{g['single']:.2%} | {100 * g['exact_change']:+.2f} |"
+                for g in groups
+            )
+        )
+        if m := single.get("machine"):
+            gpu_note = (
+                f"{m['gpu']:.1f}% GPU and {m['vram']:.1f}% VRAM"
+                if m["gpu_samples"]
+                else "no available GPU measurements"
+            )
+            parts.append(
+                f"The [one-pair run](../results/ant-single/) overlapped other work. Its {m['samples']} "
+                f"machine samples averaged {m['cpu']:.1f}% CPU, {m['ram']:.1f}% RAM, and {gpu_note}."
+            )
+        for w in single["process"]:
+            gpu = f"{w['gpu']:.1f}% GPU" if w["gpu"] is not None else "unavailable GPU utilization"
+            parts.append(
+                f"The diagnostic process sample covered {w['elapsed']:.1f} seconds with "
+                f"{w['cpu']:.1f}% CPU, {w['ram']:.1f}% RAM, {gpu} and {w['vram']:.1f}% VRAM."
+            )
     parts.extend(operating_notes(stats))
     parts.append(
         "All checkpoints are pretrained. No hosted inference or GPU rental charges were incurred. "

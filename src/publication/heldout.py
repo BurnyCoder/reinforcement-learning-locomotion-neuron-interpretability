@@ -119,6 +119,10 @@ def attach_steering(folder, inventory, result):
 
 def attach(root, data):
     """Keep the original discovery values visible alongside any held-out evidence."""
+    if data.get("test", {}).get("complete"):
+        from .competence import verify
+
+        data["test"]["audit"] = verify(root / "test/trips", data["test"])
     items = data.get("inventory", [])
     if not items:
         return
@@ -218,6 +222,15 @@ def _competence(r, t):
         "capped misses. Unhealthy means at least one unhealthy step. Goals are reused across conditions, "
         "so the paired interval is approximate. Continuing rewards can favor longer trips."
     )
+    if audit := t.get("audit"):
+        pairs = audit["pairs"]
+        note = (
+            f"Both policies arrived on {pairs['both']} starts. Only the correctly instructed actor "
+            f"arrived on {pairs['actor_only']}, only the shuffled actor on {pairs['shuffled_only']}, "
+            f"and neither on {pairs['neither']}. Curves retain misses in the denominator."
+        )
+        r.md.extend(["![Fraction arriving by each decision](../docs/first-hits.svg)", note])
+        r.typ.append(f'#figure(image("../docs/first-hits.svg", width: 100%), caption: [{note}])')
 
 
 def _primary(r, primary):
