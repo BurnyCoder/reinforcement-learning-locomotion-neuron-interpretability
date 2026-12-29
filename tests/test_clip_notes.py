@@ -3,11 +3,15 @@
 import copy
 from pathlib import Path
 
+import numpy as np
 import pytest
 
 from locomotion.runtime import read
+from posture.geometry import signals
 from publication.clip_notes import describe_clip, read_clip
+from publication.hold_movie import series
 from publication.steering_gallery import gallery, ordered
+from sustained.design import HOLD, WARM
 
 
 def studies():
@@ -42,6 +46,31 @@ def test_angular_difference_and_lower_stance_use_physical_values():
     assert read_clip(rows["crouch"]) == pytest.approx([0.588, 0.555, 0.375], abs=0.001)
     assert read_clip(rows["hip"]) == pytest.approx([23.469, -4.159, -21.808], abs=0.001)
     assert read_clip(rows["inversion"]) == pytest.approx([0, 0, 0])
+
+
+def test_all_screen_values_equal_the_graph_and_every_first_hit():
+    """Rebuild the means, peaks, changes at release and arrivals from the actual poses."""
+    for row in ordered(*studies()):
+        clip, slot = row["clip"], row["slot"]
+        feature = row["candidate"].get("feature")
+        measured = []
+        with np.load(clip["path"]) as data:
+            for j, arm in enumerate(("original", f"random{slot}", f"full{slot}")):
+                q = data[arm + "_state"]
+                assert clip["decisions"][j] == len(q) - 1 + WARM
+                distances = np.linalg.norm(q[:, :2] - data["goal"], axis=1)
+                assert not (distances[:-1] < 0.2).any()
+                assert (distances[-1] < 0.2) == clip["arrived"][j]
+                if feature in (None, 0):
+                    poses = np.vstack((data["warm"][:-1], q))
+                    changes = series(poses, data["axis"])[WARM + HOLD]
+                    value = changes[slot if feature is None else 0]
+                else:
+                    trace = signals(q[1 : HOLD + 1], data["axis"])[:, feature]
+                    value = trace.max() if row["name"] == "spring" else trace.mean()
+                # The plot uses positive height and forward travel even for a predicted drop.
+                measured.append(-value if row["name"] in ("crouch", "delay") else value)
+        np.testing.assert_allclose(measured, read_clip(row), rtol=0, atol=1e-10)
 
 
 @pytest.mark.parametrize("field", ["arrived", "decisions", "effect"])
