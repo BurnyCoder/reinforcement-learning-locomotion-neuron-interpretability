@@ -3,8 +3,8 @@
 import numpy as np
 import pytest
 
-from sustained.design import HOLD, WIDTH, levels, outcome, pick, seeds, check_seeds, median_id
-from sustained.simulate import intervention, branch
+from sustained.design import HOLD, WIDTH, check_seeds, levels, median_id, outcome, pick, seeds
+from sustained.simulate import branch, intervention
 from sustained.statistics import estimate
 
 
@@ -53,7 +53,7 @@ def test_distinct_reliable_candidates_and_median():
 
 def test_random_seed_disjointness_and_bounds():
     check_seeds()
-    assert len(set(seeds(1, i)[0] for i in range(128))) == 128
+    assert len({seeds(1, i)[0] for i in range(128)}) == 128
     c = estimate(np.ones(128), 1)
     assert c["lower"] == 1 and c["ci"] == [1, 1]
     assert estimate(np.zeros(128), 1)["lower"] == 0
@@ -97,7 +97,7 @@ def test_close_loop_holds_then_releases_and_can_stop_early():
             self.n += 1
             q = self.env.data.qpos
             q[0] += action[0]
-            return np.array([q[0]]), 0, dict(healthy=True, hit=self.n == HOLD + 1)
+            return np.array([q[0]]), 0, {"healthy": True, "hit": self.n == HOLD + 1}
 
     result = branch(Actor(), Body(), 0, 0, 2.0, HOLD + 5)
     assert len(result["actions"]) == HOLD + 1

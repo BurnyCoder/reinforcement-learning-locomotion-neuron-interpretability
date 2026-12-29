@@ -13,10 +13,38 @@ from .transfer import NAMES
 def live(results):
     """Choose the most recently updated policy. Only count atomic records during a test."""
     sources = [results / "transfer" / key / "status.json" for key in NAMES]
+    sources.append(results / "ant-hold/status.json")
     recent = max((p for p in sources if p.is_file()), key=lambda p: p.stat().st_mtime_ns, default=None)
     if recent is None:
         return {}
     root = recent.parent
+    if root.name == "ant-hold":
+        from sustained.design import COUNTS, UNITS
+        from sustained.experiment import BLOCK
+
+        counts = []
+        for key in ("pilot", "screen", "replicate", "bearings"):
+            total = COUNTS[key] * (UNITS // BLOCK if key == "screen" else 1)
+            label = {
+                "pilot": "Identity checks",
+                "screen": "Single-unit screen blocks",
+                "replicate": "New paired starts",
+                "bearings": "Full-circle starts",
+            }[key]
+            glob = "???_????.npz" if key == "screen" else "???.npz"
+            counts.append(
+                {
+                    "key": key,
+                    "label": label,
+                    "done": len(list((root / key).glob(glob))),
+                    "planned": total,
+                }
+            )
+        return {
+            "counts": counts,
+            "status": read(recent),
+            "metrics": ["Sustained Ant interventions · separate from the original goal swap"],
+        }
     name = NAMES[root.name]
     n = 2 * AGENTS[name]
     layers = 1 if root.name == "car-ars" else 2
