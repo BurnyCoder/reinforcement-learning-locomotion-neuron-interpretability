@@ -170,3 +170,136 @@ def inspect_screen(root):
         "combinations": int(delta[..., 0].size),
         "peers": sum(len(c["peers"]) for c in lock["chosen"]),
     }
+
+
+def validate_arm(f, name, ix):
+    """Check all three animated paths including pre-hold and recovery against stored actions."""
+    states = f[name + "_state"]
+    n = len(states) - 1
+    np.testing.assert_equal(n, f["steps"][ix])
+    np.testing.assert_array_equal(states[0], f["warm"][-1])
+    np.testing.assert_array_equal(states[1:41, :15], f["qpos"][ix, : min(n, 40)])
+    np.testing.assert_array_equal(f[name + "_actions"], f["commands"][ix, :n])
+    distances = np.hypot(*(states[:, :2] - f["goal"]).T)
+    np.testing.assert_equal((distances[:-1] <= 0.20).any(), False)
+    np.testing.assert_equal(distances[-1] <= 0.20, f["arrival"][ix])
+    np.testing.assert_equal(f[name + "_hit"], f["arrival"][ix])
+    np.testing.assert_equal(f[name + "_healthy"], (states[1:, 2] >= 0.2) & (states[1:, 2] <= 1.0))
+
+
+def check_start(model, folder, phase, i, digest, lock, bank):
+    """Rebuild movements for every recorded hold, including peers and random controls."""
+    trial = folder / phase / f"{i:03d}.npz"
+    if fingerprint(trial) != digest:
+        raise ValueError(f"Trial checksum mismatch {i}")
+    with np.load(trial, allow_pickle=False) as rec:
+        f = dict(rec)
+    main = phase == "replicate"
+    split = 6 if main else 7
+    names = f["names"].tolist()
+    count = 141 if main else 8
+    np.testing.assert_equal([len(names), len(set(names))], [count, count])
+    np.testing.assert_equal(f["reset"], lock["source"]["resets"][phase][i])
+    span = np.pi / 12 if main else np.pi
+    a = np.random.default_rng([20261229, 901, split, i, 1]).uniform(-span, span)
+    axis = np.array([np.cos(a), np.sin(a)])
+    np.testing.assert_allclose(f["axis"], axis, atol=1e-14)
+    np.testing.assert_allclose(f["goal"] - f["warm"][0, :2], 9 * axis)
+    motion, stable = physical(model, f["qpos"], f["warm"][-1], axis)
+    np.testing.assert_allclose(motion, f["motion"], rtol=0, atol=1e-9)
+    np.testing.assert_array_equal(stable, f["stable"])
+    np.testing.assert_allclose(f["length"], abs(f["edit"]), atol=5e-6, rtol=3e-6)
+    if np.max(abs(f["commands"])) > 1.0 or not np.isfinite(f["commands"]).all():
+        raise AssertionError("Invalid motor tape")
+    validate_arm(f, "original", 0)
+    variations = []
+    selected = []
+    for j, c in enumerate(lock["chosen"]):
+
+        def ix(k, candidate=j):
+            return names.index(f"{candidate}_{k}")
+
+        full = ix("full")
+        selected.append(full)
+        validate_arm(f, "full" + str(j), full)
+        n = min(f["steps"][full], 40)
+        np.testing.assert_allclose(
+            f["response"][full, :n] + f["edit"][full, :n], c["value"], atol=1e-10, rtol=0
+        )
+        targets = [np.array([0])]
+        if main:
+            validate_arm(f, "random" + str(j), ix("random0"))
+            for key in ("commands", "qpos", "steps", "stable", "arrival"):
+                np.testing.assert_array_equal(f[key][0], f[key][ix("sham")])
+            peers = np.array([ix(f"peer{k}") for k in range(8)])
+            rand = np.array([ix(f"random{k}") for k in range(8)])
+            check_doses(f["edit"][full], f["edit"][rand], f["length"][rand], f["steps"][rand])
+            for peer, arm in zip(c["peers"], peers, strict=True):
+                stop = min(f["steps"][arm], 40)
+                actual = f["response"][arm, :stop] + f["edit"][arm, :stop]
+                np.testing.assert_allclose(actual, bank[peer, c["level_id"]], atol=1e-10, rtol=0)
+            np.testing.assert_equal(f["edit"][ix("pulse"), 1:], 0)
+            np.testing.assert_equal(f["edit"][ix("pulse"), 0], f["edit"][full, 0])
+            half = ix("half")
+            observed = f["response"][half, : min(40, f["steps"][half])].astype(float)
+            expected = ((observed + c["value"]) / 2).astype(np.float32)
+            np.testing.assert_array_equal(observed + f["edit"][half, : len(observed)], expected)
+            targets.extend((peers, rand))
+        v = motion[:, c["feature"]] * c["sign"]
+        variations.append([v[full] - v[group].mean() for group in targets])
+    return np.array(variations), stable[selected], float(np.max(np.abs(motion - f["motion"])))
+
+
+def measure(folder, phase):
+    """Every paired contrast uses all planned resets and the same resample indices."""
+    from contextlib import closing
+
+    from locomotion.ant import Ant
+
+    lock = read(folder / "freeze.json")
+    path = folder / phase / "summary.json"
+    report = read(path)
+    main = phase == "replicate"
+    n, split, arms = (128, 6, 141) if main else (64, 7, 8)
+    np.testing.assert_equal(report["lock"], fingerprint(folder / "freeze.json"))
+    np.testing.assert_equal(report["arms"], arms)
+    with np.load(folder / "levels.npz") as f:
+        bank = f["level"]
+    with closing(Ant()) as env:
+        records = [
+            check_start(env.env.model, folder, phase, i, report["hashes"][f"{i:03d}.npz"], lock, bank)
+            for i in range(n)
+        ]
+    values = np.stack([r[0] for r in records])
+    stable = np.stack([r[1] for r in records])
+    np.testing.assert_allclose(values, report["values"], atol=1e-9, rtol=0)
+    indices = np.random.default_rng([20261229, 963, split]).integers(n, size=(10000, n))
+    flags = []
+    for j, (row, c) in enumerate(zip(report["outcomes"], lock["chosen"], strict=True)):
+        np.testing.assert_equal(c, row["candidate"])
+        np.testing.assert_equal(stable[:, j].mean(), row["stable"])
+        ok = (stable[:, j].mean() >= 0.9 or j == 6) and not c["diagnostic"]
+        for k, t in enumerate(row["tests"]):
+            np.testing.assert_equal(t["control"], ["original", "peers", "random"][k])
+            original = repeat_test(values[:, j, k], indices)
+            np.testing.assert_allclose(original, [t["mean"], *t["ci"], t["lower"]], atol=1e-9, rtol=0)
+            target = [0.5, 0.09, 0.06, 9.0, 0.045, 15.0, 0.20][j] if k == 0 else 0
+            np.testing.assert_equal(t["threshold"], target)
+            np.testing.assert_equal(original[-1] > target, t["passed"])
+            ok = ok and t["passed"]
+        # The two central observations can be equidistant up to floating point.
+        # The exact illustration rule uses the same archived paired differences.
+        x = np.array(report["values"])[:, j, 0]
+        np.testing.assert_equal(row["example"], np.argmin(abs(x - np.median(x))))
+        np.testing.assert_allclose(row["example_shift"], values[row["example"], j, 0], atol=1e-9)
+        np.testing.assert_equal(row["passed"], bool(ok) if main else None)
+        flags.append(row["passed"])
+    return {
+        "verified": True,
+        "source": fingerprint(path),
+        "arms": n * arms,
+        "kinematic_samples": 40 * n * arms,
+        "max_motion_error": max(r[2] for r in records),
+        "decisions": flags,
+        "intervals": 7 * values.shape[2],
+    }
