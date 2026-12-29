@@ -1,5 +1,7 @@
 # Progress
 
+2026-12-29 · [Both reference comparisons](../results/reference/) passed. [Corrected pilot](../results/ant-sb3/pilot/summary.json) and [paired engineering replay](../results/ant-sb3/steering/pilot/summary.json) complete. The [generated summary](summary.md) compares the historical and corrected actors on every archived action. Only the corrected data qualify for further analysis. Rerun discovery, validation, fitting and Qwen before any test. Prior entries below describe the historical version.
+
 2026-12-29 · [Reference correction](amendment-01.md). The Qwen discovery writer was stopped after an expanded action check exceeded the prospective tolerance. Its [partial replies](../results/ant/language/write/) describe retired data. Rerun the early phases under a new result root after independent SB3 and Farama comparisons. The frozen hypotheses and thresholds are unchanged.
 
 2026-12-29 · Local inference retry succeeded. The [Ollama pilot](../results/ant/language/pilot-ollama/) used the same Qwen checkpoint and revised shared coordinate description. [Timing and sampled system consumption](summary.md) include a long initial call. The [engineering review](reviews/03-engineering.md) separates data consistency from scientific findings. Next comes the full Qwen discovery pass, then Gemma calibration. The locked test is still unopened. No remote inference or rental costs were incurred.

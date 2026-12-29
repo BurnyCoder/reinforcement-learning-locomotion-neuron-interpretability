@@ -2,7 +2,7 @@
 
 See the [current progress ledger](progress.md). This is the prospective run matrix. All forecast counts are derived from layer widths and design constants, subject to runtime verification.
 
-**Run record.** [Natural pilot](../results/ant/pilot/summary.json), [paired pilot](../results/ant/steering/pilot/summary.json), [discovery](../results/ant/discovery/summary.json), [validation](../results/ant/validation/summary.json), [rule fitting](../results/ant/rules/) and [steering discovery](../results/ant/steering/discovery/summary.json) are complete. [Generated estimates](summary.md) include pilot timings and current coverage. The local language pilot uses fixed weights, deterministic decoding and separate logs per backend. Nothing in this record constitutes a locked score. GPU and system telemetry cover the timestamped intervals only. There is no hosted inference bill. Remaining agents have no study runs.
+**Run record.** [Reference replays](../results/reference/), [corrected natural pilot](../results/ant-sb3/pilot/summary.json) and [paired pilot](../results/ant-sb3/steering/pilot/summary.json) are complete. [Generated estimates](summary.md) include timings and current coverage. The [previous discovery and local inference records](../results/ant/) were retired under [amendment 01](amendment-01.md). Nothing in this record constitutes a locked score. There is no hosted inference bill. Remaining agents have no study runs.
 
 ## Run order
 

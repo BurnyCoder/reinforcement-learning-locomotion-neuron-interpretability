@@ -1,12 +1,12 @@
 # Which neurons steer a walking agent?
 
-**Engineering correction.** An expanded PyTorch check found a motor discrepancy that the initial single-reset check missed. The [amendment](reports/amendment-01.md) retires the NumPy discovery run and retains its records for comparison. No locked tests have been opened. Treat the original figures below as historical until the reference replay is complete.
-
 Imagine a four-legged robot that must walk to a target. If a neuron lights up when the target is to its left, what does that tell us? It may help the robot steer, or it may just respond when a particular leg is bent.
 
 We test these possibilities in [Farama's GoalReachAnt](https://github.com/Farama-Foundation/Minari-Dataset-Generation-Scripts/blob/a8b7c7736451d422c46843876dccc0e078ec922b/scripts/D4RL/antmaze/GoalReachAnt_model.zip). We hold the body still, change the target, and then copy a single neuron's response from the alternative goal for one decision. We measure the motor command, the subsequent path and whether the robot reaches the original goal.
 
 The controllers have already learned from rewards. We keep their weights fixed. Across the [planned agents](reports/runs.md) we ask how much of a learned movement strategy can be described, predicted, changed and eventually reconstructed.
+
+**We checked the controller against Farama.** The original NumPy implementation slightly changed some commands. We corrected it and retired those traces from the main study. The corrected actor reproduced every tested motor value and hidden response in Stable-Baselines3. Its motion and rewards matched Farama through arrival or timeout. See the [measured comparison](reports/summary.md), [rerun instructions](docs/reference.md), [original data](results/ant/) and [amendment](reports/amendment-01.md).
 
 **Study record** · [Live explorer](https://burnycoder.github.io/reinforcement-learning-locomotion-neuron-interpretability/) · [Generated findings](reports/summary.md) · [Paper](reports/paper.pdf) · [Preregistration](reports/preregistration.md) · [Design review](reports/reviews/01-design.md) · [Progress](reports/progress.md) · [Hugging Face collection](https://huggingface.co/collections/BurnyCoder/locomotion-neuron-interpretability-6b33b844d785d4a0848371bf)
 
@@ -16,11 +16,11 @@ The controllers have already learned from rewards. We keep their weights fixed. 
 
 ## Reproduce the Ant pilot
 
-The [first pilot](reports/summary.md) is complete. Ant usually found the real destination and rarely found it after the goal was shuffled. The [paired replay](results/ant/steering/pilot/summary.json) recovered the expected next action after swapping the entire hidden layer. Initial movement did not consistently follow the donor, so no neuron has earned a steering label. [Raw trips](results/ant/pilot/trips/) include the missed target and the start already inside the goal.
+The [corrected pilot](reports/summary.md) is complete. Ant usually found the real destination and rarely found it after the goal was shuffled. The [paired replay](results/ant-sb3/steering/pilot/summary.json) recovered the expected next action after swapping the entire hidden layer. Initial movement did not consistently follow the donor, so no neuron has earned a steering label. [Raw trips](results/ant-sb3/pilot/trips/) include the missed target and the start already inside the goal.
 
-The [neuron explorer](https://burnycoder.github.io/reinforcement-learning-locomotion-neuron-interpretability/#inventory) combines [decision trees](results/ant/rules/), [discovery swaps](results/ant/steering/discovery/) and local language descriptions as they become available. Every neuron has an entry, including ones whose values stayed constant. A positive shift means the edited ant moved farther along the direction from the original target to the alternative than the original ant did. Selection uses the same discovery trips. The independent steering test will compare the selected neurons with matched peers and random changes of the same size.
+The [neuron explorer](https://burnycoder.github.io/reinforcement-learning-locomotion-neuron-interpretability/#inventory) combines fitted rules, discovery swaps and local language descriptions as they become available. A positive shift means the edited ant moved farther along the direction from the original target to the alternative than the original ant did. Selection uses the same discovery trips. The independent steering test will compare the selected neurons with matched peers and random changes of the same size.
 
-![Explorer showing a fitted tree and an exploratory five-decision displacement](docs/neuron.png)
+[Archived interface example from the retired engineering run](docs/neuron.png)
 
 Install [uv](https://docs.astral.sh/uv/), clone the repository and run the following from the root. The first pilot downloads the pinned Farama checkpoint and validates its digest. No training or hosted language service is required.
 
@@ -82,7 +82,8 @@ Read the [literature review](reports/literature-review.md), [current methods](re
 The [implementation review](reports/reviews/02-code.md) records issues found before running the policy. The [Hub archive](https://huggingface.co/datasets/BurnyCoder/locomotion-neuron-interpretability) mirrors versioned study files. Maintainers can reproduce a release from a merged main branch with `uv run python scripts/release.py` and an authenticated Hugging Face CLI.
 
 - [x] Publish the protocol and implement the first Ant experiment.
-- [x] Verify replay, test perturbation code, collect discovery and validation data and run local Qwen pilots.
+- [x] Verify the corrected actor against Farama, test perturbations and run the local Qwen engineering pilot.
+- [ ] Recompute discovery and validation after the [numerical correction](reports/amendment-01.md).
 - [ ] Finish Qwen descriptions and calibrate the independent local Gemma reader.
 - [ ] Run the locked Ant comparisons after freezing discovery.
 - [ ] Evaluate the six remaining controllers individually.
