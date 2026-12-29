@@ -12,6 +12,32 @@ from .transfer import NAMES
 
 
 def live(results):
+    """Keep simultaneous physical trials visible alongside the active language records."""
+    data = primary(results)
+    for key, name in (("ant-posture", "Ant posture"), ("point-hold", "PointMass hold")):
+        path = results / key / "status.json"
+        if not path.is_file():
+            continue
+        rec = read_progress(path)
+        done = rec.get("completed", rec.get("done"))
+        total = rec.get("total", rec.get("planned"))
+        phase = rec["phase"]
+        if done is None or total is None:
+            continue
+        data.setdefault("counts", []).append(
+            {
+                "key": key,
+                "label": f"{name} · {phase}",
+                "planned": total,
+                "done": done,
+            }
+        )
+        if "status" not in data:
+            data["status"] = {"phase": phase, "split": name, "done": done, "planned": total}
+    return data
+
+
+def primary(results):
     """Choose the most recently updated policy. Only count atomic records during a test."""
     sources = [results / "transfer" / key / "status.json" for key in NAMES]
     sources.append(results / "ant-hold/status.json")

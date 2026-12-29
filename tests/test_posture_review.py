@@ -9,6 +9,7 @@ from publication.posture_review import check_doses, physical, repeat_test
 def test_measure_against_mujoco_without_controller():
     """Use a real articulated body but independent preconstructed poses."""
     from contextlib import closing
+
     from locomotion.ant import Ant
     from posture.geometry import aggregates, signals
 
