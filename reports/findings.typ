@@ -705,6 +705,21 @@ In the intact pilot, 48.33% of motor values were exactly at a command limit. The
 
 Discovery yielded 128 varying and 0 constant responses. All retain individual records.
 
+== Hopper
+
+The released PPO controller has widths 11 → 256 → 256 → 3 from input to motor. The archive records 1,000,448 training steps and seed 0. The policy remains fixed.
+
+The Stable Baselines3 1.5.1a8 reference comparison covered 32,000 decisions, 16,384,000 hidden values and 96,000 motor values. Maximum absolute discrepancies were 0 for hidden values and 0 for bounded commands. This checks the adapter on the archived inputs. It does not reproduce the original hardware.
+
+#block(breakable: false)[
+#set text(size: 8.5pt)
+#table(columns: (1.7fr, 1fr, 1fr, 1fr, 1fr, 1fr, 1fr), stroke: 0.4pt + rgb("#95aeb1"), fill: (_, y) => if y == 0 {rgb("#e7f3f1")}, [Phase or arm], [Starts], [Speed], [Steps], [Return], [Falls], [Cap], [pilot], [32], [1.4098], [1000.0], [2409.29], [0], [32])
+]
+
+The offline trajectory audit covered 32,000 commands across the following phases (pilot). It checked arrivals, stops, speed, return totals and the sampling indices from the archives.
+
+In the intact pilot, 4.56% of motor values were exactly at a command limit. The maximum discrepancy from computing the output constraint in double precision was 0.
+
 #pagebreak()
 = Sustained MountainCar comparisons
 
