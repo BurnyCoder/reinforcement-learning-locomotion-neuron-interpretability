@@ -166,7 +166,9 @@ On shared inputs, require an upper 95% bound below 5% of action range for normal
 
 = Discussion and limitations
 
-Even a strong predictive advantage for the original coordinates could arise from rectification or from the geometry of the chosen inputs. We will compare random rectified features matched for activation frequency, vary rule complexity and withhold goal inputs. A language reader can also fail independently of the physical rule.
+The original coordinates had a prediction advantage under the fixed rule budget. The gap was largest at the input side of the network and small near the motors. This depth pattern is descriptive. In the last layer, the single missed trip supplied over half of the baseline squared error despite equal averaging across trips. The pooled score weights large deviations from the discovery mean strongly. The separate deletion analysis shows that retaining or dropping any one start preserves the direction of the overall result.
+
+Rectification or the choice of physical coordinates could contribute to this result. The sensitivity tests compare random rectified features matched for activation frequency, vary rule complexity and withhold goal inputs. The language reader failed on known comparisons independently of the mathematical rules. Even clear prose and a valid response format provide no substitute for that check.
 
 A genuine donor value can occur in an unusual combination with other activations. #link("https://arxiv.org/abs/2311.17030")[Makelov et al.] show why a successful swap alone can misidentify a mechanism. We will flag negative post-ReLU control values and distinguish a change in the bounded motor command from a directional effect on motion. A failed short pulse leaves open the possibility of slower or distributed control.
 

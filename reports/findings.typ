@@ -39,7 +39,7 @@ The input audit reconstructed 2,048 writer prompts from 7,470 sampled discovery 
 
 The longest validation pose repeated across an eight-pair text stress check with the longest audited description used 5,764 tokenizer IDs. The local request budget was 8,192 tokens including up to 256 output tokens. This estimate excludes chat formatting and uses the separately released tokenizer.
 
-Across 783 samples, mean CPU utilization was 60.6% and mean RAM use was 77.1%. Peak sampled RAM was 30.81 GiB. Mean GPU utilization was 66.6% and mean video memory use was 62.5%. Peak sampled video memory was 6.47 GiB. These readings include other applications and cover only the logged intervals.
+Across 932 samples, mean CPU utilization was 60.0% and mean RAM use was 76.9%. Peak sampled RAM was 30.81 GiB. Mean GPU utilization was 65.5% and mean video memory use was 60.2%. Peak sampled video memory was 6.47 GiB. These readings include other applications and cover only the logged intervals.
 
 Local Gemma 4 calibration failed, leaving the language evidence inconclusive. On 128 synthetic pairs, accuracy was 49.2% for the exact rule, 50.8% for its reversal and 53.1% without a description. Valid predictions numbered 384.
 
@@ -61,5 +61,34 @@ With one pair, Gemma chose A on 54.7% of exact, 54.7% of reversed and 27.3% of u
 Across 256 starts the original policy gained +95.3 percentage points over the wrong goal (paired 95% interval +92.6 to +97.7). The competence check passed. 6 starts already met the arrival criterion. Steps include capped misses. Unhealthy means at least one unhealthy step. Goals are reused across conditions, so the paired interval is approximate. Continuing rewards can favor longer trips.
 
 #figure(image("../docs/first-hits.svg", width: 100%), caption: [Both policies arrived on 11 starts. Only the correctly instructed actor arrived on 244, only the shuffled actor on 0, and neither on 1. Curves retain misses in the denominator.])
+
+== H1 · Individual neurons versus rotations
+
+Mean native skill 0.17588, mean rotated skill 0.11603. The difference was +0.05985 (95% interval +0.05096 to +0.07246). The registered advantage was supported. The lower limit exceeded the 0.02 practical margin. Rotation-bank standard deviation was 0.00119.
+
+#block[
+#set text(size: 8.5pt)
+#table(columns: (1.7fr, 1fr, 1fr, 1fr, 1fr, 1fr), [Layer], [Varying], [Native], [Rotated], [Gap], [Newly varying], [0], [256], [0.36835], [0.22998], [+0.13837], [0], [1], [252], [0.21809], [0.14784], [+0.07025], [0], [2], [250], [0.10828], [0.08098], [+0.02730], [3], [3], [167], [0.00879], [0.00531], [+0.00348], [4])
+]
+
+Each layer received equal weight. The interval resamples 256 starts and 32 rotation banks. Newly varying counts refer to previously constant units outside the primary score. The result is conditional on this checkpoint and tree family.
+
+The offline check reproduced each native error from the archived trees and verified every rotation error file against the comparison matrix. Pooling within-start differences before division gave the same primary estimate and interval. Layer intervals below are pointwise descriptions with no separate hypothesis tests.
+
+#block[
+#set text(size: 8.5pt)
+#table(columns: (1.7fr, 1fr, 1fr, 1fr), [Layer], [Gap], [Low 95%], [High 95%], [0], [+0.13837], [+0.12708], [+0.14647], [1], [+0.07025], [+0.05607], [+0.08627], [2], [+0.02730], [+0.01641], [+0.04210], [3], [+0.00348], [+0.00198], [+0.02056])
+]
+
+#figure(image("../docs/rule-effects.svg", width: 100%), caption: [The primary contrast is the equal-layer mean. Points to the right of zero favor individual neurons. The dashed line marks the prespecified practical margin for the overall estimate. Whiskers show paired bootstrap intervals.])
+
+An exploratory check after seeing the layer results omitted one held-out start at a time. The overall difference ranged from +0.05954 to +0.06544. These are deletion ranges. The original estimate retains every start. The next table reports the largest shares of each layer's baseline squared error from one start and one coordinate, respectively. Worse counts native rules with negative test skill among units with a defined score.
+
+#block[
+#set text(size: 8.5pt)
+#table(columns: (1.7fr, 1fr, 1fr, 1fr, 1fr, 1fr), [Layer], [Trip share], [Unit share], [Unit ID], [Median skill], [Worse], [0], [4.3%], [1.0%], [72], [0.3660], [11/256], [1], [9.5%], [8.2%], [185], [0.2888], [18/252], [2], [18.6%], [5.5%], [24], [0.1898], [32/250], [3], [52.9%], [35.5%], [162], [0.0795], [38/167])
+]
+
+The largest single-trip contributions came from zero-based starts 70, 70, 70, 70 in layer order. Of 925 native units with a defined score, 99 were worse than predicting their discovery means. Equal weighting of trips does not constrain the size of a standardized response within each trip.
 
 #figure(image("../docs/goal-response-discovery.png", width: 100%), caption: [Discovery control diagnostic across 32 paired starts. After five decisions the sustained goal change minus the one-action pulse was -0.021141 simulator units (pointwise paired 95% interval -0.036823 to -0.004269). The discovery endpoint was known when this time course was added. The original five-decision test and candidate set are unchanged.])

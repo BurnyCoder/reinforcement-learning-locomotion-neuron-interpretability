@@ -6,6 +6,12 @@ We test these possibilities in [Farama's GoalReachAnt](https://github.com/Farama
 
 The controllers have already learned from rewards. We keep their weights fixed. Across the [planned agents](reports/runs.md) we ask how much of a learned movement strategy can be described, predicted, changed and eventually reconstructed.
 
+**Short rules worked better on the original neurons.** On trips the rules had never seen, a small decision tree predicted a neuron's response better on average than it predicted a random mixture of responses from the same layer. The [primary result](reports/summary.md#h1--individual-neurons-versus-rotations) cleared the threshold we set before running the study. The advantage was largest near the inputs. In the final layer, even the original neurons were difficult to predict. The [independent review](reports/reviews/11-neuron-prediction.md) explains how one missed trip affected that score.
+
+![Prediction skill of original neurons minus random rotations, with paired bootstrap intervals](docs/rule-effects.svg)
+
+[Inspect the random rotations](https://burnycoder.github.io/reinforcement-learning-locomotion-neuron-interpretability/#fit-summary) to see how individual draws differ. Prediction tells us what a neuron responds to. The steering trials test how changing that response affects movement.
+
 The [progress ledger](reports/progress.md) separates saved descriptions, tests and controls. Its completion counts and hardware measurements are regenerated from experiment records. The [local monitor](http://127.0.0.1:18436/) shows live progress during inference.
 
 The [Ant discovery lock](https://github.com/BurnyCoder/reinforcement-learning-locomotion-neuron-interpretability/tree/ant-lock-v1) passed [a clean replay](results/ant-sb3/audit/lock.json) before the held-out trials. The [reproduction guide](docs/protocol.md#reader-verification) also covers a separate check of how grouping questions affects the local language evaluator.
