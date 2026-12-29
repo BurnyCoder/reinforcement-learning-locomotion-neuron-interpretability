@@ -1,7 +1,9 @@
 """An overlapping reader can block replacement on Windows, even with delete sharing."""
 
 from threading import Timer
+
 import pytest
+
 from publication.status_read import latest, publish_status
 
 

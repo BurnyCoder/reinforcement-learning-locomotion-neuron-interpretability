@@ -40,7 +40,8 @@ def measure(stage, arguments, period=10):
         if len(arguments) < 2 or arguments[0] not in KEYS:
             raise ValueError("Expected a transfer controller and stage")
         root = Path("results/transfer") / arguments[0]
-        stage, entry = arguments[1], ["-I", "scripts/transfer.py"]
+        runner = "windows_transfer.py" if sys.platform == "win32" else "transfer.py"
+        stage, entry = arguments[1], ["-I", "scripts/" + runner]
         if stage in ("pilot", "controls", "discovery", "validation", "test", "fit", "freeze"):
             period = 2
     else:
