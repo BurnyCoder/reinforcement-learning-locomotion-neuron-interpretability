@@ -3,5 +3,6 @@
 - [Ant goal handling and the distinction between activity and control](ant/learnings.md)
 
 <!-- run-record -->
+- [Ant sustained interventions](ant-hold/learnings.md)
 - [MountainCar ARS](car-ars/learnings.md)
 <!-- end-run-record -->

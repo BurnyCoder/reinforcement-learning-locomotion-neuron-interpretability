@@ -5,6 +5,18 @@
 
 Rules cover 1,040 of the 2,436 planned neurons (42.7%). 2 of 7 policies have completed the neuron comparisons. These counts describe coverage. They do not measure elapsed or remaining compute.
 
+### Sustained Ant follow-up
+
+Completed stages include Pilot, Discovery. This is an additional study. See the [protocol](ant-clamp-protocol.md) and [results](experiments/ant-hold/experiment.md).
+
+| Phase | Samples | CPU | RAM | GPU | VRAM | Worker CPU | Worker RAM |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| pilot | 4 | 33.88% | 70.09% | 17.50% | 28.64% | 4.52% | 1.13% |
+| screen | 58 | 67.22% | 62.45% | 17.78% | 24.40% | 41.64% | 5.85% |
+| freeze | 1 | 18.80% | 53.70% | 18.00% | 21.42% | — | 0.08% |
+
+The first four percentages cover the entire machine. The last two isolate the simulation and descendants. Simulation uses CPU. Unrelated programs contribute to whole-machine GPU and memory. Short phases may lack a stable CPU sample.
+
 The [plan](plan.md) has three stages for each controller, covering individual neurons, circuit analysis and reconstruction. Counting these equally gives 2 of 21 completed controller stages (9.5%). Circuit runs have yet to start. This coarse count assigns no partial credit to work underway.
 
 The remaining 2,792 Qwen targets and 2,792 Gemma panels would use about 2.70 hours of local inference at the latest sampled rates (1.70 and 1.78 seconds per target). Prompt sizes differ by controller. Calibration, startup, simulation, estimates, reviews and publication take additional time. No fixed waiting period is scheduled between stages.
@@ -165,6 +177,8 @@ With one pair, Gemma chose A on 54.7% of exact, 54.7% of reversed and 27.3% of u
 
 All checkpoints are pretrained. No hosted inference or GPU rental charges were incurred. Electricity is unmetered. The [run matrix](runs.md) lists the remaining models and circuits. See the [local monitor](http://127.0.0.1:18436/) for live progress.
 <!-- end-measured-progress -->
+
+2026-12-29 19:28:10 UTC · Ant sustained interventions · [selection frozen](../results/ant-hold/freeze.json) before replication. All screened motions have an eligible choice. See the [discovery table](experiments/ant-hold/experiment.md) and [design review](reviews/17-ant-clamp-design.md). The screen is exploratory.
 
 2026-12-29 19:20:08 UTC · The [sustained pilot](../results/ant-hold/pilot/summary.json) passed the four-layer identity and norm checks. An independent quaternion conversion agreed with the measured torso rotations. The [pilot review](reviews/17-ant-clamp-design.md) notes unstable edited arms. The dashboard now counts completed screening blocks and later fresh resets.
 
