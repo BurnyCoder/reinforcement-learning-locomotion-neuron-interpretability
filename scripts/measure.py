@@ -34,6 +34,9 @@ def measure(stage, arguments, period=10):
     elif stage == "car-hold":
         root, entry = Path("results/car-hold"), ["-I", "scripts/car_hold.py"]
         stage, period = arguments[0], 2
+    elif stage == "point-hold":
+        root, entry = Path("results/point-hold"), ["-I", "scripts/point_holds.py"]
+        stage, period = arguments[0], 2
     elif stage == "transfer":
         from transfer.actor import KEYS
 
