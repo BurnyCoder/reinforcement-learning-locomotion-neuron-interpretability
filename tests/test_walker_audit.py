@@ -18,17 +18,17 @@ def steps():
     obs[:, 2:4] = [[0.12, 0], [0.12, -0.16], [0.36, 0.08]]
     obs[:, 8] = [1, 0, 1]
     obs[:, 14:] = 1
-    return dict(
-        cap=1600,
-        dt=0.02,
-        state=state,
-        obs=obs[:-1],
-        final_obs=obs[-1],
-        action=np.array([[0.25, -0.25, 0, 0], [0, 0, 0.5, -0.5]], np.float32),
-        reward=np.array([0.13 - 0.625 - 0.014, 0.26 + 0.625 - 0.028]),
-        arrived=np.zeros(3, bool),
-        fell=np.zeros(3, bool),
-    )
+    return {
+        "cap": 1600,
+        "dt": 0.02,
+        "state": state,
+        "obs": obs[:-1],
+        "final_obs": obs[-1],
+        "action": np.array([[0.25, -0.25, 0, 0], [0, 0, 0.5, -0.5]], np.float32),
+        "reward": np.array([0.13 - 0.625 - 0.014, 0.26 + 0.625 - 0.028]),
+        "arrived": np.zeros(3, bool),
+        "fell": np.zeros(3, bool),
+    }
 
 
 def test_velocity_reward_and_observation_alignment():
