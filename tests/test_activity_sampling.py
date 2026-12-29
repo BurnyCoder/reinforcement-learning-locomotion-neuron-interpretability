@@ -43,3 +43,21 @@ def test_declared_layer_widths_and_first_frame_order():
     assert layout([3, 2], [0, 1, 4]) == [[0, 0], [0, 1], [1, 1]]
     with pytest.raises(ValueError):
         layout([3, 2], [5])
+
+
+def test_counts_share_the_same_neuron_ids_and_reject_impossible_departures():
+    from publication.activity_report import counts
+
+    x = np.array([[0, 0], [1, 0], [0, 0]])
+    y = np.array([[0, 1], [0, 0], [0, 0]])
+    a = tally([x], [x[[0, 2]]], [np.array([0, 2])])
+    b = tally([y], [y[[0, 2]]], [np.array([0, 2])])
+    item = {
+        "units": [[0, 0], [1, 0]],
+        "reference": [0, 0],
+        "splits": {"discovery": a, "validation": a, "test": b},
+    }
+    assert counts(item) == [2, 1, 1, 1, 1, 2]
+    b["trips"][0] = 1
+    with pytest.raises(ValueError):
+        counts(item)
