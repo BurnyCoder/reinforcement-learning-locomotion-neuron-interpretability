@@ -1,7 +1,9 @@
 """Check the legacy source installation without importing Gym or a model."""
 
 from pathlib import Path
+
 import pytest
+
 from transfer.legacy import paths, reference_version
 
 
