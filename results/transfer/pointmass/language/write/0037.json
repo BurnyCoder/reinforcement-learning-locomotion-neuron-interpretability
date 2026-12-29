@@ -1,0 +1,50 @@
+{
+  "request": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "A point mass moves toward the origin in a plane. Its position is (x, y). The signed velocities along those axes are vx and vy. Compare named fields directly.\nx=0.00465 y=0.00493 vx=-0.00000 vy=0.00000 response=-0.185003\nx=0.00465 y=0.00493 vx=0.00000 vy=0.00000 response=-0.185003\nx=0.28027 y=-0.15559 vx=0.00000 vy=0.00000 response=9.69925\nx=-0.01914 y=0.22265 vx=0.00000 vy=0.00000 response=-0.865249\nx=0.00465 y=0.00493 vx=0.00000 vy=0.00000 response=-0.185003\nx=-0.15863 y=0.06336 vx=0.09839 vy=-0.09382 response=-0.865249\nx=0.25256 y=-0.25616 vx=0.00000 vy=0.00000 response=10.3625\nx=-0.17775 y=-0.17120 vx=0.00000 vy=0.00000 response=-0.865249\nx=-0.05262 y=-0.00448 vx=0.08716 vy=0.00038 response=-0.865249\nx=0.00465 y=0.00493 vx=0.00000 vy=0.00000 response=-0.185003\nx=0.27817 y=-0.15783 vx=0.00000 vy=0.00000 response=9.67319\nx=0.27832 y=-0.23761 vx=0.00000 vy=0.00000 response=10.81\nThe last column is one hidden response. Give a short physical rule for when it is larger or smaller. Use the actual field names and signs. Give exceptions and a prediction for a new observation. State 'no discernible pattern' when appropriate. Avoid causal claims and references to row numbers. Use at most 60 words total. State uncertainty about weak patterns. Return a JSON object with three short strings named rule, exceptions and prediction."
+      }
+    ],
+    "model": "ant-qwen",
+    "format": {
+      "type": "object",
+      "properties": {
+        "rule": {
+          "type": "string",
+          "minLength": 1
+        },
+        "exceptions": {
+          "type": "string",
+          "minLength": 1
+        },
+        "prediction": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "rule",
+        "exceptions",
+        "prediction"
+      ],
+      "additionalProperties": false
+    },
+    "stream": true,
+    "think": false,
+    "keep_alive": "5m",
+    "options": {
+      "temperature": 0,
+      "seed": 20261229,
+      "num_ctx": 8192,
+      "num_predict": 256
+    }
+  },
+  "text": "{\n\"exceptions\": \"Non-zero velocities do not consistently alter the response compared to zero-velocity states at identical positions.\",\n\"prediction\": \"At x=0.00465, y=0.00493 with zero velocities, the response remains -0.185003.\",\n\"rule\": \"Response magnitude increases with distance from origin when velocities are zero; weak correlation exists with velocity direction but is unreliable.\"\n}",
+  "finish": "stop",
+  "usage": {
+    "prompt_tokens": 694,
+    "completion_tokens": 98
+  },
+  "seconds": 1.7030000000013388
+}

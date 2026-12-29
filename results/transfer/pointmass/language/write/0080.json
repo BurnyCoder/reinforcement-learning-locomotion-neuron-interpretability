@@ -1,0 +1,50 @@
+{
+  "request": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "A point mass moves toward the origin in a plane. Its position is (x, y). The signed velocities along those axes are vx and vy. Compare named fields directly.\nx=0.05103 y=0.26946 vx=0.00000 vy=0.00000 response=6.85754\nx=0.00465 y=0.00493 vx=0.00000 vy=-0.00000 response=0.0284738\nx=-0.03526 y=-0.26853 vx=0.00000 vy=0.00000 response=-6.14051\nx=0.12162 y=-0.25305 vx=0.00000 vy=0.00000 response=-6.14051\nx=-0.03490 y=-0.26249 vx=0.00000 vy=0.00000 response=-6.14051\nx=0.03085 y=-0.27885 vx=0.00000 vy=0.00000 response=-6.14051\nx=0.00465 y=0.00493 vx=0.00000 vy=-0.00000 response=0.0284738\nx=0.00465 y=0.00493 vx=0.00000 vy=-0.00000 response=0.0284738\nx=0.14303 y=0.28486 vx=0.00000 vy=0.00000 response=7.35275\nx=0.00465 y=0.00493 vx=-0.00000 vy=-0.00000 response=0.0284738\nx=0.27707 y=0.27302 vx=0.00000 vy=0.00000 response=7.19574\nx=0.19897 y=0.28096 vx=0.00000 vy=0.00000 response=7.31374\nThe last column is one hidden response. Give a short physical rule for when it is larger or smaller. Use the actual field names and signs. Give exceptions and a prediction for a new observation. State 'no discernible pattern' when appropriate. Avoid causal claims and references to row numbers. Use at most 60 words total. State uncertainty about weak patterns. Return a JSON object with three short strings named rule, exceptions and prediction."
+      }
+    ],
+    "model": "ant-qwen",
+    "format": {
+      "type": "object",
+      "properties": {
+        "rule": {
+          "type": "string",
+          "minLength": 1
+        },
+        "exceptions": {
+          "type": "string",
+          "minLength": 1
+        },
+        "prediction": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "rule",
+        "exceptions",
+        "prediction"
+      ],
+      "additionalProperties": false
+    },
+    "stream": true,
+    "think": false,
+    "keep_alive": "5m",
+    "options": {
+      "temperature": 0,
+      "seed": 20261229,
+      "num_ctx": 8192,
+      "num_predict": 256
+    }
+  },
+  "text": "{\n\"exceptions\": \"Zero velocity yields zero response; response magnitude correlates with distance from origin but varies by quadrant.\",\n\"prediction\": \"Response increases as distance from origin grows, except where velocity is zero.\",\n\"rule\": \"Response magnitude scales with radial distance from origin; sign depends on quadrant, not velocity direction.\"\n}",
+  "finish": "stop",
+  "usage": {
+    "prompt_tokens": 696,
+    "completion_tokens": 70
+  },
+  "seconds": 1.3130000000019209
+}
