@@ -1,5 +1,7 @@
 """Round-trip the Hub export without pulling a model or opening held-out data."""
 
+import itertools
+
 import numpy as np
 import pytest
 import torch
@@ -13,9 +15,9 @@ def test_safetensors_single_state_and_limits(tmp_path):
     path = tmp_path / "model.safetensors"
     widths = (29, 256, 256, 256, 256, 8)
     weights = {}
-    for i, (n, m) in enumerate(zip(widths, widths[1:])):
-        weights[f"{2*i}.weight"] = torch.eye(m, n)
-        weights[f"{2*i}.bias"] = torch.zeros(m)
+    for i, (n, m) in enumerate(itertools.pairwise(widths)):
+        weights[f"{2 * i}.weight"] = torch.eye(m, n)
+        weights[f"{2 * i}.bias"] = torch.zeros(m)
     save_file(weights, path)
     actor = load_actor(path)
     x = np.arange(-3, 26, dtype=np.float64)

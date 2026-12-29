@@ -50,8 +50,9 @@ def publish():
             f"[Source snapshot](https://github.com/{REPO}/tree/{rev}) · "
             f"[Interactive results](https://burnycoder.github.io/{REPO.split('/')[1]}/)\n\n"
             "Research artifacts for simulated locomotion. Use the included Python scripts to read "
-            "the per-start NumPy archives and JSON summaries when available. Model weights stay "
-            "with their original distributors. No personal data are required.\n\n"
+            "the per-start NumPy archives and JSON summaries when available. The "
+            "[GoalReachAnt checkpoint](https://huggingface.co/BurnyCoder/GoalReachAnt) is hosted "
+            "separately. No personal data are required.\n\n"
             + card.read_text(encoding="utf-8"),
             encoding="utf-8",
         )

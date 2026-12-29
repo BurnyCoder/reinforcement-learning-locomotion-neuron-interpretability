@@ -16,3 +16,16 @@ Remove-Item Env:PYTHONPATH
 The first invocation uses the project's Gymnasium 0.29.1. The second explicitly selects 0.29.0. Use a new PowerShell session for the example. This checks both versions on the current Python, PyTorch and MuJoCo build. It does not recreate the original Linux environment. See the [amendment](../reports/amendment-01.md) for what constitutes a failure.
 
 The archived NumPy trajectories at `results/ant` supply the old observations and actions. Current study phases write only to `results/ant-sb3`. Both versions of the comparison write records to `results/reference`. The joint reset/target stream matches the original source. Separate streams expose the actor to the same body states with different goals. The two conditions share resets and must not be pooled as independent evidence.
+
+## Model mirror
+
+The [community model repository](https://huggingface.co/BurnyCoder/GoalReachAnt) separates the exact [Farama archive](https://github.com/Farama-Foundation/Minari-Dataset-Generation-Scripts/blob/a8b7c7736451d422c46843876dccc0e078ec922b/scripts/D4RL/antmaze/GoalReachAnt_model.zip) from the deterministic actor. The [original license](https://raw.githubusercontent.com/Farama-Foundation/Minari-Dataset-Generation-Scripts/a8b7c7736451d422c46843876dccc0e078ec922b/LICENSE) accompanies both. The [exporter](../scripts/goalreachant_hub.py) reads the verified state dictionary, copies the hidden layers and mean head into [SafeTensors](https://huggingface.co/docs/safetensors/api/torch) and preserves the original ZIP as a separate download. The ZIP includes serialized objects. The standalone example only needs the SafeTensors file.
+
+Use a fresh destination for each export. The verification command checks every tensor against the archive and every executed pilot command against the original trace, then replays the first trip to verify its length and endpoint. Use the same Torch and MuJoCo builds to reproduce exact floating-point comparisons. The full simulator and reward checks above still apply to the study harness.
+
+```powershell
+uv run --frozen python scripts/goalreachant_hub.py artifacts/GoalReachAnt
+hf download BurnyCoder/GoalReachAnt --local-dir artifacts/hub-download
+uv run --frozen python scripts/goalreachant_hub.py artifacts/hub-download --verify-against artifacts/GoalReachAnt
+uv run --frozen python artifacts/hub-download/goalreachant.py --rollout
+```
