@@ -16,6 +16,10 @@ The controllers have already learned from rewards. We keep their weights fixed. 
 
 The [first pilot](reports/summary.md) is complete. Ant usually found the real destination and rarely found it after the goal was shuffled. The [paired replay](results/ant/steering/pilot/summary.json) recovered the expected next action after swapping the entire hidden layer. Initial movement did not consistently follow the donor, so no neuron has earned a steering label. [Raw trips](results/ant/pilot/trips/) include the missed target and the start already inside the goal.
 
+The [neuron explorer](https://burnycoder.github.io/reinforcement-learning-locomotion-neuron-interpretability/#inventory) combines [decision trees](results/ant/rules/), [discovery swaps](results/ant/steering/discovery/) and local language descriptions as they become available. Every neuron has an entry, including ones whose values stayed constant. A positive shift means the edited ant moved farther along the direction from the original target to the alternative than the original ant did. Selection uses the same discovery trips. The independent steering test will compare the selected neurons with matched peers and random changes of the same size.
+
+![Explorer showing a fitted tree and an exploratory five-decision displacement](docs/neuron.png)
+
 Install [uv](https://docs.astral.sh/uv/), clone the repository and run the following from the root. The first pilot downloads the pinned Farama checkpoint and validates its digest. No training or hosted language service is required.
 
 ```powershell
@@ -26,7 +30,7 @@ uv run --frozen python run.py steer-pilot
 uv run --frozen python run.py report
 ```
 
-In another terminal, `uv run --frozen python run.py dashboard` serves the [local monitor](http://127.0.0.1:8765/). The [reproduction guide](docs/protocol.md) explains the separate Qwen 3.5 and Gemma 4 stages, split controls, validation and resumption. Use [the experiment index](reports/experiments/experiments.md) to follow the evidence. No example in the engineering pilot is part of the final statistical comparison.
+In another terminal, `uv run --frozen python run.py dashboard` serves the [local monitor](http://127.0.0.1:18436/). The [reproduction guide](docs/protocol.md) explains the separate Qwen 3.5 and Gemma 4 stages, split controls, validation and resumption. Use [the experiment index](reports/experiments/experiments.md) to follow the evidence. No example in the engineering pilot is part of the final statistical comparison.
 
 ## What would count as evidence?
 

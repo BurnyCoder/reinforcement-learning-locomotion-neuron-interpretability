@@ -1,6 +1,7 @@
 """Loopback-only monitor. Never serialize private logs into the public snapshot."""
 import csv
 import json
+import os
 import re
 import subprocess
 from datetime import datetime, timezone
@@ -159,6 +160,6 @@ class Dashboard(BaseHTTPRequestHandler):
 
 def serve():
     """The monitor listens only on this computer."""
-    with ThreadingHTTPServer((HOST, 8765), Dashboard) as server:
-        log("Monitor: http://127.0.0.1:8765/")
+    with ThreadingHTTPServer((HOST, int(os.getenv("ANT_DASHBOARD_PORT", "18436"))), Dashboard) as server:
+        log(f"Monitor: http://{HOST}:{server.server_port}/")
         server.serve_forever()
