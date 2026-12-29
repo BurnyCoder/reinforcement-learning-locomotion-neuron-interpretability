@@ -23,7 +23,10 @@ def main():
             page.goto(url, wait_until="domcontentloaded")
         data = expected.value.json()
         page.locator("#response").wait_for(timeout=5500)
-        slider = page.locator("#decision")
+        slider = page.locator("#response-decision")
+        assert page.evaluate(
+            "new Set([...document.querySelectorAll('[id]')].map(e=>e.id)).size === document.querySelectorAll('[id]').length"
+        )
         for phase, results in data["response_curves"].items():
             page.select_option("#response-split", phase)
             for i in range(6):

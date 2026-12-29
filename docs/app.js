@@ -468,7 +468,7 @@ function renderResponse(curves) {
   const phases = Object.keys(curves || {});
   show("response", phases.length);
   if (!phases.length) return;
-  const split = $("response-split"), slider = $("decision");
+  const split = $("response-split"), slider = $("response-decision");
   const previousPhase = split.value;
   split.replaceChildren();
   for (const phase of phases) {
