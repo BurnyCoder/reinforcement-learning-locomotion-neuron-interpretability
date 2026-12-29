@@ -28,7 +28,8 @@ def test_signed_comparisons_and_prompt_boundaries(key):
         signs.add((column, direction))
         text = reader(key, rule, rows[:8])
         assert rule in text and wrong not in text and "response=" not in text
-        assert all(text.count(f"{label}=") == 16 for label in FEATURES[key])
+        # A leading space distinguishes the x field from vx, and y from vy.
+        assert all(text.count(f" {label}=") == 16 for label in FEATURES[key])
         reference = ant.reader(rule, np.zeros((8, 2, len(ant.OBS_NAMES))))
         assert text.split("Which observation")[-1] == reference.split("Which observation")[-1]
     assert len(signs) == 2 * min(4, len(FEATURES[key]))
