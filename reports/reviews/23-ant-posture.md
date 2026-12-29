@@ -15,3 +15,9 @@ The selection tests cover exclusion of prior units, refusal of unstable choices 
 ## Pilot result
 
 In the [new pilot](../../results/ant-posture/pilot/summary.json), all four identity interventions reproduced the original state sequence, commands and arrival in each archived reset. Geometry was verified on the original trajectories with a separate MuJoCo data object, without perturbing the solver state used by the policy. This permits the prespecified screen. It is not a test of steering efficacy.
+
+## Before replication
+
+The [independent screen reconstruction](../../results/ant-posture/audit/screen.json) recovered the choices, component signs and controls from the entire matrix. It checked the empirical quantile, bounds, weighted frequencies and root mean square distances before sorting the candidates separately. The [frozen list](../../results/ant-posture/freeze.json) includes a foot and a lean intervention at double the maximum. Label these artificial in all reports. The opposite lateral shift is a prior lead. It remained positive on average but included a stability failure. The selected hip change and lowered torso look large in the screen.
+
+The whole-body clearance candidate looks weak. The inversion candidate produced very little inverted time. Ranking by mean minus standard deviation penalizes a rare fall and can select an almost null response. Keep both assigned tests, even if they fail, and do not infer a jump from increased foot clearance. Replication outcomes remain unopened.
