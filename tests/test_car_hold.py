@@ -1,7 +1,8 @@
 """Tests for additional controls and the recorded MountainCar film."""
 
 import numpy as np
-from supplement.car_hold import vector, change, median_location, contrasts
+
+from supplement.car_hold import change, contrasts, median_location, vector
 
 
 def test_random_uses_signed_dose_and_fixed_unit_vector():
