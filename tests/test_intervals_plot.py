@@ -1,7 +1,9 @@
 """Check the line and estimate geometry, including negative values and zero-width intervals."""
 
 from xml.etree import ElementTree as ET
+
 import pytest
+
 from publication.effects import plot
 
 

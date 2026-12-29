@@ -162,6 +162,10 @@ def summary(data):
 
 def render(base, root, data):
     """Create the version-specific Typst fragment without network or policy calls."""
+    if check := data.get("rules", {}).get("reproduction"):
+        from .effects import primary_chart
+
+        (base / "docs/rule-effects.svg").write_text(primary_chart(check), encoding="utf-8", newline="\n")
     if audit := data.get("test", {}).get("audit"):
         from .competence import arrival_chart
 

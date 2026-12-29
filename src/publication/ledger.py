@@ -6,6 +6,8 @@ from statistics import mean
 
 from locomotion.runtime import COUNT, read
 
+from .usage import interval
+
 # Planned actor widths in reports/runs.md, before independent archive qualification.
 AGENTS = {
     "GoalReachAnt": 1024,
@@ -189,6 +191,7 @@ def rollup(root: Path):
         "trips": {name: trips(name) for name in ("pilot", "discovery", "validation", "test")},
         "machine": machine(rows),
         "process": [process_window(read(f)) for f in sorted((root / "usage").glob("*.json"))],
+        "timers": [interval(read(f)) for f in sorted((root / "timers").glob("*.json"))],
         "recent": machine(rows[-6:]),
         "by_phase": {phase: machine(group) for phase, group in groups.items()},
         "rules": record("rules/summary.json").get("rotations", 0),
@@ -426,6 +429,22 @@ def progress_table(stats):
                     "entire process utilization estimate for that interval. Raw values are retained. "
                     "VRAM, CPU, RAM and whole-machine readings use separate counters."
                 )
+    for timer in stats.get("timers", []):
+        gpu = f"{timer['gpu']:.1f}%" if timer["gpu"] is not None else "unavailable"
+        parts.append(
+            f"A separate [Windows counter sample](../results/ant-sb3/timers/) lasted "
+            f"{timer['elapsed']:.1f} seconds. The Gemma process's busiest engine averaged "
+            f"{gpu} over the interval. This uses the cumulative running times at both ends, "
+            "a different statistic from averaging one-second maxima. CPU uses total capacity. "
+            "RAM is the working set at the end of the interval."
+        )
+        parts.append(
+            "| Concurrent work | CPU | RAM |\n| --- | ---: | ---: |\n"
+            + "\n".join(
+                f"| {phase} | {w['cpu']:.2f}% | {w['ram']:.2f}% |"
+                for phase, w in sorted(timer["work"].items())
+            )
+        )
     if single := stats.get("single"):
         parts.append(
             "The [single-pair diagnostic](experiments/ant/reader-diagnostic.md) is exploratory. "
