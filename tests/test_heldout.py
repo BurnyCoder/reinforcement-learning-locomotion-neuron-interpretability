@@ -3,7 +3,7 @@
 import numpy as np
 import pytest
 
-from publication.heldout import criterion, per_neuron, tree_response, paired_means, evidence
+from publication.heldout import criterion, evidence, paired_means, per_neuron, tree_response
 
 
 def test_predeclared_endpoints_are_strict():

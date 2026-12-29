@@ -1,0 +1,379 @@
+"""Reconcile the locked summaries with raw study records, offline and without refitting.
+
+There is deliberately no best-unit search here. Only the original discovery
+screen names confirmatory candidates. See reports/preregistration.md.
+"""
+
+import numpy as np
+
+from locomotion.runtime import read
+
+
+def criterion(ci):
+    """Apply the registered primary test and the distinct practical margin."""
+    lo, hi = ci
+    return ("supported" if lo > 0 else "contradicted" if hi <= 0 else "inconclusive", lo > 0.02)
+
+
+def tree_response(tree, observations):
+    """Independent vectorized traversal of the archived depth-three tree.
+
+    sklearn converts inputs to float32 but stores double split thresholds.
+    https://scikit-learn.org/stable/modules/tree.html#tree-algorithms
+    """
+    x = observations.astype(np.float32, copy=False)
+    feature, left, right, threshold = (
+        np.asarray(tree[k]) for k in ("feature", "left", "right", "threshold")
+    )
+    node = np.zeros(len(x), dtype=int)
+    for _ in range(3):
+        rows = np.flatnonzero(left[node] >= 0)
+        if not len(rows):
+            break
+        k = node[rows]
+        node[rows] = np.where(x[rows, feature[k]] <= threshold[k], left[k], right[k])
+    if (left[node] >= 0).any():
+        raise ValueError("A primary rule exceeds the declared depth")
+    return np.asarray(tree["value"])[node]
+
+
+def per_neuron(truth, predicted, starts):
+    """Each trip contributes equal weight. The layer pools errors before division."""
+    _, ix, counts = np.unique(starts, return_inverse=True, return_counts=True)
+    weight = (1 / counts[ix])[:, None]
+    baseline = np.sum(weight * np.square(truth), axis=0)
+    error = np.sum(weight * np.square(truth - predicted), axis=0)
+    scores = [float(1 - e / d) if d > 0 else None for e, d in zip(error, baseline, strict=True)]
+    return scores, float(1 - error.sum() / baseline.sum()) if baseline.sum() > 0 else None
+
+
+def attach_rules(root, inventory, primary):
+    """Check all native layer estimates against the signed rule files."""
+    with np.load(root / "test/sample.npz", allow_pickle=False) as sample:
+        x, h, start = (sample[k] for k in ("obs", "h", "start"))
+    for layer, scores in enumerate(primary["layer_scores"]):
+        model = read(root / f"rules/layer-{layer}.json")
+        mean, sd = np.array(model["mean"]), np.array(model["std"])
+        cols = np.flatnonzero(sd > 0)
+        predictions = np.column_stack([tree_response(model["rules"][i], x) for i in cols])
+        truth = (h[:, layer, cols] - mean[cols]) / sd[cols]
+        unit_scores, pooled = per_neuron(truth, predictions, start)
+        np.testing.assert_allclose(pooled, scores[0], atol=1e-10, rtol=1e-10)
+        for unit, value in zip(cols, unit_scores, strict=True):
+            inventory[layer * len(sd) + unit]["test_skill"] = value
+        for unit in np.flatnonzero(sd == 0):
+            inventory[layer * len(sd) + unit]["test_variable"] = bool(np.ptp(h[:, layer, unit]) > 0)
+
+
+def paired_means(data, units):
+    """Separate means for swap and random arms, weighting the two directions equally."""
+    rows = []
+    for arm in ("swap", "random"):
+        select = data["arm"] == arm
+        ids = data["layer"][select] * 256 + data["unit"][select]
+        counts = np.bincount(ids, minlength=units)
+        if len(counts) != units or (counts == 0).any() or (arm == "swap" and (counts != 1).any()):
+            raise ValueError("Missing or repeated steering arm")
+        paired = data["d5"][:, select]
+        if paired.shape != (2, len(ids)) or not np.isfinite(paired).all():
+            raise ValueError("Bad steering pair")
+        rows.append(np.bincount(ids, weights=paired.mean(axis=0)) / counts)
+    return np.stack(rows)
+
+
+def attach_steering(folder, inventory, result):
+    """Check each frozen candidate against its own raw swaps and control draws."""
+    measures = []
+    for index in range(result["starts"]):
+        with np.load(folder / f"start_{index:03d}.npz", allow_pickle=False) as data:
+            if int(data["index"]) != index or str(data["signature"]) != result["signature"]:
+                raise ValueError("Mismatched steering archive")
+            measures.append(paired_means(data, len(inventory)))
+    swaps, random = np.mean(measures, axis=0)
+    for i, unit in enumerate(inventory):
+        unit.update(test_swap=float(swaps[i]), control=float(random[i]))
+    for candidate in result["candidates"]:
+        i = 256 * candidate["layer"] + candidate["unit"]
+        comp = candidate["contrasts"]
+        peers = [256 * candidate["layer"] + p for p in candidate["peers"]]
+        for name, effect in (
+            ("d5", swaps[i]),
+            ("over_random", swaps[i] - random[i]),
+            ("over_peers", swaps[i] - swaps[peers].mean()),
+        ):
+            np.testing.assert_allclose(effect, comp[name]["mean"], rtol=0, atol=1e-12)
+        inventory[i]["candidate"] = candidate["supported"]
+
+
+def attach(root, data):
+    """Keep the original discovery values visible alongside any held-out evidence."""
+    items = data.get("inventory", [])
+    if not items:
+        return
+    if data.get("rules"):
+        attach_rules(root, items, data["rules"])
+    h3 = data.get("steering", {})
+    if h3.get("phase") == "test" and h3.get("complete"):
+        attach_steering(root / "steering/test", items, h3)
+    language = data.get("language", {})
+    if language.get("complete"):
+        records = read(root / "language/units.json")["units"]
+        if [row["target"] for row in records] != list(range(2 * len(items))):
+            raise ValueError("Incomplete or reordered language scores")
+        for i, unit in enumerate(items):
+            unit["language"] = records[i]
+        for label, half in zip(
+            ("native", "rotated"), (records[: len(items)], records[len(items) :]), strict=True
+        ):
+            for metric in ("accuracy", "shuffled_accuracy"):
+                np.testing.assert_allclose(
+                    np.mean([r[metric] for r in half]), language[label][metric], atol=1e-12, rtol=0
+                )
+    if "secondary" in data:
+        for i in range(len(items) // 256):
+            models = read(root / f"secondary/layer-{i}.json")["units"]
+            if [r["unit"] for r in models] != list(range(256)):
+                raise ValueError("Misaligned symbolic rules")
+            for model in models:
+                items[i * 256 + model["unit"]]["formula"] = model["formula"]
+
+
+class Results:
+    """Format the same numeric cells for the report and the paper."""
+
+    def __init__(self):
+        self.md = []
+        self.typ = []
+
+    def section(self, name):
+        self.md.append("## " + name)
+        self.typ.append("== " + name)
+
+    def text(self, paragraph):
+        self.md.append(paragraph)
+        self.typ.append(paragraph)
+
+    def table(self, headers, rows):
+        """Only fixed labels and numeric results are interpolated into markup."""
+        self.md.append(
+            "\n".join(
+                "| " + " | ".join(row) + " |"
+                for row in [headers, ["---"] + ["---:"] * (len(headers) - 1), *rows]
+            )
+        )
+        cols = ", ".join(["1.7fr"] + ["1fr"] * (len(headers) - 1))
+        cells = ", ".join("[" + v + "]" for row in [headers, *rows] for v in row)
+        self.typ.append(f"#block[\n#set text(size: 8.5pt)\n#table(columns: ({cols}), {cells})\n]")
+
+
+def _competence(r, t):
+    r.section("Locked goal-reaching check")
+    rows = []
+    for arm, name in (
+        ("actor", "Original"),
+        ("zero", "Zero"),
+        ("random", "Random"),
+        ("shuffled", "Wrong goal"),
+    ):
+        m = t["metrics"][arm]
+        rows.append(
+            [
+                name,
+                f"{t['success'][arm]:.1%}",
+                f"{m['steps']:.1f}",
+                f"{m['progress']:.3f}",
+                f"{m['unhealthy']:.1%}",
+                f"{m['return']:.1f}",
+            ]
+        )
+    r.table(["Condition", "Arrival", "Steps", "Progress", "Unhealthy", "Return"], rows)
+    lo, hi = t["ci"]
+    verdict = "passed" if t["competent"] else "failed"
+    r.text(
+        f"Across {t['starts']} starts the original policy gained {100 * t['gain']:+.1f} percentage points "
+        f"over the wrong goal (paired 95% interval {100 * lo:+.1f} to {100 * hi:+.1f}). The competence "
+        f"check {verdict}. {t['time_zero']} starts already met the arrival criterion. Steps include "
+        "capped misses. Unhealthy means at least one unhealthy step. Goals are reused across conditions, "
+        "so the paired interval is approximate. Continuing rewards can favor longer trips."
+    )
+
+
+def _primary(r, primary):
+    r.section("H1 · Individual neurons versus rotations")
+    lo, hi = primary["ci"]
+    verdict, practical = criterion((lo, hi))
+    r.text(
+        f"Mean native skill {primary['native']:.5f}, mean rotated skill {primary['rotated']:.5f}. "
+        f"The difference was {primary['delta']:+.5f} (95% interval {lo:+.5f} to {hi:+.5f}). "
+        f"The registered advantage was {verdict}. The lower limit "
+        f"{'exceeded' if practical else 'did not exceed'} the 0.02 practical margin. "
+        f"Rotation-bank standard deviation was {primary['rotation_sd']:.5f}."
+    )
+    rows = []
+    for i, row in enumerate(primary["layer_scores"]):
+        mixed = np.mean(row[1:])
+        rows.append(
+            [
+                str(i),
+                str(primary["active_per_layer"][i]),
+                f"{row[0]:.5f}",
+                f"{mixed:.5f}",
+                f"{row[0] - mixed:+.5f}",
+                str(primary["newly_variable"][i]),
+            ]
+        )
+    r.table(["Layer", "Varying", "Native", "Rotated", "Gap", "Newly varying"], rows)
+    r.text(
+        f"Each layer received equal weight. The interval resamples {primary['starts']} starts and "
+        f"{primary['rotations']} rotation banks. Newly varying counts refer to previously constant "
+        "units outside the primary score. The result is conditional on this checkpoint and tree family."
+    )
+
+
+def _text(r, h2):
+    r.section("H2 · Blind description test")
+    if not h2["calibration"]["passed"]:
+        r.text(
+            "Calibration failed. All language comparisons remain inconclusive, including positive estimates."
+        )
+
+    def fmt(x):
+        return "—" if x is None else f"{x:.1%}"
+
+    rows = []
+    for name, label in (("native", "Neurons"), ("rotated", "Rotation panel")):
+        group = h2[name]
+        rows.append(
+            [
+                label,
+                *[
+                    fmt(group[k])
+                    for k in (
+                        "accuracy",
+                        "shuffled_accuracy",
+                        "no_description_accuracy",
+                        "untied_accuracy",
+                        "valid_fraction",
+                    )
+                ],
+            ]
+        )
+    r.table(["Targets", "Actual", "Shuffled", "Absent", "Untied", "Valid"], rows)
+    for name, label in (
+        ("native", "Neurons"),
+        ("rotated", "Rotation panel"),
+        ("difference", "Neuron minus rotation"),
+    ):
+        group = h2[name]
+        lo, hi = group["ci95"]
+        r.text(
+            f"{label} gain contrast {100 * group['gain']:+.3f} percentage points "
+            f"(95% interval {100 * lo:+.3f} to {100 * hi:+.3f}). The decision was {group['conclusion']}."
+        )
+    for name, label in (("native", "Neurons"), ("rotated", "Rotation panel")):
+        group = h2[name]
+        r.text(
+            f"{label} included {group['ties']:,} exact tied comparisons. "
+            f"Reversed descriptions covered {group['wrong_n']} targets with accuracy {fmt(group['wrong_accuracy'])}. "
+            f"Active versus quiet pairs covered {group['sparse_n']} targets with mean accuracy {fmt(group['sparse_accuracy'])}."
+        )
+    r.text(
+        "The comparison reuses common observation pairs and resamples whole pairs. Ties receive half credit. "
+        "Invalid predictions receive zero. Discovery-constant placeholders stay in both inventories. "
+        "Only varying coordinates were mixed. The two diagnostic panels cover subsets of targets."
+    )
+
+
+def _steering(r, h3):
+    r.section("H3 · Paired intervention test")
+    n = sum(c["supported"] for c in h3["candidates"])
+    r.text(
+        f"Of {len(h3['candidates'])} preselected candidates, {n} met all steering criteria. "
+        "Positive signed shifts point toward the donor. A zero lower limit fails the positive-effect test."
+    )
+    for key, label in (
+        ("goal_interval", "Sustained donor goal"),
+        ("pulse_interval", "One-action layer swap"),
+    ):
+        estimate = h3[key]
+        lo, hi = estimate["ci95"]
+        r.text(
+            f"{label} gave a mean shift of {estimate['mean']:+.6f} "
+            f"(95% interval {lo:+.6f} to {hi:+.6f}) after five decisions."
+        )
+    if h3["low_sensitivity"] or h3["goal_interval"]["ci95"][0] <= 0:
+        r.text(
+            "At least one early positive control lacked a positive lower bound. This short horizon "
+            "can miss a later turn. An inconclusive steering result cannot exclude later control."
+        )
+    for candidate in h3["candidates"]:
+        name = f"Layer {candidate['layer']}, neuron {candidate['unit']}"
+        r.text(
+            f"{name} predicted the response-change sign with {candidate['sign_accuracy']:.1%} accuracy "
+            f"versus {candidate['shuffled_accuracy']:.1%} shuffled. Joint inactivity occurred on "
+            f"{candidate['jointly_inactive']} starts. Steering criteria "
+            f"{'met' if candidate['supported'] else 'unmet'}."
+        )
+        rows = []
+        for key, label in (
+            ("prediction", "Sign gain"),
+            ("d5", "Shift"),
+            ("over_peers", "Over peers"),
+            ("over_random", "Over random"),
+        ):
+            term = candidate["contrasts"][key]
+            rows.append(
+                [
+                    label,
+                    *[f"{v:+.6f}" for v in [term["mean"], *term["ci95"], term["lower"]]],
+                    str(term["nonzero"]),
+                ]
+            )
+        r.table(["Contrast", "Mean", "Low 95%", "High 95%", "Adjusted low", "Nonzero"], rows)
+    r.text(
+        "Sign gain is an accuracy difference. The remaining contrasts use simulator distances. "
+        "The adjusted lower bound uses the 0.05/16 bootstrap quantile for the four planned contrasts "
+        "in each layer. Both directions remain paired within each reset. Recovery and sustained "
+        "ablations are separate descriptive tests."
+    )
+
+
+def _secondary(r, record):
+    r.section("Secondary rule comparisons")
+    rows = []
+    for method, result in record["comparisons"].items():
+        label = method.replace("_", " ").replace("depth", "Depth ").capitalize()
+        rows.append(
+            [
+                label,
+                *[
+                    f"{value:.5f}"
+                    for value in (result["native"], result["rotated"], result["delta"], *result["ci"])
+                ],
+            ]
+        )
+    r.table(["Predictor", "Native", "Rotated", "Gap", "Low 95%", "High 95%"], rows)
+    c = record["first_layer_random_relu"]
+    r.text(
+        f"These descriptive checks use {record['rotations']} rotation banks. On layer zero, skill "
+        f"was {c['native']:.5f} for the pretrained features and {c['random']:.5f} for random rectified "
+        f"features. Difference {c['delta']:+.5f} (95% interval {c['ci'][0]:+.5f} to {c['ci'][1]:+.5f}). "
+        f"The mean absolute activation-frequency mismatch was {c['mean_abs_frequency_gap']:.6f}. "
+        "These controls cannot isolate the effect of training."
+    )
+
+
+def evidence(data):
+    """A missing or partial test stays absent, never converted to an observed zero."""
+    r = Results()
+    if data.get("test", {}).get("complete"):
+        _competence(r, data["test"])
+    if "rules" in data:
+        _primary(r, data["rules"])
+    if data.get("language", {}).get("complete"):
+        _text(r, data["language"])
+    if data.get("steering", {}).get("inference_ready"):
+        _steering(r, data["steering"])
+    if "secondary" in data:
+        _secondary(r, data["secondary"])
+    return r.md, r.typ

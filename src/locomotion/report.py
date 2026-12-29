@@ -196,6 +196,7 @@ def render(base: Path):
         ("rules", "rules/summary"),
         ("test", "test/summary"),
         ("language", "language/summary"),
+        ("secondary", "secondary/summary"),
         ("status", "status"),
     ):
         f = root / (file + ".json")
@@ -217,6 +218,8 @@ def render(base: Path):
             steering = _read(directory / "summary.json")
             steering["example"] = steering_example(directory)
             data["steering"] = steering
+            if phase == "test" and not steering["complete"]:
+                continue
             checks = f"Paired {phase} replays across {steering['starts']} starts. No-change and whole-layer action checks passed."
             checks += (
                 f" Tested {steering['units']} single-unit swaps per direction. "
@@ -227,13 +230,8 @@ def render(base: Path):
             md.append(checks)
             typ.append(checks)
             break
-    if "rules" in data:
-        s = data["rules"]
-        stage = "Ant · held-out rule comparison"
-        ci = s["ci"]
-        result = f"Mean native advantage {s['delta']:.4f} (95% interval {ci[0]:.4f} to {ci[1]:.4f})."
-        md.append(result)
-        typ.append(result)
+    if data.get("test", {}).get("complete"):
+        stage = "Ant · held-out evaluation"
     data.update(stage=stage, updated=datetime.now(timezone.utc).isoformat())
     if "example" in data and "steering" in data:
         from .figures import render_figures
@@ -259,7 +257,7 @@ def render(base: Path):
             notes = _discovery(root, units)
             md.extend(notes)
             typ.extend(notes)
-            if "rules" not in data:
+            if not data.get("test", {}).get("complete"):
                 stage = data["stage"] = "Ant discovery · exploratory"
     for folder, label in (("pilot", "llama.cpp"), ("pilot-ollama", "Ollama")):
         rows = [_read(file) for file in sorted((root / "language" / folder).glob("????.json"))]
@@ -280,6 +278,19 @@ def render(base: Path):
     for note in operating_notes(data["ledger"]):
         md.append(note)
         typ.append(note)
+    if data["ledger"]["completed"]:
+        stage = data["stage"] = "Ant · neuron comparisons complete"
+    if data.get("test", {}).get("complete"):
+        from publication.heldout import attach, evidence
+
+        attach(root, data)
+        section_md, section_typ = evidence(data)
+        md.extend(section_md)
+        typ.extend(section_typ)
+        md.append(
+            "[Natural trips](../results/ant-sb3/test/) · [All measured units](../docs/data.json) · "
+            "[Frozen inputs](../results/ant-sb3/freeze.json)"
+        )
     _write(
         base / "docs/data.json",
         json.dumps(data, ensure_ascii=False, allow_nan=False, separators=(",", ":")),

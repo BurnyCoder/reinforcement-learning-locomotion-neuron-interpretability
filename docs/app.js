@@ -164,7 +164,7 @@ function filterRecords() {
     if (layer !== "" && r.layer !== Number(layer)) return;
     const id = r.layer + ":" + r.unit;
     const match = /^\d+$/.test(query) ? r.unit === Number(query) :
-      /^\d+:\d+$/.test(query) ? id === query : [r.rule, r.description].some(s => s?.toLowerCase().includes(query));
+        /^\d+:\d+$/.test(query) ? id === query : [r.rule, r.description, r.formula].some(s => s?.toLowerCase().includes(query));
     if (!query || match) options.append(new Option("Layer " + r.layer + " · Unit " + r.unit, i));
   });
   const choice = $("browse-unit");
@@ -222,6 +222,26 @@ function syncRecord() {
   show("control-line", finite(r.control));
   put("shift-value", finite(r.swap) ? shiftText(r.swap) : "");
   put("control-value", finite(r.control) ? shiftText(r.control) : "");
+  show("test-line", finite(r.test_swap));
+  put("test-shift", finite(r.test_swap) ? shiftText(r.test_swap) : "");
+  show("test-candidate", finite(r.test_swap));
+  put("test-candidate", typeof r.candidate === "boolean" ?
+    "Preselected candidate · steering criteria " + (r.candidate ? "met" : "unmet") + "." :
+    "Exploratory unit. The confirmatory steering criteria apply only to preselected candidates.");
+  show("unit-symbolic", Boolean(r.formula));
+  put("unit-symbolic", "Short formula · " + (r.formula || ""));
+  show("unit-skill", "test_skill" in r || "test_variable" in r);
+  put("unit-skill", finite(r.test_skill) ?
+    "Held-out tree skill " + precise(r.test_skill) + ". Zero matches predicting the discovery mean." :
+    "test_variable" in r ? "Excluded from H1. On the new sample this unit " +
+      (r.test_variable ? "varied." : "remained constant.") : "The per-unit score has zero denominator.");
+  show("unit-accuracy", Boolean(r.language));
+  if (r.language) {
+    const m = r.language;
+    put("unit-accuracy", "Gemma accuracy " + percent(m.accuracy) + " vs " + percent(m.shuffled_accuracy) +
+      " shuffled · " + m.ties + " ties, " + m.valid + " valid predictions. " +
+      (app.calibration ? "Per-neuron scores are descriptive." : "Calibration failed. Evidence is inconclusive."));
+  }
 }
 
 function renderUnit() {
@@ -454,6 +474,7 @@ function renderStatus(s) {
 
 function render(data) {
   put("stage", data.stage);
+  app.calibration = data.language?.calibration?.passed;
   const time = new Date(data.updated);
   put("updated", Number.isFinite(+time) ? "Updated " + time.toLocaleString() : data.updated || "");
   if (!monitorStarted) renderStatus(data.status);
