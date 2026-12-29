@@ -4,10 +4,10 @@ from pathlib import Path
 
 import numpy as np
 import pytest
-from publication.transfer import agent, attach, response_rule, sections
 
 from locomotion.runtime import read, save_json
 from publication.ledger import progress_table, rollup
+from publication.transfer import agent, attach, response_rule, sections
 
 
 def test_source_only_reports_no_inference(tmp_path):

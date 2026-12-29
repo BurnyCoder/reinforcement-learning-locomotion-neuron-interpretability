@@ -128,6 +128,10 @@ def attach_steering(folder, inventory, result):
 
 def attach(root, data):
     """Keep the original discovery values visible alongside any held-out evidence."""
+    if data.get("ledger", {}).get("transfer"):
+        from .transfer import attach as attach_transfer
+
+        attach_transfer(root, data)
     if data.get("test", {}).get("complete"):
         from .competence import verify
 
@@ -604,4 +608,10 @@ def evidence(data):
         _steering(r, data["steering"])
     if "secondary" in data:
         _secondary(r, data["secondary"])
+    if data.get("transfer"):
+        from .transfer import sections
+
+        md, typ = sections(data)
+        r.md.extend(md)
+        r.typ.extend(typ)
     return r.md, r.typ
