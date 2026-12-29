@@ -5,10 +5,10 @@ from zipfile import ZipFile
 
 import numpy as np
 import pytest
-from publication.traces import pack, restore, validate
 
 from locomotion.freeze import fingerprint
 from locomotion.runtime import save_json, save_npz
+from publication.traces import pack, restore, validate
 
 
 def test_reproducible_archive_round_trip_and_changed_input(tmp_path):
