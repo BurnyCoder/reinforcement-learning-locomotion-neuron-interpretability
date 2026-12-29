@@ -10,6 +10,8 @@ The [progress ledger](reports/progress.md) separates saved descriptions, tests a
 
 The [source inventory](reports/controller-sources.md) gives the measured layer sizes, training metadata and original publishers’ evaluation returns for the later agents. These source results are separate from our replays.
 
+**Explore the explanations.** The [neuron browser](https://burnycoder.github.io/reinforcement-learning-locomotion-neuron-interpretability/#inventory) pairs each native Ant unit’s mathematical rule with its local Qwen 3.5 description. The [frozen inventory](results/ant-sb3/language/frozen.json) also includes the comparison panel, and the [audit](results/ant-sb3/audit/writer-complete.json) verifies the discovery prompts. A readable description can still predict the wrong response. The separate Gemma 4 test measures that risk.
+
 [Download GoalReachAnt from Hugging Face](https://huggingface.co/BurnyCoder/GoalReachAnt) for the original Stable-Baselines3 archive, a deterministic SafeTensors export and a runnable example. [Source and verification](docs/reference.md#model-mirror) explain how these relate to the training wrapper.
 
 **We checked the controller against Farama.** The original NumPy implementation slightly changed some commands. We corrected it and retired those traces from the main study. The corrected actor reproduced every tested motor value and hidden response in Stable-Baselines3. Its motion and rewards matched Farama through arrival or timeout. See the [measured comparison](reports/summary.md), [rerun instructions](docs/reference.md), [original data](results/ant/) and [amendment](reports/amendment-01.md).

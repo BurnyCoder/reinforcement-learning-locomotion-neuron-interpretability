@@ -12,24 +12,22 @@ Rules cover 1,024 of the 2,436 planned neurons (42.0%). 0 of 7 policies have com
 | Validation starts | 128 | 128 | 124 goals reached in saved original trials |
 | Test starts | 0 | 256 | Pending |
 | Paired discovery | 32 | 32 | Choose candidates from alternate goals |
-| Qwen discovery replies | 1,442 | 2,048 | Native responses and first rotation, including constants |
+| Qwen discovery replies | 2,048 | 2,048 | Native responses and first rotation, including constants |
 | Gemma calibration | 0 | 1 | Synthetic comparisons on validation poses |
 | Held-out rule comparison | 0 | 128 | Rotation fits across layers |
 | Blinded Gemma panels | 0 | 2,048 | One panel per target, including failures |
 | Paired steering test | 0 | 128 | Both directions per reset, with matched controls |
 | Sensitivity analysis | 0 | 1 | Alternative rules, inputs and random features |
 
-70.4% of Ant writer requests and 29.6% of projected study writer requests are archived. Later policies still require archive qualification.
+100.0% of Ant writer requests and 42.0% of projected study writer requests are archived. Later policies still require archive qualification.
 
-At the snapshot, the last 30 Qwen calls averaged 2.68 seconds. The remaining 606 calls would take about 0.45 hours at that rate, excluding interruptions.
-
-Latest resource sample at 2026-12-29T15:45:44.558793+00:00. Values below are sample means for the whole computer, including unrelated applications. Missing GPU samples are excluded.
+Latest resource sample at 2026-12-29T16:12:41.820452+00:00. Values below are sample means for the whole computer, including unrelated applications. Missing GPU samples are excluded.
 
 | Phase | Samples | CPU | RAM | GPU | VRAM |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | startup | 5 | 98.1% | 71.9% | 13.8% | 38.9% |
-| write | 389 | 62.5% | 73.8% | 77.1% | 70.2% |
-| Most recent samples | 6 | 95.4% | 88.9% | 81.3% | 71.3% |
+| write | 544 | 62.7% | 76.5% | 77.1% | 70.0% |
+| Most recent samples | 6 | 34.5% | 76.4% | 80.8% | 70.1% |
 
 The following [short Windows measurements](../results/ant-sb3/usage/) isolate local inference. GPU shows the runner's busiest engine. VRAM is the runner's dedicated allocation. CPU and RAM include the model runner, local serving process and study worker. CPU uses total logical capacity. The sum of working sets can count shared pages more than once. These samples do not cover the full run.
 
@@ -37,16 +35,18 @@ The following [short Windows measurements](../results/ant-sb3/usage/) isolate lo
 | --- | --- | ---: | ---: | ---: | ---: | ---: |
 | write | 2026-12-29T15:44:19 | 27.0 | 6.4% | 2.2% (0.69 GiB) | 72.5% | 39.6% (3.15 GiB) |
 
-Qwen 3.5 produced 1,442 of 2,048 discovery replies. 1,024 native and 418 control descriptions had all three required fields. Of these, 441 exceeded the requested 60 words by whitespace count. All responses are retained. Format checks do not measure prediction quality. Mean request time was 2.77 seconds, excluding loading and input preparation.
+Qwen 3.5 produced 2,048 of 2,048 discovery replies. 1,024 native and 1,024 control descriptions had all three required fields. Of these, 582 exceeded the requested 60 words by whitespace count. All responses are retained. Format checks do not measure prediction quality. Mean request time was 2.72 seconds, excluding loading and input preparation.
 
-The input audit reconstructed 1,024 writer prompts from 7,470 sampled discovery states. In 882 prompts, adjacent activity bands shared a boundary value. Tied examples can make a proposed response rule ambiguous. The audited prefix included 99 constant targets and 336 targets above their minimum on at most one tenth of the sampled frames. The original selection and tie handling were retained.
+The input audit reconstructed 2,048 writer prompts from 7,470 sampled discovery states. In 981 prompts, adjacent activity bands shared a boundary value. Tied examples can make a proposed response rule ambiguous. The audited prefix included 198 constant targets and 336 targets above their minimum on at most one tenth of the sampled frames. The original selection and tie handling were retained.
 
 The longest validation pose repeated across an eight-pair text stress check with the longest audited description used 5,764 tokenizer IDs. The local request budget was 8,192 tokens including up to 256 output tokens. This estimate excludes chat formatting and uses the separately released tokenizer.
 
-Across 394 samples, mean CPU utilization was 62.9% and mean RAM use was 73.8%. Peak sampled RAM was 30.81 GiB. Mean GPU utilization was 76.2% and mean video memory use was 69.8%. Peak sampled video memory was 6.47 GiB. These readings include other applications and cover only the logged intervals.
+Across 549 samples, mean CPU utilization was 63.1% and mean RAM use was 76.4%. Peak sampled RAM was 30.81 GiB. Mean GPU utilization was 76.5% and mean video memory use was 69.7%. Peak sampled video memory was 6.47 GiB. These readings include other applications and cover only the logged intervals.
 
 All checkpoints are pretrained. No hosted inference or GPU rental charges were incurred. Electricity is unmetered. The [run matrix](runs.md) lists the remaining models and circuits. See the [local monitor](http://127.0.0.1:18436/) for live progress.
 <!-- end-measured-progress -->
+
+2026-12-29 · [Ant descriptions frozen](../results/ant-sb3/language/frozen.json). The [complete audit](../results/ant-sb3/audit/writer-complete.json) reconstructed every request. It includes both the native neurons and the matched control panel. [Windows process measurements](../results/ant-sb3/usage/) supplement the whole-machine data. The next step at this milestone is reader calibration on validation observations before access to test outcomes.
 
 2026-12-29 · Verified [archive metadata and policy tensor shapes](controller-sources.md) for all later actors while the Ant writer continued. The [source inventory](../results/sources/transfer.json) separates upstream training and evaluation from this study. No observations have been sent to the later policies. Their local replay, normalization and simulator equivalence tests remain pending.
 
