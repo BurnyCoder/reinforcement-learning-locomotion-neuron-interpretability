@@ -25,18 +25,20 @@ The first four percentages cover the entire machine. The last two isolate the si
 
 The [plan](plan.md) has three stages for each controller, covering individual neurons, circuit analysis and reconstruction. Counting these equally gives 2 of 21 completed controller stages (9.5%). Circuit runs have yet to start. This coarse count assigns no partial credit to work underway.
 
-The remaining 2,536 Qwen targets and 2,792 Gemma panels would use about 2.45 hours of local inference at the latest sampled rates (1.53 and 1.78 seconds per target). Prompt sizes differ by controller. Calibration, startup, simulation, estimates, reviews and publication take additional time. No fixed waiting period is scheduled between stages.
+The remaining 2,536 Qwen targets and 2,702 Gemma panels would use about 2.30 hours of local inference at the latest sampled rates (1.53 and 1.63 seconds per target). Prompt sizes differ by controller. Calibration, startup, simulation, estimates, reviews and publication take additional time. No fixed waiting period is scheduled between stages.
 
 | Later policy | Stage | Rules | Qwen | Gemma | Matched starts |
 | --- | --- | ---: | ---: | ---: | ---: |
 | MountainCar ARS | Neuron study complete | 16/16 | 32/32 | 32/32 | 127/128 |
-| MountainCar PPO | Inputs frozen | 128/128 | 256/256 | 0/256 | — |
+| MountainCar PPO | Reading | 128/128 | 256/256 | 90/256 | 128/128 |
 | PointMass | Awaiting pilot | 0/500 | 0/1000 | 0/1000 | — |
 | Swimmer | Awaiting pilot | 0/128 | 0/256 | 0/256 | — |
 | Hopper | Awaiting pilot | 0/512 | 0/1024 | 0/1024 | — |
 | BipedalWalker | Awaiting pilot | 0/128 | 0/256 | 0/256 | — |
 
 Rules count native neurons. Language counts include a second panel with rotated responses and constant placeholders. Matches refer to held-out interventions. A dash means the measurement is unavailable. See the [run matrix](runs.md) for phase order.
+
+MountainCar PPO has about 0.08 hours of Gemma calls left at the recent rate.
 
 The Windows samples below isolate the dedicated model runner’s busiest GPU engine over the entire interval and its mean dedicated video allocation. CPU covers the local model server, runner and client as a share of total capacity. RAM is the sum of their working sets at the end and can count shared pages twice. An invalid GPU timer suppresses utilization for the window. The count in parentheses records how many failed.
 
@@ -46,6 +48,7 @@ The Windows samples below isolate the dedicated model runner’s busiest GPU eng
 | MountainCar ARS | calibrate | 2026-12-29T19:01:23 | 12.2 | 55.6% | 21.7% | 7.0% | 11.5% |
 | MountainCar ARS | judge | 2026-12-29T19:05:12 | 32.4 | 45.9% | 21.7% | 6.9% | 11.5% |
 | MountainCar PPO | write | 2026-12-29T20:07:17 | 62.6 | 68.6% | 39.5% | 6.9% | 6.2% |
+| MountainCar PPO | judge | 2026-12-29T20:20:52 | 62.7 | 47.0% | 21.7% | 7.0% | 11.5% |
 
 Whole-computer means by transfer phase include other programs and concurrent runs. Worker means cover the stage process and its descendants. They exclude the separate inference server. Worker CPU samples require unchanged process membership. Working sets can include shared pages. A short phase can lack any eligible interval.
 
@@ -74,6 +77,10 @@ Whole-computer means by transfer phase include other programs and concurrent run
 | MountainCar PPO | llm-write | 45 | 39.4% | 63.5% | 66.7% | 57.2% | 0.61% | 0.93% |
 | MountainCar PPO | llm-calibrate | 11 | 28.8% | 65.1% | 13.1% | 58.7% | 0.75% | 0.81% |
 | MountainCar PPO | freeze | 4 | 37.2% | 70.1% | 1.2% | 45.1% | 5.87% | 0.58% |
+| MountainCar PPO | test | 13 | 21.9% | 68.2% | 0.0% | 44.7% | 6.00% | 0.75% |
+| MountainCar PPO | llm-judge | 13 | 66.0% | 71.4% | 26.6% | 43.8% | 1.07% | 0.89% |
+| MountainCar PPO | steer-test | 8 | 67.7% | 71.9% | 37.1% | 42.4% | 35.84% | 5.80% |
+| MountainCar PPO | score | 4 | 56.0% | 70.1% | 48.5% | 45.1% | 17.06% | 0.75% |
 
 ## Ant snapshot from the archived records
 
@@ -193,6 +200,8 @@ With one pair, Gemma chose A on 54.7% of exact, 54.7% of reversed and 27.3% of u
 
 All checkpoints are pretrained. No hosted inference or GPU rental charges were incurred. Electricity is unmetered. The [run matrix](runs.md) lists the remaining models and circuits. See the [local monitor](http://127.0.0.1:18436/) for live progress.
 <!-- end-measured-progress -->
+
+2026-12-29 20:23:13 UTC · MountainCar PPO · [test review](reviews/19-car-ppo.md). All natural test trips reached the flag. Both candidate swaps affected the next push. Short trees predicted random mixtures slightly better overall. The [direction diagnostic](experiments/car-ppo/direction.md) includes accurate and reversed Qwen claims. Blind reading continues locally. The next controller is PointMass.
 
 2026-12-29 20:17:48 UTC · MountainCar PPO · [pre-test review](reviews/19-car-ppo.md). Local Gemma failed validation. All of its subsequent blind predictions must carry that limitation. A [literal velocity check](experiments/car-ppo/direction.md) examines a narrower, explicitly identified set of Qwen claims. The policy test remains unopened at this snapshot.
 

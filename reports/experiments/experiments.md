@@ -10,11 +10,15 @@
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | [GoalReachAnt](ant/experiment.md) | Neuron study complete | 1,024 | 2,048 | 2,048 | +0.0599 | inconclusive |
 | [MountainCar ARS](car-ars/experiment.md) | Neuron study complete | 16 | 32 | 32 | +0.0628 | inconclusive |
-| [MountainCar PPO](car-ppo/experiment.md) | Inputs frozen | 128 | 256 | 0 | — | inconclusive |
+| [MountainCar PPO](car-ppo/experiment.md) | Reading | 128 | 256 | 90 | -0.0079 | inconclusive |
 | PointMass | Awaiting pilot | 500 | 0 | 0 | — | — |
 | Swimmer | Awaiting pilot | 128 | 0 | 0 | — | — |
 | Hopper | Awaiting pilot | 512 | 0 | 0 | — | — |
 | BipedalWalker | Awaiting pilot | 128 | 0 | 0 | — | — |
 
 Qwen counts saved descriptions and Gemma counts completed question panels, including the rotated controls and failed attempts. The tree gap is test prediction skill for neurons minus skill for rotations. A dash means no estimate. An inconclusive language result can follow from reader calibration alone. Completing a test does not imply support for its hypothesis.
+
+![Depth-three tree prediction skill for neurons minus random rotations. Each row uses a single pretrained controller. Car refers to MountainCar. Bars give pointwise 95% intervals over test starts and rotations. Positive values favor the original neurons. Different policies and tasks do not isolate the effect of a training algorithm.](../../docs/policies.svg)
+
+Depth-three tree prediction skill for neurons minus random rotations. Each row uses a single pretrained controller. Car refers to MountainCar. Bars give pointwise 95% intervals over test starts and rotations. Positive values favor the original neurons. Different policies and tasks do not isolate the effect of a training algorithm.
 <!-- end-run-record -->
