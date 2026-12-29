@@ -63,3 +63,25 @@ def test_reader_eta_counts_only_complete_panel_folders_and_keeps_extra_calls(tmp
     assert result["recent_judge"]["seconds_per_panel"] == 5
     assert result["recent_judge"]["calls"] == 5
     assert result["recent_judge"]["remaining_hours"] == pytest.approx((2048 - 2) * 5 / 3600)
+
+
+def test_process_windows_are_distinct_from_system_totals(tmp_path):
+    """CPU time already accumulates, while engine and memory are gauges."""
+    data = {
+        "phase": "write",
+        "start": "2026-12-29T15:00:00Z",
+        "elapsed": 10.0,
+        "ram_capacity": 1000,
+        "video_capacity": 400,
+        "logical_processors": 4,
+        "samples": [
+            {"active": 60, "cpu_seconds": 2, "dedicated": 200, "resident": 60},
+            {"active": 90, "cpu_seconds": 4, "dedicated": 100, "resident": 100},
+        ],
+    }
+    save_json(tmp_path / "usage/write-interval.json", data)
+    stats = rollup(tmp_path)
+    assert stats["machine"] is None
+    usage = stats["process"][0]
+    assert usage["cpu"] == 10 and usage["ram"] == 8
+    assert usage["gpu"] == 75 and usage["vram"] == 37.5
