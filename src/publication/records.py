@@ -7,12 +7,10 @@ Calls are offline, using the same snapshot as the paper and explorer.
 from .heldout import Results
 from .transfer_tables import describe
 
-BEGIN = "<!-- run-record -->"
-END = "<!-- end-run-record -->"
 
-
-def insert(path, text, before=None):
+def insert(path, text, before=None, label="run-record"):
     """Update an unambiguous block, preserving any surrounding notes byte for byte."""
+    BEGIN, END = f"<!-- {label} -->", f"<!-- end-{label} -->"
     body = path.read_text(encoding="utf-8") if path.exists() else ""
     if (
         body.count(BEGIN) != body.count(END)
@@ -193,6 +191,12 @@ def notebooks(base, data):
         )
         insert(notebook / "ant-hold/experiment.md", "\n\n".join([intro, *r.md[1:]]))
         lessons.append("- [Ant sustained interventions](ant-hold/learnings.md)")
+        if holds.get("movies"):
+            from .hold_gallery import showcase
+
+            insert(
+                base / "README.md", showcase(holds), "**Short rules worked better", label="ant-films"
+            )
     for row, detail in zip(data["ledger"]["transfer"], data["transfer"], strict=True):
         if not row["trials"]:
             continue

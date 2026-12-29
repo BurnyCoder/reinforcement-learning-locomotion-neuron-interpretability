@@ -1,10 +1,11 @@
 """Check each README example and invalidate a mismatched poster or reset."""
 
 from pathlib import Path
+
 import pytest
 
-from publication.holds import read_study
 from publication.hold_gallery import showcase, validate
+from publication.holds import read_study
 from publication.records import insert
 
 

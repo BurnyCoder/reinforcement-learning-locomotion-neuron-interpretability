@@ -83,6 +83,11 @@ def read_study(folder):
     for row in samples(folder):
         by_phase[row["run"]].append(row)
     out["machine"] = {k: machine(v) for k, v in by_phase.items()}
+    if (folder / "movies.json").is_file():
+        from .hold_gallery import distribution, validate
+
+        out["movies"] = validate(folder, out)
+        out["effects"] = distribution(folder, out)
     return out
 
 
@@ -190,10 +195,12 @@ def summary(r, data):
             ]
         )
     r.table(["Neuron", "Minimum", "Effect low", "Peer low", "Random low", "Stable", "Verdict"], table)
-    for row in test["outcomes"]:
+    for j, row in enumerate(test["outcomes"]):
         c = row["candidate"]
         arms = row["arms"]
         ctrl = row["contrasts"]
+        if data.get("movies"):
+            r.typ.append("#pagebreak()")
         r.section(unit(c) + " · " + heading(c))
         r.text(
             f"Signed effect {span(ctrl['original'])}. Advantage over matched peers {span(ctrl['peer'])} "
@@ -217,6 +224,10 @@ def summary(r, data):
                 for k, x in arms.items()
             ],
         )
+        if data.get("movies"):
+            from .hold_gallery import illustrated
+
+            illustrated(r, data["movies"][j], row)
     r.text(
         "Outside is the mean fraction of edited steps where at least one layer coordinate "
         "lies beyond its discovery range. A half-strength hold moves the current response halfway "
