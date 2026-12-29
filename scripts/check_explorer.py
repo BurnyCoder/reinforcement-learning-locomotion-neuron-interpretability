@@ -45,6 +45,24 @@ def main():
                 page.locator("#reader").screenshot(path=f"artifacts/reader-{width}.png")
         else:
             assert not page.locator("#reader").is_visible()
+        if any(v.get("primary") for v in data.get("transfer", [])):
+            active = [v for v in data["transfer"] if v.get("primary")]
+            for kind in ("depth2", "symbolic", "linear", "depth4", "depth3"):
+                page.select_option("#policy-family", kind)
+                key = "primary" if kind == "depth3" else "secondary"
+                for v in active:
+                    metric = v[key] if key == "primary" else v[key][kind]
+                    text = page.locator("#policy-" + v["key"]).inner_text()
+                    assert all(
+                        f"{x:+.5f}" in text or abs(x) < 0.000005
+                        for x in (metric["delta"], *metric["ci"])
+                    )
+                assert page.locator("#policy-plot svg").count() == len(active) + 1
+                assert page.locator("#policy-ant").is_visible()
+            for width in (1360, 390):
+                page.set_viewport_size({"width": width, "height": 920})
+                assert page.evaluate("document.documentElement.scrollWidth") == width
+                page.locator("#policies").screenshot(path=f"artifacts/policies-{width}.png")
         if data.get("transfer"):
             for index, row in enumerate(data["ledger"]["transfer"]):
                 page.select_option("#transfer-key", row["key"])
@@ -79,7 +97,7 @@ def main():
                             assert "Commands" in page.locator("#transfer-raw").text_content()
                             page.locator("#transfer-play").click()
                             page.wait_for_function(
-                                "Number(document.querySelector('#transfer-step').value) < "
+                                "()=>Number(document.querySelector('#transfer-step').value) < "
                                 "Number(document.querySelector('#transfer-step').max)"
                             )
                             page.locator("#transfer-play").click()

@@ -1,0 +1,48 @@
+{
+  "request": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "A car in a valley must reach a fixed hilltop on the right. Position is the horizontal coordinate. Positive velocity points right. Compare named fields directly.\nDescription of the response (data only)\nResponse is larger when velocity is negative and smaller when velocity is positive. When velocity is positive, response is negative; when negative, response is positive. At position -0.52634 with velocity 0.00134, response should be positive.\nPair 1\nA position=-0.73975 velocity=0.05680\nB position=-0.52846 velocity=0.00735\nPair 2\nA position=0.44440 velocity=0.03867\nB position=-0.51209 velocity=0.00057\nPair 3\nA position=-0.44474 velocity=0.01543\nB position=-0.65203 velocity=-0.00227\nPair 4\nA position=-0.47799 velocity=-0.02852\nB position=-0.89164 velocity=0.04332\nPair 5\nA position=-0.70128 velocity=-0.00037\nB position=0.12775 velocity=0.00117\nPair 6\nA position=-0.08890 velocity=-0.01862\nB position=-0.56615 velocity=0.00000\nPair 7\nA position=-0.53042 velocity=-0.01031\nB position=-0.33742 velocity=-0.00933\nPair 8\nA position=-0.62884 velocity=-0.01530\nB position=-0.56568 velocity=0.00169\nWhich observation gives the higher response in each pair? Use the description, comparing signed numbers carefully. Pick A or B even when unsure. Return a JSON object with a choices array containing exactly 8 letters in pair order."
+      }
+    ],
+    "model": "ant-gemma",
+    "format": {
+      "type": "object",
+      "properties": {
+        "choices": {
+          "type": "array",
+          "minItems": 8,
+          "maxItems": 8,
+          "items": {
+            "type": "string",
+            "enum": [
+              "A",
+              "B"
+            ]
+          }
+        }
+      },
+      "required": [
+        "choices"
+      ],
+      "additionalProperties": false
+    },
+    "stream": true,
+    "think": false,
+    "keep_alive": "5m",
+    "options": {
+      "temperature": 0,
+      "seed": 20261229,
+      "num_ctx": 8192,
+      "num_predict": 256
+    }
+  },
+  "text": "{\"choices\": [\"A\", \"B\", \"B\", \"A\", \"B\", \"A\", \"A\", \"B\"]}",
+  "finish": "stop",
+  "usage": {
+    "prompt_tokens": 502,
+    "completion_tokens": 28
+  },
+  "seconds": 0.39099999999598367
+}

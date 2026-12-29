@@ -395,7 +395,7 @@
         </div>
         <h3>Which explanations favor individual neurons?</h3>
         <p id="sensitivity-detail"></p>
-        <div id="alternative-grid"></div>
+        <div id="alternative-grid" class="interval-grid"></div>
         <p>The point is the skill difference. The line shows its 95% bootstrap interval. Each plot uses the same horizontal scale. A positive gap favors the original neurons. These intervals describe individual comparisons.</p>
         <p id="random-feature-test"></p>
       </article>
@@ -502,6 +502,31 @@
         <div id="paired-map" class="map"></div>
         <p id="paired-note"></p>
       </article>
+    </section>
+    <section id="policies" hidden aria-labelledby="policies-heading">
+      <div class="section-title">
+        <div>
+          <p class="eyebrow">Individual neurons or random mixtures?</p>
+          <h2 id="policies-heading">Prediction across controllers</h2>
+        </div>
+        <label>Prediction rule
+          <select id="policy-family">
+            <option value="depth3">Tree · depth 3</option>
+            <option value="depth2">Tree · depth 2</option>
+            <option value="depth4">Tree · depth 4</option>
+            <option value="linear">Linear fit</option>
+            <option value="symbolic">Short formula</option>
+          </select>
+        </label>
+      </div>
+      <p>Each row subtracts the prediction skill for random mixtures from the skill for the original neurons.
+        Green dots favor neurons, orange dots favor mixtures and gray dots mark a tie at the displayed precision.
+        Bars show 95% intervals. The vertical line marks zero.</p>
+      <div id="policy-plot" class="interval-grid"></div>
+      <p id="policy-note"></p>
+      <p>Only completed rule tests appear. Each policy has one training seed.
+        The two cars face the same hill but differ in architecture, activation function and training.
+        A difference between them cannot identify the cause.</p>
     </section>
     <section id="transfer" hidden aria-labelledby="transfer-heading">
       <div class="section-title">
