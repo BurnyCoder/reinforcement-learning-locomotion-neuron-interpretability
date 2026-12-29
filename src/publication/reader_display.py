@@ -1,6 +1,6 @@
 """Display raw blinded comparisons only after the independent full-panel audit.
 
-See reports/experiments/ant/reader-diagnostic.md. Request identity and pair
+See reports/experiments/ant/reader-display.md. Request identity and pair
 content are confounded. This plot cannot establish an effect of position.
 """
 
