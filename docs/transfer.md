@@ -114,3 +114,7 @@ uv run --frozen python run.py report
 ```
 
 Only the GPU commands issued by this runner enter the [busiest engine](https://devblogs.microsoft.com/directx/gpus-in-the-task-manager/) calculation. Use the cumulative [running times](https://learn.microsoft.com/en-us/windows/win32/wmisdk/timer-algorithm-counter-types) at the ends of the window. An out-of-range difference suppresses utilization. Video occupancy is the average dedicated allocation divided by total device memory. CPU measures process-seconds divided by elapsed time and logical processor count. Resident memory adds the three working sets at the end of the window, including any shared pages. A process exit or identity change invalidates the run. A single interval may miss initialization or peaks.
+
+## PointMass validation correction
+
+Use `uv run --frozen python scripts/measure.py transfer pointmass PHASE` for all stages, including offline verification. This invokes [the PointMass-specific runner](../scripts/pointmass_transfer.py). Full-distribution validation inputs led to indistinguishable signed pairs at the displayed precision. [Amendment 02](../reports/amendment-02.md) specifies how we handled this before receiving any reader output. The original controller, observations, discovery writing, held-out observations and scoring did not change. The original generator's failure, printed quantiles and the validation sample digest are stored in the [design record](../results/transfer/pointmass/validation/calibration-design.json). The original entry point still verifies earlier policies unchanged.
