@@ -12,6 +12,15 @@ from locomotion.runtime import read
 BASE = Path("artifacts/transfer")
 
 
+def asset(name, original=False, root=BASE):
+    """The original compiler resolves Hopper's legacy global frame and foot syntax."""
+    if name not in ("hopper", "swimmer"):
+        raise ValueError(f"No Gym v3 XML for {name}")
+    if name == "hopper" and not original:
+        return root / "hopper-210.xml"
+    return root / "gym-0.21.0/gym/envs/mujoco/assets" / f"{name}.xml"
+
+
 def reference_version(index):
     """Select by source identity. Archive order is fixed by the transfer protocol."""
     sources = read("results/sources/transfer.json")

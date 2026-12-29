@@ -6,9 +6,11 @@ SB3 1.5.1a6 is pinned to the revision that introduced that version string.
 
 import hashlib
 import io
+import os
 import subprocess
 import sys
 import tarfile
+import tempfile
 from pathlib import Path
 from zipfile import ZipFile
 
@@ -16,11 +18,12 @@ import httpx
 import truststore
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
-from transfer.legacy import BASE
+from transfer.legacy import BASE, asset
 
 GYM = "https://files.pythonhosted.org/packages/4b/48/920cea66177b865663fde5a9390a59de0ef3b642ad98106ac1d8717d7005/gym-0.21.0.tar.gz"
 REV = "0fadc94df3d658dbfac1b727d5b7febf336e4a36"
 SB3 = f"https://codeload.github.com/DLR-RM/stable-baselines3/zip/{REV}"
+RELEASE = "https://github.com/google-deepmind/mujoco/releases/download/2.1.0"
 
 
 def package(url, filename, digest):
@@ -37,6 +40,45 @@ def package(url, filename, digest):
     if not file.exists():
         file.write_bytes(raw)
     return io.BytesIO(raw)
+
+
+def convert_hopper():
+    """Re-export Gym's global XML using the signed-off 2.1.0 release checksums.
+
+    https://github.com/google-deepmind/mujoco/releases/tag/2.1.0
+    The source reads 0.13/2. Preserve the historical parser's actual behavior.
+    """
+    binary = BASE.resolve() / "mujoco210/bin"
+    env = os.environ.copy()
+    if sys.platform == "win32":
+        name = "mujoco210-windows-x86_64.zip"
+        digest = "c8f62eae60d28fa944e389e858b4e2b5afcec9bfac3bd8ddfbfc769d48c76f9c"
+        with ZipFile(package(f"{RELEASE}/{name}", name, digest)) as bundle:
+            for entry in ("compile.exe", "mujoco210.dll", "mujoco210nogl.dll", "glfw3.dll"):
+                bundle.extract(f"mujoco210/bin/{entry}", BASE)
+        compiler = binary / "compile.exe"
+    elif sys.platform == "linux":
+        name = "mujoco210-linux-x86_64.tar.gz"
+        digest = "a436ca2f4144c38b837205635bbd60ffe1162d5b44c87df22232795978d7d012"
+        with tarfile.open(fileobj=package(f"{RELEASE}/{name}", name, digest), mode="r:gz") as bundle:
+            bundle.extractall(
+                BASE, members=[m for m in bundle if m.name.startswith("mujoco210/bin/")], filter="data"
+            )
+        compiler = binary / "compile"
+        env["LD_LIBRARY_PATH"] = os.pathsep.join([str(binary), env.get("LD_LIBRARY_PATH", "")])
+    else:
+        raise RuntimeError("The archived compiler setup supports Windows or Linux x86-64")
+    # The original utility prompts on overwrite. Always produce a fresh file.
+    with tempfile.TemporaryDirectory(dir=BASE.resolve()) as temp:
+        output = Path(temp) / "hopper.xml"
+        subprocess.run(
+            [str(compiler), str(asset("hopper", original=True).resolve()), str(output)],
+            cwd=binary,
+            env=env,
+            check=True,
+            creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0),
+        )
+        asset("hopper").write_bytes(output.read_bytes())
 
 
 def setup():
@@ -86,12 +128,13 @@ def setup():
             ],
             check=True,
         )
+    convert_hopper()
     for i in range(4):
         subprocess.run([sys.executable, "-I", __file__, "--imports", str(i)], check=True)
 
 
 def imports(i):
-    """Check library imports and compile the unmodified XML. No policy or simulation steps."""
+    """Check imports and static XML. No policy or simulation steps."""
     from locomotion.runtime import save_json
     from transfer.legacy import activate
 
@@ -115,10 +158,12 @@ def imports(i):
             raise RuntimeError("Unexpected XML compiler")
         report["mujoco"] = mujoco.__version__
         for name in ("hopper", "swimmer"):
-            xml = Path(gym.__file__).parent / "envs/mujoco/assets" / f"{name}.xml"
+            xml = asset(name)
             model = mujoco.MjModel.from_xml_path(str(xml))
             report[name] = {
-                "sha256": hashlib.sha256(xml.read_bytes()).hexdigest(),
+                "source_sha256": hashlib.sha256(asset(name, original=True).read_bytes()).hexdigest(),
+                "loaded_sha256": hashlib.sha256(xml.read_bytes()).hexdigest(),
+                "reexport": "2.1.0" if name == "hopper" else None,
                 "nq": model.nq,
                 "nv": model.nv,
                 "nu": model.nu,
