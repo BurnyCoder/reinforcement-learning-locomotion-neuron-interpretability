@@ -33,7 +33,7 @@ TITLES = {
     "lean": "Leaning the torso",
     "spring": "Clearance above the floor",
     "hip": "A change of hip angle",
-    "inversion": "Losing balance",
+    "inversion": "Test for tipping",
 }
 GOLD = "#FFDC6A"
 
@@ -179,7 +179,8 @@ class Motion(Layout):
         # No interpolation of physics. Lines join consecutive recorded measurements.
         a, b = 140, 969
         top, bottom = 707, 861
-        lo, hi = interval(self.traces)
+        # A flat zero in a binary trace means none of the three bodies tipped.
+        lo, hi = (-0.06, 1.06) if key == "inversion" else interval(self.traces)
 
         def x(i):
             return a + (b - a) * i / (self.size - 1)
@@ -192,9 +193,10 @@ class Motion(Layout):
         d.rectangle((x(WARM), top, x(WARM + HOLD), bottom), fill="#3A4140")
         for t in (WARM, WARM + HOLD):
             d.line((x(t), top, x(t), bottom), COLORS[2], 2)
-        for v in (hi, 0, lo):
+        bounds = (1, 0) if key == "inversion" else (hi, lo)
+        for v in sorted({*bounds, 0}):
             d.line((a, y(v), b, y(v)), LIGHT if v == 0 else GRID, 1)
-        for v in (hi, lo):
+        for v in bounds:
             text(d, a - 13, y(v), f"{v:.2f}", 20, LIGHT, False, "rm", 86)
         for i in (0, (self.size - 1) // 2, self.size - 1):
             text(d, x(i), 890, f"{dt * i:.2f} s", 20, LIGHT, False, "mm")
