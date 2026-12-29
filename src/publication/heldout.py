@@ -654,6 +654,10 @@ def evidence(data):
         _steering(r, data["steering"])
     if "secondary" in data:
         _secondary(r, data["secondary"])
+    if holds := data.get("ledger", {}).get("holds"):
+        from .holds import summary
+
+        summary(r, holds)
     if data.get("transfer"):
         from .transfer import sections
 
