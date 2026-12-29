@@ -67,6 +67,8 @@ uv run python run.py report
 
 The primary comparison uses 32 rotation banks. Secondary sensitivity checks use the first four, plus matching untrained random features. Secondary symbolic regression uses a bounded search over physical terms. The methods and their limitations are documented in the source and [run matrix](../reports/runs.md). The rendering command is offline. The rest of the controller roster and replacement experiments are later stages.
 
+The [held-out report](../src/publication/heldout.py) recomputes per-neuron prediction skill from each archived tree. Each trip receives equal weight. The denominator for a neuron is its test error when predicting the discovery mean. Zero energy is undefined. The primary layer score pools errors and energies before dividing. An arithmetic average of the individual scores would generally give a different result. For displacement, first average all random draws for a given neuron and direction, then both directions and then independent starts. Only the frozen candidate set can receive a confirmatory steering label.
+
 ## Resource accounting and snapshots
 
 Use `uv run --frozen python scripts/measure.py STAGE` instead of `uv run --frozen python run.py STAGE` to sample [CPU and system memory](https://psutil.readthedocs.io/en/latest/) and [GPU utilization and memory](https://docs.nvidia.com/deploy/nvidia-smi/) during a run. Extra options such as `--jobs 4` follow the stage. Readings are machine-wide snapshots, so concurrent jobs can appear in the same interval. The local dashboard shows current readings. The [progress report](../reports/progress.md) summarizes recorded intervals only.

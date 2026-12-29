@@ -76,3 +76,63 @@ def test_missing_or_unqualified_language_cannot_support_a_claim():
     for output in (md, typ):
         assert "inconclusive" in " ".join(output)
         assert "52.0%" in " ".join(output)
+
+
+def test_joint_results_compile_with_synthetic_data_only():
+    """Make sure the paper can show failed controls before unsealing any observations."""
+    import typst
+
+    estimate = {"mean": 0.0, "lower": -0.02, "ci95": [-0.01, 0.01], "nonzero": 6}
+    candidate = {
+        "layer": 2,
+        "unit": 12,
+        "supported": False,
+        "jointly_inactive": 4,
+        "sign_accuracy": 0.6,
+        "shuffled_accuracy": 0.5,
+        "contrasts": dict.fromkeys(("prediction", "d5", "over_peers", "over_random"), estimate),
+    }
+    primary = {
+        "ci": [-0.01, 0.05],
+        "delta": 0.02,
+        "native": 0.5,
+        "rotated": 0.48,
+        "rotation_sd": 0.014,
+        "layer_scores": [[0.5, 0.47, 0.49]],
+        "active_per_layer": [5],
+        "newly_variable": [1],
+        "starts": 12,
+        "rotations": 2,
+    }
+    arms = ("actor", "random", "shuffled", "zero")
+    metrics = {"steps": 6, "progress": 0.6, "unhealthy": 0.2, "return": -0.8}
+    md, typ = evidence(
+        {
+            "test": {
+                "complete": True,
+                "success": dict.fromkeys(arms, 0.6),
+                "starts": 12,
+                "ci": [-0.02, 0.05],
+                "gain": 0.01,
+                "time_zero": 1,
+                "competent": False,
+                "metrics": dict.fromkeys(arms, metrics),
+            },
+            "rules": primary,
+            "steering": {
+                "inference_ready": True,
+                "candidates": [candidate],
+                "low_sensitivity": True,
+                "goal_interval": estimate,
+                "pulse_interval": estimate,
+            },
+            "secondary": {
+                "rotations": 2,
+                "comparisons": {"no_goal": primary},
+                "first_layer_random_relu": {**primary, "random": 0.4, "mean_abs_frequency_gap": 0.005},
+            },
+        }
+    )
+    assert "criteria unmet" in " ".join(md)
+    assert "inconclusive" in " ".join(md)
+    assert typst.compile("\n\n".join(typ).encode()).startswith(b"%PDF")
