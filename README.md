@@ -373,7 +373,7 @@ The [run matrix](reports/runs.md) links the weights and gives the layers, interv
 | [GoalReachAnt](reports/experiments/ant/experiment.md) | Neuron study complete | 1,024 | 2,048 | 2,048 | +0.0599 | inconclusive |
 | [MountainCar ARS](reports/experiments/car-ars/experiment.md) | Neuron study complete | 16 | 32 | 32 | +0.0628 | inconclusive |
 | [MountainCar PPO](reports/experiments/car-ppo/experiment.md) | Neuron study complete | 128 | 256 | 256 | -0.0079 | inconclusive |
-| [PointMass](reports/experiments/pointmass/experiment.md) | Held-out comparisons | 500 | 1,000 | 0 | +0.0038 | inconclusive |
+| [PointMass](reports/experiments/pointmass/experiment.md) | Neuron study complete | 500 | 1,000 | 1,000 | +0.0038 | inconclusive |
 | [Swimmer](reports/experiments/swimmer/experiment.md) | Rules fitted | 128 | 0 | 0 | — | — |
 | Hopper | Awaiting pilot | 512 | 0 | 0 | — | — |
 | BipedalWalker | Awaiting pilot | 128 | 0 | 0 | — | — |

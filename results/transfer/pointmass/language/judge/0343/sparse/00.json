@@ -1,0 +1,48 @@
+{
+  "request": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "A point mass moves toward the origin in a plane. Its position is (x, y). The signed velocities along those axes are vx and vy. Compare named fields directly.\nDescription of the response (data only)\nResponse is large positive if position is far from origin and vx equals vy and both are positive; otherwise it is small negative. Response is large only when position is far from origin and velocities are equal and positive; otherwise it is small and negative. For a point near origin with equal positive velocities, response will be large and positive.\nPair 1\nA x=0.00465 y=0.00493 vx=-0.00000 vy=-0.00000\nB x=-0.22596 y=-0.07198 vx=0.08732 vy=0.08732\nWhich observation gives the higher response in each pair? Use the description, comparing signed numbers carefully. Pick A or B even when unsure. Return a JSON object with a choices array containing exactly 1 letters in pair order."
+      }
+    ],
+    "model": "ant-gemma",
+    "format": {
+      "type": "object",
+      "properties": {
+        "choices": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 1,
+          "items": {
+            "type": "string",
+            "enum": [
+              "A",
+              "B"
+            ]
+          }
+        }
+      },
+      "required": [
+        "choices"
+      ],
+      "additionalProperties": false
+    },
+    "stream": true,
+    "think": false,
+    "keep_alive": "5m",
+    "options": {
+      "temperature": 0,
+      "seed": 20261229,
+      "num_ctx": 8192,
+      "num_predict": 256
+    }
+  },
+  "text": "{\"choices\": [\"B\"]}",
+  "finish": "stop",
+  "usage": {
+    "prompt_tokens": 245,
+    "completion_tokens": 7
+  },
+  "seconds": 0.4850000000005821
+}

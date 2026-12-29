@@ -639,6 +639,13 @@ Qwen provided 1000 descriptions with all required fields in 1000 requests, inclu
 
 Gemma failed calibration. Accuracy was 60.9% for a known rule, 49.2% for its reversal and 51.6% without a description.
 
+#block(breakable: false)[
+#set text(size: 8.5pt)
+#table(columns: (1.7fr, 1fr, 1fr, 1fr, 1fr, 1fr, 1fr), stroke: 0.4pt + rgb("#95aeb1"), fill: (_, y) => if y == 0 {rgb("#e7f3f1")}, [Basis], [Assigned], [Shuffled], [Gain], [Low 95%], [High 95%], [Untied], [Native], [50.30%], [50.05%], [0.25%], [0.02%], [0.52%], [50.78%], [Rotated], [50.29%], [50.05%], [0.24%], [-0.03%], [0.53%], [50.52%])
+]
+
+The native description advantage is inconclusive. Gemma produced 155 distinct sequences over 500 native targets. Untied accuracy excludes exact activation ties.
+
 Matching covered 128 of 128 scheduled test starts. The estimates below condition on a match. Both directions count equally within each start.
 
 Commands were identical on 0.0% of matches. Those projections count as zero. Each registered comparison uses the same recipients.

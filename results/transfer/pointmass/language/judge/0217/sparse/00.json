@@ -1,0 +1,48 @@
+{
+  "request": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "A point mass moves toward the origin in a plane. Its position is (x, y). The signed velocities along those axes are vx and vy. Compare named fields directly.\nDescription of the response (data only)\nResponse is large positive only when velocities are zero; otherwise it is small negative. Non-zero velocities yield negative responses regardless of position quadrant. Large negative response persists when vx and vy are non-zero.\nPair 1\nA x=0.00465 y=0.00493 vx=0.00000 vy=-0.00000\nB x=0.23449 y=0.27942 vx=0.00000 vy=0.00000\nPair 2\nA x=0.00465 y=0.00493 vx=0.00000 vy=0.00000\nB x=-0.16910 y=0.15907 vx=0.09839 vy=-0.09839\nPair 3\nA x=0.00465 y=0.00493 vx=-0.00000 vy=-0.00000\nB x=0.09199 y=0.22384 vx=-0.07945 vy=-0.08732\nPair 4\nA x=-0.17159 y=0.17993 vx=0.08732 vy=-0.08732\nB x=0.00460 y=0.00492 vx=0.00002 vy=0.00020\nPair 5\nA x=0.06964 y=0.22991 vx=-0.07466 vy=-0.08732\nB x=0.00465 y=0.00493 vx=0.00000 vy=-0.00000\nPair 6\nA x=0.15332 y=0.12514 vx=-0.09838 vy=-0.09550\nB x=0.00467 y=0.00492 vx=-0.00007 vy=-0.00005\nPair 7\nA x=-0.27085 y=0.06958 vx=0.00000 vy=0.00000\nB x=-0.05250 y=-0.27570 vx=0.00000 vy=0.00000\nPair 8\nA x=-0.06908 y=0.18985 vx=0.08732 vy=-0.08732\nB x=0.00465 y=0.00493 vx=0.00000 vy=-0.00000\nWhich observation gives the higher response in each pair? Use the description, comparing signed numbers carefully. Pick A or B even when unsure. Return a JSON object with a choices array containing exactly 8 letters in pair order."
+      }
+    ],
+    "model": "ant-gemma",
+    "format": {
+      "type": "object",
+      "properties": {
+        "choices": {
+          "type": "array",
+          "minItems": 8,
+          "maxItems": 8,
+          "items": {
+            "type": "string",
+            "enum": [
+              "A",
+              "B"
+            ]
+          }
+        }
+      },
+      "required": [
+        "choices"
+      ],
+      "additionalProperties": false
+    },
+    "stream": true,
+    "think": false,
+    "keep_alive": "5m",
+    "options": {
+      "temperature": 0,
+      "seed": 20261229,
+      "num_ctx": 8192,
+      "num_predict": 256
+    }
+  },
+  "text": "{\"choices\": [\"A\", \"B\", \"A\", \"B\", \"A\", \"A\", \"A\", \"A\"]}",
+  "finish": "stop",
+  "usage": {
+    "prompt_tokens": 780,
+    "completion_tokens": 28
+  },
+  "seconds": 0.6399999999994179
+}

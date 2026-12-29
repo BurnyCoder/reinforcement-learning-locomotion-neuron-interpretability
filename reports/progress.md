@@ -3,7 +3,7 @@
 <!-- measured-progress -->
 ## Study coverage
 
-Rules cover 1,796 of the 2,436 planned neurons (73.7%). 3 of 7 policies have completed the neuron comparisons. These counts describe coverage. They do not measure elapsed or remaining compute.
+Rules cover 1,796 of the 2,436 planned neurons (73.7%). 4 of 7 policies have completed the neuron comparisons. These counts describe coverage. They do not measure elapsed or remaining compute.
 
 ### Sustained Ant follow-up
 
@@ -48,15 +48,15 @@ Verified stages include pilot, screen, replicate. See [results](experiments/poin
 
 [Supplementary results](experiments/car-hold/experiment.md) · Replay worker CPU 21.1% and RAM 2.2%. Machine CPU 42.8%, RAM 59.8%, GPU 20.9% and VRAM 22.0%. Controls worker CPU 20.6% and RAM 3.1%. Machine CPU 48.7%, RAM 59.6%, GPU 15.0% and VRAM 25.9%.
 
-The [plan](plan.md) has three stages for each controller, covering individual neurons, circuit analysis and reconstruction. Counting these equally gives 3 of 21 completed controller stages (14.3%). Circuit runs have yet to start. This coarse count assigns no partial credit to work underway.
+The [plan](plan.md) has three stages for each controller, covering individual neurons, circuit analysis and reconstruction. Counting these equally gives 4 of 21 completed controller stages (19.0%). Circuit runs have yet to start. This coarse count assigns no partial credit to work underway.
 
-The remaining 1,536 Qwen targets and 2,536 Gemma panels would use about 1.71 hours of local inference at the latest sampled rates (1.43 and 1.56 seconds per target). Prompt sizes differ by controller. Calibration, startup, simulation, estimates, reviews and publication take additional time. No fixed waiting period is scheduled between stages.
+The remaining 1,536 Qwen targets and 1,536 Gemma panels would use about 1.60 hours of local inference at the latest sampled rates (1.43 and 2.31 seconds per target). Prompt sizes differ by controller. Calibration, startup, simulation, estimates, reviews and publication take additional time. No fixed waiting period is scheduled between stages.
 
 | Later policy | Stage | Rules | Qwen | Gemma | Matched starts |
 | --- | --- | ---: | ---: | ---: | ---: |
 | MountainCar ARS | Neuron study complete | 16/16 | 32/32 | 32/32 | 127/128 |
 | MountainCar PPO | Neuron study complete | 128/128 | 256/256 | 256/256 | 128/128 |
-| PointMass | Held-out comparisons | 500/500 | 1000/1000 | 0/1000 | 128/128 |
+| PointMass | Neuron study complete | 500/500 | 1000/1000 | 1000/1000 | 128/128 |
 | Swimmer | Rules fitted | 128/128 | 0/256 | 0/256 | — |
 | Hopper | Awaiting pilot | 0/512 | 0/1024 | 0/1024 | — |
 | BipedalWalker | Awaiting pilot | 0/128 | 0/256 | 0/256 | — |
@@ -118,8 +118,10 @@ Whole-computer means by transfer phase include other programs and concurrent run
 | PointMass | llm-calibrate | 37 | 72.8% | 74.8% | 29.4% | 54.0% | 0.42% | 0.84% |
 | PointMass | freeze | 7 | 62.3% | 84.9% | 65.6% | 49.4% | 5.77% | 0.75% |
 | PointMass | test | 94 | 76.0% | 77.7% | 56.1% | 32.9% | 5.23% | 1.04% |
+| PointMass | llm-judge | 306 | 66.3% | 87.8% | 73.1% | 54.0% | 0.40% | 1.00% |
 | PointMass | steer-test | 111 | 83.0% | 87.4% | 74.8% | 43.9% | 27.16% | 6.51% |
 | PointMass | score | 10 | 95.3% | 86.9% | 81.8% | 52.1% | 17.45% | 1.00% |
+| PointMass | llm-score | 3 | 46.8% | 75.5% | 60.3% | 53.1% | 4.13% | 0.70% |
 | Swimmer | pilot | 36 | 52.5% | 91.6% | 69.6% | 59.6% | 5.10% | 1.03% |
 | Swimmer | controls | 10 | 46.5% | 89.8% | 74.0% | 62.1% | 5.15% | 0.74% |
 | Swimmer | discovery | 59 | 53.4% | 87.6% | 72.9% | 61.5% | 5.67% | 0.88% |
@@ -245,6 +247,8 @@ With one pair, Gemma chose A on 54.7% of exact, 54.7% of reversed and 27.3% of u
 
 All checkpoints are pretrained. No hosted inference or GPU rental charges were incurred. Electricity is unmetered. The [run matrix](runs.md) lists the remaining models and circuits. See the [local monitor](http://127.0.0.1:18436/) for live progress.
 <!-- end-measured-progress -->
+
+2026-12-29 22:41:45 UTC · PointMass is complete. Its [blind comparison](../results/transfer/pointmass/language/summary.json) shows a small positive native gain, but [failed calibration](../results/transfer/pointmass/language/calibrate/calibration.json) makes the language result inconclusive. The [independent replay](../results/transfer/pointmass/audit/reader.json) recovered the labels and contrasts. Swimmer is running local Qwen descriptions next.
 
 2026-12-29 22:34:05 UTC · Swimmer has completed the [discovery and validation trajectories](experiments/swimmer/experiment.md), [rule fitting](../results/transfer/swimmer/rules/summary.json) and [paired discovery screen](../results/transfer/swimmer/edits/discovery/summary.json). The local Qwen writer follows once PointMass finishes using Gemma. No Swimmer test outcomes have been collected at this checkpoint.
 
