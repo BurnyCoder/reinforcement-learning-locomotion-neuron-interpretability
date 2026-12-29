@@ -273,6 +273,26 @@ Accept the smallest expression within 0.01 discovery variances of the lowest val
 #table(columns: (1.7fr, 1fr, 1fr, 1fr, 1fr), stroke: 0.4pt + rgb("#95aeb1"), fill: (_, y) => if y == 0 {rgb("#e7f3f1")}, [Layer], [Constant], [One term], [Two terms], [Selected counts], [0], [1.5699], [1.3726], [1.2801], [22 / 15 / 219], [1], [44.2226], [44.0717], [43.7767], [33 / 28 / 191], [2], [18.1176], [17.9930], [17.9554], [42 / 11 / 197], [3], [9.4107], [9.4732], [9.4112], [49 / 20 / 98])
 ]
 
+#pagebreak()
+= Transfer to other policies
+
+These are descriptive tests on different controllers and tasks. A transfer swap copies one response from another state of the same intact trip. The command projection measures movement toward that state's bounded motor command. The controller continues from the recipient's unchanged physical state. This quantity has different units from the Ant displacement. Intervals use whole starts.
+
+== MountainCar ARS
+
+The released ARS controller has widths 2 → 16 → 1 from input to motor. The archive records 501,072 training steps and seed 0. The policy remains fixed.
+
+The Stable Baselines3 1.5.1a8 reference comparison covered 6,987 decisions, 111,792 hidden values and 6,987 motor values. Maximum absolute discrepancies were 0 for hidden values and 0 for bounded commands. This checks the adapter on the archived inputs. It does not reproduce the original hardware.
+
+#block(breakable: false)[
+#set text(size: 8.5pt)
+#table(columns: (1.7fr, 1fr, 1fr, 1fr, 1fr, 1fr, 1fr), stroke: 0.4pt + rgb("#95aeb1"), fill: (_, y) => if y == 0 {rgb("#e7f3f1")}, [Phase or arm], [Starts], [Arrivals], [Steps], [Return], [Falls], [Cap], [pilot], [32], [32/32], [218.3], [96.58], [0], [0])
+]
+
+The offline trajectory audit covered 6,987 commands across the following phases (pilot). It recomputed first arrivals, stops, speed, rewards and the sampling indices from the archives. An independent calculation also reproduced each recorded position, velocity, target crossing and effort cost.
+
+In the intact pilot, 0.00% of motor values were exactly at a command limit. The maximum discrepancy from computing the output constraint in double precision was 8.93e-08.
+
 #figure(image("../docs/goal-response-discovery.png", width: 100%), caption: [Discovery control diagnostic across 32 paired starts. After five decisions the sustained goal change minus the one-action pulse was -0.021141 simulator units (pointwise paired 95% interval -0.036823 to -0.004269). The discovery endpoint was known when this time course was added. The original five-decision test and candidate set are unchanged.])
 
 #figure(image("../docs/goal-response-test.png", width: 100%), caption: [Steering test control diagnostic across 128 paired starts. After five decisions the sustained goal change minus the one-action pulse was -0.019817 simulator units (pointwise paired 95% interval -0.030134 to -0.009308). The discovery endpoint was known when this time course was added. The original five-decision test and candidate set are unchanged.])
