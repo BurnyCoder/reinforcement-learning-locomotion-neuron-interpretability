@@ -658,6 +658,10 @@ def evidence(data):
         from .holds import summary
 
         summary(r, holds)
+    if posture := data.get("ledger", {}).get("posture"):
+        from .posture import summary as posture_summary
+
+        posture_summary(r, posture)
     if data.get("transfer"):
         from .transfer import sections
 
