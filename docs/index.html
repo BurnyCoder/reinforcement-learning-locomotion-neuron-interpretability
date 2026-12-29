@@ -452,6 +452,15 @@
       <div class="grid" id="transfer-example" hidden>
         <article class="card">
           <div class="row"><h3>First pilot trip</h3><label>Neuron <select id="transfer-unit"></select></label></div>
+          <div id="transfer-replay">
+            <div id="transfer-motion"></div>
+            <div class="row">
+              <button id="transfer-play" type="button">Play samples</button>
+              <span id="transfer-motor"></span>
+            </div>
+            <p id="transfer-position"></p>
+            <p id="transfer-scale"></p>
+          </div>
           <p>Green shows the observed response. The dashed orange line, when available, shows a tree fitted on separate discovery trips.</p>
           <div id="transfer-plot"></div>
           <label class="player">Decision <input type="range" min="0" step="1" id="transfer-step"><output id="transfer-decision"></output></label>

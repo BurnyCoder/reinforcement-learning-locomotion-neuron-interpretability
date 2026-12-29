@@ -341,7 +341,7 @@ Accept the smallest expression within 0.01 discovery variances of the lowest val
 
 These are descriptive tests on different controllers and tasks. A transfer swap copies one response from another state of the same intact trip. The command projection measures movement toward that state's bounded motor command. The controller continues from the recipient's unchanged physical state. This quantity has different units from the Ant displacement. Intervals use whole starts.
 
-[MountainCar ARS](https://huggingface.co/sb3/ars-MountainCarContinuous-v0/tree/b073bb92555e8d2c32ab2b0f5e84c50789d76d63) · Rules fitted
+[MountainCar ARS](https://huggingface.co/sb3/ars-MountainCarContinuous-v0/tree/b073bb92555e8d2c32ab2b0f5e84c50789d76d63) · Writing
 
 ## MountainCar ARS
 
@@ -366,6 +366,8 @@ The offline trajectory audit covered 165,242 commands across the following phase
 In the intact pilot, 0.00% of motor values were exactly at a command limit. The maximum discrepancy from computing the output constraint in double precision was 8.93e-08.
 
 Discovery yielded 16 varying and 0 constant responses. All retain individual records.
+
+Qwen provided 32 descriptions with all required fields in 32 requests, including the control panel. 1 exceeded the word limit. No entry is filtered on length.
 
 [MountainCar PPO](https://huggingface.co/sb3/ppo-MountainCarContinuous-v0/tree/2111a66bf69db028cd2db582aa004d58a735effd) · Awaiting pilot
 

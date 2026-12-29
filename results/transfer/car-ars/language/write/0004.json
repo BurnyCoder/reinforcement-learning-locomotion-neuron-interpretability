@@ -1,0 +1,50 @@
+{
+  "request": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "A car in a valley must reach a fixed hilltop on the right. Position is the horizontal coordinate. Positive velocity points right. Compare named fields directly.\nposition=-0.56145 velocity=-0.00150 response=-0.366975\nposition=0.44830 velocity=0.00879 response=5.02945\nposition=-1.09530 velocity=0.02394 response=-0.366975\nposition=-0.65238 velocity=0.01008 response=-0.366975\nposition=-0.48349 velocity=-0.00411 response=-0.366975\nposition=-0.58018 velocity=0.02121 response=-0.366975\nposition=0.40965 velocity=0.00355 response=4.96315\nposition=0.44555 velocity=0.00662 response=5.10357\nposition=-0.49462 velocity=0.00129 response=-0.366975\nposition=0.44719 velocity=0.00886 response=5.01782\nposition=-0.50574 velocity=0.01140 response=-0.366975\nposition=-0.62996 velocity=-0.00759 response=-0.366975\nThe last column is one hidden response. Give a short physical rule for when it is larger or smaller. Use the actual field names and signs. Give exceptions and a prediction for a new observation. State 'no discernible pattern' when appropriate. Avoid causal claims and references to row numbers. Use at most 60 words total. State uncertainty about weak patterns. Return a JSON object with three short strings named rule, exceptions and prediction."
+      }
+    ],
+    "model": "ant-qwen",
+    "format": {
+      "type": "object",
+      "properties": {
+        "rule": {
+          "type": "string",
+          "minLength": 1
+        },
+        "exceptions": {
+          "type": "string",
+          "minLength": 1
+        },
+        "prediction": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "rule",
+        "exceptions",
+        "prediction"
+      ],
+      "additionalProperties": false
+    },
+    "stream": true,
+    "think": false,
+    "keep_alive": "5m",
+    "options": {
+      "temperature": 0,
+      "seed": 20261229,
+      "num_ctx": 8192,
+      "num_predict": 256
+    }
+  },
+  "text": "{\n\"exceptions\": \"Large positive response occurs only when position is positive (hilltop region); negative response dominates at negative positions (valley).\",\n\"prediction\": \"New observation at position=0.50 with positive velocity will likely show a large positive response.\",\n\"rule\": \"Response is large positive if position is positive; otherwise it is small negative. Uncertainty exists near position=0.\"\n}",
+  "finish": "stop",
+  "usage": {
+    "prompt_tokens": 476,
+    "completion_tokens": 88
+  },
+  "seconds": 1.875
+}

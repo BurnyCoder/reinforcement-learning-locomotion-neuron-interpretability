@@ -26,6 +26,8 @@ The [progress ledger](reports/progress.md) separates saved descriptions, tests a
 
 **Other agents.** The [policy selector](https://burnycoder.github.io/reinforcement-learning-locomotion-neuron-interpretability/#transfer) shows each pretrained controller, the observations it receives, its hidden layers and the stage it has reached. The [transfer guide](docs/transfer.md) explains how to replay the same study when the destination is fixed or the objective is forward motion. A change toward the other state's motor command has different units from a change in Ant's travel direction. We keep the results separate.
 
+On the [first hill-climbing policy](reports/experiments/car-ars/experiment.md), play the first pilot trip to see the car build momentum. The plot follows the original policy, no push and random pushes from the same start. Choose a neuron to compare its activity with a fitted rule. The [velocity check](reports/experiments/car-ars/direction.md) describes how to test a specific language prediction when the sign appears wrong.
+
 The [Ant discovery lock](https://github.com/BurnyCoder/reinforcement-learning-locomotion-neuron-interpretability/tree/ant-lock-v1) passed [a clean replay](results/ant-sb3/audit/lock.json) before the held-out trials. The [reproduction guide](docs/protocol.md#reader-verification) also covers a separate check of how grouping questions affects the local language evaluator.
 
 The [source inventory](reports/controller-sources.md) gives the measured layer sizes, training metadata and original publishers’ evaluation returns for the later agents. These source results are separate from our replays. The [transfer setup](docs/transfer.md) reproduces the simulator checks and explains how we test each controller against the saved library version.
@@ -147,7 +149,7 @@ The [run matrix](reports/runs.md) links the weights and gives the layers, interv
 | Controller | Stage | Neurons | Qwen | Gemma | Tree gap | Language |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | [GoalReachAnt](reports/experiments/ant/experiment.md) | Neuron study complete | 1,024 | 2,048 | 2,048 | +0.0599 | inconclusive |
-| [MountainCar ARS](reports/experiments/car-ars/experiment.md) | Rules fitted | 16 | 0 | 0 | — | — |
+| [MountainCar ARS](reports/experiments/car-ars/experiment.md) | Writing | 16 | 32 | 0 | — | — |
 | MountainCar PPO | Awaiting pilot | 128 | 0 | 0 | — | — |
 | PointMass | Awaiting pilot | 500 | 0 | 0 | — | — |
 | Swimmer | Awaiting pilot | 128 | 0 | 0 | — | — |

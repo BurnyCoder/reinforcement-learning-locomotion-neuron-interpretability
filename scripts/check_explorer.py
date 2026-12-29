@@ -65,6 +65,25 @@ def main():
                             str(detail["example"]["frame"][-1])
                             in page.locator("#transfer-decision").inner_text()
                         )
+                        if detail.get("motion"):
+                            current = detail["example"]["frame"][-1]
+                            assert page.locator("#transfer-motion svg").count() == 1
+                            for arm, trip in detail["motion"].items():
+                                mark = page.locator(f'#transfer-motion [data-arm="{arm}"]')
+                                if current > trip["frame"][-1]:
+                                    assert not mark.count()
+                                    continue
+                                assert int(mark.get_attribute("data-frame")) == current
+                                point = trip["xy"][trip["frame"].index(current)]
+                                assert float(mark.get_attribute("data-x")) == point[0]
+                            assert "Commands" in page.locator("#transfer-raw").text_content()
+                            page.locator("#transfer-play").click()
+                            page.wait_for_function(
+                                "Number(document.querySelector('#transfer-step').value) < "
+                                "Number(document.querySelector('#transfer-step').max)"
+                            )
+                            page.locator("#transfer-play").click()
+                            assert "Play" in page.locator("#transfer-play").inner_text()
             page.select_option("#transfer-key", data["ledger"]["transfer"][0]["key"])
             for width in (1360, 390):
                 page.set_viewport_size({"width": width, "height": 920})

@@ -803,9 +803,76 @@ function renderResponse(curves) {
   draw();
 }
 
+// The three paths use the same start. A marker always means a real pre-command state.
+// The terminal point belongs to the line only. Never extrapolate a terminated control.
+function showMotion(key, traces, decision, motors) {
+  const hill=key.startsWith("car-"), point=key==="pointmass";
+  const color={actor:"#72edc5",zero:"#acbbff",random:"#ff9580"};
+  const arms=["random","zero","actor"].filter(a=>traces[a]);
+  const root=chart("transfer-motion",470,hill?345:230,"First pilot trial, position by decision");
+  function label(x,y,value,fill="#ecf7f5",anchor="start") {
+    svg(root,"text",{x,y,fill,"text-anchor":anchor,"font-size":15},value);
+  }
+  const metric=p=>point?Math.hypot(...p):p[0];
+  const values=arms.flatMap(a=>traces[a].xy.map(metric));
+  const cap=Math.max(...arms.map(a=>traces[a].frame.at(-1)));
+  const threshold=hill ? 0.45 : point ? 0.015 : key==="walker" ? 190*14/30 : null;
+  const low=Math.min(0,...values), high=Math.max(low+.00001,threshold||0,...values);
+  const time=t=>68+380*t/cap, height=v=>196-124*(v-low)/(high-low);
+  label(15,24,point?"Distance from the target":"Horizontal position");
+  label(450,24,"t = "+number(decision),"#ffd471","end");
+  for (const [i,a] of [...arms].reverse().entries()) {
+    const x=16+i*147;
+    line(root,x,45,x+18,45,color[a],3);
+    label(x+25,50,["Original","Zero","Random"][["actor","zero","random"].indexOf(a)],color[a]);
+  }
+  for (const v of [low,(low+high)/2,high]) {
+    line(root,68,height(v),448,height(v),"#466065");
+    label(61,height(v)+5,number(v,3),"#cee0dd","end");
+  }
+  if (threshold!==null) line(root,68,height(threshold),448,height(threshold),"#ffd471",1.6).setAttribute("stroke-dasharray","5 4");
+  line(root,time(decision),62,time(decision),196,"#fff",1.4);
+  label(68,218,"0");label(258,218,"Decision","#d5e8e4","middle"); label(448,218,number(cap),"#ecf7f5","end");
+  const current=[];
+  for (const a of arms) {
+    const path=traces[a], j=path.frame.indexOf(decision);
+    poly(root,path.xy.map((p,i)=>[time(path.frame[i]),height(metric(p))]),color[a],a==="actor"?2.7:1.9);
+    if (j>=0) current.push({a,p:path.xy[j]});
+  }
+  for (const {a,p} of current) {
+    svg(root,"circle",{cx:time(decision),cy:height(metric(p)),r:5.5,fill:color[a],stroke:"#102f35",
+        "stroke-width":1.5,"data-arm":a,"data-x":p[0],"data-frame":decision});
+  }
+  if (hill) {
+    // Gym's display geometry, compressed vertically. The position itself comes from the log.
+    // https://github.com/openai/gym/blob/v0.21.0/gym/envs/classic_control/continuous_mountain_car.py#L116-L117
+    const x=v=>18+434*(v+1.2)/1.8, y=v=>334-75*(.55+.45*Math.sin(3*v));
+    const samples=Array.from({length:181},(_,i)=>-1.2+i/100);
+    poly(root,samples.map(v=>[x(v),y(v)]),"#d0e6dd",2.4);
+    line(root,x(threshold),y(threshold),x(threshold),235,"#ffd471",2);
+    svg(root,"path",{d:"M"+x(threshold)+" 235 l18 6 -18 6Z",fill:"#ffd471"});
+    for (const {a,p} of current) svg(root,"circle",{cx:x(p[0]),cy:y(p[0])-6,r:6,
+        fill:color[a],stroke:"#102f35","stroke-width":1.5});
+    label(235,258,"Hill profile","#d5e8e4","middle");
+  }
+  const pos=current.reverse().map(({a,p})=>labels[a]+" "+number(metric(p),4));
+  put("transfer-position",pos.join(" · "));
+  put("transfer-motor",motors.length===1?"Push "+signed(motors[0],4):"Motors "+motors.map(v=>signed(v,2)).join(" / "));
+  put("transfer-scale","Dots show the same decision. Lines connect sampled states up to each trip’s end. "+
+    (hill?"The flag marks the goal position. The car must also have nonnegative velocity. Hill height is schematic.":
+     point?"Yellow marks the entry radius. A smaller distance is closer.":key==="walker"?
+     "Yellow marks the finish. A fall ends the trip.":"Forward movement has no fixed destination."));
+}
+
 // A hidden-unit command swap in one trip differs from changing Ant's target.
 function showTransfer(data) {
   const rows=data.ledger?.transfer, key=$("transfer-key");
+  const play=$("transfer-play");
+  function stopReplay() {
+    clearInterval(app.transferTimer);
+    app.transferTimer=null;
+    play.textContent="Play samples";
+  }
   show("transfer",rows?.length); show("transfer-nav",rows?.length);
   if (!rows?.length) return;
   const question={
@@ -821,6 +888,7 @@ function showTransfer(data) {
   for (const row of rows) node(key,"option",row.name).value=row.key;
   key.value=previous || rows.findLast(r=>r.trials.pilot)?.key || rows[0].key;
   function choose() {
+    stopReplay();
     const r=rows.find(v=>v.key===key.value);
     const d=data.transfer.find(v=>v.key===key.value);
     put("transfer-title",r.name.endsWith(r.algorithm)?r.name:r.name+" · "+r.algorithm);
@@ -868,6 +936,7 @@ function showTransfer(data) {
     if (finite(d.identical)) findings.push("The two commands were identical in "+percent(d.identical)+" of matched starts. These pairs count as zero shift.");
     put("transfer-scores",findings.join(" "));
     show("transfer-example",d.example);
+    show("transfer-replay",d.motion);
     if (!d.example) return;
     const e=d.example, select=$("transfer-unit"), step=$("transfer-step");
     select.replaceChildren();
@@ -881,6 +950,7 @@ function showTransfer(data) {
     function update() {
       const index=Number(select.value), k=Number(step.value), u=d.units[index];
       const y=e.hidden.map(v=>v[index]), p=e.pred?.map(v=>v[index]) || [];
+      if (d.motion) showMotion(r.key,d.motion,e.frame[k],e.action[k]);
       trace("transfer-plot",y,"Pilot unit activity across sampled decisions",470,e.frame,k,p);
       put("transfer-decision",number(e.frame[k]));
       put("transfer-readout","Response "+number(y[k],6)+(p.length?" · tree prediction "+number(p[k],6):""));
@@ -899,7 +969,19 @@ function showTransfer(data) {
       put("transfer-reader",u?.language?"Gemma accuracy "+percent(u.language.accuracy)+" versus "+percent(u.language.shuffled_accuracy)+
         " with reassigned descriptions. "+(r.calibration.passed?"":"Reader calibration failed."):"");
     }
-    select.onchange=step.oninput=update;
+    select.onchange=step.oninput=()=>{stopReplay();update();};
+    play.onclick=()=>{
+      if (app.transferTimer) {stopReplay();return;}
+      if (Number(step.value)===Number(step.max)) step.value=0;
+      update();
+      play.textContent="Pause";
+      // Discrete playback visits only recorded sample times. Playback speed is illustrative.
+      app.transferTimer=setInterval(()=>{
+        step.stepUp();
+        update();
+        if (Number(step.value)>=Number(step.max)) stopReplay();
+      },220);
+    };
     update();
   }
   key.onchange=choose;
