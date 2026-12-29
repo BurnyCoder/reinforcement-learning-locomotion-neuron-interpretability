@@ -21,6 +21,7 @@ OUTPUTS = (
     "docs/first-hits.svg",
     "docs/rule-effects.svg",
     "docs/feature-controls.svg",
+    "docs/steering-effects.svg",
     "docs/overview.png",
     "docs/poster.png",
     "docs/goal-response-discovery.png",

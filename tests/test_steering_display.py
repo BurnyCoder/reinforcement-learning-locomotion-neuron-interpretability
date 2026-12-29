@@ -2,6 +2,7 @@
 
 import numpy as np
 import pytest
+
 from publication.steering_display import control_plot, series
 
 

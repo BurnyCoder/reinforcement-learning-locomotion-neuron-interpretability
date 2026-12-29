@@ -8,7 +8,7 @@ import math
 from xml.etree import ElementTree as ET
 
 
-def plot(title, rows, margin=None):
+def plot(title, rows, margin=None, highlight=True):
     """Render a signed horizontal interval plot with a numeric column for replication."""
     marks = [0.0] if margin is None else [0.0, margin]
     if not rows or any(lo > hi for _, _, lo, hi in rows):
@@ -54,7 +54,8 @@ def plot(title, rows, margin=None):
 
     label(26, 38, title, 26, bold=True)
     label(1190, 38, "Estimate and 95% interval", 20, anchor="end")
-    ET.SubElement(doc, "rect", x="18", y="58", width="1180", height="52", fill="#e1eeea", rx="7")
+    if highlight:
+        ET.SubElement(doc, "rect", x="18", y="58", width="1180", height="52", fill="#e1eeea", rx="7")
     for value, identifier, color in zip(marks, ["reference", "margin"], ["#243f45", "#aa4816"]):
         ET.SubElement(
             doc,
@@ -69,9 +70,10 @@ def plot(title, rows, margin=None):
         )
     for i, (name, estimate, lo, hi) in enumerate(rows):
         y = 84 + i * 52
-        color = "#006c5f" if i == 0 else "#305875"
-        label(30, y + 7, name, 20, bold=i == 0)
-        label(1190, y + 7, f"{estimate:+.5f}   [{lo:+.5f}, {hi:+.5f}]", 21, color, i == 0, "end")
+        emphasized = highlight and i == 0
+        color = "#006c5f" if emphasized else "#305875"
+        label(30, y + 7, name, 20, bold=emphasized)
+        label(1190, y + 7, f"{estimate:+.5f}   [{lo:+.5f}, {hi:+.5f}]", 21, color, emphasized, "end")
         ET.SubElement(
             doc,
             "path",
