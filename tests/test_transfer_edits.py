@@ -2,9 +2,9 @@
 
 import numpy as np
 import torch
-from transfer.edits import Arm, arms, checkpoints, direction, edit
 
 from transfer.actor import Actor
+from transfer.edits import Arm, arms, checkpoints, direction, edit
 from transfer.rollout import collect
 from transfer.tasks import Step
 

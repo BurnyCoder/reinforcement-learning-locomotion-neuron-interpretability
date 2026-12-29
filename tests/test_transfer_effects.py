@@ -2,6 +2,7 @@
 
 import numpy as np
 import pytest
+
 from transfer.outcomes import contrast, movement, reduce_draws
 
 

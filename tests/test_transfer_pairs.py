@@ -2,6 +2,7 @@
 
 import numpy as np
 import pytest
+
 from transfer.matching import candidates, pairs, projection, ranked_peers
 
 
