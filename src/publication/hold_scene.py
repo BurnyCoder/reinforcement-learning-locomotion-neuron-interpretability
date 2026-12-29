@@ -55,7 +55,7 @@ def arrow(scene, data):
 
 
 @contextmanager
-def camera(goal, axis):
+def camera(goal, axis, *, elevation=-54, overlay=None):
     """One camera convention for all arms, looking down obliquely with goal to the right."""
     with closing(Ant()) as ant:
         ant.set_goal(goal)
@@ -64,7 +64,7 @@ def camera(goal, axis):
         cam = mj.MjvCamera()
         mj.mjv_defaultFreeCamera(model, cam)
         cam.azimuth = np.degrees(np.arctan2(axis[1], axis[0])) + 90
-        cam.elevation, cam.distance = -54, 3.8
+        cam.elevation, cam.distance = elevation, 3.8
         # https://github.com/google-deepmind/mujoco/blob/2.3.7/python/mujoco/renderer.py
         renderer = mj.Renderer(model, height=H, width=W)
 
@@ -78,6 +78,8 @@ def camera(goal, axis):
             mj.mj_forward(model, data)
             renderer.update_scene(data, camera=cam)
             arrow(renderer.scene, data)
+            if overlay is not None:
+                overlay(renderer.scene, model, data)
             return Image.fromarray(renderer.render())
 
         try:

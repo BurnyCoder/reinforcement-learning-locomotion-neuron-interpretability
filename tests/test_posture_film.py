@@ -3,7 +3,7 @@
 import numpy as np
 import pytest
 
-from publication.posture_film import annotated_value, measurements, interval, validate_clips
+from publication.posture_film import annotated_value, interval, measurements, validate_clips
 
 
 def test_time_series_uses_world_goal_axes_and_absolute_height():
