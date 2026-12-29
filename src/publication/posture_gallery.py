@@ -28,15 +28,21 @@ def gallery(data):
     passed = sum(r["passed"] for r in test["outcomes"])
     lines = [
         "## More Ant neurons in motion",
-        f"**{passed} of {n} additional neurons met all their criteria** on {test['n']} fresh starts near the original heading. "
-        f"The [interactive videos and plots]({SITE}#posture) also show {extra['n']} starts with targets around the full circle. "
-        "Effects can overlap. A changed pose can make the task harder.",
-        "Every clip compares the **original** in teal, the **first matched random direction** in purple and **one held neuron** in orange. "
-        "The line plot follows the real poses through the hold and recovery at half speed. The activation level is marked above when it is twice the observed maximum. "
-        "Each film uses the start closest to the median signed change. Select any animation for its full-resolution MP4.",
-        "The table gives paired means and 95% intervals. Positive values follow the tested direction. "
-        "Angles use degrees, inverted time uses percentage points (pp), and the other measures use simulator distance units. "
-        "The decision also uses simultaneous lower bounds against both control groups and the applicable stability criterion.",
+        (
+            f"**{passed} of {n} additional neurons met all their criteria** on {test['n']} fresh starts near the original heading. "
+            f"The [interactive videos and plots]({SITE}#posture) also show {extra['n']} starts with targets around the full circle. "
+            "Effects can overlap. A changed pose can make the task harder."
+        ),
+        (
+            "Every clip compares the **original** in teal, the **first matched random direction** in purple and **one held neuron** in orange. "
+            "The line plot follows the real poses through the hold and recovery at half speed. The activation level is marked above when it is twice the observed maximum. "
+            "Each film uses the start closest to the median signed change. Select any animation for its full-resolution MP4."
+        ),
+        (
+            "The table gives paired means and 95% intervals. Positive values follow the tested direction. "
+            "Angles use degrees, inverted time uses percentage points (pp), and the other measures use simulator distance units. "
+            "The decision also uses simultaneous lower bounds against both control groups and the applicable stability criterion."
+        ),
     ]
     table = [
         "| Movement | Neuron | Hold level | Narrow sector | Full circle | Decision |",
@@ -66,8 +72,10 @@ def gallery(data):
         lines.extend(
             [
                 f"### {title}",
-                f"**{outcome(row)}.**{warning} {CAPTION[c['name']]} "
-                f"[MP4]({video}) · [Start {clip['start']:03d}]({clip['path']})",
+                (
+                    f"**{outcome(row)}.**{warning} {CAPTION[c['name']]} "
+                    f"[MP4]({video}) · [Start {clip['start']:03d}]({clip['path']})"
+                ),
                 f"[![{title}. Original, matched random change and held neuron with measured trajectories.](docs/{clip['name']}.gif)]({video})",
             ]
         )
