@@ -4,7 +4,7 @@ import numpy as np
 import pytest
 
 from transfer.actor import Trace
-from transfer.rollout import collect, compare_controls, subsample, statistics
+from transfer.rollout import collect, compare_controls, statistics, subsample
 from transfer.tasks import Step
 
 
