@@ -1,30 +1,30 @@
 """Explore batching with frozen inputs and synthetic outputs, never a new main decision."""
 
-import pytest
 import numpy as np
+import pytest
 
 from locomotion.freeze import fingerprint
-from locomotion.runtime import save_json, read
+from locomotion.runtime import read, save_json
 from supplement.single import paired_changes, prepare
 
 
 def example(batch):
     """Match the independently reconstructed signed-rule summaries."""
-    return dict(
-        batch=batch,
-        valid=384,
-        passed=batch == 1,
-        reversed_equal=8 if batch == 1 else 120,
-        accuracy={"exact": 0.875 if batch == 1 else 0.5, "wrong": 0.25, "absent": 0.5},
-        panels=[
-            dict(
-                field=str(i // 2),
-                higher_for="smaller" if i % 2 else "larger",
-                exact=0.875 if batch == 1 else 0.5,
-            )
+    return {
+        "batch": batch,
+        "valid": 384,
+        "passed": batch == 1,
+        "reversed_equal": 8 if batch == 1 else 120,
+        "accuracy": {"exact": 0.875 if batch == 1 else 0.5, "wrong": 0.25, "absent": 0.5},
+        "panels": [
+            {
+                "field": str(i // 2),
+                "higher_for": "smaller" if i % 2 else "larger",
+                "exact": 0.875 if batch == 1 else 0.5,
+            }
             for i in range(8)
         ],
-    )
+    }
 
 
 def test_paired_change_is_single_minus_original():

@@ -19,9 +19,16 @@ from locomotion.runtime import ROOT, START, read
 
 def measure(stage, arguments, period=10):
     """Stop recording when this process finishes, including partial runs and errors."""
-    folder = ROOT / "resources"
+    # Keep the optional format diagnostic independent of the preregistered reader.
+    if stage == "single-calibrate":
+        from supplement.single import SINGLE
+
+        root, entry = SINGLE, ["scripts/single_reader.py"]
+    else:
+        root, entry = ROOT, ["run.py", stage]
+    folder = root / "resources"
     folder.mkdir(parents=True, exist_ok=True)
-    command = [sys.executable, "-u", "-X", "utf8", "run.py", stage, *arguments]
+    command = [sys.executable, "-u", "-X", "utf8", *entry, *arguments]
     with (
         (folder / f"{START}.jsonl").open("x", encoding="utf-8", newline="\n") as out,
         subprocess.Popen(command) as child,
@@ -32,7 +39,7 @@ def measure(stage, arguments, period=10):
             # Several independent workers may share the dashboard's last update.
             # Run identifies the measured interval, status is context only.
             try:
-                row["status"] = read(ROOT / "status.json")
+                row["status"] = read(root / "status.json")
             except (ValueError, OSError):
                 row["status"] = {}
             print(json.dumps(row), file=out, flush=True)
