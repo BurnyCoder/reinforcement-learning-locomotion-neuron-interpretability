@@ -8,7 +8,7 @@ from locomotion.runtime import read
 from .holds import unit
 
 
-def load_point(root):
+def load_point(root, *, media=True):
     """Show only fully audited phases and check record digests while rebuilding the paper."""
     from .ledger import machine, samples
 
@@ -42,6 +42,10 @@ def load_point(root):
         for row in samples(root):
             groups[row["run"]].append(row)
         data["machine"] = {phase: machine(rows) for phase, rows in groups.items()}
+    if media and (root / "movie.json").is_file():
+        from .point_movie import validate
+
+        data["clip"] = validate(root, data)
     return data
 
 

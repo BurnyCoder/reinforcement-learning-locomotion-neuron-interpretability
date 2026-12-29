@@ -2,7 +2,8 @@
 
 import numpy as np
 import pytest
-from publication.point_movie import project, series, bounds, frame, SIZE
+
+from publication.point_movie import SIZE, bounds, frame, project, series
 
 
 def test_equal_scale_and_actual_physics():
