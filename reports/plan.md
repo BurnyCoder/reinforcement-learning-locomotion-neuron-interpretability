@@ -1,5 +1,7 @@
 # Neuron interpretability in locomotion agents, starting with Ant
 
+The [sustained Ant follow-up](ant-clamp-protocol.md) prioritizes a visible test of distinct single-unit effects with side-by-side video after the first MountainCar. Preserve the earlier one-step test and its negative outcome. Resume the remaining roster in the order below.
+
 **Implementation update.** [Reference checks](../docs/reference.md) now precede discovery under [amendment 01](amendment-01.md). The corrected actor uses the source policy's PyTorch operations. Follow the [progress record](progress.md) and [generated results](summary.md) for what has actually been run.
 
 The [transfer implementation](../docs/transfer.md) includes separate library versions, calibration, frozen discovery inputs and within-trip interventions. The [policy selector](https://burnycoder.github.io/reinforcement-learning-locomotion-neuron-interpretability/#transfer) uses archive metadata until the corresponding pilot has run. The held-out Ant steering result did not support a single-neuron steering label. Keep the primary analysis and all controls intact, including that negative result. [Circuit acceptance](preregistration.md#h4--can-a-smaller-circuit-reproduce-the-behavior) still requires fresh behavioral tests.

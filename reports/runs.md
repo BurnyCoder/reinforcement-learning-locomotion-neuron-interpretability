@@ -8,6 +8,8 @@ The corrected [discovery](../results/ant-sb3/discovery/summary.json), [validatio
 
 ## Run order
 
+**Additional priority after MountainCar ARS.** The [sustained Ant protocol](ant-clamp-protocol.md) adds an all-neuron clamp screen, independent confirmation with matched units and directions, varied goal headings, and synchronized films from archived motion. The existing five-step transfer and all original neuron and circuit studies retain their own seeds, estimands and status.
+
 The [Ant language evaluation](summary.md#h2--blind-description-test) finished, including the rotated panel, deliberate reversals and sparse comparisons. The [independent audit](../results/ant-sb3/audit/blind.json) checked the observed answers and intervals. The [reader review](reviews/15-ant-language.md) explains the inconclusive result. The [transfer implementation review](reviews/14-transfer-implementation.md) identifies checks required before interpreting each new controller.
 
 The [Ant steering test](summary.md#h3--paired-intervention-test) finished. The [independent review](reviews/13-steering.md) confirmed the candidate set, paired measurements and decision thresholds. The original, swapped, random and clamped trajectories are available in the [raw records](../results/ant-sb3/steering/test/). The earlier discovery screen selected the candidates. The new starts measured their effects. No candidate met all criteria.
