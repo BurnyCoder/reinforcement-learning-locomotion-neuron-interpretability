@@ -11,7 +11,7 @@ The remaining 2,792 Qwen targets and 2,824 Gemma panels would use about 3.67 hou
 
 | Later policy | Stage | Rules | Qwen | Gemma | Matched starts |
 | --- | --- | ---: | ---: | ---: | ---: |
-| MountainCar ARS | Writing | 16/16 | 32/32 | 0/32 | — |
+| MountainCar ARS | Inputs frozen | 16/16 | 32/32 | 0/32 | — |
 | MountainCar PPO | Awaiting pilot | 0/128 | 0/256 | 0/256 | — |
 | PointMass | Awaiting pilot | 0/500 | 0/1000 | 0/1000 | — |
 | Swimmer | Awaiting pilot | 0/128 | 0/256 | 0/256 | — |
@@ -25,6 +25,7 @@ The Windows samples below isolate the dedicated model runner’s busiest GPU eng
 | Controller | Phase | UTC start | Seconds | GPU | VRAM | CPU | RAM |
 | --- | --- | --- | ---: | ---: | ---: | ---: | ---: |
 | MountainCar ARS | write | 2026-12-29T18:57:03 | 32.3 | 73.7% | 39.5% | 6.9% | 6.2% |
+| MountainCar ARS | calibrate | 2026-12-29T19:01:23 | 12.2 | 55.6% | 21.7% | 7.0% | 11.5% |
 
 Whole-computer means by transfer phase include other programs and concurrent runs. Worker means cover the stage process and its descendants. They exclude the separate inference server. Worker CPU samples require unchanged process membership. Working sets can include shared pages. A short phase can lack any eligible interval.
 
@@ -37,6 +38,8 @@ Whole-computer means by transfer phase include other programs and concurrent run
 | MountainCar ARS | fit | 3 | 20.4% | 67.3% | 8.3% | 29.1% | 6.05% | 0.48% |
 | MountainCar ARS | steer-discovery | 2 | 23.8% | 68.3% | 13.5% | 29.0% | — | 2.03% |
 | MountainCar ARS | llm-write | 11 | 19.7% | 70.1% | 42.0% | 47.6% | 0.73% | 0.82% |
+| MountainCar ARS | llm-calibrate | 11 | 16.1% | 73.7% | 17.5% | 63.8% | 0.74% | 0.81% |
+| MountainCar ARS | freeze | 4 | 20.3% | 77.3% | 3.2% | 49.6% | 6.03% | 0.48% |
 
 ## Ant snapshot from the archived records
 
@@ -156,6 +159,8 @@ With one pair, Gemma chose A on 54.7% of exact, 54.7% of reversed and 27.3% of u
 
 All checkpoints are pretrained. No hosted inference or GPU rental charges were incurred. Electricity is unmetered. The [run matrix](runs.md) lists the remaining models and circuits. See the [local monitor](http://127.0.0.1:18436/) for live progress.
 <!-- end-measured-progress -->
+
+2026-12-29 19:02:30 UTC · Gemma [failed calibration](../results/transfer/car-ars/language/calibrate/calibration.json) despite valid answer formats. The [manual check](reviews/16-car-ars.md) recovered the answer key from the printed observations. Numerical and causal comparisons remain independent. [The lock](../results/transfer/car-ars/freeze.json) precedes test trials. Test runs follow after verification on both hosts.
 
 2026-12-29 18:58:52 UTC · All [MountainCar ARS writer requests](../results/transfer/car-ars/language/write/) finished. The [first sample](../results/transfer/car-ars/language/write/0000.json) contains a wrong direction. The [prespecified exploratory check](experiments/car-ars/direction.md) uses exact opposite-velocity pairs to evaluate the unqualified sign rules separately. The [replay](https://burnycoder.github.io/reinforcement-learning-locomotion-neuron-interpretability/#transfer) connects the original observation to the motor and the paired pilot positions. Gemma calibration is next.
 

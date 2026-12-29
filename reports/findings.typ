@@ -301,6 +301,8 @@ Discovery yielded 16 varying and 0 constant responses. All retain individual rec
 
 Qwen provided 32 descriptions with all required fields in 32 requests, including the control panel. 1 exceeded the word limit. No entry is filtered on length.
 
+Gemma failed calibration. Accuracy was 51.6% for a known rule, 46.1% for its reversal and 50.8% without a description.
+
 #figure(image("../docs/goal-response-discovery.png", width: 100%), caption: [Discovery control diagnostic across 32 paired starts. After five decisions the sustained goal change minus the one-action pulse was -0.021141 simulator units (pointwise paired 95% interval -0.036823 to -0.004269). The discovery endpoint was known when this time course was added. The original five-decision test and candidate set are unchanged.])
 
 #figure(image("../docs/goal-response-test.png", width: 100%), caption: [Steering test control diagnostic across 128 paired starts. After five decisions the sustained goal change minus the one-action pulse was -0.019817 simulator units (pointwise paired 95% interval -0.030134 to -0.009308). The discovery endpoint was known when this time course was added. The original five-decision test and candidate set are unchanged.])

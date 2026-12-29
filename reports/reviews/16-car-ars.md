@@ -23,3 +23,7 @@ The report now includes a supplementary [exact interval](https://docs.scipy.org/
 ## Where can the written explanation fail?
 
 I found both an apparent sign reversal and a plausible sign rule while reading the writer’s evidence. The [manual interpretation](../experiments/car-ars/direction.md) fixes the eligible cases and directions before the test split opens. It is an exploratory diagnostic. The [registered reader](../transfer-protocol.md#numerical-and-language-comparisons) remains the basis for the formal language comparison.
+
+## Calibration and freeze
+
+The [calibration](../../results/transfer/car-ars/language/calibrate/calibration.json) failed the known-rule accuracy and reversed-instruction separation thresholds. I recomputed the comparison for each validation pair on the rounded position or velocity actually shown to Gemma. Every assignment matched the key. Responses changed on some reversals, but the improvement from correct instructions was small. The no-description accuracy was near chance. All predictions were parseable. The [manifest](../../results/transfer/car-ars/freeze.json) was created after successful offline replay of writer and calibration messages, before the test folder existed. Language results from this reader will remain inconclusive. The numerical and causal analyses use their own evidence.
