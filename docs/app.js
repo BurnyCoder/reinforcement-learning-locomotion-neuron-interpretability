@@ -449,6 +449,56 @@ function renderPair(e) {
   put("paired-note", "One paired trial in simulator units. Paths can overlap. A shift toward the other goal on this trial alone cannot establish a reliable steering effect.");
 }
 
+// Compare the native skill with every bank on a common scale. This slider is
+// descriptive. Changing banks cannot alter the prespecified aggregate result.
+function showFits(result) {
+  show("fit-summary", Boolean(result?.reproduction));
+  if (!result?.reproduction) return;
+  const rows = result.layer_scores, [lo, hi] = result.ci;
+  const decision = lo > 0 ? "supported" : hi <= 0 ? "contradicted" : "inconclusive";
+  put("skill-gap", "The registered prediction was " + decision + ". Mean skill difference " +
+    signed(result.delta, 5) + ", paired 95% interval [" + signed(lo, 5) + ", " + signed(hi, 5) +
+    "]. The lower bound " + (lo > .02 ? "exceeds" : "does not exceed") + " the 0.02 practical margin.");
+  const slider = $("rotation"), grid = $("basis-grid");
+  slider.max = result.rotations - 1;
+  grid.replaceChildren();
+  const left = Math.min(0, ...rows.flat()), right = Math.max(.001, ...rows.flat());
+  const x = value => 12 + 224 * (value - left) / (right - left);
+  rows.forEach(([native, ...mixed], layer) => {
+    const box = node(grid, "div");
+    node(box, "strong", "Layer " + layer);
+    const graph = svg(box, "svg", {viewBox:"0 0 248 97", role:"img",
+      "aria-label":"Native and rotated prediction scores for layer " + layer});
+    svg(graph, "path", {d:"M12 66H236", stroke:"#91aaa5"});
+    for (const [pos, value, anchor] of [[12,left,"start"], [236,right,"end"]]) {
+      svg(graph, "text", {x:pos, y:87, "text-anchor":anchor, fill:"#38565b", "font-size":13}, value.toFixed(3));
+    }
+    // Vertical positions separate overlapping points and carry no measured value.
+    mixed.forEach((value,i) => svg(graph, "circle",
+      {cx:x(value), cy:16 + 6*(i%7), r:3.3, opacity:.58, fill:"#56717c"}));
+    svg(graph, "path", {d:"M"+ x(native)+" 7l7 7-7 7-7-7z", fill:"#007464"});
+    svg(graph, "circle", {id:"ring-"+layer, fill:"none", stroke:"#bd4906", r:6, "stroke-width":3});
+    for (const [name,value,id] of [["Native",native,"native"],["All rotations",mixed.reduce((a,b)=>a+b)/mixed.length,"mean"],
+        ["Selected",mixed[0],"mix"]]) {
+      const line=node(box,"div");
+      line.className="row";
+      node(line,"span",name);
+      node(line,"output",value.toFixed(5)).id=id+"-"+layer;
+    }
+  });
+  slider.oninput = () => {
+    const index = Number(slider.value);
+    put("bank-number", (index + 1) + " of " + result.rotations);
+    rows.forEach((scores, layer) => {
+      const value = scores[1+index];
+      put("mix-"+layer, value.toFixed(5));
+      $("ring-"+layer).setAttribute("cx", x(value));
+      $("ring-"+layer).setAttribute("cy",16+6*(index%7));
+    });
+  };
+  slider.oninput();
+}
+
 function renderEvidence(data) {
   const {rules:r, language:l, steering:s} = data;
   for (const id of ["rules", "language", "steering"]) $(id).replaceChildren();
@@ -473,6 +523,10 @@ function renderEvidence(data) {
     const a = calibration.accuracy;
     node($("language"), "p", "Synthetic pairs · exact rule " + percent(a.exact) +
       ", reversed " + percent(a.wrong) + ", absent " + percent(a.absent) + ".");
+    const followup = data.ledger?.single?.calibration;
+    if (followup) node($("language"), "p", "Exploratory one-pair check · exact " +
+      percent(followup.accuracy.exact) + ", reversed " + percent(followup.accuracy.wrong) +
+      ", absent " + percent(followup.accuracy.absent) + ". The registered decision remains unchanged.");
   }
   if (finite(r?.delta)) {
     node($("rules"), "strong", "Neuron advantage Δ " + signed(r.delta, 4));
@@ -581,6 +635,7 @@ function render(data) {
   setupExplorer(data.example, data.units);
   setupInventory(data.inventory);
   setupArrivals(data);
+  showFits(data.rules);
   renderEvidence(data);
   renderResponse(data.response_curves);
 }

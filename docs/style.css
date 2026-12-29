@@ -179,6 +179,14 @@ section { margin: clamp(26px, 3.5vw, 44px) 0 }
 .study article > div:not(:empty) { padding: .8rem 1rem; margin-top: 1rem; background: #e1ece6; border-left: 3px solid var(--teal) }
 .study article > div p { margin-top: .3rem; color: var(--ink) }
 #paired, #response { margin-top: 24px }
+#fit-summary { margin-top: 24px }
+#fit-summary h3 { margin-top: .8rem }
+#fit-summary .row { flex-wrap: wrap }
+#rotation { width: 100%; margin-top: .8rem }
+#basis-grid { margin-top: 1.1rem; display: grid; grid-template-columns: repeat(auto-fit,minmax(min(14rem,100%),1fr)); gap: .9rem }
+#basis-grid > div { background: #f3f6f4; padding: 1rem; border-radius: .6rem }
+#basis-grid svg { display: block; width: 100%; margin-bottom: .6rem }
+#basis-grid .row { margin-top: .3rem; font-size: .88rem }
 #response h3 { margin-top: .8rem }
 #response .grid { align-items: center; margin: 1rem 0 }
 #response-plot svg, #response-decision { width: 100%; display: block }
