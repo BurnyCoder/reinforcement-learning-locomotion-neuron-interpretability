@@ -83,6 +83,11 @@ def read_study(folder):
     for row in samples(folder):
         by_phase[row["run"]].append(row)
     out["machine"] = {k: machine(v) for k, v in by_phase.items()}
+    if (folder / "movies.json").is_file():
+        from .hold_gallery import distribution, validate
+
+        out["movies"] = validate(folder, out)
+        out["effects"] = distribution(folder, out)
     return out
 
 
@@ -190,14 +195,18 @@ def summary(r, data):
             ]
         )
     r.table(["Neuron", "Minimum", "Effect low", "Peer low", "Random low", "Stable", "Verdict"], table)
-    for row in test["outcomes"]:
+    for j, row in enumerate(test["outcomes"]):
         c = row["candidate"]
         arms = row["arms"]
         ctrl = row["contrasts"]
+        if data.get("movies"):
+            r.typ.append("#pagebreak()")
         r.section(unit(c) + " · " + heading(c))
         r.text(
             f"Signed effect {span(ctrl['original'])}. Advantage over matched peers {span(ctrl['peer'])} "
-            f"and random directions {span(ctrl['random'])}. The representative start is "
+            f"and random directions {span(ctrl['random'])}. The median change was "
+            f"{ctrl['original']['median']:+.3f}. The predicted sign appeared on "
+            f"{ctrl['original']['positive']:.1%} of starts. The representative start is "
             f"{row['illustration']}, closest to the median signed change. Each row below shows "
             "the three raw changes from the intact controller at release. Arrival is measured "
             "through the end of the limited recovery window."
@@ -215,13 +224,24 @@ def summary(r, data):
                 for k, x in arms.items()
             ],
         )
+        if data.get("movies"):
+            from .hold_gallery import illustrated
+
+            illustrated(r, data["movies"][j], row)
     r.text(
         "Outside is the mean fraction of edited steps where at least one layer coordinate "
         "lies beyond its discovery range. A half-strength hold moves the current response halfway "
         "to the selected value on each step. A pulse lasts one decision. Random directions use "
         "the signed perturbation magnitude recorded in the corresponding full treatment."
     )
+    r.text(
+        "Simultaneous changes across several motion measures imply that an edit can have more "
+        "than one consequence. Holding even a naturally observed value across strides can "
+        "put the network into a state it rarely visits on its own."
+    )
     if gen := data.get("bearings"):
+        if data.get("effects"):
+            r.typ.append("#pagebreak()")
         r.section("Do the directions persist around the full circle?")
         r.text(
             f"The exploratory check includes {gen['n']} fresh starts with uniformly distributed "
@@ -240,8 +260,34 @@ def summary(r, data):
                 for a in [row["arms"]["full"]]
             ],
         )
-    r.text(
-        "Simultaneous changes across several motion measures imply that an edit can have more "
-        "than one consequence. Holding even a naturally observed value across strides can "
-        "put the network into a state it rarely visits on its own."
-    )
+        r.text(
+            "The intervals for rightward travel and counterclockwise rotation included zero. "
+            "Reduced forward progress persisted on average, with a lower share of upright and "
+            "healthy trials than in the original sector. This exploratory comparison has no "
+            "peer or random-direction arms. The estimates are averages over directions and "
+            "do not guarantee the same sign at every bearing."
+        )
+        if data.get("effects"):
+            from .hold_gallery import SITE
+
+            note = (
+                "Each point shows the change relative to the original for a single start. "
+                "Positive values follow the predicted direction. Vertical scales are shared "
+                "within each row. Gold markers identify the filmed starts. Extreme yaw values "
+                "include full turns and rotations near a vertical torso axis."
+            )
+            r.md.append(f"![{note}]({SITE}ant-bearings.svg)")
+            r.typ.append(f'#figure(image("../docs/ant-bearings.svg",width:100%), caption: [{note}])')
+            r.text(
+                "Post hoc yaw check. The largest absolute difference in each sample came "
+                "from an inverted unedited body. A rotation in projection can then be hard "
+                "to interpret. We keep all starts in the main calculation."
+            )
+            for label, study in [("Narrow sector", test), ("Full circle", gen)]:
+                check = study["outcomes"][1]["diagnostic"]
+                r.text(
+                    f"{label}. Excluding start {check['extreme']} "
+                    f"({check['extreme_effect']:+.1f} degrees) gives a mean of "
+                    f"{check['omit_one']:+.1f} degrees. Restricting to the {check['stable_n']} "
+                    f"starts with a stable original gives {check['stable_mean']:+.1f} degrees."
+                )

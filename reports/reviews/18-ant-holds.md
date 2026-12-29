@@ -21,3 +21,13 @@ Each predicted effect passed the prespecified tests in the narrow sector. The [r
 ## Reproducibility boundary
 
 The [saved audit](../../results/ant-hold/audit/replicate.json) binds the results file to its exact digest. This audit tests the computation on recorded data. It does not retrain the controller, redraw its weights or substitute a new set of test environments.
+
+## Generalization check
+
+The [full-circle sample](../../results/ant-hold/bearings/summary.json) retains the same signed definitions with respect to the new initial target direction. Neither signed rotation nor lateral displacement had an interval excluding zero here. Reduced progress remained positive on average. Stability was lower for that edit. This experiment supplies a warning against interpreting the moves as direction-invariant commands. It tests a distribution of goal bearings and new starts jointly, so it cannot identify a causal interaction with bearing alone. The [independent reconstruction](../../results/ant-hold/audit/bearings.json) includes every recorded arm.
+
+## Movie selection and yaw sensitivity
+
+[Selection and rendering](../../scripts/hold_movies.py) use the saved nearest-median starts. [Checksum verification](../../src/publication/hold_gallery.py) ties the motion shown to each row. Each camera follows a different body, so rely on the fixed-scale map for physical displacement. All illustrated single-unit trials recovered. Compare the [all-start arrival rates](../experiments/ant-hold/experiment.md) before extrapolating from them.
+
+In the scatterplots, an unusually large yaw difference was visible in each sample. Recomputing the torso orientation from the archived quaternion revealed an inverted original torso on the [sector example](../../results/ant-hold/replicate/016.npz) and [full-circle example](../../results/ant-hold/bearings/022.npz). The printed sensitivity check was designed after observing this. It is descriptive, conditions on the baseline trajectory, and does not change any threshold or verdict.

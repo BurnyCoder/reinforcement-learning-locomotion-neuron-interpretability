@@ -75,7 +75,9 @@ def test_missing_or_unqualified_language_cannot_support_a_claim():
     md, typ = evidence(data)
     for output in (md, typ):
         assert "inconclusive" in " ".join(output)
-        assert "52.0%" in " ".join(output)
+        # Keep the precision needed to distinguish the nearly equal shuffled and actual accuracies.
+        assert f"{item['accuracy']:.3%}" in " ".join(output)
+        assert f"{item['shuffled_accuracy']:.3%}" in " ".join(output)
 
 
 def test_joint_results_compile_with_synthetic_data_only():

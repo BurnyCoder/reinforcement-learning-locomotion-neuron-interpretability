@@ -8,6 +8,42 @@ The controllers have already learned from rewards. We keep their weights fixed. 
 
 **Holding a neuron's output for longer changed the way Ant moved.** With the goal unchanged, different edits shifted its path to the right, turned its torso counterclockwise and slowed its forward travel. [Each selected effect replicated](reports/experiments/ant-hold/experiment.md) on new starts against matched neurons and random changes of the same size. Turning and slowing often happened together. These tests used targets near a single direction. See the [design](reports/ant-clamp-protocol.md) and [independent checks](reports/reviews/18-ant-holds.md).
 
+<!-- ant-films -->
+## Watch a single neuron change the walk
+
+Each replay starts with identical bodies and goals. **Teal** follows the original policy. **Purple** gets a random change of the same size in the same layer. **Orange** holds one neuron at its largest value seen in discovery for 2 simulated seconds. The gold arrow tracks the torso. The map shows where the Ant actually traveled. [Choose a clip and inspect each start](https://burnycoder.github.io/reinforcement-learning-locomotion-neuron-interpretability/#films).
+
+Each row compares the edited Ant with its unedited twin at release. The first column of estimates covers 128 fresh starts near the positive x axis. The second uses 64 new starts with goals around the full circle. Brackets show paired 95% intervals. The last column gives the fraction reaching the goal within the limited recovery window in the first test, compared with 93.8% for the original.
+
+| Neuron and outcome | Narrow sector | Full circle | Arrival with edit |
+| --- | ---: | ---: | ---: |
+| L0 U217 · Rightward shift | +0.96 units [+0.82, +1.09] | -0.02 units [-0.28, +0.23] | 95.3% |
+| L3 U34 · Counterclockwise turn | +55.54° [+45.75, +68.34] | +4.37° [-11.88, +22.98] | 89.1% |
+| L1 U3 · Reduced progress | +5.98 units [+5.78, +6.17] | +3.84 units [+3.38, +4.31] | 76.6% |
+
+**Only slowing remained clear on average across the full circle.** The sideways and turning effects depend on the tested setting. These edits also change other movements. Each film follows the start closest to the median effect, even when other starts failed. Select any animation for the full-resolution video.
+
+### L0 U217 · Rightward shift
+
+A rightward shift relative to the original goal direction appears downward on this map. Watch the orange path drop below the original. [MP4](https://burnycoder.github.io/reinforcement-learning-locomotion-neuron-interpretability/ant-sideways.mp4) · [Start 035](results/ant-hold/replicate/035.npz)
+
+[![L0 U217 · Rightward shift. Synchronized replay of the original, random control and single-neuron hold.](docs/ant-sideways.gif)](https://burnycoder.github.io/reinforcement-learning-locomotion-neuron-interpretability/ant-sideways.mp4)
+
+### L3 U34 · Counterclockwise turn
+
+Compare the gold arrows at release. The body turns even as it makes less progress. [MP4](https://burnycoder.github.io/reinforcement-learning-locomotion-neuron-interpretability/ant-rotation.mp4) · [Start 014](results/ant-hold/replicate/014.npz)
+
+[![L3 U34 · Counterclockwise turn. Synchronized replay of the original, random control and single-neuron hold.](docs/ant-rotation.gif)](https://burnycoder.github.io/reinforcement-learning-locomotion-neuron-interpretability/ant-rotation.mp4)
+
+### L1 U3 · Reduced progress
+
+The edited Ant stays near its starting point through the hold. After release it catches up and reaches the goal in this example. [MP4](https://burnycoder.github.io/reinforcement-learning-locomotion-neuron-interpretability/ant-delay.mp4) · [Start 071](results/ant-hold/replicate/071.npz)
+
+[![L1 U3 · Reduced progress. Synchronized replay of the original, random control and single-neuron hold.](docs/ant-delay.gif)](https://burnycoder.github.io/reinforcement-learning-locomotion-neuron-interpretability/ant-delay.mp4)
+
+[How to reproduce the videos](docs/ant-holds.md#replay-the-films) · [All controls and uncertainty](reports/experiments/ant-hold/experiment.md) · [What the interventions establish](reports/reviews/18-ant-holds.md)
+<!-- end-ant-films -->
+
 **Short rules worked better on the original neurons.** On trips the rules had never seen, a small decision tree predicted a neuron's response better on average than it predicted a random mixture of responses from the same layer. The [primary result](reports/summary.md#h1--individual-neurons-versus-rotations) cleared the threshold we set before running the study. The advantage was largest near the inputs. In the final layer, even the original neurons were difficult to predict. The [independent review](reports/reviews/11-neuron-prediction.md) explains how one missed trip affected that score.
 
 ![Prediction skill of original neurons minus random rotations, with paired bootstrap intervals](docs/rule-effects.svg)

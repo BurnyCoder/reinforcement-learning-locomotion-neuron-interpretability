@@ -31,7 +31,7 @@ Replication used 128 new starts with targets within 15 degrees of the positive h
 
 ## L0 U217 · Rightward shift
 
-Signed effect +0.958 (+0.820 to +1.091). Advantage over matched peers +1.206 (+1.102 to +1.306) and random directions +1.112 (+1.003 to +1.216). The representative start is 35, closest to the median signed change. Each row below shows the three raw changes from the intact controller at release. Arrival is measured through the end of the limited recovery window.
+Signed effect +0.958 (+0.820 to +1.091). Advantage over matched peers +1.206 (+1.102 to +1.306) and random directions +1.112 (+1.003 to +1.216). The median change was +0.983. The predicted sign appeared on 93.0% of starts. The representative start is 35, closest to the median signed change. Each row below shows the three raw changes from the intact controller at release. Arrival is measured through the end of the limited recovery window.
 
 | Intervention | Left | Turn (°) | Lost | Stable | Arrival | Outside |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -43,9 +43,13 @@ Signed effect +0.958 (+0.820 to +1.091). Advantage over matched peers +1.206 (+1
 | Peer | +0.248 | +1.598 | +2.268 | 94.0% | 93.8% | 6.9% |
 | Random | +0.154 | +2.469 | +0.891 | 89.5% | 94.3% | 100.0% |
 
+[![L0 U217 at release on start 035. Left to right, intact actor, first matched random direction, and sustained edit. The lower panel separates one trajectory from the replication mean. The arrow shows the torso axis.](https://burnycoder.github.io/reinforcement-learning-locomotion-neuron-interpretability/ant-sideways.png)](https://burnycoder.github.io/reinforcement-learning-locomotion-neuron-interpretability/ant-sideways.mp4)
+
+[Watch the film](https://burnycoder.github.io/reinforcement-learning-locomotion-neuron-interpretability/ant-sideways.mp4) · [Recorded poses](https://github.com/BurnyCoder/reinforcement-learning-locomotion-neuron-interpretability/blob/main/results/ant-hold/replicate/035.npz)
+
 ## L3 U34 · Counterclockwise turn
 
-Signed effect +55.539 (+45.748 to +68.341). Advantage over matched peers +68.313 (+63.032 to +73.083) and random directions +40.770 (+35.036 to +46.274). The representative start is 14, closest to the median signed change. Each row below shows the three raw changes from the intact controller at release. Arrival is measured through the end of the limited recovery window.
+Signed effect +55.539 (+45.748 to +68.341). Advantage over matched peers +68.313 (+63.032 to +73.083) and random directions +40.770 (+35.036 to +46.274). The median change was +54.490. The predicted sign appeared on 94.5% of starts. The representative start is 14, closest to the median signed change. Each row below shows the three raw changes from the intact controller at release. Arrival is measured through the end of the limited recovery window.
 
 | Intervention | Left | Turn (°) | Lost | Stable | Arrival | Outside |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -57,9 +61,13 @@ Signed effect +55.539 (+45.748 to +68.341). Advantage over matched peers +68.313
 | Peer | +0.103 | -12.774 | +1.812 | 85.6% | 91.3% | 8.0% |
 | Random | +0.256 | +14.769 | +3.503 | 73.0% | 78.1% | 100.0% |
 
+[![L3 U34 at release on start 014. Left to right, intact actor, first matched random direction, and sustained edit. The lower panel separates one trajectory from the replication mean. The arrow shows the torso axis.](https://burnycoder.github.io/reinforcement-learning-locomotion-neuron-interpretability/ant-rotation.png)](https://burnycoder.github.io/reinforcement-learning-locomotion-neuron-interpretability/ant-rotation.mp4)
+
+[Watch the film](https://burnycoder.github.io/reinforcement-learning-locomotion-neuron-interpretability/ant-rotation.mp4) · [Recorded poses](https://github.com/BurnyCoder/reinforcement-learning-locomotion-neuron-interpretability/blob/main/results/ant-hold/replicate/014.npz)
+
 ## L1 U3 · Reduced progress
 
-Signed effect +5.984 (+5.776 to +6.171). Advantage over matched peers +2.489 (+2.363 to +2.616) and random directions +1.988 (+1.877 to +2.097). The representative start is 71, closest to the median signed change. Each row below shows the three raw changes from the intact controller at release. Arrival is measured through the end of the limited recovery window.
+Signed effect +5.984 (+5.776 to +6.171). Advantage over matched peers +2.489 (+2.363 to +2.616) and random directions +1.988 (+1.877 to +2.097). The median change was +6.216. The predicted sign appeared on 99.2% of starts. The representative start is 71, closest to the median signed change. Each row below shows the three raw changes from the intact controller at release. Arrival is measured through the end of the limited recovery window.
 
 | Intervention | Left | Turn (°) | Lost | Stable | Arrival | Outside |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -71,7 +79,31 @@ Signed effect +5.984 (+5.776 to +6.171). Advantage over matched peers +2.489 (+2
 | Peer | +0.082 | +7.182 | +3.495 | 85.3% | 85.5% | 14.6% |
 | Random | +0.139 | +17.219 | +3.996 | 83.9% | 83.9% | 100.0% |
 
+[![L1 U3 at release on start 071. Left to right, intact actor, first matched random direction, and sustained edit. The lower panel separates one trajectory from the replication mean. The arrow shows the torso axis.](https://burnycoder.github.io/reinforcement-learning-locomotion-neuron-interpretability/ant-delay.png)](https://burnycoder.github.io/reinforcement-learning-locomotion-neuron-interpretability/ant-delay.mp4)
+
+[Watch the film](https://burnycoder.github.io/reinforcement-learning-locomotion-neuron-interpretability/ant-delay.mp4) · [Recorded poses](https://github.com/BurnyCoder/reinforcement-learning-locomotion-neuron-interpretability/blob/main/results/ant-hold/replicate/071.npz)
+
 Outside is the mean fraction of edited steps where at least one layer coordinate lies beyond its discovery range. A half-strength hold moves the current response halfway to the selected value on each step. A pulse lasts one decision. Random directions use the signed perturbation magnitude recorded in the corresponding full treatment.
 
 Simultaneous changes across several motion measures imply that an edit can have more than one consequence. Holding even a naturally observed value across strides can put the network into a state it rarely visits on its own.
+
+## Do the directions persist around the full circle?
+
+The exploratory check includes 64 fresh starts with uniformly distributed target bearings. Positive effects refer to the direction selected in the original screen.
+
+| Unit | Effect | Low 95% | High 95% | Stable | Arrival |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| L0 U217 | -0.021 | -0.279 | +0.226 | 95.3% | 87.5% |
+| L3 U34 | +4.369 | -11.877 | +22.985 | 93.8% | 90.6% |
+| L1 U3 | +3.838 | +3.376 | +4.312 | 76.6% | 78.1% |
+
+The intervals for rightward travel and counterclockwise rotation included zero. Reduced forward progress persisted on average, with a lower share of upright and healthy trials than in the original sector. This exploratory comparison has no peer or random-direction arms. The estimates are averages over directions and do not guarantee the same sign at every bearing.
+
+![Each point shows the change relative to the original for a single start. Positive values follow the predicted direction. Vertical scales are shared within each row. Gold markers identify the filmed starts. Extreme yaw values include full turns and rotations near a vertical torso axis.](https://burnycoder.github.io/reinforcement-learning-locomotion-neuron-interpretability/ant-bearings.svg)
+
+Post hoc yaw check. The largest absolute difference in each sample came from an inverted unedited body. A rotation in projection can then be hard to interpret. We keep all starts in the main calculation.
+
+Narrow sector. Excluding start 16 (+651.9 degrees) gives a mean of +50.8 degrees. Restricting to the 113 starts with a stable original gives +50.1 degrees.
+
+Full circle. Excluding start 22 (+374.9 degrees) gives a mean of -1.5 degrees. Restricting to the 60 starts with a stable original gives -0.9 degrees.
 <!-- end-run-record -->

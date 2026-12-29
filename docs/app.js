@@ -998,6 +998,129 @@ function renderStatus(s) {
   }
 }
 
+// The labels reflect signed differences fixed in the prospective intervention study.
+// Keep the two angle ranges separate and give both panels the same vertical scale.
+function plotTrials(h, j, clip, suffix) {
+  const values = Object.values(h.effects).flat().map(x => x[j + 1]);
+  const tick = v => number(v,1);
+  const lo = Math.min(0,...values), hi = Math.max(0,...values);
+  const padding = Math.max((hi - lo) * .06, .01);
+  const y = v => 210 - 178 * (v - lo + padding) / (hi - lo + 2 * padding);
+  const sample = $("film-sample"), start = $("film-id");
+  const plots = $("film-dots");
+  plots.replaceChildren();
+  const raw = "https://github.com/BurnyCoder/reinforcement-learning-locomotion-neuron-interpretability/blob/main/results/ant-hold/";
+  let active;
+  function select() {
+    const key = sample.value, i = Number(start.value);
+    const [angle,...d] = h.effects[key][i];
+    active?.classList.remove("picked");
+    active = plots.querySelector('[data-series="'+key+'"][data-reset="'+i+'"]');
+    active.classList.add("picked");
+    active.parentNode.append(active);
+    $("film-observation").href = raw + key + "/" + String(i).padStart(3,"0") + ".npz";
+    put("film-point","Start " + i + "  ·  Goal at " + signed(angle,1) + "°  ·  Change " +
+      signed(d[j],2) + suffix + (key==="replicate" && i===clip.start ? "  ·  Shown in the film" : ""));
+  }
+  function options(i) {
+    start.replaceChildren(...h.effects[sample.value].map((_,k) => new Option(String(k).padStart(3,"0"),k)));
+    start.value = i;
+    select();
+  }
+  for (const [k,key] of ["replicate","bearings"].entries()) {
+    const extent = k ? 180 : 15;
+    const color = k ? "#6552a5" : "#007464";
+    const host = node(plots,"div");
+    host.id = "plot-" + key;
+    const title = (k ? "Full circle" : "Narrow sector") + "   /   goal angle";
+    const root = chart(host.id,500,252,title);
+    svg(root,"text",{x:78,y:18,"font-weight":700,fill:color},title);
+    const x = a => 79+194*(1+a/extent);
+    for (const v of [hi,0,lo]) {
+      line(root,79,y(v),467,y(v), v===0 ? "#426065" : "#d3ddda", v===0 ? 1.5 : 1);
+      if (v===0 || Math.abs(y(v)-y(0))>16) {
+        svg(root,"text",{x:70,y:y(v)+5,"text-anchor":"end"},tick(v));
+      }
+    }
+    for (const a of [-extent,0,extent]) {
+      svg(root,"text",{x:x(a),y:235,"text-anchor":"middle"}, a+"°");
+    }
+    for (const [i,row] of h.effects[key].entries()) {
+      const v = row[j+1];
+      const p=svg(root,"circle",{cx:x(row[0]),cy:y(v),r:4.2,fill:color,"data-series":key,"data-reset":i});
+      svg(p,"title",{},"Start " + i + " · " + signed(row[0],1) + "° · " + signed(v,2) + suffix);
+      p.onclick = () => {sample.value=key; options(i);};
+    }
+  }
+  sample.value="replicate";
+  sample.onchange=()=>options(0);
+  start.onchange=select;
+  options(clip.start);
+}
+
+// https://developer.mozilla.org/en-US/docs/Web/API/HTMLMediaElement/currentTime
+function showFilms(h) {
+  const names = ["Rightward shift", "Counterclockwise turn", "Less forward travel"];
+  const files = ["ant-sideways","ant-rotation","ant-delay"];
+  const active = h?.movies?.length===files.length && h.movies.every((m,j)=>m.name===files[j]);
+  for (const id of ["films","film-nav"]) show(id,active);
+  const player=$("film-video");
+  if (!active || player.dataset.digest===h.movies[0].sha256["ant-sideways.mp4"]) return;
+  player.dataset.digest=h.movies[0].sha256["ant-sideways.mp4"];
+  const options=$("film-options");
+  options.replaceChildren();
+  function choose(j) {
+    const clip=h.movies[j], result=h.replicate.outcomes[j], c=result.candidate;
+    const suffix=j===1 ? "°" : " units";
+    const tag="L"+c.layer+" U"+c.unit;
+    [...options.children].forEach((b,k) => b.setAttribute("aria-pressed",j===k));
+    player.pause();
+    player.poster="./"+clip.name+".png";
+    player.src="./"+clip.name+".mp4";
+    player.setAttribute("aria-label",tag+" · "+names[j]+" in three synchronized Ant simulations");
+    $("film-mp4").href=player.src;
+    $("film-raw").href="https://github.com/BurnyCoder/reinforcement-learning-locomotion-neuron-interpretability/blob/main/"+clip.path;
+    put("film-neuron","Inspect "+tag+" →");
+    $("film-neuron").onclick=()=>{app.layer=c.layer; selectUnit(c.unit);};
+    $("film-release").onclick=()=>{
+      player.pause();
+      player.currentTime=clip.still*2/clip.fps;
+    };
+    const seen=["Right relative to the goal direction appears downward on the map.",
+      "The arrow tracks the projected torso axis, even when the Ant moves sideways.",
+      "The edited Ant stays near the start, then reaches the goal after release."];
+    put("film-example","Start "+clip.start+" was closest to the median effect. "+seen[j]+
+        " Its change at release was "+signed(clip.effect,2)+suffix+
+        ". The random control is the first draw. The same goal is used throughout.");
+    const bands=$("film-bands");
+    bands.replaceChildren();
+    put("film-effect",names[j]+" at release");
+    for (const [k,key] of ["replicate","bearings"].entries()) {
+      const a=h[key].outcomes[j].arms.full, v=a.effect;
+      const b=node(bands,"div");
+      node(b,"b",(k ? "All directions" : "Within ±15° of +x")+" · "+h[key].n+" starts");
+      node(b,"strong",signed(v.mean,2)+suffix);
+      node(b,"p","95% interval "+signed(v.ci[0],2)+" to "+signed(v.ci[1],2));
+      node(b,"p",percent(a.arrival)+" arrived · "+percent(a.stable)+" stable through hold");
+    }
+    plotTrials(h,j,clip,suffix);
+    const comparison = result.passed ? "cleared" : "did not clear";
+    put("film-limit","The edit "+comparison+" the narrow-sector criteria against the original, matched neurons and random directions. "+
+        (j===2 ? "Slowing persisted on average in the full circle. Stability decreased." :
+         "In the full circle the interval crossed zero. A consistent direction across goals remains unproven.")+
+        " Arrival includes recovery. Intervals describe paired differences across starts.");
+  }
+  h.replicate.outcomes.forEach(({candidate:c},j)=>{
+    const b=node(options,"button");
+    b.type="button";
+    node(b,"span","L"+c.layer+" U"+c.unit+"   /   hold at "+number(c.value,3));
+    node(b,"strong",names[j]);
+    b.onclick=()=>choose(j);
+  });
+  choose(0);
+  if(location.hash==="#films") $("films").scrollIntoView();
+}
+
 function render(data) {
   put("stage", data.stage);
   app.calibration = data.language?.calibration?.passed;
@@ -1014,6 +1137,7 @@ function render(data) {
   showReader(data.language,data.inventory);
   renderResponse(data.response_curves);
   showTransfer(data);
+  showFilms(data.ledger?.holds);
 }
 
 // Private data stays in text nodes. No HTML rendering, clipboard writes or browser storage.

@@ -1,0 +1,64 @@
+"""Check each hosted MP4 in Chrome, including frame seeking, phone layout and the unit links."""
+
+import sys
+from pathlib import Path
+
+from playwright.sync_api import sync_playwright
+
+
+def main(url):
+    Path("artifacts").mkdir(exist_ok=True)
+    with sync_playwright() as pw:
+        browser = pw.chromium.launch(channel="chrome", headless=True, args=["--disable-gpu"])
+        page = browser.new_page(viewport={"width": 1360, "height": 920})
+        page.route("**/*.gif", lambda r: r.abort())
+        errors = []
+        page.on("pageerror", lambda e: errors.append(str(e)))
+        with page.expect_response(lambda r: r.url.endswith("/data.json")) as response:
+            page.goto(url, wait_until="domcontentloaded")
+        h = response.value.json()["ledger"]["holds"]
+        buttons = page.locator("#film-options button")
+        buttons.first.wait_for(timeout=9000)
+        assert buttons.count() == len(h["movies"])
+        for j, (clip, out) in enumerate(zip(h["movies"], h["replicate"]["outcomes"], strict=True)):
+            buttons.nth(j).click()
+            c = out["candidate"]
+            player = page.locator("#film-video")
+            page.wait_for_function(
+                "name=>{const el=document.querySelector('#film-video');return el.readyState>=1 && el.currentSrc.endsWith(name)}",
+                arg=clip["name"] + ".mp4",
+                timeout=20000,
+            )
+            assert abs(player.evaluate("v=>v.duration") - clip["seconds"]) < 0.002
+            assert player.evaluate("v=>v.videoWidth") == clip["size"][0]
+            assert player.evaluate("v=>v.paused")
+            assert page.locator("#film-dots circle[data-reset]").count() == sum(
+                h[p]["n"] for p in ("replicate", "bearings")
+            )
+            page.locator("#film-release").click()
+            page.wait_for_function(
+                "t=>{const v=document.querySelector('#film-video');return v.readyState>=2 && !v.seeking && Math.abs(v.currentTime-t)<.01}",
+                arg=clip["still"] * 2 / clip["fps"],
+            )
+            player.evaluate("v=>v.play()")
+            page.wait_for_function(
+                "t=>document.querySelector('#film-video').currentTime>t",
+                arg=clip["still"] * 2 / clip["fps"] + 0.05,
+            )
+            player.evaluate("v=>v.pause()")
+            page.locator("#film-release").click()
+            assert clip["path"] in page.locator("#film-raw").get_attribute("href")
+            assert clip["name"] + ".mp4" in page.locator("#film-mp4").get_attribute("href")
+            for width in (1360, 390):
+                page.set_viewport_size({"width": width, "height": 920})
+                assert page.evaluate("document.documentElement.scrollWidth") == width
+                page.locator("#films").screenshot(path=f"artifacts/film-{j}-{width}.png")
+            page.locator("#film-neuron").click()
+            assert page.locator("#record-id").inner_text() == f"L{c['layer']} · U{c['unit']}"
+            print(clip["name"], "loaded, seeked, played, selected unit", clip["index"])
+        assert not errors, errors
+        browser.close()
+
+
+if __name__ == "__main__":
+    main(sys.argv[1] if len(sys.argv) > 1 else "http://127.0.0.1:18436/")

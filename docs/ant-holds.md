@@ -29,3 +29,21 @@ uv run --frozen python scripts/measure.py holds bearings --jobs 6
 - [Analysis](../src/sustained/statistics.py) forms the paired effect before averaging. A positive signed effect means movement in the direction selected in the screen. The raw `pose` vector contains left displacement, yaw change in degrees, and negative forward displacement. Keep the third sign convention in mind. The `outside` flag checks whether any coordinate in the intervention layer is outside its original discovery range on that step. It can also fire on an unchanged response. A value within the range of each coordinate does not establish a typical joint state.
 
 The original short goal-swap comparison is unchanged. The new interventions keep the actual target fixed. A directional effect applies to a particular tested pose distribution and time window. A claim about what the agent normally represents needs additional evidence.
+
+## Replay the films
+
+[Watch in the explorer](https://burnycoder.github.io/reinforcement-learning-locomotion-neuron-interpretability/#films) or open the [lateral](ant-sideways.mp4), [turning](ant-rotation.mp4) and [slowing](ant-delay.mp4) MP4 files directly. The [manifest](../results/ant-hold/movies.json) identifies each selected start, stop times in decisions, all filenames, checksums and frame counts. Teal shows the original controller. Purple shows the first randomly chosen direction in activation space, matched by stepwise perturbation length. Orange holds the chosen scalar. In the top view a shift toward the right relative to the original target direction moves downward. A rightward screen position indicates more forward progress. The gold arrow on each body tracks the torso's local x axis.
+
+From a checkout containing the completed records, install [FFmpeg and ffprobe](https://ffmpeg.org/download.html), enable an OpenGL context for MuJoCo, and run these commands. The first checks the records. The second runs the movie renderer. The last rebuilds the README tables, plots, paper, explorer data and experiment reports from those records. The rendering and checks require no policy or LLM calls.
+
+```powershell
+uv run --frozen python scripts/audit_holds.py
+uv run --frozen python scripts/hold_movies.py
+uv run --frozen python run.py report
+```
+
+The [renderer](../src/publication/hold_scene.py) sets every position and velocity and calls [MuJoCo's forward calculation](https://mujoco.readthedocs.io/en/2.3.7/programming/visualization.html) before rendering. No transition is simulated for these films. Camera orientation stays fixed within each film, while camera position follows the body. The map uses the original displacement along and across the start-to-goal axis, with identical horizontal and vertical units. The cameras share simulation time. A finished arm freezes at its first hit.
+
+The [video encoder](../src/publication/film.py) uses [FFmpeg](https://ffmpeg.org/ffmpeg-filters.html#palettegen) and keeps every sampled state. Each pose appears twice in the half-speed MP4 and once for the same total duration in the GIF. [The overlay](../src/publication/hold_layout.py) reports the change since the common intervention point, then keeps the release measurement visible during recovery. The camera images, map and distances continue to update. [The paper](../reports/paper.pdf) uses the lossless release frame. Hardware, fonts and encoder versions may affect pixels or compression. Compare state arrays, example selection and measured outcomes for reproducibility.
+
+To check local playback, start `uv run --frozen python scripts/dashboard.py`. In another terminal run `uv --system-certs run --isolated --no-project --with playwright python scripts/check_films.py` with Chrome installed. The test seeks to the [release time](https://developer.mozilla.org/en-US/docs/Web/API/HTMLMediaElement/currentTime), starts real playback, switches interventions and checks the corresponding inventory record. The local server supports [byte ranges](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Range_requests) for those published MP4s.

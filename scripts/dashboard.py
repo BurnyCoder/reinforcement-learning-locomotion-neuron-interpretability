@@ -1,5 +1,6 @@
 """Serve the existing loopback-only monitor with transfer progress as soon as it exists."""
 
+import re
 import sys
 from pathlib import Path
 
@@ -10,6 +11,54 @@ from locomotion import dashboard
 from publication.monitor import live
 
 original = dashboard.monitor
+MOVIES = ("ant-sideways", "ant-rotation", "ant-delay")
+
+
+class Player(dashboard.Dashboard):
+    """Supply single byte ranges so Chrome can seek the archived videos on localhost."""
+
+    def do_GET(self):
+        name = self.path.partition("?")[0].removeprefix("/")
+        if name not in {f"{stem}.mp4" for stem in MOVIES}:
+            return super().do_GET()
+        host = f"{dashboard.HOST}:{self.server.server_port}"
+        if self.client_address[0] != dashboard.HOST or self.headers.get("Host") != host:
+            return self.send_error(403)
+        path = Path("docs") / name
+        if path.is_symlink() or not path.is_file():
+            return self.send_error(404)
+        # https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Range_requests
+        body = path.read_bytes()
+        size = len(body)
+        a, b = 0, size - 1
+        request = re.fullmatch(r"bytes=([0-9]{0,16})-([0-9]{0,16})", self.headers.get("Range", ""))
+        if request and any(request.groups()):
+            start, end = request.groups()
+            if start:
+                a = int(start)
+                b = min(b, int(end)) if end else b
+            else:
+                a = max(0, size - int(end))
+            if a > b:
+                self.send_response(416)
+                self.send_header("Content-Range", f"bytes */{size}")
+                self.send_header("Content-Length", "0")
+                self.end_headers()
+                return
+            self.send_response(206)
+            self.send_header("Content-Range", f"bytes {a}-{b}/{size}")
+        else:
+            self.send_response(200)
+        self.send_header("Accept-Ranges", "bytes")
+        self.send_header("Content-Type", "video/mp4")
+        self.send_header("Content-Length", str(b - a + 1))
+        self.send_header("Cross-Origin-Resource-Policy", "same-origin")
+        self.send_header("X-Content-Type-Options", "nosniff")
+        self.end_headers()
+        try:
+            self.wfile.write(body[a : b + 1])
+        except (ConnectionAbortedError, ConnectionResetError, BrokenPipeError):
+            pass  # The browser can cancel a range request on a seek or a film switch.
 
 
 def current():
@@ -24,5 +73,9 @@ def current():
 
 if __name__ == "__main__":
     load_dotenv(".env")
+    # Keep an explicit allowlist. The published clips are static and contain no local logs.
+    for name in MOVIES:
+        dashboard.PUBLIC[name + ".png"] = "image/png"
+    dashboard.Dashboard = Player
     dashboard.monitor = current
     dashboard.serve()
