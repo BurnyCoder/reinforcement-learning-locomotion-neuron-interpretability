@@ -227,6 +227,7 @@
               <p>Qwen sees standardized responses. A negative value means below the discovery mean. Raw activations are nonnegative. Treat each description as a hypothesis.</p>
               <p id="unit-description"></p>
               <p id="unit-accuracy" hidden></p>
+              <a id="open-reader" href="#reader" hidden>Inspect the blind answers ↓</a>
             </div>
           </div>
           <div id="swap-details" hidden>
@@ -323,6 +324,41 @@
         <div id="alternative-grid"></div>
         <p>The point is the skill difference. The line shows its 95% bootstrap interval. Each plot uses the same horizontal scale. A positive gap favors the original neurons. These intervals describe individual comparisons.</p>
         <p id="random-feature-test"></p>
+      </article>
+      <article class="card" id="reader" hidden>
+        <div class="row"><span class="eyebrow">Blind comparison · H2</span><a id="reader-raw">Open the original request ↗</a></div>
+        <h3>Which observation produced the larger response?</h3>
+        <p id="reader-gate"></p>
+        <div class="row" id="reader-select">
+          <label>Target <select id="reader-basis">
+            <option value="native">Neuron</option><option value="rotated">Rotation panel</option>
+          </select></label>
+          <label>Layer and index <select id="reader-unit"></select></label>
+          <output id="reader-score"></output>
+        </div>
+        <div id="reader-quote">
+          <b>Qwen’s description</b>
+          <p id="reader-desc"></p>
+          <p id="reader-scale"></p>
+        </div>
+        <p>Pick a pair to compare the answer with the recorded activity. Each button shows Gemma’s choice. A check mark means correct, × means incorrect, ½ marks a tie and ? marks an invalid answer.</p>
+        <div id="reader-questions" role="group" aria-label="Select a pair of observations"></div>
+        <div class="row"><b id="reader-index"></b><span id="reader-credit" class="tag"></span></div>
+        <div id="reader-result" aria-live="polite">
+          <div>Gemma <strong id="reader-choice"></strong></div>
+          <div>Recorded <strong id="reader-truth"></strong></div>
+          <div>No text <strong id="reader-absent"></strong></div>
+        </div>
+        <p id="reader-response"></p>
+        <p id="reader-summary"></p>
+        <details>
+          <summary>Compare every input as printed in the prompt</summary>
+          <table>
+            <thead><tr><th>Observation</th><th id="reader-a">A</th><th id="reader-b">B</th></tr></thead>
+            <tbody id="reader-fields"></tbody>
+          </table>
+        </details>
+        <p id="reader-patterns"></p>
       </article>
       <article class="card" id="response" hidden>
         <div class="row">

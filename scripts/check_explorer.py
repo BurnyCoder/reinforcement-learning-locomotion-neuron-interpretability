@@ -23,6 +23,28 @@ def main():
             page.goto(url, wait_until="domcontentloaded")
         data = expected.value.json()
         page.locator("#response").wait_for(timeout=5500)
+        if panel := data.get("language", {}).get("panel"):
+            for basis, offset in (("native", 0), ("rotated", len(data["inventory"]))):
+                page.select_option("#reader-basis", basis)
+                for i in (0, len(data["inventory"]) - 1):
+                    page.select_option("#reader-unit", str(i))
+                    target = i + offset
+                    for j, letter in enumerate(panel["answers"][target]):
+                        page.locator("#reader-questions button").nth(j).click()
+                        assert page.locator("#reader-choice").text_content() == letter
+                        assert page.locator("#reader-truth").text_content() == panel["key"][target][j]
+                        assert page.locator("#reader-absent").text_content() == panel["absent"][j]
+                        assert panel["obs"][j][0][0] in page.locator("#reader-fields").text_content()
+                        assert f"/{target:04d}/" in page.locator("#reader-raw").get_attribute("href")
+            page.select_option("#reader-basis", "native")
+            page.select_option("#reader-unit", "0")
+            page.locator("#reader-questions button").first.click()
+            for width in (1360, 390):
+                page.set_viewport_size({"width": width, "height": 920})
+                assert page.evaluate("document.documentElement.scrollWidth") == width
+                page.locator("#reader").screenshot(path=f"artifacts/reader-{width}.png")
+        else:
+            assert not page.locator("#reader").is_visible()
         if data.get("transfer"):
             for index, row in enumerate(data["ledger"]["transfer"]):
                 page.select_option("#transfer-key", row["key"])

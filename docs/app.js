@@ -670,6 +670,88 @@ function renderEvidence(data) {
   renderPair(s?.example);
 }
 
+// Compare the intact held-out sequence to a single no-description request per block.
+// Discovery and blind prompts used separate observations. Inputs here are the strings
+// shown to Gemma. Values below the questions were never included in the prompt.
+function showReader(h2, items) {
+  const p=h2?.panel, basis=$("reader-basis"), menu=$("reader-unit"), box=$("reader-questions");
+  show("reader",Boolean(p));
+  show("open-reader",Boolean(p));
+  if (!p) return;
+  const n=items.length;
+  let j=0;
+  box.replaceChildren();
+  menu.replaceChildren();
+  for (const [i,r] of items.entries()) {
+    node(menu,"option","L"+r.layer+" · "+r.unit).value=i;
+  }
+  put("reader-gate",h2.calibration.passed ?
+    "This is a descriptive view of common pairs. All targets stay in the test." :
+    "Gemma failed the known-rule check. Individual matches cannot establish that it understood the description.");
+  for (let k=0;k<p.absent.length;k++) {
+    const btn=node(box,"button");
+    btn.type="button";
+    btn.onclick=()=>{j=k; update();};
+  }
+  function update() {
+    const mixed=basis.value==="rotated", i=Number(menu.value), idx=i+(mixed?n:0);
+    const answers=p.answers[idx], key=p.key[idx], truth=key[j], guess=answers[j];
+    const first=Math.floor(j/p.batch)*p.batch;
+    const symbol=k=>answers[k]==="?"?"?":key[k]==="T"?"½":key[k]===answers[k]?"✓":"×";
+    const target=mixed?p.rotated_text[i]:items[i].description;
+    put("reader-desc",target||"No usable description.");
+    put("reader-scale",p.placeholder[i] ?
+      "Constant in discovery. This coordinate stays in the same slot in both panels. Its scale is one." :
+      mixed?"The control mixes varying standardized neurons in this layer. Equal indices in the panels refer to different quantities." :
+      "Responses use the neuron’s discovery mean and standard deviation. Zero marks the discovery mean.");
+    put("reader-score",percent(p.accuracy[idx])+" across "+answers.length+" pairs");
+    for (const [k,b] of Array.from(box.children).entries()) {
+      const mark=symbol(k);
+      b.dataset.kind={"✓":"correct","×":"miss","½":"tie","?":"invalid"}[mark];
+      b.setAttribute("aria-label","Pair "+(k+1)+", choice "+answers[k]+", "+b.dataset.kind);
+      b.setAttribute("aria-pressed",j===k);
+      b.replaceChildren();
+      node(b,"small",k+1);
+      node(b,"b",answers[k]+" "+mark);
+    }
+    put("reader-index","Pair "+(j+1)+" · request "+(1+first/p.batch)+" · position "+(j-first+1));
+    put("reader-credit",{"✓":"Correct · 1 point","×":"Incorrect · 0 points","½":"Tie · ½ point","?":"Invalid · 0 points"}[symbol(j)]);
+    put("reader-choice",guess);
+    put("reader-truth",truth);
+    put("reader-absent",p.absent[j]);
+    const [a,b]=p.values[idx][j];
+    const showValue=v=>String(Number(v.toPrecision(9)));
+    put("reader-response","Hidden responses · A "+showValue(a)+"   /   B "+showValue(b)+
+      (truth==="T"?". T marks identical values.":". The larger response was "+truth+"."));
+    const stats=p[basis.value], audit=h2.audit[basis.value];
+    put("reader-summary","Across this panel, Gemma chose A for "+percent(stats.reader[j])+
+      " of targets on this pair. A had the higher response for "+percent(stats.actual[j])+
+      " when each tie counts as half.");
+    put("reader-patterns","Across all pairs, "+percent(audit.same_as_absent)+
+      " of targets in this panel gave exactly the sequence seen without a description. "+
+      "Each position has a different observation pair, so the sequence alone cannot explain why.");
+    for (const [k,id] of ["reader-a","reader-b"].entries()) put(id,(k?"B":"A")+" · trip "+p.starts[j][k]);
+    const table=$("reader-fields");
+    table.replaceChildren();
+    p.fields.forEach((name,k)=>{
+      const row=node(table,"tr");
+      node(row,"th",name).scope="row";
+      for (const side of p.obs[j]) node(row,"td",side[k]);
+    });
+    const raw=$("reader-raw");
+    raw.hidden=!target;
+    raw.href="https://github.com/BurnyCoder/reinforcement-learning-locomotion-neuron-interpretability/blob/main/results/ant-sb3/language/judge/"+
+      String(idx).padStart(4,"0")+"/"+String(first).padStart(2,"0")+".json";
+  }
+  $("open-reader").onclick=()=>{
+    basis.value="native";
+    menu.value=app.layer*256+app.unit;
+    update();
+  };
+  menu.onchange=basis.onchange=update;
+  update();
+}
+
 // Display each paired interval directly from the saved joint bootstrap.
 // The difference between the endpoints of two marginal bands is not a paired interval.
 function renderResponse(curves) {
@@ -845,6 +927,7 @@ function render(data) {
   showSensitivity(data.secondary);
   showCausal(data.steering);
   renderEvidence(data);
+  showReader(data.language,data.inventory);
   renderResponse(data.response_curves);
   showTransfer(data);
 }
