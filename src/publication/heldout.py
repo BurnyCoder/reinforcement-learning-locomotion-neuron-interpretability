@@ -52,9 +52,11 @@ def per_neuron(truth, predicted, starts):
 
 def attach_rules(root, inventory, primary):
     """Check all native layer estimates against the signed rule files."""
+    from .influence import influence, unit_concentration
+
     with np.load(root / "test/sample.npz", allow_pickle=False) as sample:
         x, h, start = (sample[k] for k in ("obs", "h", "start"))
-    energy, errors = [], []
+    energy, errors, concentration = [], [], []
     for layer, scores in enumerate(primary["layer_scores"]):
         model = read(root / f"rules/layer-{layer}.json")
         mean, sd = np.array(model["mean"]), np.array(model["std"])
@@ -64,12 +66,16 @@ def attach_rules(root, inventory, primary):
         energy.append(trip_energy(truth, start))
         errors.append(trip_energy(truth - predictions, start))
         unit_scores, pooled = per_neuron(truth, predictions, start)
+        concentration.append(unit_concentration(truth, start, cols, unit_scores))
         np.testing.assert_allclose(pooled, scores[0], atol=1e-10, rtol=1e-10)
         for unit, value in zip(cols, unit_scores, strict=True):
             inventory[layer * len(sd) + unit]["test_skill"] = value
         for unit in np.flatnonzero(sd == 0):
             inventory[layer * len(sd) + unit]["test_variable"] = bool(np.ptp(h[:, layer, unit]) > 0)
     primary["reproduction"] = verify_archive(root, primary, np.stack(energy), np.stack(errors))
+    with np.load(root / "rules/comparison.npz", allow_pickle=False) as archive:
+        primary["influence"] = influence(archive["base"], archive["loss"])
+        primary["influence"]["units"] = concentration
 
 
 def paired_means(data, units):
@@ -281,6 +287,29 @@ def _primary(r, primary):
         )
         r.md.extend(["![Prediction skill gaps](../docs/rule-effects.svg)", note])
         r.typ.append(f'#figure(image("../docs/rule-effects.svg", width: 100%), caption: [{note}])')
+    if extra := primary.get("influence"):
+        low, high = extra["range"]
+        r.text(
+            f"An exploratory check after seeing the layer results omitted one held-out start at a time. "
+            f"The overall difference ranged from {low:+.5f} to {high:+.5f}. These are deletion ranges. "
+            "The original estimate retains every start. The next table reports the largest shares of each "
+            "layer's baseline squared error from one start and one coordinate, respectively. Worse counts "
+            "native rules with negative test skill among units with a defined score."
+        )
+        r.table(
+            ["Layer", "Top trip", "Top unit", "Unit ID", "Median skill", "Worse"],
+            [
+                [
+                    str(i),
+                    f"{extra['energy_fraction'][i]:.1%}",
+                    f"{row['fraction']:.1%}",
+                    str(row["top"]),
+                    f"{row['median_skill']:.4f}",
+                    f"{row['below_mean']}/{row['eligible']}",
+                ]
+                for i, row in enumerate(extra["units"])
+            ],
+        )
 
 
 def _text(r, h2):
