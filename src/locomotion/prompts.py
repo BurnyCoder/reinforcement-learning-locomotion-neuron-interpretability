@@ -20,7 +20,8 @@ CONTEXT = (
     "These are observations of a four-legged agent moving toward a target. "
     "The signed goal offsets are target minus current position on the world x and y axes. "
     "The torso quaternion describes orientation. Joint angles are in radians. "
-    "vx, vy, vz are linear velocities. Compare named fields directly."
+    "Horizontal velocity is (vx, vy). The vertical velocity vz is separate. "
+    "Compare named fields directly."
 )
 
 
@@ -42,6 +43,7 @@ def writer(rows: np.ndarray, values: np.ndarray) -> str:
         "is larger or smaller. Use the actual field names and signs. Give exceptions "
         "and a prediction for a new observation. State 'no discernible pattern' when "
         "appropriate. Avoid causal claims and references to row numbers. "
+        "Use at most 60 words total. State uncertainty about weak patterns. "
         "Return a JSON object with three short strings named rule, exceptions and prediction."
     )
 

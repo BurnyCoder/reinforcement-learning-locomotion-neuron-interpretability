@@ -8,6 +8,10 @@ The controllers have already learned from rewards. We keep their weights fixed. 
 
 **Study record** · [Live explorer](https://burnycoder.github.io/reinforcement-learning-locomotion-neuron-interpretability/) · [Generated findings](reports/summary.md) · [Paper](reports/paper.pdf) · [Preregistration](reports/preregistration.md) · [Design review](reports/reviews/01-design.md) · [Progress](reports/progress.md) · [Hugging Face collection](https://huggingface.co/collections/BurnyCoder/locomotion-neuron-interpretability-6b33b844d785d4a0848371bf)
 
+![Ant pilot, first-hit comparison, controller and trace](docs/overview.png)
+
+[Full research poster with one recorded intervention](docs/poster.png) · [Local inference guide](docs/protocol.md)
+
 ## Reproduce the Ant pilot
 
 The [first pilot](reports/summary.md) is complete. Ant usually found the real destination and rarely found it after the goal was shuffled. The [paired replay](results/ant/steering/pilot/summary.json) recovered the expected next action after swapping the entire hidden layer. Initial movement did not consistently follow the donor, so no neuron has earned a steering label. [Raw trips](results/ant/pilot/trips/) include the missed target and the start already inside the goal.

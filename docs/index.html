@@ -24,6 +24,7 @@
         Ant <span>/</span> Neuron Atlas
       </a>
       <nav aria-label="Research">
+        <a id="inventory-nav" href="#inventory" hidden>Neurons</a>
         <a href="#evidence">Evidence</a>
         <a href="https://github.com/BurnyCoder/reinforcement-learning-locomotion-neuron-interpretability/blob/main/reports/plan.md">Plan</a>
         <a href="https://github.com/BurnyCoder/reinforcement-learning-locomotion-neuron-interpretability">GitHub ↗</a>
@@ -119,7 +120,7 @@
           </div>
           <p>Top view in simulator units. The marker shows the position before the selected action. Lines join sampled positions. Playback advances one sample at a time.</p>
         </article>
-        <article class="card units">
+        <article class="card units" id="activation-panel">
           <div class="row">
             <h3>Neuron browser</h3>
             <span id="unit-region" class="tag"></span>
@@ -146,6 +147,7 @@
             </div>
           </div>
           <p>Each square is one neuron. Darker shades indicate stronger responses, scaled to the layer’s peak on this trip. Indices start at zero. Use the arrow keys to move through the grid.</p>
+          <a id="rule-link" href="#inventory" hidden>See this neuron across discovery trips ↓</a>
           <div id="unit-detail" hidden></div>
         </article>
         <article class="card">
@@ -160,6 +162,66 @@
           <p>Commands are bounded and signed. Each bar starts at zero. The same value can produce different movement depending on the pose and ground contact.</p>
         </article>
       </div>
+    </section>
+
+    <section id="inventory" hidden>
+      <div class="section-title">
+        <h2>Neurons across discovery trips</h2>
+        <span class="mono" id="inventory-count"></span>
+      </div>
+      <article class="card">
+        <div class="browse">
+          <label>Layer
+            <select id="browse-layer"><option value="">All layers</option></select>
+          </label>
+          <label>Find a unit, rule or description
+            <input id="find-unit" type="search" placeholder="e.g. 2:17 or goal" autocomplete="off">
+          </label>
+          <label>Neuron
+            <select id="browse-unit"></select>
+          </label>
+          <div class="row">
+            <button type="button" aria-label="Previous matching neuron" id="browse-prev">←</button>
+            <button type="button" aria-label="Next matching neuron" id="browse-next">→</button>
+            <button type="button" id="clear-search">Reset filters</button>
+          </div>
+        </div>
+        <div class="row">
+          <span id="matches" role="status" class="mono"></span>
+          <a id="trace-link" href="#activation-panel">View pilot activation ↑</a>
+        </div>
+        <div id="unit-record">
+          <div class="profile">
+            <div><span class="eyebrow">Layer and unit</span><strong id="record-id"></strong></div>
+            <div>
+              <span class="eyebrow">Positive rate</span>
+              <strong id="positive"></strong>
+              <meter id="frequency" aria-label="Fraction of positive responses" min="0" max="1"></meter>
+            </div>
+            <div><span class="eyebrow">Mean activation</span><strong id="mean"></strong></div>
+            <div><span class="eyebrow">Standard deviation</span><strong id="std"></strong></div>
+          </div>
+          <p>Each discovery trip has equal weight. The positive rate measures how often the response was above zero. <strong id="constant"></strong></p>
+          <div class="grid explanations">
+            <div>
+              <h3>Fitted mathematical rule</h3>
+              <p>This short decision tree or constant approximates the response using the ant’s observations.</p>
+              <pre id="unit-rule" tabindex="0" aria-label="Fitted rule"></pre>
+            </div>
+            <div>
+              <h3>Local Qwen 3.5 description</h3>
+              <p>Unverified. The model describes a possible pattern from examples. Independent tests check its predictions.</p>
+              <p id="unit-description"></p>
+            </div>
+          </div>
+          <div id="swap-details" hidden>
+            <h3>Five-step displacement</h3>
+            <p id="swap-line">Exploratory discovery mean after a one-action swap <strong id="shift-value" class="mono"></strong></p>
+            <p id="control-line">Control from separate test trips <strong id="control-value" class="mono"></strong></p>
+            <p>Each number gives a shift from the unmodified path in simulator units. Positive values point along the axis from the original goal toward the alternative goal. A discovery estimate alone cannot establish directional control.</p>
+          </div>
+        </div>
+      </article>
     </section>
 
     <section id="pilot" hidden>

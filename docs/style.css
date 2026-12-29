@@ -18,7 +18,7 @@
 [hidden] { display: none !important }
 body, p, h1, h2, h3, ol { margin: 0 }
 button, select, input { font: inherit; color: inherit; accent-color: var(--teal) }
-button, select, input[type=number] {
+button, select, input[type=number], input[type=search] {
   min-height: 38px; min-width: 0; background: #fff; padding: 5px 10px;
   border: 1px solid #acbfbb; border-radius: 6px;
 }
@@ -125,6 +125,29 @@ section { margin: clamp(26px, 3.5vw, 44px) 0 }
 .value { line-height: 1.15; font-size: clamp(1.8rem, 3vw, 2.5rem); letter-spacing: -.055em; margin: .22rem 0 .65rem; font-weight: 600 }
 .trace, .unit-grid > *, .study > *, .compare > * { min-width: 0 }
 #unit-detail { border-top: 1px solid var(--rule); margin-top: 1rem; overflow-wrap: anywhere }
+#rule-link, #trace-link { display: inline-block; font-size: .88rem }
+#rule-link { margin-top: .8rem }
+#activation-panel, #inventory { scroll-margin-top: 1rem }
+.browse { display: grid; grid-template-columns: 132px 1.35fr 1fr auto; gap: .8rem; align-items: end; margin-bottom: 1rem }
+.browse label { min-width: 0; font-size: .86rem; font-weight: 600 }
+.browse :is(select, input) { display: block; width: 100%; margin-top: .32rem; font-weight: 400; font-size: 1rem }
+.browse .row { gap: .45rem; justify-content: flex-start }
+.browse button { min-width: 40px; font-size: .9rem }
+.profile { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.3rem; padding: 1.2rem;
+  background: var(--ink); border-radius: 10px; margin: 1.35rem 0 .4rem; overflow-wrap: anywhere }
+.profile .eyebrow { color: var(--mint); font-size: .72rem }
+.profile strong { display: block; color: #fff; font: 600 clamp(1.25rem, 2vw, 1.65rem)/1.4 var(--mono) }
+.profile meter { display: block; width: 100%; accent-color: var(--mint) }
+.profile meter::-webkit-meter-bar { background: #31555a; border: 0 }
+.profile meter::-webkit-meter-optimum-value { background: var(--mint) }
+.explanations { margin-top: 1.6rem; gap: 1.6rem }
+.explanations > div { min-width: 0 }
+#unit-rule, #inventory #unit-description { margin: .85rem 0 0; white-space: pre-wrap; overflow-wrap: anywhere; padding: 1rem }
+#unit-rule { border: 1px solid var(--rule); background: #f7faf8; border-radius: 7px; color: var(--ink);
+  font: .85rem/1.6 var(--mono); max-height: 28rem; overflow: auto }
+#inventory #unit-description { background: #fdf6e4; border-left: 3px solid #dfa02f; font-size: 1rem; color: #493811 }
+#swap-details { border-top: 1px solid var(--rule); margin-top: 1.5rem; padding-top: 1.3rem }
+#swap-details strong { display: inline-block; padding: .18rem .54rem; background: #e6f4f1; color: var(--ink) }
 #signal { width: 100%; margin: 1.15rem 0 .7rem }
 #motors, #success { display: grid; gap: .3rem; margin: 1rem 0 }
 .bar { display: grid; grid-template-columns: minmax(80px, 24%) 1fr 62px; align-items: center; gap: .5rem; font-size: .83rem }
@@ -148,6 +171,7 @@ footer { border-top: 1px solid #bbccc9; padding: 1.6rem 0 2.5rem }
 footer p { font-size: .88rem; max-width: 55ch }
 @media (max-width: 990px) {
   .grid, .compare { grid-template-columns: minmax(0, 1fr); gap: 1rem }
+  .browse, .profile { grid-template-columns: repeat(2, minmax(0, 1fr)) }
   .unit-grid { grid-template-columns: minmax(0, 290px) minmax(0, 1fr) }
   #signal-chart { max-width: 560px; margin: auto }
 }
@@ -162,6 +186,11 @@ footer p { font-size: .88rem; max-width: 55ch }
   .headline { gap: 1.4rem }
   .unit-grid > :first-child { width: min(100%, 340px); margin: auto }
   .unit-grid .trace { margin-top: 1rem }
+  .browse { grid-template-columns: minmax(0, 1fr) }
+  .profile { gap: .8rem; padding: .9rem }
+  .profile .eyebrow { font-size: .67rem; letter-spacing: .03em }
+  .profile strong { font-size: 1.08rem }
+  #unit-rule { font-size: .78rem; padding: .75rem }
   .select-unit { margin: 1rem 0 }
   .select-unit .row { gap: .22rem; font-size: .84rem }
   #unit { width: 55px; padding: 4px }
