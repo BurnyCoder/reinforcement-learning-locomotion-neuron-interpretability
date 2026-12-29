@@ -31,6 +31,9 @@ def measure(stage, arguments, period=10):
 
         root, entry = HOLD_ROOT, ["-I", "scripts/ant_holds.py"]
         stage, period = arguments[0], 5
+    elif stage == "posture":
+        root, entry = Path("results/ant-posture"), ["-I", "scripts/ant_posture.py"]
+        stage, period = arguments[0], 4
     elif stage == "car-hold":
         root, entry = Path("results/car-hold"), ["-I", "scripts/car_hold.py"]
         stage, period = arguments[0], 2
