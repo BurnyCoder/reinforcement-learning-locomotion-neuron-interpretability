@@ -11,7 +11,7 @@ The remaining 2,824 Qwen targets and 2,824 Gemma panels would use about 4.44 hou
 
 | Later policy | Stage | Rules | Qwen | Gemma | Matched starts |
 | --- | --- | ---: | ---: | ---: | ---: |
-| MountainCar ARS | Awaiting pilot | 0/16 | 0/32 | 0/32 | — |
+| MountainCar ARS | Pilot complete | 0/16 | 0/32 | 0/32 | — |
 | MountainCar PPO | Awaiting pilot | 0/128 | 0/256 | 0/256 | — |
 | PointMass | Awaiting pilot | 0/500 | 0/1000 | 0/1000 | — |
 | Swimmer | Awaiting pilot | 0/128 | 0/256 | 0/256 | — |
@@ -19,6 +19,12 @@ The remaining 2,824 Qwen targets and 2,824 Gemma panels would use about 4.44 hou
 | BipedalWalker | Awaiting pilot | 0/128 | 0/256 | 0/256 | — |
 
 Rules count native neurons. Language counts include a second panel with rotated responses and constant placeholders. Matches refer to held-out interventions. A dash means the measurement is unavailable. See the [run matrix](runs.md) for phase order.
+
+Whole-computer means by transfer phase include other programs and concurrent runs. Worker means cover the stage process and its descendants. They exclude the separate inference server. Worker CPU samples require unchanged process membership. Working sets can include shared pages. A short phase can lack any eligible interval.
+
+| Controller | Phase | Samples | CPU | RAM | GPU | VRAM | Worker CPU | Worker RAM |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| MountainCar ARS | pilot | 5 | 15.7% | 69.1% | 9.2% | 30.8% | 6.03% | 0.62% |
 
 ## Ant snapshot from the archived records
 
@@ -138,6 +144,8 @@ With one pair, Gemma chose A on 54.7% of exact, 54.7% of reversed and 27.3% of u
 
 All checkpoints are pretrained. No hosted inference or GPU rental charges were incurred. Electricity is unmetered. The [run matrix](runs.md) lists the remaining models and circuits. See the [local monitor](http://127.0.0.1:18436/) for live progress.
 <!-- end-measured-progress -->
+
+2026-12-29 18:49:47 UTC · [MountainCar ARS](experiments/car-ars/experiment.md) passed intact replay, including the independent physics check. See the [pilot review](reviews/16-car-ars.md) for what the reference comparison can establish. The paired zero and random commands follow this pilot.
 
 2026-12-29 · [Ant neuron studies complete](summary.md). The [blind reader audit](../results/ant-sb3/audit/blind.json) reproduced the language scores. Nearly every answer sequence matched the no-description control. Calibration failed and the score gain over shuffling was uncertain. The [reader review](reviews/15-ant-language.md) distinguishes this measurement failure from the positive numerical result and the negative steering test. Next comes the smallest fixed-goal policy, MountainCar ARS, with an intact pilot before its controls. The current projection above covers language calls only. All other controllers and circuits use previously trained weights.
 
