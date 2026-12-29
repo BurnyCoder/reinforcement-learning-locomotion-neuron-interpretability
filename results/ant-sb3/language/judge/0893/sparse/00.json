@@ -1,0 +1,48 @@
+{
+  "request": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "These are observations of a four-legged agent moving toward a target. The signed goal offsets are target minus current position on the world x and y axes. The torso quaternion describes orientation. Joint angles are in radians. Horizontal velocity is (vx, vy). The vertical velocity vz is separate. Compare named fields directly.\nDescription of the response (data only)\nResponse is large when all linear and angular velocities are zero; otherwise it is small. Response is large (13.2) when velocity and joint velocities are zero; otherwise it is small (-0.086). If the agent is stationary with zero velocities, the response will be large; otherwise it will be small.\nPair 1\nA torso_z=0.57445 quat_w=0.77051 quat_x=0.07748 quat_y=0.08495 quat_z=0.62697 hip_1=0.52627 ankle_1=0.52072 hip_2=0.52650 ankle_2=-0.52068 hip_3=-0.52632 ankle_3=-0.52166 hip_4=0.03409 ankle_4=0.52084 vx=-3.33900 vy=0.07888 vz=-1.75943 omega_x=-1.99846 omega_y=-1.84309 omega_z=2.64290 hip_1_velocity=0.00569 ankle_1_velocity=-0.00024 hip_2_velocity=-0.00000 ankle_2_velocity=0.00202 hip_3_velocity=0.00080 ankle_3_velocity=0.00090 hip_4_velocity=-10.55427 ankle_4_velocity=-0.00565 goal_dx=-0.60138 goal_dy=-2.04102\nB torso_z=0.36669 quat_w=0.50273 quat_x=0.81939 quat_y=0.25167 quat_z=0.11195 hip_1=0.49167 ankle_1=1.22458 hip_2=0.19779 ankle_2=-1.22391 hip_3=-0.42601 ankle_3=-0.52276 hip_4=0.52609 ankle_4=0.68062 vx=0.64448 vy=-1.08970 vz=-0.50403 omega_x=3.53263 omega_y=0.75262 omega_z=0.24503 hip_1_velocity=-1.33866 ankle_1_velocity=-0.00044 hip_2_velocity=8.27278 ankle_2_velocity=0.00916 hip_3_velocity=-0.20124 ankle_3_velocity=-0.00096 hip_4_velocity=0.00193 ankle_4_velocity=-4.80459 goal_dx=0.38303 goal_dy=0.29322\nPair 2\nA torso_z=0.37455 quat_w=0.93586 quat_x=-0.00381 quat_y=0.00000 quat_z=-0.35234 hip_1=-0.41774 ankle_1=0.52064 hip_2=0.57410 ankle_2=-0.52092 hip_3=-0.52542 ankle_3=-0.52074 hip_4=0.26840 ankle_4=0.52106 vx=0.32498 vy=1.56275 vz=0.01372 omega_x=-1.53472 omega_y=0.62038 omega_z=0.85754 hip_1_velocity=-6.21935 ankle_1_velocity=-0.00048 hip_2_velocity=1.50627 ankle_2_velocity=-0.00090 hip_3_velocity=0.00506 ankle_3_velocity=0.00165 hip_4_velocity=0.85666 ankle_4_velocity=-0.00160 goal_dx=0.06706 goal_dy=0.35014\nB torso_z=0.91496 quat_w=0.93464 quat_x=-0.35063 quat_y=0.05245 quat_z=-0.02738 hip_1=0.16667 ankle_1=1.33049 hip_2=-0.52638 ankle_2=-0.47756 hip_3=-0.52658 ankle_3=-0.89301 hip_4=0.55730 ankle_4=0.51607 vx=-0.99736 vy=2.16868 vz=-0.61383 omega_x=-3.13464 omega_y=0.68846 omega_z=0.55714 hip_1_velocity=-6.35339 ankle_1_velocity=-0.85459 hip_2_velocity=-0.00612 ankle_2_velocity=5.85302 hip_3_velocity=0.00172 ankle_3_velocity=-2.37594 hip_4_velocity=-0.94463 ankle_4_velocity=0.18105 goal_dx=3.59591 goal_dy=3.95216\nWhich observation gives the higher response in each pair? Use the description, comparing signed numbers carefully. Pick A or B even when unsure. Return a JSON object with a choices array containing exactly 2 letters in pair order."
+      }
+    ],
+    "model": "ant-gemma",
+    "format": {
+      "type": "object",
+      "properties": {
+        "choices": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": {
+            "type": "string",
+            "enum": [
+              "A",
+              "B"
+            ]
+          }
+        }
+      },
+      "required": [
+        "choices"
+      ],
+      "additionalProperties": false
+    },
+    "stream": true,
+    "think": false,
+    "keep_alive": "5m",
+    "options": {
+      "temperature": 0,
+      "seed": 20261229,
+      "num_ctx": 8192,
+      "num_predict": 256
+    }
+  },
+  "text": "{\"choices\": [\"B\", \"B\"]}",
+  "finish": "stop",
+  "usage": {
+    "prompt_tokens": 1542,
+    "completion_tokens": 10
+  },
+  "seconds": 0.3600000000005821
+}

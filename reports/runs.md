@@ -8,6 +8,8 @@ The corrected [discovery](../results/ant-sb3/discovery/summary.json), [validatio
 
 ## Run order
 
+The [Ant steering test](summary.md#h3--paired-intervention-test) finished. The [independent review](reviews/13-steering.md) confirmed the candidate set, paired measurements and decision thresholds. The original, swapped, random and clamped trajectories are available in the [raw records](../results/ant-sb3/steering/test/). The earlier discovery screen selected the candidates. The new starts measured their effects. No candidate met all criteria.
+
 The [primary Ant rule comparison](summary.md#h1--individual-neurons-versus-rotations) has completed. Its [review](reviews/11-neuron-prediction.md) separates the registered effect, individual layer estimates and exploratory influence checks. The [sensitivity runs](summary.md#secondary-rule-comparisons) also finished. They vary tree depth, coordinates and access to the goal, compare symbolic and linear rules, and evaluate random rectified features. [Independent verification](reviews/12-sensitivity.md) covers the positive, null and negative comparisons.
 
 The [Qwen writer](../results/ant-sb3/language/write/model.json) has completed the full Ant [description inventory](../results/ant-sb3/language/frozen.json). The [final prompt audit](../results/ant-sb3/audit/writer-complete.json) reproduced the inputs and verified the saved texts. The current backend is a dedicated local Ollama server with the pinned GGUF weights, following the [inference retry](experiments/ant/learnings.md). The measured [progress ledger](progress.md) supersedes the workload examples below for phases that have run.

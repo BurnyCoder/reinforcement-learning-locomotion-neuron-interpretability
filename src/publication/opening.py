@@ -161,7 +161,11 @@ def summary(data):
     if h3.get("inference_ready"):
         total = len(h3["candidates"])
         passed = sum(c["supported"] for c in h3["candidates"])
-        sentences.append(f"Of {total} prespecified candidates, {passed} met all steering criteria.")
+        predictive = sum(c["contrasts"]["prediction"]["lower"] > 0 for c in h3["candidates"])
+        sentences.append(
+            f"Of {total} candidates selected in discovery, {predictive} passed the response-sign "
+            f"prediction test and {passed} met all steering criteria."
+        )
     return " ".join(sentences)
 
 

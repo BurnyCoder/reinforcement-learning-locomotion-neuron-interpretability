@@ -205,7 +205,11 @@ class Results:
         )
         cols = ", ".join(["1.7fr"] + ["1fr"] * (len(headers) - 1))
         cells = ", ".join("[" + v + "]" for row in [headers, *rows] for v in row)
-        self.typ.append(f"#block[\n#set text(size: 8.5pt)\n#table(columns: ({cols}), {cells})\n]")
+        self.typ.append(
+            "#block(breakable: false)[\n#set text(size: 8.5pt)\n"
+            f"#table(columns: ({cols}), stroke: 0.4pt + rgb(\"#95aeb1\"), "
+            f"fill: (_, y) => if y == 0 {{rgb(\"#e7f3f1\")}}, {cells})\n]"
+        )
 
 
 def _competence(r, t):
@@ -480,6 +484,8 @@ def _steering(r, h3):
                 ]
             )
         r.table(["Contrast", "Mean", "Low 95%", "High 95%", "Adjusted low", "Nonzero"], rows)
+        # Keep each candidate's identity and its four contrasts on the same page.
+        r.typ[-2:] = ["#block(breakable: false)[\n" + "\n\n".join(r.typ[-2:]) + "\n]"]
     r.text(
         "Sign gain is an accuracy difference. The remaining contrasts use simulator distances. "
         "The adjusted lower bound uses the 0.05/16 bootstrap quantile for the four planned contrasts "
@@ -505,6 +511,22 @@ def _steering(r, h3):
         )
         for candidate in extended:
             ablation.describe(r, candidate)
+        changes = []
+        for c in extended:
+            for kind in ablation.INTERVENTIONS:
+                delta, low, high = c["extended"][kind]["versus_original"]
+                if low > 0 or high < 0:
+                    changes.append(
+                        f"layer {c['layer']} neuron {c['unit']} ({ablation.LABEL[kind].lower()}, "
+                        f"{100 * delta:+.2f} percentage points)"
+                    )
+        if changes:
+            r.text(
+                "The following arrival differences from the original excluded zero in their "
+                "pointwise intervals, " + " and ".join(changes) + ". These comparisons were "
+                "selected after inspecting all intervals. They cannot establish a selective "
+                "steering mechanism or a familywise difference in success."
+            )
 
 
 def _secondary(r, record):
