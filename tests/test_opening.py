@@ -5,7 +5,7 @@ from xml.etree import ElementTree
 import pytest
 
 from locomotion.runtime import save_json
-from publication.opening import summary, trials, chart
+from publication.opening import chart, summary, trials
 
 
 def cases(tmp_path):

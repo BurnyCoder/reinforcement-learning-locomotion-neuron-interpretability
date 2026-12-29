@@ -1,4 +1,5 @@
-// This manuscript describes the prospective protocol. Only findings.typ supplies outcomes.
+// The opening and findings are generated from the same immutable snapshot.
+#import "opening.typ": measured, arrivals
 #let title = "Which neurons steer a walking agent?"
 #let author = "Libor “Burny” Burian"
 #let farama = "https://github.com/Farama-Foundation/Minari-Dataset-Generation-Scripts/blob/a8b7c7736451d422c46843876dccc0e078ec922b/scripts/D4RL/antmaze/"
@@ -49,7 +50,7 @@
 #line(length: 100%, stroke: 0.7pt + ink)
 #block(inset: (x: 18pt, y: 3pt))[
   #align(center)[*Abstract*]
-  A neuron that becomes active as an animal walks left could reflect a bent leg, the location of a target, or a command that helps the animal steer. We propose tests that separate these explanations in GoalReachAnt, a simulated quadruped trained through reinforcement learning. The primary comparison asks whether short decision trees predict individual neurons more accurately than equally many random mixtures of their activity. A separate language model tests written descriptions on new observations. To assess causality, we vary the goal from an identical body state and transfer a single response between conditions. We measure the motor command, subsequent displacement and arrival separately. Finally, we test whether simpler rules preserve behavior under intervention. This paper defines the prospective design. The results section distinguishes completed measurements from pending tests.
+  A neuron that becomes active as an animal walks left could reflect a bent leg, the location of a target, or a command that helps the animal steer. We study GoalReachAnt, a simulated quadruped trained through reinforcement learning. Our primary test asks whether shallow decision trees predict neurons more accurately than random mixtures of their activity. A separate language model tests written descriptions on new observations. To assess causality, we vary the goal from an identical pose and transfer a single response between conditions. We measure the motor command, subsequent displacement and arrival separately. #measured
 ]
 
 = Motivation and related work
@@ -69,6 +70,13 @@ We use #link(farama + "GoalReachAnt_model.zip")[Farama’s released actor] on op
   node("MuJoCo", "Advance body and update offsets", shade: rgb("#eaf0f9")),
 )
 #caption[*Figure 1.* A decision in the closed loop. The next observation depends on the action just taken. The #link(farama + "reach_goal_ant.py#L110-L118")[goal offsets] point from the body to the target in world coordinates.]
+
+#if arrivals != none [
+  #block(width: 100%)[
+    #arrivals
+    #caption[*Figure 2.* Each column shares one initial state and one scored destination. A diamond marks an arrival before the first action. The #link("https://huggingface.co/BurnyCoder/GoalReachAnt")[downloadable actor] includes both an arrival and a timeout from this pilot. The locked test uses different starts.]
+  ]
+]
 
 #pagebreak()
 = Sampling and independent evaluation
@@ -134,7 +142,7 @@ At starting position $p_0$, take a uniformly oriented horizontal unit vector $e$
     node("Reference position", "Use original policy"),
   )
 ]
-#caption[*Figure 2.* Intervention design. Both lower branches keep the same target. Repeat with the roles reversed. The diagram depicts the planned manipulation without assuming which way the body moves.]
+#caption[*Figure #if arrivals != none [3] else [2].* Intervention design. Both lower branches keep the same target. Repeat with the roles reversed. The diagram depicts the planned manipulation without assuming which way the body moves.]
 
 Let $u$ point from the recipient goal to the donor goal with unit length. Score the signed shift $d_5 = (p_(5,"edited") - p_(5,"reference")) dot u$ after five decisions. Average the two directions within a start. Retain zero differences. Verify identical self-swaps and require a whole-layer swap to reproduce the donor action within $10^(-6)$. A sustained goal change tests responsiveness. A whole-layer pulse checks sensitivity at this short horizon.
 
@@ -143,6 +151,9 @@ Screen every unit. On 32 discovery starts select at most one positive candidate 
 #pagebreak()
 = Results
 
+// Start automatic captions after the manually composed diagrams above.
+// https://typst.app/docs/reference/model/figure/#parameters-kind
+#counter(figure.where(kind: image)).update(if arrivals != none { 3 } else { 2 })
 #include "findings.typ"
 
 = H4 · Can a simpler circuit reproduce the behavior?
