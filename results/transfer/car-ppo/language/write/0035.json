@@ -1,0 +1,50 @@
+{
+  "request": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "A car in a valley must reach a fixed hilltop on the right. Position is the horizontal coordinate. Positive velocity points right. Compare named fields directly.\nposition=-0.54344 velocity=0.00028 response=-0.102276\nposition=-0.55432 velocity=0.06386 response=2.50898\nposition=-0.55432 velocity=0.06386 response=2.50898\nposition=-0.43751 velocity=-0.06876 response=-2.53031\nposition=-0.42909 velocity=-0.06749 response=-2.50232\nposition=-0.55432 velocity=0.06386 response=2.50898\nposition=-0.44638 velocity=-0.06830 response=-2.51273\nposition=-0.63630 velocity=-0.00191 response=-0.102165\nposition=-0.55563 velocity=0.00000 response=-0.102054\nposition=-0.55533 velocity=0.00000 response=-0.102343\nposition=-0.55432 velocity=0.06386 response=2.50898\nposition=-0.28173 velocity=-0.06480 response=-2.52326\nThe last column is one hidden response. Give a short physical rule for when it is larger or smaller. Use the actual field names and signs. Give exceptions and a prediction for a new observation. State 'no discernible pattern' when appropriate. Avoid causal claims and references to row numbers. Use at most 60 words total. State uncertainty about weak patterns. Return a JSON object with three short strings named rule, exceptions and prediction."
+      }
+    ],
+    "model": "ant-qwen",
+    "format": {
+      "type": "object",
+      "properties": {
+        "rule": {
+          "type": "string",
+          "minLength": 1
+        },
+        "exceptions": {
+          "type": "string",
+          "minLength": 1
+        },
+        "prediction": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "rule",
+        "exceptions",
+        "prediction"
+      ],
+      "additionalProperties": false
+    },
+    "stream": true,
+    "think": false,
+    "keep_alive": "5m",
+    "options": {
+      "temperature": 0,
+      "seed": 20261229,
+      "num_ctx": 8192,
+      "num_predict": 256
+    }
+  },
+  "text": "{\n\"exceptions\": \"When velocity is negative, response is negative; when positive, response is positive. Zero velocity yields near-zero response.\",\n\"prediction\": \"At position -0.55432 with positive velocity, response will be positive.\",\n\"rule\": \"Response sign matches velocity sign. Magnitude grows with velocity speed. Near-zero velocity yields near-zero response.\"\n}",
+  "finish": "stop",
+  "usage": {
+    "prompt_tokens": 472,
+    "completion_tokens": 83
+  },
+  "seconds": 1.4059999999954016
+}

@@ -1,0 +1,50 @@
+{
+  "request": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "A car in a valley must reach a fixed hilltop on the right. Position is the horizontal coordinate. Positive velocity points right. Compare named fields directly.\nposition=0.44440 velocity=0.03867 response=1.94227\nposition=-1.14776 velocity=-0.05874 response=-1.34224\nposition=-0.53048 velocity=0.00400 response=-0.249973\nposition=-0.51755 velocity=0.00236 response=-0.25022\nposition=0.44440 velocity=0.03867 response=1.94227\nposition=0.44440 velocity=0.03867 response=1.94227\nposition=0.44440 velocity=0.03867 response=1.94227\nposition=-0.53589 velocity=0.00468 response=-0.250123\nposition=-0.45328 velocity=-0.00575 response=-0.250226\nposition=-1.06704 velocity=-0.06193 response=-1.34077\nposition=-1.10846 velocity=-0.05730 response=-1.34092\nposition=-1.06022 velocity=-0.06218 response=-1.34062\nThe last column is one hidden response. Give a short physical rule for when it is larger or smaller. Use the actual field names and signs. Give exceptions and a prediction for a new observation. State 'no discernible pattern' when appropriate. Avoid causal claims and references to row numbers. Use at most 60 words total. State uncertainty about weak patterns. Return a JSON object with three short strings named rule, exceptions and prediction."
+      }
+    ],
+    "model": "ant-qwen",
+    "format": {
+      "type": "object",
+      "properties": {
+        "rule": {
+          "type": "string",
+          "minLength": 1
+        },
+        "exceptions": {
+          "type": "string",
+          "minLength": 1
+        },
+        "prediction": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "rule",
+        "exceptions",
+        "prediction"
+      ],
+      "additionalProperties": false
+    },
+    "stream": true,
+    "think": false,
+    "keep_alive": "5m",
+    "options": {
+      "temperature": 0,
+      "seed": 20261229,
+      "num_ctx": 8192,
+      "num_predict": 256
+    }
+  },
+  "text": "{\n\"exceptions\": \"No discernible pattern; response varies with position and velocity signs without clear monotonicity.\",\n\"prediction\": \"For position near -1.1 and negative velocity, response remains around -1.34.\",\n\"rule\": \"Response increases with positive position/velocity and decreases with negative values, but lacks consistent physical rule.\"\n}",
+  "finish": "stop",
+  "usage": {
+    "prompt_tokens": 471,
+    "completion_tokens": 77
+  },
+  "seconds": 1.375
+}

@@ -21,16 +21,16 @@ The first four percentages cover the entire machine. The last two isolate the si
 
 ### Sustained MountainCar follow-up
 
-[Supplementary results](experiments/car-hold/experiment.md) · Replay worker CPU 21.1% and RAM 2.2%. Machine CPU 42.8%, RAM 59.8%, GPU 20.9% and VRAM 22.0%.
+[Supplementary results](experiments/car-hold/experiment.md) · Replay worker CPU 21.1% and RAM 2.2%. Machine CPU 42.8%, RAM 59.8%, GPU 20.9% and VRAM 22.0%. Controls worker CPU 20.6% and RAM 3.1%. Machine CPU 48.7%, RAM 59.6%, GPU 15.0% and VRAM 25.9%.
 
 The [plan](plan.md) has three stages for each controller, covering individual neurons, circuit analysis and reconstruction. Counting these equally gives 2 of 21 completed controller stages (9.5%). Circuit runs have yet to start. This coarse count assigns no partial credit to work underway.
 
-The remaining 2,792 Qwen targets and 2,792 Gemma panels would use about 2.70 hours of local inference at the latest sampled rates (1.70 and 1.78 seconds per target). Prompt sizes differ by controller. Calibration, startup, simulation, estimates, reviews and publication take additional time. No fixed waiting period is scheduled between stages.
+The remaining 2,536 Qwen targets and 2,792 Gemma panels would use about 2.45 hours of local inference at the latest sampled rates (1.53 and 1.78 seconds per target). Prompt sizes differ by controller. Calibration, startup, simulation, estimates, reviews and publication take additional time. No fixed waiting period is scheduled between stages.
 
 | Later policy | Stage | Rules | Qwen | Gemma | Matched starts |
 | --- | --- | ---: | ---: | ---: | ---: |
 | MountainCar ARS | Neuron study complete | 16/16 | 32/32 | 32/32 | 127/128 |
-| MountainCar PPO | Rules fitted | 128/128 | 0/256 | 0/256 | — |
+| MountainCar PPO | Writing | 128/128 | 256/256 | 0/256 | — |
 | PointMass | Awaiting pilot | 0/500 | 0/1000 | 0/1000 | — |
 | Swimmer | Awaiting pilot | 0/128 | 0/256 | 0/256 | — |
 | Hopper | Awaiting pilot | 0/512 | 0/1024 | 0/1024 | — |
@@ -45,6 +45,7 @@ The Windows samples below isolate the dedicated model runner’s busiest GPU eng
 | MountainCar ARS | write | 2026-12-29T18:57:03 | 32.3 | 73.7% | 39.5% | 6.9% | 6.2% |
 | MountainCar ARS | calibrate | 2026-12-29T19:01:23 | 12.2 | 55.6% | 21.7% | 7.0% | 11.5% |
 | MountainCar ARS | judge | 2026-12-29T19:05:12 | 32.4 | 45.9% | 21.7% | 6.9% | 11.5% |
+| MountainCar PPO | write | 2026-12-29T20:07:17 | 62.6 | 68.6% | 39.5% | 6.9% | 6.2% |
 
 Whole-computer means by transfer phase include other programs and concurrent runs. Worker means cover the stage process and its descendants. They exclude the separate inference server. Worker CPU samples require unchanged process membership. Working sets can include shared pages. A short phase can lack any eligible interval.
 
@@ -70,6 +71,7 @@ Whole-computer means by transfer phase include other programs and concurrent run
 | MountainCar PPO | validation | 8 | 37.2% | 58.1% | 13.4% | 23.4% | 5.83% | 0.71% |
 | MountainCar PPO | fit | 5 | 24.6% | 56.9% | 29.4% | 22.5% | 6.31% | 0.56% |
 | MountainCar PPO | steer-discovery | 3 | 55.5% | 58.7% | 1.7% | 23.1% | — | 1.82% |
+| MountainCar PPO | llm-write | 45 | 39.4% | 63.5% | 66.7% | 57.2% | 0.61% | 0.93% |
 
 ## Ant snapshot from the archived records
 
@@ -87,7 +89,7 @@ Whole-computer means by transfer phase include other programs and concurrent run
 | Paired steering test | 128 | 128 | Both directions per reset, with matched controls |
 | Sensitivity analysis | 1 | 1 | Alternative rules, inputs and random features |
 
-100.0% of Ant writer requests and 42.7% of projected study writer requests are archived.
+100.0% of Ant writer requests and 47.9% of projected study writer requests are archived.
 
 Latest resource sample at 2026-12-29T18:38:46.004568+00:00. Values below are sample means for the whole computer, including unrelated applications. Missing GPU samples are excluded.
 
@@ -189,6 +191,8 @@ With one pair, Gemma chose A on 54.7% of exact, 54.7% of reversed and 27.3% of u
 
 All checkpoints are pretrained. No hosted inference or GPU rental charges were incurred. Electricity is unmetered. The [run matrix](runs.md) lists the remaining models and circuits. See the [local monitor](http://127.0.0.1:18436/) for live progress.
 <!-- end-measured-progress -->
+
+2026-12-29 20:11:09 UTC · The [MountainCar film and sustained comparisons](experiments/car-hold/experiment.md) are ready. The additional controls were designed after viewing the original delay. The [PPO writer](experiments/car-ppo/experiment.md) has finished locally. Next come reader calibration and a pre-test freeze, followed by new starts and blind scoring. No new controller was trained. Time estimates use observed local inference speeds and exclude service interruptions.
 
 2026-12-29 20:00:09 UTC · MountainCar PPO · [natural data and rules](experiments/car-ppo/experiment.md) complete through validation. The test stays closed during Qwen writing and Gemma calibration. The [ARS replay](experiments/car-hold/experiment.md) matched both directions and the independent physical checks. Duration-matched ARS controls follow.
 

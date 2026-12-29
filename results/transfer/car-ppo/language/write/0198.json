@@ -1,0 +1,50 @@
+{
+  "request": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "A car in a valley must reach a fixed hilltop on the right. Position is the horizontal coordinate. Positive velocity points right. Compare named fields directly.\nposition=0.18255 velocity=0.05151 response=-0.763962\nposition=-0.56373 velocity=-0.00116 response=-0.0764042\nposition=0.18255 velocity=0.05151 response=-0.763962\nposition=-1.12063 velocity=0.02283 response=1.36122\nposition=-1.14347 velocity=0.01894 response=1.3674\nposition=-1.14347 velocity=0.01894 response=1.3674\nposition=0.18255 velocity=0.05151 response=-0.763962\nposition=-0.50285 velocity=-0.00329 response=-0.0764519\nposition=-0.56293 velocity=-0.00120 response=-0.0764622\nposition=-0.59528 velocity=0.00595 response=-0.0764053\nposition=-1.14347 velocity=0.01894 response=1.3674\nposition=0.18255 velocity=0.05151 response=-0.763962\nThe last column is one hidden response. Give a short physical rule for when it is larger or smaller. Use the actual field names and signs. Give exceptions and a prediction for a new observation. State 'no discernible pattern' when appropriate. Avoid causal claims and references to row numbers. Use at most 60 words total. State uncertainty about weak patterns. Return a JSON object with three short strings named rule, exceptions and prediction."
+      }
+    ],
+    "model": "ant-qwen",
+    "format": {
+      "type": "object",
+      "properties": {
+        "rule": {
+          "type": "string",
+          "minLength": 1
+        },
+        "exceptions": {
+          "type": "string",
+          "minLength": 1
+        },
+        "prediction": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "rule",
+        "exceptions",
+        "prediction"
+      ],
+      "additionalProperties": false
+    },
+    "stream": true,
+    "think": false,
+    "keep_alive": "5m",
+    "options": {
+      "temperature": 0,
+      "seed": 20261229,
+      "num_ctx": 8192,
+      "num_predict": 256
+    }
+  },
+  "text": "{\n\"exceptions\": \"When position is negative, response is positive; when positive, response is negative.\",\n\"prediction\": \"At position=0.18255, response will be -0.763962.\",\n\"rule\": \"Response is larger when position is negative and smaller when position is positive.\"\n}",
+  "finish": "stop",
+  "usage": {
+    "prompt_tokens": 477,
+    "completion_tokens": 74
+  },
+  "seconds": 1.360000000000582
+}

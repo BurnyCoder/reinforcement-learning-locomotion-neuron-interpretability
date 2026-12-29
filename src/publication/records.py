@@ -209,6 +209,10 @@ def notebooks(base, data):
             insert(
                 base / "README.md", showcase(holds), "**Short rules worked better", label="ant-films"
             )
+    if car and car.get("clip"):
+        from .car_control import showcase as car_showcase
+
+        insert(base / "README.md", car_showcase(car), "**Short rules worked better", label="car-film")
     for row, detail in zip(data["ledger"]["transfer"], data["transfer"], strict=True):
         if not row["trials"]:
             continue

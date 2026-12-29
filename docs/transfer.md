@@ -89,6 +89,22 @@ uv run --frozen python scripts/traces.py fetch pointmass discovery validation te
 
 Select only the phases that have a receipt. The other keys are `swimmer`, `hopper` and `walker`. The [checks](../src/publication/traces.py) verify every file and preserve any conflicting local changes. Restoring the raw files is unnecessary for rendering the report. Study maintainers run the same command with `publish` instead of `fetch` to create the two archives and a receipt. The command uploads only the declared actor files.
 
+## Sustained MountainCar comparison
+
+The [protocol](../reports/car-hold-protocol.md) explains how the first random direction, held neuron and unedited branches are selected. For a fresh measurement, complete the ARS matched test in a separate working copy, with no existing `results/car-hold` output. Save the original records in the published copy. Reproduce the early actions and endpoints before adding the matched controls.
+
+```powershell
+uv run --frozen python scripts/measure.py car-hold replay --jobs 4
+uv run --frozen python scripts/measure.py car-hold controls --jobs 4
+```
+
+For a render from the published results, start here with FFmpeg on the path. The [renderer](../src/publication/car_film.py) projects real positions onto the [Gym hill](https://github.com/openai/gym/blob/v0.21.0/gym/envs/classic_control/continuous_mountain_car.py#L123-L142). The [checks](../src/publication/car_control.py) recompute the dynamics for each recorded trajectory and the interval for each paired delay. The movie includes the first random direction. The [interactive graph](https://burnycoder.github.io/reinforcement-learning-locomotion-neuron-interpretability/#car-movie) uses all control draws.
+
+```powershell
+uv run --frozen python scripts/car_film.py
+uv run --frozen python run.py report
+```
+
 ## What the resource percentages mean
 
 [Whole-machine sampling](../scripts/measure.py) runs throughout each command. A separate [Windows sample](../scripts/measure_engines.ps1) can measure the dedicated GPU model runner in isolation. For one interval, pass the current runner process ID, the controller key and a named group of the three active processes. For example, with `$server`, `$runner` and `$client` set to those integer IDs, use

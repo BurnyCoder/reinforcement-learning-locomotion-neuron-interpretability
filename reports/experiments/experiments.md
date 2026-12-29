@@ -10,7 +10,7 @@
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | [GoalReachAnt](ant/experiment.md) | Neuron study complete | 1,024 | 2,048 | 2,048 | +0.0599 | inconclusive |
 | [MountainCar ARS](car-ars/experiment.md) | Neuron study complete | 16 | 32 | 32 | +0.0628 | inconclusive |
-| [MountainCar PPO](car-ppo/experiment.md) | Rules fitted | 128 | 0 | 0 | — | — |
+| [MountainCar PPO](car-ppo/experiment.md) | Writing | 128 | 256 | 0 | — | — |
 | PointMass | Awaiting pilot | 500 | 0 | 0 | — | — |
 | Swimmer | Awaiting pilot | 128 | 0 | 0 | — | — |
 | Hopper | Awaiting pilot | 512 | 0 | 0 | — | — |

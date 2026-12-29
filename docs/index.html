@@ -132,6 +132,43 @@
       </article>
     </section>
 
+    <section id="car-movie" aria-label="MountainCar single neuron suppression" hidden>
+      <div class="section-title">
+        <h2>One quiet neuron, a longer climb</h2>
+        <span class="mono">MountainCar · ARS</span>
+      </div>
+      <p id="car-example"></p>
+      <video id="car-video" aria-describedby="car-example" controls muted loop playsinline preload="metadata"></video>
+      <div class="row film-tools">
+        <button type="button" id="car-flag">Pause at the original arrival</button>
+        <a id="car-neuron" href="#transfer">Inspect the neuron</a>
+        <a id="car-mp4">Full video ↗</a>
+        <a id="car-trials">Recorded positions ↗</a>
+      </div>
+      <article>
+        <div class="row film-select">
+          <label>Compare suppression with
+            <select id="car-comparator">
+              <option value="original">Original policy</option>
+              <option value="peer">Other units held at zero</option>
+              <option value="random">Random directions</option>
+            </select>
+          </label>
+          <strong id="car-mean"></strong>
+        </div>
+        <p id="car-details"></p>
+        <div id="car-plot"></div>
+        <div class="row film-select">
+          <label>Start <select id="car-id"></select></label>
+          <span id="car-point" aria-live="polite"></span>
+          <a id="car-file">Paired results ↗</a>
+        </div>
+        <p>Each dot averages two visits on a trip. A positive value means the car took longer with the unit suppressed.
+          The film shows one visit, selected by its delay against the original. All cars reached the flag.
+          The additional controls were designed after seeing the original delay.</p>
+      </article>
+    </section>
+
     <!-- The initial diagram describes the published model only. -->
     <section class="architecture" id="architecture" aria-label="Controller architecture">
       <h2>From sensing to movement</h2>

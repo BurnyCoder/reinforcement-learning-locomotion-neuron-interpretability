@@ -44,6 +44,18 @@ The edited Ant stays near its starting point through the hold. After release it 
 [How to reproduce the videos](docs/ant-holds.md#replay-the-films) · [All controls and uncertainty](reports/experiments/ant-hold/experiment.md) · [What the interventions establish](reports/reviews/18-ant-holds.md)
 <!-- end-ant-films -->
 
+<!-- car-film -->
+### A car that needs longer to climb the hill
+
+Holding MountainCar ARS neuron **8** at zero changed how the car built momentum. From the same saved state the original took **84** decisions to reach the flag, the first random direction took **82**, and the edited car took **96**. The 12-decision delay is closest to the median across individual visits.
+
+[![Three cars start together. With unit 8 suppressed the orange car reaches the flag later.](docs/car-ars.gif)](https://burnycoder.github.io/reinforcement-learning-locomotion-neuron-interpretability/car-ars.mp4)
+
+Across 127 matched starts, the average delay was **41.3 decisions** (paired 95% interval 34.4 to 48.2). After averaging both visits, 84.3% of starts showed a delay. Suppression took 29.0 decisions longer than zeroing other units and 32.1 longer than changes of the same size in random directions. All arms reached the flag. These additional controls were designed after seeing the original delay.
+
+[MP4](https://burnycoder.github.io/reinforcement-learning-locomotion-neuron-interpretability/car-ars.mp4) · [Explore every matched start](https://burnycoder.github.io/reinforcement-learning-locomotion-neuron-interpretability/#car-movie) · [Control comparisons](reports/experiments/car-hold/experiment.md) · [Reproduce the film](docs/transfer.md#sustained-mountaincar-comparison)
+<!-- end-car-film -->
+
 **Short rules worked better on the original neurons.** On trips the rules had never seen, a small decision tree predicted a neuron's response better on average than it predicted a random mixture of responses from the same layer. The [primary result](reports/summary.md#h1--individual-neurons-versus-rotations) cleared the threshold we set before running the study. The advantage was largest near the inputs. In the final layer, even the original neurons were difficult to predict. The [independent review](reports/reviews/11-neuron-prediction.md) explains how one missed trip affected that score.
 
 ![Prediction skill of original neurons minus random rotations, with paired bootstrap intervals](docs/rule-effects.svg)
@@ -192,7 +204,7 @@ The [run matrix](reports/runs.md) links the weights and gives the layers, interv
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | [GoalReachAnt](reports/experiments/ant/experiment.md) | Neuron study complete | 1,024 | 2,048 | 2,048 | +0.0599 | inconclusive |
 | [MountainCar ARS](reports/experiments/car-ars/experiment.md) | Neuron study complete | 16 | 32 | 32 | +0.0628 | inconclusive |
-| [MountainCar PPO](reports/experiments/car-ppo/experiment.md) | Rules fitted | 128 | 0 | 0 | — | — |
+| [MountainCar PPO](reports/experiments/car-ppo/experiment.md) | Writing | 128 | 256 | 0 | — | — |
 | PointMass | Awaiting pilot | 500 | 0 | 0 | — | — |
 | Swimmer | Awaiting pilot | 128 | 0 | 0 | — | — |
 | Hopper | Awaiting pilot | 512 | 0 | 0 | — | — |

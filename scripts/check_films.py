@@ -16,7 +16,8 @@ def main(url):
         page.on("pageerror", lambda e: errors.append(str(e)))
         with page.expect_response(lambda r: r.url.endswith("/data.json")) as response:
             page.goto(url, wait_until="domcontentloaded")
-        h = response.value.json()["ledger"]["holds"]
+        ledger = response.value.json()["ledger"]
+        h = ledger["holds"]
         buttons = page.locator("#film-options button")
         buttons.first.wait_for(timeout=9000)
         assert buttons.count() == len(h["movies"])
@@ -56,6 +57,32 @@ def main(url):
             page.locator("#film-neuron").click()
             assert page.locator("#record-id").inner_text() == f"L{c['layer']} · U{c['unit']}"
             print(clip["name"], "loaded, seeked, played, selected unit", clip["index"])
+        if clip := ledger.get("car_hold", {}).get("clip"):
+            car = ledger["car_hold"]["controls"]
+            player = page.locator("#car-video")
+            page.wait_for_function("()=>document.querySelector('#car-video')?.readyState>=1")
+            assert abs(player.evaluate("v=>v.duration") - clip["seconds"]) < 0.002
+            assert player.evaluate("v=>v.videoWidth") == clip["size"][0]
+            player.evaluate("v=>v.play()")
+            page.wait_for_function("()=>document.querySelector('#car-video').currentTime>.08")
+            player.evaluate("v=>v.pause()")
+            for value in ("peer", "random", "original"):
+                page.locator("#car-comparator").select_option(value)
+                assert page.locator("#car-plot circle").count() == car["matched"]
+                assert f"{car['delay'][value]['mean']:.2f}" in page.locator("#car-mean").inner_text()
+            page.locator("#car-flag").click()
+            page.wait_for_function(
+                "t=>Math.abs(document.querySelector('#car-video').currentTime-t)<.01",
+                arg=clip["still"] * 2 / clip["fps"],
+            )
+            for width in (1360, 390):
+                page.set_viewport_size({"width": width, "height": 920})
+                assert page.evaluate("document.documentElement.scrollWidth") == width
+                page.locator("#car-movie").screenshot(path=f"artifacts/car-{width}.png")
+            page.locator("#car-neuron").click()
+            assert page.locator("#transfer-key").input_value() == "car-ars"
+            assert int(page.locator("#transfer-unit").input_value()) == car["candidate"]["unit"]
+            print(clip["name"], "loaded, played, selected controls and unit, seeked")
         assert not errors, errors
         browser.close()
 

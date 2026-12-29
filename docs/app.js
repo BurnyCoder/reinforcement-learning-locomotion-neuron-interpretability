@@ -1058,6 +1058,74 @@ function plotTrials(h, j, clip, suffix) {
   options(clip.start);
 }
 
+// The movie shows one recipient. The paired plot averages both visits per reset.
+function showCarMovie(car) {
+  const clip=car?.clip, results=car?.controls, player=$("car-video");
+  show("car-movie",clip && results?.points);
+  if (!clip || !results?.points || player.dataset.digest===clip.sha256["car-ars.mp4"]) return;
+  player.dataset.digest=clip.sha256["car-ars.mp4"];
+  player.src="./car-ars.mp4"; player.poster="./car-ars.png";
+  $("car-mp4").href=player.src;
+  const raw="https://github.com/BurnyCoder/reinforcement-learning-locomotion-neuron-interpretability/blob/main/results/car-hold/";
+  const trial=i=>String(i).padStart(3,"0")+".npz";
+  const [reset,visit]=clip.illustration, [base,random,held]=clip.decisions, u=results.candidate.unit;
+  $("car-trials").href=raw+"replay/"+trial(reset);
+  put("car-example","Start "+reset+", visit "+(visit+1)+". The original takes "+base+" decisions to reach the flag, "+
+    "the first random change takes "+random+" and the car with unit "+u+" held at zero takes "+held+
+    ". This delay is closest to the median over individual visits.");
+  $("car-flag").onclick=()=>{player.pause(); player.currentTime=2*clip.still/clip.fps;};
+  put("car-neuron","Inspect ARS unit "+u+" →");
+  $("car-neuron").onclick=()=>{
+    const key=$("transfer-key"), unit=$("transfer-unit");
+    key.value="car-ars"; key.dispatchEvent(new Event("change"));
+    unit.value=String(u); unit.dispatchEvent(new Event("change"));
+  };
+  const which=$("car-comparator"), start=$("car-id"), rows=results.points;
+  start.replaceChildren(...rows.map(([i])=>new Option(String(i),i)));
+  start.value=reset;
+  const all=rows.flatMap(row=>row.slice(1)), lo=Math.min(0,...all), hi=Math.max(0,...all);
+  const x=i=>84+528*i/(results.planned-1), y=v=>207-165*(v-lo)/(hi-lo || 1);
+  function draw(){
+    const col=which.selectedIndex+1, d=results.delay[which.value];
+    put("car-mean",signed(d.mean,2)+" decisions on average");
+    const note=col===2?"The size of the change varies by neuron.":col===3?
+      "The changes match the size of suppression at each decision until its recording ends. At least one coordinate was beyond its discovery range on "+
+      percent(results.outside.random)+" of steps on average.":"";
+    put("car-details","Paired 95% interval "+d.ci.map(v=>signed(v,2)).join(" to ")+". The median over "+rows.length+
+      " starts is "+signed(d.median,2)+". The car took longer on "+percent(d.positive)+" of starts. "+note);
+    const root=chart("car-plot",640,265,"Change in remaining decisions by reset index");
+    svg(root,"text",{x:84,y:19,"font-weight":700},"Extra decisions to the flag");
+    for (const v of new Set([hi,0,lo])){
+      line(root,84,y(v),612,y(v),v===0?"#426065":"#d3ddda",v===0?1.5:1);
+      if (!v || Math.abs(y(v)-y(0))>18)
+        svg(root,"text",{x:76,y:y(v)+5,"text-anchor":"end"},number(v,1));
+    }
+    for (const k of [0,1,2,3,4]){
+      const i=Math.round((results.planned-1)*k/4);
+      svg(root,"text",{x:x(i),y:233,"text-anchor":"middle"},String(i));
+    }
+    svg(root,"text",{x:348,y:259,"text-anchor":"middle"},"Start index");
+    function select(){
+      const i=Number(start.value), v=rows.find(row=>row[0]===i)[col];
+      root.querySelector(".picked")?.classList.remove("picked");
+      const point=root.querySelector('[data-id="'+i+'"]');
+      point.classList.add("picked"); root.append(point);
+      put("car-point","Mean across both visits "+signed(v,4)+" decisions");
+      $("car-file").href=raw+"controls/"+trial(i);
+    }
+    for (const row of rows){
+      const i=row[0];
+      const point=svg(root,"circle",{cx:x(i),cy:y(row[col]),r:4,"data-id":i});
+      svg(point,"title",{},"Start "+i+" · "+signed(row[col],4));
+      point.onclick=()=>{start.value=i;select();};
+    }
+    start.onchange=select;
+    select();
+  }
+  which.onchange=draw; draw();
+  if (location.hash==="#car-movie") $("car-movie").scrollIntoView();
+}
+
 // https://developer.mozilla.org/en-US/docs/Web/API/HTMLMediaElement/currentTime
 function showFilms(h) {
   const names = ["Rightward shift", "Counterclockwise turn", "Less forward travel"];
@@ -1138,6 +1206,7 @@ function render(data) {
   renderResponse(data.response_curves);
   showTransfer(data);
   showFilms(data.ledger?.holds);
+  showCarMovie(data.ledger?.car_hold);
 }
 
 // Private data stays in text nodes. No HTML rendering, clipboard writes or browser storage.
