@@ -181,6 +181,9 @@ def progress(rows):
             )
         for stage, m in row["resources"].items():
             stats = [f"{m[f]:.1f}%" if m[f] is not None else "—" for f in ("cpu", "ram", "gpu", "vram")]
+            for f in ("cpu", "ram"):
+                v = m["worker"][f]
+                stats.append(f"{v:.2f}%" if v is not None else "—")
             data.append(f"| {name} | {stage} | {m['samples']} | " + " | ".join(stats) + " |")
     yield phase
     yield (
@@ -192,11 +195,13 @@ def progress(rows):
     if data:
         yield (
             "Whole-computer means by transfer phase include other programs and concurrent runs. "
-            "The dedicated inference process is measured separately when available."
+            "Worker means cover the stage process and its descendants. They exclude the separate "
+            "inference server. Worker CPU samples require unchanged process membership. Working "
+            "sets can include shared pages. A short phase can lack any eligible interval."
         )
         yield (
-            "| Controller | Phase | Samples | CPU | RAM | GPU | VRAM |\n"
-            "| --- | --- | ---: | ---: | ---: | ---: | ---: |\n" + "\n".join(data)
+            "| Controller | Phase | Samples | CPU | RAM | GPU | VRAM | Worker CPU | Worker RAM |\n"
+            "| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |\n" + "\n".join(data)
         )
 
 

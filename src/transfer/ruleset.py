@@ -147,6 +147,7 @@ def fit(root, key, actor, jobs):
                 _, command = actor.resume(layer, edited)
                 np.testing.assert_allclose(command, d["action"][j], atol=1e-6, rtol=0)
         summary["varying"].append(len(active))
+        save_json(root / "status.json", {"phase": "fit", "done": layer + 1, "planned": len(widths)})
         log(
             f"{key} layer {layer} fitted {len(active)} variable and {width - len(active)} constant rules"
         )
@@ -271,6 +272,14 @@ def compare(root, key, jobs):
             with np.load(path) as f:
                 results.append(dict(f))
             log(f"{key} scored layer {layer}, bank {bank}/{BANKS}")
+            save_json(
+                root / "status.json",
+                {
+                    "phase": "score",
+                    "done": layer * (BANKS + 1) + bank + 1,
+                    "planned": len(summary["widths"]) * (BANKS + 1),
+                },
+            )
         by_layer.append({k: np.stack([b[k] for b in results if k in b]) for k in results[0]})
     base = np.stack(base)
     losses = {k: np.stack([values[k] for values in by_layer]) for k in by_layer[0]}

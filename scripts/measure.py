@@ -15,6 +15,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 from locomotion.dashboard import resources
 from locomotion.runtime import ROOT, START, read
+from publication.monitor import WorkerMeter
 
 
 def measure(stage, arguments, period=10):
@@ -31,6 +32,8 @@ def measure(stage, arguments, period=10):
             raise ValueError("Expected a transfer controller and stage")
         root = Path("results/transfer") / arguments[0]
         stage, entry = arguments[1], ["-I", "scripts/transfer.py"]
+        if stage in ("pilot", "controls", "discovery", "validation", "test", "fit", "freeze"):
+            period = 2
     else:
         root, entry = ROOT, ["run.py", stage]
     folder = root / "resources"
@@ -40,8 +43,10 @@ def measure(stage, arguments, period=10):
         (folder / f"{START}.jsonl").open("x", encoding="utf-8", newline="\n") as out,
         subprocess.Popen(command) as child,
     ):
+        worker = WorkerMeter(child.pid)
         while child.poll() is None:
             row = resources()
+            row["worker"] = worker.sample()
             row.update(time=datetime.now(UTC).isoformat(), run=stage)
             # Several independent workers may share the dashboard's last update.
             # Run identifies the measured interval, status is context only.
