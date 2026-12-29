@@ -1,5 +1,5 @@
 <!-- run-record -->
-# BipedalWalker · Pilot complete
+# BipedalWalker · Controls complete
 
 [Checkpoint](https://huggingface.co/sb3/ppo-BipedalWalker-v3/tree/6f273ce3c816ae9331520c2eb2590e486f2bf7a3) · [Raw records](../../../results/transfer/walker/) · [Protocol and design choices](../../transfer-protocol.md) · [Resource use](../../progress.md) · [Interpretation](learnings.md)
 
@@ -10,8 +10,14 @@ The Stable Baselines3 1.5.1a8 reference comparison covered 38,942 decisions, 4,9
 | Phase or arm | Starts | Arrivals | Steps | Return | Falls | Cap |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | pilot | 32 | 32/32 | 1216.9 | 287.45 | 0 | 0 |
+| zero | 32 | 0/32 | 118.6 | -91.95 | 32 | 0 |
+| random | 32 | 0/32 | 599.2 | -97.96 | 21 | 11 |
 
-The offline trajectory audit covered 38,942 commands across the following phases (pilot). It checked arrivals, stops, speed, return totals and the sampling indices from the archives.
+Zero and uniform random actions use the intact pilot's reset seeds. Contrasts use arrival fractions. The original minus control estimates with paired 95% intervals are +1 (+1 to +1) for zero and +1 (+1 to +1) for random.
+
+Supplementary marginal 95% Clopper–Pearson intervals for arrival on independent resets are actor 89.11% to 100.00%, zero 0.00% to 10.89%, random 0.00% to 10.89%. These quantify each rate separately. Identical paired outcomes can give an empirical bootstrap interval of zero width even with uncertain future success.
+
+The offline trajectory audit covered 61,910 commands across the following phases (pilot, controls). It checked arrivals, stops, speed, return totals and the sampling indices from the archives.
 
 In the intact pilot, 21.82% of motor values were exactly at a command limit. The maximum discrepancy from computing the output constraint in double precision was 0.
 <!-- end-run-record -->

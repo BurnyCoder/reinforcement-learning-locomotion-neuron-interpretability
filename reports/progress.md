@@ -59,7 +59,7 @@ The remaining 1,280 Qwen targets and 1,280 Gemma panels would use about 1.79 hou
 | PointMass | Neuron study complete | 500/500 | 1000/1000 | 1000/1000 | 128/128 |
 | Swimmer | Neuron study complete | 128/128 | 256/256 | 256/256 | 128/128 |
 | Hopper | Rules fitted | 512/512 | 0/1024 | 0/1024 | — |
-| BipedalWalker | Pilot complete | 0/128 | 0/256 | 0/256 | — |
+| BipedalWalker | Controls complete | 0/128 | 0/256 | 0/256 | — |
 
 Rules count native neurons. Language counts include a second panel with rotated responses and constant placeholders. Matches refer to held-out interventions. A dash means the measurement is unavailable. See the [run matrix](runs.md) for phase order.
 
@@ -146,6 +146,7 @@ Whole-computer means by transfer phase include other programs and concurrent run
 | Hopper | fit | 11 | 90.0% | 76.7% | 49.5% | 53.5% | 14.42% | 0.96% |
 | Hopper | steer-discovery | 7 | 90.3% | 81.1% | 82.1% | 56.1% | 20.89% | 3.67% |
 | BipedalWalker | pilot | 42 | 54.5% | 96.9% | 95.6% | 77.4% | 5.80% | 1.06% |
+| BipedalWalker | controls | 8 | 42.4% | 86.0% | 94.5% | 77.2% | 5.74% | 0.69% |
 
 ## Ant snapshot from the archived records
 
@@ -265,6 +266,8 @@ With one pair, Gemma chose A on 54.7% of exact, 54.7% of reversed and 27.3% of u
 
 All checkpoints are pretrained. No hosted inference or GPU rental charges were incurred. Electricity is unmetered. The [run matrix](runs.md) lists the remaining models and circuits. See the [local monitor](http://127.0.0.1:18436/) for live progress.
 <!-- end-measured-progress -->
+
+2026-12-29 23:57:02 UTC · BipedalWalker finished every pilot while [both controls](experiments/walker/experiment.md) failed on those same terrains. Discovery and validation use new terrain seeds. The intervention screen will match early gait states on torso and joint angles and require a contact change. Independent Hopper writing continues.
 
 2026-12-29 23:53:44 UTC · The [BipedalWalker pilot](experiments/walker/experiment.md) passed both the library comparison and the independent physical checks. Next replay those same starts with passive and random controls. The Hopper writer is running locally on the GPU. Its partial prompts and responses stay out of this snapshot until the batch is complete.
 
