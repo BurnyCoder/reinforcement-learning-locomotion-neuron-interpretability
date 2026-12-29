@@ -197,7 +197,9 @@ def summary(r, data):
         r.section(unit(c) + " · " + heading(c))
         r.text(
             f"Signed effect {span(ctrl['original'])}. Advantage over matched peers {span(ctrl['peer'])} "
-            f"and random directions {span(ctrl['random'])}. The representative start is "
+            f"and random directions {span(ctrl['random'])}. The median change was "
+            f"{ctrl['original']['median']:+.3f}. The predicted sign appeared on "
+            f"{ctrl['original']['positive']:.1%} of starts. The representative start is "
             f"{row['illustration']}, closest to the median signed change. Each row below shows "
             "the three raw changes from the intact controller at release. Arrival is measured "
             "through the end of the limited recovery window."
@@ -239,6 +241,13 @@ def summary(r, data):
                 for row in gen["outcomes"]
                 for a in [row["arms"]["full"]]
             ],
+        )
+        r.text(
+            "The intervals for rightward travel and counterclockwise rotation included zero. "
+            "Reduced forward progress persisted on average, with a lower share of upright and "
+            "healthy trials than in the original sector. This exploratory comparison has no "
+            "peer or random-direction arms. The estimates are averages over directions and "
+            "do not guarantee the same sign at every bearing."
         )
     r.text(
         "Simultaneous changes across several motion measures imply that an edit can have more "

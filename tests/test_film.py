@@ -1,8 +1,10 @@
 """Check playback length and fail instead of publishing truncated comparisons."""
 
 import shutil
+
 import pytest
 from PIL import Image, ImageSequence
+
 from publication.film import encode
 
 
