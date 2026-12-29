@@ -31,7 +31,7 @@ def contrast(values):
 
 def movement(key, record, dt):
     """Register physical endpoints before assessing changes. Earlier terminal states persist."""
-    path = record["path"]
+    path = record["trajectory"]
     first, last = path[:, :, 0], path[:, :, -1]
     obs = record["early"][:, :, -1]
     seconds = dt * np.minimum(path.shape[2] - 1, record["steps"])

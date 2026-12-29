@@ -120,7 +120,7 @@ def _follow(env, actor, anchor, action, long, held):
     result = {
         "commands": commands,
         "early": path[1:].copy(),
-        "path": state,
+        "trajectory": state,
         "steps": steps,
         "first": first,
         "hit": first >= 0,
@@ -175,7 +175,7 @@ def direction(env, actor, trial, labels, anchor, t, u, stats, seed):
             result = cache[cache_key]
         if arm.name in ("original", "sham"):
             np.testing.assert_array_equal(result["commands"], trial["action"][t : t + 5])
-            np.testing.assert_array_equal(result["path"], trial["state"][t : t + 6])
+            np.testing.assert_array_equal(result["trajectory"], trial["state"][t : t + 6])
             if arm.long:
                 np.testing.assert_array_equal(result["end"], trial["state"][-1])
                 if result["steps"] != len(trial["action"]) - t:

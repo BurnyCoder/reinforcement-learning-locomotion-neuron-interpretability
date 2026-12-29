@@ -25,13 +25,13 @@ def test_paired_contrast_preserves_misses_and_suppresses_low_coverage_intervals(
 
 def test_short_motion_score_preserves_early_stops():
     pos = np.array([[0.2, 0, 0.1, 0], [0.1, 0, -0.1, 0], [0.0, 0.0, -0.1, 0.0]])
-    data = {"path": pos[None, None], "early": pos[None, None, 1:], "steps": np.array([[2]])}
+    data = {"trajectory": pos[None, None], "early": pos[None, None, 1:], "steps": np.array([[2]])}
     m = movement("pointmass", data, dt=0.02)
     assert m["distance"][0, 0] == 0.0
     assert m["radial_speed"][0, 0] == 0.0
     car = movement("car-ars", data, dt=1.0)
     assert car["height"][0, 0] == pytest.approx(0.55)
-    data["path"] = np.ones((2, 4, 6, 12))
+    data["trajectory"] = np.ones((2, 4, 6, 12))
     data["early"] = np.ones((2, 4, 5, 11))
     data["steps"] = np.ones((2, 4), int)
     assert movement("hopper", data, dt=0.008)["speed5"].shape == (2, 4)

@@ -50,9 +50,9 @@ def test_toy_full_counterfactual():
     labels = list(arms(a.widths, []))
     r = direction(e, a, record, labels, anchors[0], 2, 7, stats, 42)
     assert r["action"].shape == (len(labels), 1)
-    assert r["path"].shape == (len(labels), 6, 2)
+    assert r["trajectory"].shape == (len(labels), 6, 2)
     assert r["steps"][0] == 13
-    assert np.array_equal(r["path"][0], record["state"][2:8])
+    assert np.array_equal(r["trajectory"][0], record["state"][2:8])
     for j, item in enumerate(labels):
         if item.name == "swap":
             assert r["projection"][j] > 0
