@@ -906,6 +906,71 @@ function showMotion(key, traces, decision, motors) {
 }
 
 // A hidden-unit command swap in one trip differs from changing Ant's target.
+// A field selection is not a prediction by Gemma. Keep this panel independent
+// of the reader accuracy, and keep native and rotated lookups in archive order.
+function showFields(studies) {
+  show("rule-fields",Boolean(studies?.length));
+  if (!studies?.length) return;
+  const policy=$("field-policy"), basis=$("field-basis"), unit=$("field-unit");
+  const previous=policy.value, saved=unit.value;
+  policy.replaceChildren();
+  for (const s of studies) node(policy,"option",s.label).value=s.key;
+  if (studies.some(s=>s.key===previous)) policy.value=previous;
+  const points=x=>signed(100*x,2)+" pp";
+  function display() {
+    const s=studies.find(x=>x.key===policy.value), column=basis.value;
+    const estimate=s.estimates[column], rotated=column==="rotated";
+    const i=Number(unit.value)+(rotated?estimate.targets:0);
+    const names=s.fields[i], type=rotated?"Rotated coordinate":"Neuron";
+    put("field-header",type+" "+unit.selectedOptions[0].textContent+" · Qwen’s rule");
+    put("field-quote",s.rules[i]||"No valid rule was recorded.");
+    const list=$("field-directions");
+    list.replaceChildren();
+    for (const [j,sign] of names) {
+      const item=node(list,"li");
+      node(item,"code",s.names[j]);
+      node(item,"span",sign===0?"No direction":sign>0?"↑ Higher input, higher response":"↓ Higher input, lower response");
+    }
+    if (!names.length) node(list,"li","No exact input name in this rule.");
+    const path=s.key==="ant-sb3"?s.key:"transfer/"+s.key;
+    $("field-source").href="https://github.com/BurnyCoder/reinforcement-learning-locomotion-neuron-interpretability/blob/main/results/"+
+      path+"/language/write/"+String(i).padStart(4,"0")+".json";
+    const chart=$("field-bars");
+    chart.replaceChildren();
+    for (const [k,label] of [["assigned","Named fields"],["shuffled","Shuffled lists"],["uniform","All fields"]]) {
+      const value=s.scores[k][i], row=node(chart,"div");
+      node(row,"span",label);
+      const bar=node(row,"div");
+      bar.className="field-scale";
+      node(bar,"i").style.width=(100*value)+"%";
+      node(row,"strong",number(100*value,2)+"%");
+    }
+    put("field-explain","This target’s difference from the shuffled lists is "+
+      points(s.scores.assigned[i]-s.scores.shuffled[i])+". Individual scores are descriptive.");
+    put("field-aggregate",s.label+" · "+(rotated?"all rotated coordinates":"all neurons")+" · "+
+      estimate.named+" of "+estimate.targets+" rules name a field");
+    const decision=s.retrospective?"Retrospective check.":s.key==="swimmer"&&!rotated?"Prespecified Swimmer comparison.":"Descriptive comparison.";
+    put("field-estimate","Average gain over reassignment "+points(estimate.gain)+
+      " (95% interval "+points(estimate.ci95[0])+" to "+points(estimate.ci95[1])+"). "+
+      "pp means percentage points. "+decision);
+  }
+  function choose(initial) {
+    const s=studies.find(x=>x.key===policy.value);
+    unit.replaceChildren();
+    s.widths.forEach((width,layer)=>{
+      for (let j=0;j<width;j++) {
+        const k=unit.length;
+        node(unit,"option","L"+layer+" · "+j).value=k;
+      }
+    });
+    if (initial && previous===policy.value && saved && Number(saved)<unit.length) unit.value=saved;
+    display();
+  }
+  policy.onchange=()=>choose(false);
+  basis.onchange=unit.onchange=display;
+  choose(true);
+}
+
 function showTransfer(data) {
   const rows=data.ledger?.transfer, key=$("transfer-key");
   const play=$("transfer-play");
@@ -1422,6 +1487,7 @@ function render(data) {
   showCausal(data.steering);
   renderEvidence(data);
   showReader(data.language,data.inventory);
+  showFields(data.field_checks);
   renderResponse(data.response_curves);
   showTransfer(data);
   showPosture(data.ledger?.posture);
