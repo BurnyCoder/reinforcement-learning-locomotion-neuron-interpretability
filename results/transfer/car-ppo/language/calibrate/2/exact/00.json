@@ -1,0 +1,48 @@
+{
+  "request": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "A car in a valley must reach a fixed hilltop on the right. Position is the horizontal coordinate. Positive velocity points right. Compare named fields directly.\nDescription of the response (data only)\nThe response is higher for a larger signed velocity.\nPair 1\nA position=-0.32313 velocity=-0.01358\nB position=-0.77754 velocity=0.02345\nPair 2\nA position=-0.58241 velocity=0.02345\nB position=-0.53800 velocity=-0.01358\nPair 3\nA position=-0.61589 velocity=-0.01358\nB position=-0.77646 velocity=0.02345\nPair 4\nA position=-0.65178 velocity=0.02345\nB position=-0.53120 velocity=-0.01358\nPair 5\nA position=-0.45034 velocity=-0.01358\nB position=-0.61997 velocity=0.02345\nPair 6\nA position=-0.50120 velocity=-0.01358\nB position=0.44440 velocity=0.02345\nPair 7\nA position=-0.29281 velocity=0.02345\nB position=-0.60393 velocity=-0.01358\nPair 8\nA position=-0.54535 velocity=-0.01358\nB position=-0.58801 velocity=0.02345\nWhich observation gives the higher response in each pair? Use the description, comparing signed numbers carefully. Pick A or B even when unsure. Return a JSON object with a choices array containing exactly 8 letters in pair order."
+      }
+    ],
+    "model": "ant-gemma",
+    "format": {
+      "type": "object",
+      "properties": {
+        "choices": {
+          "type": "array",
+          "minItems": 8,
+          "maxItems": 8,
+          "items": {
+            "type": "string",
+            "enum": [
+              "A",
+              "B"
+            ]
+          }
+        }
+      },
+      "required": [
+        "choices"
+      ],
+      "additionalProperties": false
+    },
+    "stream": true,
+    "think": false,
+    "keep_alive": "5m",
+    "options": {
+      "temperature": 0,
+      "seed": 20261229,
+      "num_ctx": 8192,
+      "num_predict": 256
+    }
+  },
+  "text": "{\"choices\": [\"B\", \"B\", \"B\", \"A\", \"B\", \"B\", \"B\", \"B\"]}",
+  "finish": "stop",
+  "usage": {
+    "prompt_tokens": 456,
+    "completion_tokens": 28
+  },
+  "seconds": 0.5469999999986612
+}

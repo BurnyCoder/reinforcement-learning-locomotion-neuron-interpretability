@@ -69,7 +69,7 @@ Motor MAE is the mean absolute change per bounded command component. Later outco
 
 Changes in remaining decisions relative to the original, with paired 95% intervals, were swap +2.315 (+0.2874 to +4.8346), held zero +41.307 (+34.374 to +48.217), held mean +45.185 (+39.141 to +51.292). A short trip can also reflect an early fall. The fraction with any activation outside that layer’s discovery ranges was 0.00% for a swap and 99.95% for a matched random perturbation.
 
-Exploratory direction check on 127 opposite passes. After seeing Qwen’s examples and before opening the test we manually selected unqualified velocity rules. The table gives the predicted side, fraction correct with half credit for ties, uncorrected 95% reset intervals and the tree’s ordering accuracy for native targets. Mixed targets use the writer’s original rotated panel. The IDs are from the complete writer list. This checks only one ordering in selected statements.
+Exploratory direction check on 127 opposite passes. After seeing Qwen’s examples and before opening the test we manually selected unqualified velocity rules. The selection covered 9 of 32 targets. The table gives the predicted side, fraction correct with half credit for ties, uncorrected 95% reset intervals and the tree’s ordering accuracy for native targets. Mixed targets use the writer’s original rotated panel. The IDs are from the complete writer list. This checks only one ordering in selected statements.
 
 | ID | Panel | Larger | Ties | Correct | 95% interval | Tree |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
