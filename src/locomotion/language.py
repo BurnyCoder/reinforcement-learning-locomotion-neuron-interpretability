@@ -67,7 +67,7 @@ def sparse_pairs(starts, y, quiet, index):
 
 
 def calibration_panels(obs):
-    """Balanced synthetic comparisons on pilot poses with known signed responses.
+    """Balanced synthetic comparisons on validation poses with known signed responses.
 
     Check both a true description and its reversal, following the sanity checks
     in https://proceedings.mlr.press/v267/oikarinen25a.html .
@@ -83,7 +83,7 @@ def calibration_panels(obs):
             truth = gen.permutation([1, -1] * 8)
             rows[:, 0, col] = np.where(truth == sign, hi, lo)
             rows[:, 1, col] = np.where(truth == sign, lo, hi)
-            rules = [f"Higher response means a {word} signed {label}." for word in ("larger", "smaller")]
+            rules = [f"The response is higher for a {word} signed {label}." for word in ("larger", "smaller")]
             exact, wrong = rules[::sign]
             yield exact, wrong, rows, truth
 
@@ -252,9 +252,9 @@ def progress(root, phase, done, total):
 
 
 def calibrate(root, client, obs, batch, limit):
-    """The pilot supplies only physical states. Labels are synthetic signed comparisons."""
+    """Validation supplies only physical states. Labels are synthetic signed comparisons."""
     directory = root / "language" / "calibrate"
-    pin(directory / "inputs.json", {"obs_sha256": digest(obs)})
+    pin(directory / "inputs.json", {"split": "validation", "obs_sha256": digest(obs)})
     panels = list(calibration_panels(obs))
     data = []
     for i, (rule, wrong, rows, truth) in enumerate(panels[:limit]):
@@ -274,7 +274,9 @@ def calibrate(root, client, obs, batch, limit):
         "passed": len(data) == len(panels) and calibrated(acc["exact"], acc["wrong"], acc["absent"]),
     }
     if result["complete"]:
-        pin(directory / "calibration.json", {"summary": result, "panels": data})
+        pin(directory / "calibration.json", {
+            "summary": result, "panels": data, "reader": read(directory.parent / "reader.json"),
+        })
     log(f"H2 calibration {result}")
     return result
 
@@ -285,7 +287,9 @@ def write(root, client, phase, obs, values, starts, limit):
     inputs = {"data_sha256": digest(obs, values, starts), "targets": values.shape[1]}
     pin(directory / "inputs.json", inputs)
     entries = []
-    for i in range(values.shape[1])[:limit]:
+    indices = range(values.shape[1])[:limit]
+    planned = len(indices) if phase == "pilot" else values.shape[1]
+    for i in indices:
         y = values[:, i]
         rows, ties = examples(y, i)
         answer = request_json(client, directory / f"{i:04}.json",
@@ -298,7 +302,7 @@ def write(root, client, phase, obs, values, starts, limit):
             "target": i, "rows": rows.tolist(), "bands_overlap": ties, "description": description,
             "minimum": low, "constant": fraction == 0, "sparse": 0 < fraction <= 0.1,
         })
-        status = progress(root, phase, i + 1, values.shape[1])
+        status = progress(root, phase, i + 1, planned)
     if phase == "write" and len(entries) == values.shape[1]:
         pin(directory.parent / "frozen.json", {
             "writer": read(directory / "model.json"), "inputs": inputs, "entries": entries,
@@ -323,6 +327,7 @@ def judge(root, client, batch, frozen, limit):
         "test_sha256": digest(obs, values, starts), "rows": rows.tolist(),
         "starts": starts[rows].tolist(), "frozen_sha256": file_sha(directory.parent / "frozen.json"),
         "reader": read(directory.parent / "reader.json"),
+        "calibration_sha256": file_sha(directory.parent / "calibrate" / "calibration.json"),
     })
     # One shared no-description run suffices because the inputs are identical.
     absent = predict(client, directory / "absent", NONE, panel, batch)
@@ -347,17 +352,26 @@ def judge(root, client, batch, frozen, limit):
         pin(path / "choices.json", record)
         status = progress(root, "judge", i + 1, len(frozen))
     # The reader never gets the answer key. Missing or invalid responses stay explicit.
-    pin(directory / "truth.json", {"labels": signed_truth(values, rows).T.tolist()})
+    # A limited throughput check cannot unlock held-out accuracy.
+    if status["done"] == len(frozen):
+        pin(directory / "truth.json", {"labels": signed_truth(values, rows).T.tolist()})
     return status
 
 
 def score(directory, frozen):
     """Regenerate scores, per-unit records and uncertainty from saved files only."""
     folder = directory / "judge"
-    if read(folder / "inputs.json")["frozen_sha256"] != file_sha(directory / "frozen.json"):
+    inputs = read(folder / "inputs.json")
+    if inputs["frozen_sha256"] != file_sha(directory / "frozen.json"):
         raise ValueError("Frozen descriptions changed")
+    if inputs["reader"] != read(directory / "reader.json"):
+        raise ValueError("Frozen reader changed")
+    if inputs["calibration_sha256"] != file_sha(directory / "calibrate" / "calibration.json"):
+        raise ValueError("Frozen calibration changed")
     expected = np.asarray(read(folder / "truth.json")["labels"])
     absent = np.array(read(folder / "absent.json")["choices"])
+    if expected.shape != (len(frozen), 32) or absent.shape != (32,):
+        raise ValueError("Invalid common panel dimensions")
     predictions = np.zeros_like(expected)
     units = []
     completed = 0
@@ -367,7 +381,7 @@ def score(directory, frozen):
         unit = {"target": i, "complete": path.exists(), "constant": entry["constant"]}
         if path.exists():
             record = read(path)
-            if record["target"] != i:
+            if record["target"] != i or np.shape(record["choices"]) != (32,):
                 raise ValueError("Mismatched reader output")
             completed += 1
             predictions[i] = record["choices"]
@@ -396,6 +410,8 @@ def score(directory, frozen):
         summary[key].update(
             accuracy=actual[indices].mean(), shuffled_accuracy=baseline[indices].mean(),
             untied_accuracy=actual[indices][mask].mean() if mask.any() else None,
+            untied_shuffled_accuracy=baseline[indices][mask].mean() if mask.any() else None,
+            untied_gain=(actual[indices] - baseline[indices])[mask].mean() if mask.any() else None,
             ties=int((~mask).sum()), valid_fraction=(predictions[indices] != 0).mean(),
             no_description_accuracy=points(expected[indices], absent).mean(),
             wrong_n=len(wrong), wrong_accuracy=np.mean(wrong) if wrong else None,
@@ -426,11 +442,13 @@ def run(root: Path, phase: str, *, limit: int | None = None):
     directory = root / "language"
     if phase in {"judge", "score"}:
         frozen = read(directory / "frozen.json")["entries"]
-        if len(frozen) != 2 * sum(WIDTHS):
+        if [entry["target"] for entry in frozen] != list(range(2 * sum(WIDTHS))):
             raise ValueError("All native and rotated descriptions must be frozen first")
         if phase == "score":
             return score(directory, frozen)
-        read(directory / "calibrate" / "calibration.json")
+        calibration = read(directory / "calibrate" / "calibration.json")
+        if not calibration["summary"]["complete"] or calibration["reader"] != read(directory / "reader.json"):
+            raise ValueError("The frozen reader must complete calibration before judgment")
     writer = phase in {"pilot", "write"}
     url = local_url(os.getenv("LLAMA_URL", "http://127.0.0.1:8080"))
     batch = int(os.getenv("LLAMA_BATCH", "8"))
@@ -448,11 +466,16 @@ def run(root: Path, phase: str, *, limit: int | None = None):
             from .rules import language_data
 
             obs, values, starts = language_data(root, "discovery")
+        elif phase == "calibrate":
+            # Only the engineering smoke test uses pilot frames. The locked split
+            # table reserves calibration for validation and never needs activities.
+            if not read(root / "validation" / "summary.json")["complete"]:
+                raise ValueError("Incomplete validation split")
+            with np.load(root / "validation" / "sample.npz") as data:
+                return calibrate(root, client, data["obs"], batch, limit)
         else:
             with np.load(root / "pilot" / "sample.npz") as data:
                 obs = data["obs"]
-                if phase == "calibrate":
-                    return calibrate(root, client, obs, batch, limit)
                 values, starts = data["h"].reshape(len(obs), -1), data["start"]
                 limit = 1 if limit is None else limit
         return write(root, client, phase, obs, values, starts, limit)

@@ -4,6 +4,7 @@ import json
 import sys
 from types import SimpleNamespace
 
+import httpx
 import numpy as np
 import pytest
 
@@ -45,6 +46,10 @@ def test_calibration_balanced_and_blinded():
     assert sum(len(pair) for _, _, pair, _ in panels) == 128
     for rule, wrong, pair, expected in panels:
         assert np.sum(expected) == 0 and rule != wrong
+        # Verify the sign implied by the prose, not only the class balance.
+        index = prompts.OBS_NAMES.index(rule.split()[-1].rstrip("."))
+        signed = np.sign(pair[:, 0, index] - pair[:, 1, index])
+        np.testing.assert_array_equal(expected, signed if "larger" in rule else -signed)
         question = prompts.reader(rule, pair[:2])
         assert rule in question and wrong not in question
         assert "unit_id" not in question and "answer_key" not in question
@@ -86,6 +91,31 @@ def test_partial_writer_never_exposes_test_data(tmp_path):
     assert not (tmp_path / "language" / "judge").exists()
 
 
+def test_stream_and_invalid_answer_cache(tmp_path, monkeypatch):
+    """Reassemble SSE chunks, respect finish status and never retry a short answer."""
+    messages = []
+    monkeypatch.setattr(lang, "log", messages.append)
+    calls = []
+
+    def serve(request):
+        calls.append(request)
+        parts = [
+            {"choices": [{"delta": {"content": '{"choices":'}}]},
+            {"choices": [{"delta": {"content": '["A"]}'}, "finish_reason": "length"}]},
+            {"choices": [], "usage": {"completion_tokens": 4}},
+        ]
+        stream = "".join(f"data: {json.dumps(part)}\n\n" for part in parts) + "data: [DONE]\n\n"
+        return httpx.Response(200, text=stream)
+
+    with httpx.Client(transport=httpx.MockTransport(serve), base_url="http://localhost") as client:
+        for _ in range(2):
+            prediction = lang.predict(client, tmp_path, "same", np.zeros((1, 2, 29)), 1)
+            assert prediction.tolist() == [0]
+    cached = lang.read(tmp_path / "00.json")
+    assert len(calls) == 1 and cached["usage"]["completion_tokens"] == 4
+    assert any('{"choices":["A"]}' in line for line in messages)
+
+
 def test_offline_pilot_resumes(tmp_path, monkeypatch):
     """Exercise writing and cache reuse with a synthetic local response."""
     path = tmp_path / "pilot"
@@ -114,8 +144,9 @@ def test_paired_protocol_end_to_end(tmp_path, monkeypatch):
     obs = data.normal(size=(128, 29))
     values = data.normal(size=(128, 4))
     values[:, 0] = 0  # Ensure tied targets stay visible.
-    (tmp_path / "pilot").mkdir()
-    np.savez(tmp_path / "pilot" / "sample.npz", obs=obs)
+    (tmp_path / "validation").mkdir()
+    np.savez(tmp_path / "validation" / "sample.npz", obs=data.normal(size=(128, 29)))
+    lang.save_json(tmp_path / "validation" / "summary.json", {"complete": True})
     accesses = []
 
     def samples(root, split):
@@ -140,11 +171,19 @@ def test_paired_protocol_end_to_end(tmp_path, monkeypatch):
     lang.run(tmp_path, "write")
     assert accesses == ["discovery"]
     assert not lang.run(tmp_path, "calibrate")["passed"]
+    lang.run(tmp_path, "judge", limit=1)
+    assert not (tmp_path / "language" / "judge" / "truth.json").exists()
+    with pytest.raises(FileNotFoundError):
+        lang.run(tmp_path, "score")
     lang.run(tmp_path, "judge")
-    assert accesses == ["discovery", "test"]
+    assert accesses == ["discovery", "test", "test"]
     monkeypatch.setattr(lang, "complete", lambda *_: pytest.fail("Scoring contacted the server"))
     report = lang.run(tmp_path, "score")
     assert report["complete"] and report["total"] == 4
     assert report["native"]["ties"] == 32
     assert report["native"]["conclusion"] == "inconclusive"
     assert report["rotated"]["gain"] == pytest.approx(0.0)
+    assert report["rotated"]["untied_gain"] == pytest.approx(0.0)
+    lang.save_json(tmp_path / "language" / "reader.json", {"file": "changed"})
+    with pytest.raises(ValueError, match="reader"):
+        lang.run(tmp_path, "score")

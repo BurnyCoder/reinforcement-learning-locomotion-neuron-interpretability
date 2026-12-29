@@ -28,13 +28,15 @@ hf download google/gemma-4-E2B-it-qat-q4_0-gguf gemma-4-E2B_q4_0-it.gguf --revis
 llama-server -m artifacts/models/Qwen3.5-4B-Q4_K_M.gguf -ngl auto -c 8192 -np 1 --host 127.0.0.1 --port 8080
 ```
 
-Use a second terminal for `uv run python run.py llm-pilot`. Stop that server and start the same command with the Gemma file for `uv run python run.py llm-calibrate`. Test the longest prompts before committing a batch size and use the same setting during scoring. If memory is tight, offload fewer layers to the GPU. Keep the two models separate. The [local server contract](https://github.com/ggml-org/llama.cpp/blob/master/tools/server/README.md) includes structured output. A failed calibration makes the text result inconclusive.
+Use a second terminal for `uv run python run.py llm-pilot`. After completing validation below, switch to the Gemma file for `uv run python run.py llm-calibrate`. Test the longest prompts before committing a batch size and use the same setting during scoring. If memory is tight, offload fewer layers to the GPU. Keep the two models separate. The [local server contract](https://github.com/ggml-org/llama.cpp/blob/master/tools/server/README.md) includes structured output. A failed calibration makes the text result inconclusive.
 
 ## Discovery and held-out comparisons
 
 ```powershell
 uv run python run.py discovery
 uv run python run.py validation
+# Load Gemma in the local server using the same launch settings.
+uv run python run.py llm-calibrate
 uv run python run.py fit
 uv run python run.py steer-discovery
 # Run the local Qwen server for writing, then unload it.
