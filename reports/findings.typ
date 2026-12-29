@@ -19,7 +19,7 @@ The downloaded SafeTensors actor was compared separately on the corrected pilot.
 
 Paired pilot replays across 2 starts. No-change and whole-layer action checks passed. Tested 16 single-unit swaps per direction. Mean signed displacement after five decisions was -0.01182 for the layer pulse and -0.04930 for the sustained goal change. Positive values indicate movement toward the donor relative to the unchanged path.
 
-Discovery produced 925 varying responses and 99 constant responses. The paired discovery screen covers 1024 neurons. Valid Qwen discovery descriptions available at this snapshot: 439 of 1024. Pilot replies are excluded. Discovery effects are exploratory.
+Discovery produced 925 varying responses and 99 constant responses. The paired discovery screen covers 1024 neurons. Valid Qwen discovery descriptions available at this snapshot: 732 of 1024. Pilot replies are excluded. Discovery effects are exploratory.
 
 The discovery screen selected 4 candidates on 32 paired starts. Each estimate uses the same data that selected its layer maximum. These magnitudes are optimistically selected and require fresh controls.
 
@@ -33,6 +33,10 @@ Layer 3, neuron 34. Mean signed shift +0.002682 simulator units.
 
 Across discovery starts the whole-layer pulse averaged +0.009308 and the sustained goal change averaged -0.011833. This short horizon may be insensitive to turning. Indices start at zero.
 
-Qwen 3.5 produced 439 of 2,048 discovery replies. 439 native and 0 control descriptions had all three required fields. Of these, 148 exceeded the requested 60 words by whitespace count. All responses are retained. Format checks do not measure prediction quality. Mean request time was 2.84 seconds, excluding loading and input preparation.
+Qwen 3.5 produced 732 of 2,048 discovery replies. 732 native and 0 control descriptions had all three required fields. Of these, 228 exceeded the requested 60 words by whitespace count. All responses are retained. Format checks do not measure prediction quality. Mean request time was 2.84 seconds, excluding loading and input preparation.
 
-Across 124 samples, mean CPU utilization was 50.5% and mean RAM use was 71.7%. Peak sampled RAM was 30.81 GiB. Mean GPU utilization was 71.3% and mean video memory use was 65.1%. Peak sampled video memory was 5.99 GiB. These readings include other applications and cover only the logged intervals.
+The input audit reconstructed 640 writer prompts from 7,470 sampled discovery states. In 524 prompts, adjacent activity bands shared a boundary value. Tied examples can make a proposed response rule ambiguous. The audited prefix included 8 constant targets and 184 targets above their minimum on at most one tenth of the sampled frames. The original selection and tie handling were retained.
+
+The longest validation pose repeated across an eight-pair text stress check with the longest audited description used 5,764 tokenizer IDs. The local request budget was 8,192 tokens including up to 256 output tokens. This estimate excludes chat formatting and uses the separately released tokenizer.
+
+Across 189 samples, mean CPU utilization was 54.0% and mean RAM use was 71.6%. Peak sampled RAM was 30.81 GiB. Mean GPU utilization was 75.0% and mean video memory use was 66.7%. Peak sampled video memory was 6.11 GiB. These readings include other applications and cover only the logged intervals.
