@@ -676,4 +676,8 @@ def evidence(data):
         from .car_control import describe
 
         describe(r, car)
+    if point := data.get("ledger", {}).get("point_hold"):
+        from .point_report import describe as describe_point
+
+        describe_point(r, point)
     return r.md, r.typ

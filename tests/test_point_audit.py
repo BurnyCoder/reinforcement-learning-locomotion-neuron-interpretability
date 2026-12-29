@@ -82,3 +82,35 @@ def test_tape_must_be_signed_and_branch_must_share_initial_state():
     row["state"][34, 0, 1] = 0.01
     with pytest.raises(AssertionError):
         verify_record(row, "replicate", 2, 3, "bound", selected)
+
+
+def test_point_release_waits_for_audit_and_rejects_stale_data(tmp_path):
+    """No effect appears in the paper before a matching independent verification."""
+    import json
+    from hashlib import sha256
+
+    from publication.point_report import load_point
+
+    (tmp_path / "pilot").mkdir()
+    trial = tmp_path / "pilot/000.npz"
+    trial.write_bytes(b"first")
+    src = tmp_path / "pilot/summary.json"
+    src.write_text(
+        json.dumps(
+            {
+                "complete": True,
+                "phase": "pilot",
+                "hashes": {"000.npz": sha256(trial.read_bytes()).hexdigest()},
+            }
+        )
+    )
+    assert load_point(tmp_path) == {}
+    (tmp_path / "audit").mkdir()
+    record = tmp_path / "audit/pilot.json"
+    record.write_text(
+        json.dumps({"verified": True, "phase": "pilot", "source": sha256(src.read_bytes()).hexdigest()})
+    )
+    assert "pilot" in load_point(tmp_path)
+    trial.write_bytes(b"later")
+    with pytest.raises(ValueError):
+        load_point(tmp_path)

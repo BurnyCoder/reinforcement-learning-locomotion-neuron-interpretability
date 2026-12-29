@@ -94,19 +94,24 @@ def progress(data):
         + ", ".join(phases)
         + ". See the [posture tests](experiments/ant-posture/experiment.md) and [criteria](ant-posture-protocol.md)."
     )
+    yield resource_table(data["machine"])
+    yield "Device totals include concurrent local language work. The Ant simulator and deterministic actor use CPU."
+
+
+def resource_table(metrics):
+    """Keep process and entire machine loads distinct for the added hold experiments."""
     rows = [
         "| Stage | CPU | RAM | GPU | VRAM | Simulation CPU | Simulation RAM |",
         "| --- | ---: | ---: | ---: | ---: | ---: | ---: |",
     ]
-    for phase, m in data["machine"].items():
+    for phase, m in metrics.items():
         values = [m[k] for k in ("cpu", "ram", "gpu", "vram")] + [
             m["worker"][k] for k in ("cpu", "ram")
         ]
         rows.append(
             f"| {phase} | " + " | ".join("—" if v is None else f"{v:.2f}%" for v in values) + " |"
         )
-    yield "\n".join(rows)
-    yield "Device totals include concurrent local language work. The Ant simulator and deterministic actor use CPU."
+    return "\n".join(rows)
 
 
 def level(c):
