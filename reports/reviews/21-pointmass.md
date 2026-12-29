@@ -41,3 +41,11 @@ The [revised validation log](../../results/transfer/pointmass/language/calibrate
 ## Held-out checkpoint behavior
 
 The [independent test replay](../../results/transfer/pointmass/audit/test.json) rechecked the state observations, commanded range, goal criterion, simulator reward and full trajectory digests against the [test summary](../../results/transfer/pointmass/test/summary.json). Occupancy after first arrival matters here because episodes run to their time limit. A return to the center late in a trip can hide a substantial transient displacement. In the [separate direction experiment](22-point-holds.md), measure the shift at release and again after recovery.
+
+## Command interventions
+
+The [independent reconstruction](../../results/transfer/pointmass/audit/edits.json) recovered the discovery selection, the assigned control sets, the matched test states and the [command contrasts](../../results/transfer/pointmass/edits/test/summary.json). The first candidate did not establish a positive shift along the donor direction. The later candidate's command effect and both comparison intervals were positive. These intervals are descriptive. A change to the command has a different interpretation from the sustained direction intervention on separate units. Reaching the goal at some point in a long episode is insensitive to many of these changes. Neither candidate establishes a reliable speed benefit over the next few steps.
+
+## Sensitivity to the prediction rule
+
+The [primary comparison](../../results/transfer/pointmass/score/summary.json) and its independent resampling audit give an overall interval spanning zero. Separate layers differ in sign. The [archived losses](../../results/transfer/pointmass/score/comparison.npz) also show a native advantage at depth two, a reversal at depth four and a reversal for the symbolic family. These secondary results use fewer rotations. A favorable setting cannot replace the original depth-three criterion. Linear and mean comparisons agree across bases to numerical precision. Both the stationary portion of each trajectory and the approach contribute to these means.

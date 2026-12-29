@@ -60,6 +60,22 @@ The trace measures elevation of the indicated body axis, averaged over the hold.
 
 [![L2 U250 · Torso tilt. Original, matched random change and held neuron on the same Ant start.](docs/ant-lean.gif)](https://burnycoder.github.io/reinforcement-learning-locomotion-neuron-interpretability/ant-lean.mp4)
 
+### PointMass · Controlled test at one fixed target
+
+PointMass tries to stay at the center. We hold one neuron at a time and measure where the mass goes. Moving away can tell us how a motor command changes even when it costs reward.
+
+The [independent screen check](results/point-hold/audit/screen.json) recovered the frozen candidates L1 U142 and L1 U18.
+
+The joint test **passed** on 128 new starts. Mean shifts along the predicted directions were 0.1844 and 0.0999 distance units. The mean displacement vectors were 126.4° apart.
+
+Most controls also moved the mass off target. The evidence concerns **which direction** it moved. Target membership was 100% before intervention. After release it recovered to 100% and 100% by the end of the observation window. We did not test a different target.
+
+[![PointMass travels in different directions from the same start. The gold circle marks the fixed goal.](docs/point-directions.gif)](https://burnycoder.github.io/reinforcement-learning-locomotion-neuron-interpretability/point-directions.mp4)
+
+[MP4](https://burnycoder.github.io/reinforcement-learning-locomotion-neuron-interpretability/point-directions.mp4) · [Start 087](results/point-hold/replicate/087.npz) · [Explore individual starts and controls](https://burnycoder.github.io/reinforcement-learning-locomotion-neuron-interpretability/#point-movie)
+
+[Design](reports/point-hold-protocol.md) · [Results and controls](reports/experiments/point-hold/experiment.md) · [Review](reports/reviews/22-point-holds.md)
+
 ### Uncertain beyond the tested sector
 
 #### L2 U41 · Leftward shift
@@ -147,18 +163,6 @@ Paired means and descriptive 95% intervals follow the video order. Positive valu
 
 **Posture and limbs** · [Design](reports/ant-posture-protocol.md) · [Cross-effects and controls](reports/experiments/ant-posture/experiment.md) · [Audit](reports/reviews/23-ant-posture.md) · [Reproduce the videos](docs/ant-posture.md)
 <!-- end-posture-films -->
-
-<!-- point-hold -->
-## Steering a point near a fixed target
-
-PointMass tries to stay at the center. We hold one neuron at a time and measure where the mass goes. Moving away can tell us how a motor command changes even when it costs reward.
-
-The [independent screen check](results/point-hold/audit/screen.json) recovered the frozen candidates L1 U142 and L1 U18.
-
-Replication is pending. The initial screen selected what to test.
-
-[Design](reports/point-hold-protocol.md) · [Results and controls](reports/experiments/point-hold/experiment.md) · [Review](reports/reviews/22-point-holds.md)
-<!-- end-point-hold -->
 
 **Short rules worked better on the original neurons.** On trips the rules had never seen, a small decision tree predicted a neuron's response better on average than it predicted a random mixture of responses from the same layer. The [primary result](reports/summary.md#h1--individual-neurons-versus-rotations) cleared the threshold we set before running the study. The advantage was largest near the inputs. In the final layer, even the original neurons were difficult to predict. The [independent review](reports/reviews/11-neuron-prediction.md) explains how one missed trip affected that score.
 
@@ -309,7 +313,7 @@ The [run matrix](reports/runs.md) links the weights and gives the layers, interv
 | [GoalReachAnt](reports/experiments/ant/experiment.md) | Neuron study complete | 1,024 | 2,048 | 2,048 | +0.0599 | inconclusive |
 | [MountainCar ARS](reports/experiments/car-ars/experiment.md) | Neuron study complete | 16 | 32 | 32 | +0.0628 | inconclusive |
 | [MountainCar PPO](reports/experiments/car-ppo/experiment.md) | Neuron study complete | 128 | 256 | 256 | -0.0079 | inconclusive |
-| [PointMass](reports/experiments/pointmass/experiment.md) | Held-out comparisons | 500 | 1,000 | 0 | — | inconclusive |
+| [PointMass](reports/experiments/pointmass/experiment.md) | Held-out comparisons | 500 | 1,000 | 0 | +0.0038 | inconclusive |
 | Swimmer | Awaiting pilot | 128 | 0 | 0 | — | — |
 | Hopper | Awaiting pilot | 512 | 0 | 0 | — | — |
 | BipedalWalker | Awaiting pilot | 128 | 0 | 0 | — | — |
