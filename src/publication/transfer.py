@@ -337,7 +337,10 @@ def attach(root, data):
         if row["rules_scored"]:
             details.update(primary=score["primary"], secondary=score["secondary"])
         if "pilot" in row["trials"]:
+            from .transfer_motion import paths
+
             details["example"] = pilot_example(folder, bool(row["inventory"]))
+            details["motion"] = paths(folder, details["example"]["frame"])
         if row["language_scored"]:
             details["language"] = language
         if edits.get("complete"):
