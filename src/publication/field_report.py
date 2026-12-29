@@ -18,6 +18,34 @@ NAMES = {
 }
 
 
+def explorer(results, plan, row):
+    """Keep the text and all target indices aligned, including empty and rotated records."""
+    from supplement.field_inventory import rule_text
+    from supplement.rule_fields import extract
+
+    key = plan["key"]
+    source = (results if key == "ant-sb3" else results / "transfer") / key / "language"
+    if summary_hash(source / "frozen.json") != plan["writer"]:
+        raise ValueError("Mismatched writer for field explorer")
+    entries = read(source / "frozen.json")["entries"]
+    if [r["target"] for r in entries] != list(range(2 * sum(plan["widths"]))):
+        raise ValueError("Invalid target order in field explorer")
+    rules = [rule_text(source, entry) for entry in entries]
+    if [extract(plan["names"], rule) for rule in rules] != plan["selected"]:
+        raise ValueError("Displayed rule no longer selects the frozen observation names")
+    return {
+        "label": NAMES[key],
+        "names": plan["names"],
+        "widths": plan["widths"],
+        "rules": rules,
+        "fields": [
+            [[i, signs[i]] for i in selected]
+            for signs, selected in zip(plan["signs"], plan["selected"], strict=True)
+        ],
+        "scores": row["per_target"],
+    }
+
+
 def load_fields(folder):
     """Reject mixed source plans, misordered scores and stale confidence intervals."""
     studies = []
@@ -56,7 +84,8 @@ def load_fields(folder):
                     raise ValueError("Invalid field scores")
                 np.testing.assert_allclose(s[name], vals[block].mean(), atol=1e-12, rtol=0)
             np.testing.assert_allclose(s["gain"], s["accuracy"] - s["shuffled"], atol=1e-12, rtol=0)
-        studies.append({k: row[k] for k in ("key", "retrospective", "estimates")})
+        record = {k: row[k] for k in ("key", "retrospective", "estimates")}
+        studies.append({**record, **explorer(folder.parent, plan, row)})
     return studies
 
 

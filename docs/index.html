@@ -518,6 +518,39 @@
         </details>
         <p id="reader-patterns"></p>
       </article>
+      <article class="card" id="rule-fields" hidden aria-labelledby="field-title">
+        <div class="row">
+          <span class="eyebrow">Observation names · separate diagnostic</span>
+          <a href="https://github.com/BurnyCoder/reinforcement-learning-locomotion-neuron-interpretability/blob/main/reports/field-protocol.md">Read the protocol ↗</a>
+        </div>
+        <h3 id="field-title">Did Qwen pick useful observations?</h3>
+        <p>Keep only the input names in each rule. Learn whether higher or lower values predict a larger response from earlier trips. Compare those guesses on new pairs with the guesses from a randomly reassigned list.</p>
+        <div class="row field-menu">
+          <label>Policy <select id="field-policy"></select></label>
+          <label>Basis <select id="field-basis"><option value="native">Neuron</option><option value="rotated">Rotated coordinate</option></select></label>
+          <label>Layer and index <select id="field-unit"></select></label>
+        </div>
+        <div class="grid field-detail">
+          <div>
+            <h4 id="field-header"></h4>
+            <p id="field-quote"></p>
+            <ul id="field-directions"></ul>
+            <p class="field-note">Arrows show the relationship measured in discovery. They can disagree with the written direction. Unnamed fields and the exceptions and prediction sentences play no role.</p>
+            <a id="field-source">Read the original Qwen exchange ↗</a>
+          </div>
+          <div>
+            <h4>Accuracy on the same pairs</h4>
+            <div class="field-bars" id="field-bars"></div>
+            <p id="field-explain"></p>
+            <p class="field-note">Half credit for an empty list, a tie or no direction. The dashed line marks half credit. Scores average over the fields used.</p>
+          </div>
+        </div>
+        <div class="field-result" aria-live="polite">
+          <strong id="field-aggregate"></strong>
+          <p id="field-estimate"></p>
+        </div>
+        <p>Shuffling keeps the layer and basis fixed. The same variable can be useful for several units because the observations are correlated. This test cannot establish that the written sign is right or that Gemma understood the text.</p>
+      </article>
       <article class="card" id="response" hidden>
         <div class="row">
           <span class="eyebrow">Goal controls · exploratory</span>

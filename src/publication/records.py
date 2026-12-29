@@ -111,7 +111,8 @@ def matrix(data, prefix):
             "\n\n**Which observations did Qwen pick?** "
             + finding(fields)
             + " Here a simple predictor learns the sign from recorded trips. This leaves the original language result unchanged. "
-            + f"[Every checkpoint, rotated control and limitation]({prefix}rule-fields/experiment.md)"
+            + f"[Estimates and limitations]({prefix}rule-fields/experiment.md) · "
+            + "[Inspect each rule and its fields](https://burnycoder.github.io/reinforcement-learning-locomotion-neuron-interpretability/#rule-fields)"
         )
     return (
         r.md[0]
