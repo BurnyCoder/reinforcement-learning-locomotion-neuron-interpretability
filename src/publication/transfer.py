@@ -373,6 +373,11 @@ def sections(data):
             "from the recipient's unchanged physical state. This quantity has different units from "
             "the Ant displacement. Intervals use whole starts."
         )
+    if any(item.get("primary") for item in data["transfer"]):
+        from .compare_plot import CAPTION
+
+        result.md.append(f"![{CAPTION}](../docs/policies.svg)\n\n{CAPTION}")
+        result.typ.append(f'#figure(image("../docs/policies.svg",width:100%),caption:[{CAPTION}])')
     for row, detail in zip(rows, data["transfer"], strict=True):
         if row["key"] != detail["key"]:
             raise ValueError("Mixed transfer tables")

@@ -185,9 +185,12 @@ def summary(data):
 
 def render(base, root, data):
     """Create the version-specific Typst fragment without network or policy calls."""
+    from .compare_plot import policy_chart
     from .records import notebooks
 
     notebooks(base, data)
+    if picture := policy_chart(data):
+        (base / "docs/policies.svg").write_text(picture, encoding="utf-8", newline="\n")
     if (h := data.get("ledger", {}).get("holds")) and h.get("effects"):
         from .hold_plot import scatter
 

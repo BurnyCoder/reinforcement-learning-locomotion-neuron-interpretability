@@ -98,11 +98,21 @@ def matrix(data, prefix):
         )
     r = Results()
     r.table(["Controller", "Stage", "Neurons", "Qwen", "Gemma", "Tree gap", "Language"], rows)
-    return r.md[0] + (
-        "\n\nQwen counts saved descriptions and Gemma counts completed question panels, including "
-        "the rotated controls and failed attempts. The tree gap is test prediction skill for neurons "
-        "minus skill for rotations. A dash means no estimate. An inconclusive language result can "
-        "follow from reader calibration alone. Completing a test does not imply support for its hypothesis."
+    panel = ""
+    if any(item.get("primary") for item in data["transfer"]):
+        from .compare_plot import CAPTION
+
+        link = {"": "../../", "experiments/": "../", "reports/experiments/": ""}[prefix]
+        panel = f"\n\n![{CAPTION}]({link}docs/policies.svg)\n\n{CAPTION}"
+    return (
+        r.md[0]
+        + (
+            "\n\nQwen counts saved descriptions and Gemma counts completed question panels, including "
+            "the rotated controls and failed attempts. The tree gap is test prediction skill for neurons "
+            "minus skill for rotations. A dash means no estimate. An inconclusive language result can "
+            "follow from reader calibration alone. Completing a test does not imply support for its hypothesis."
+        )
+        + panel
     )
 
 
