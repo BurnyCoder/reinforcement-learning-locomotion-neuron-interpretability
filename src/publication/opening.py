@@ -132,6 +132,12 @@ def summary(data):
             )
         sentences.append("The primary comparison awaits the held-out prediction test.")
     language = data.get("language", {})
+    calibration = data.get("ledger", {}).get("calibration")
+    if calibration and not calibration["passed"]:
+        sentences.append(
+            f"The language reader achieved {calibration['accuracy']['exact']:.1%} on known rules, "
+            "failing calibration and leaving the written explanations inconclusive."
+        )
     if language.get("complete"):
         native = language["native"]
         sentences.append(

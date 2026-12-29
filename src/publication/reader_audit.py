@@ -5,6 +5,7 @@ and timing are descriptive checks and do not alter any thresholds.
 """
 
 import json
+from itertools import pairwise
 from math import ceil
 from statistics import median
 
@@ -135,7 +136,7 @@ def audit_calibration(root, obs):
         "absent_patterns": len(set(absent)),
         "batches_per_condition": len(absent),
         "absent_alternating": sum(
-            len(a) > 1 and all(abs(x - y) == 2 for x, y in zip(a, a[1:])) for a in absent
+            len(a) > 1 and all(abs(x - y) == 2 for x, y in pairwise(a)) for a in absent
         ),
         "requests": len(timings),
         "batch": batch,
