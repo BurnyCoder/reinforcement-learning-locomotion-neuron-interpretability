@@ -24,6 +24,13 @@ def measure(stage, arguments, period=10):
         from supplement.single import SINGLE
 
         root, entry = SINGLE, ["scripts/single_reader.py"]
+    elif stage == "transfer":
+        from transfer.actor import KEYS
+
+        if len(arguments) < 2 or arguments[0] not in KEYS:
+            raise ValueError("Expected a transfer controller and stage")
+        root = Path("results/transfer") / arguments[0]
+        stage, entry = arguments[1], ["-I", "scripts/transfer.py"]
     else:
         root, entry = ROOT, ["run.py", stage]
     folder = root / "resources"
