@@ -56,6 +56,31 @@ def car_motion(state, actions):
     return hit
 
 
+def audit_point(trial, row):
+    """Rebuild the observation, entry and *post-action* reward from physics state.
+
+    https://github.com/google-deepmind/dm_control/blob/1.0.14/dm_control/suite/point_mass.py#L99-L115
+    https://github.com/google-deepmind/dm_control/blob/1.0.14/dm_control/suite/point_mass.xml#L21-L28
+    https://github.com/google-deepmind/dm_control/blob/1.0.14/dm_control/utils/rewards.py#L45-L76
+    """
+    state = trial["state"]
+    np.testing.assert_array_equal(state[:-1].astype(np.float32), trial["obs"])
+    np.testing.assert_array_equal(state[-1].astype(np.float32), trial["final_obs"])
+    distance = np.hypot(state[:, 0], state[:, 1])
+    radius = 0.015
+    entered = distance <= radius
+    np.testing.assert_array_equal(trial["arrived"], entered)
+    np.testing.assert_allclose(row["in_target"], entered[1:].mean())
+    np.testing.assert_allclose(row["closest"], distance.min())
+    np.testing.assert_equal(row["crossed"], bool(((state[1:, :2] * state[0, :2]).sum(1) < 0).any()))
+    # One margin beyond the edge earns 0.1 before control costs. The quadratic
+    # cost averages over the two bounded motor commands and vanishes at zero.
+    margins = np.maximum(distance[1:] - radius, 0) / radius
+    proximity = np.exp(np.log(0.1) * margins**2)
+    effort = np.mean(trial["action"].astype(float) ** 2, axis=1)
+    np.testing.assert_allclose(trial["reward"], proximity * (1 - effort / 5), atol=1e-12, rtol=1e-12)
+
+
 def audit_outcome(key, trial, row):
     """Recompute first entry, stop, speed and return using all original steps."""
     s = trial["state"]
@@ -69,12 +94,7 @@ def audit_outcome(key, trial, row):
     if key.startswith("car-"):
         audit_car(trial)
     elif key == "pointmass":
-        # https://github.com/google-deepmind/dm_control/blob/1.0.14/dm_control/suite/point_mass.xml
-        distance = np.hypot(s[:, 0], s[:, 1])
-        np.testing.assert_array_equal(goal, distance <= 0.015)
-        np.testing.assert_allclose(row["in_target"], np.count_nonzero(goal[1:]) / n)
-        np.testing.assert_allclose(row["closest"], distance.min())
-        np.testing.assert_equal(row["crossed"], bool(((s[1:, :2] * s[0, :2]).sum(1) < 0).any()))
+        audit_point(trial, row)
     elif key == "walker":
         # https://github.com/openai/gym/blob/v0.21.0/gym/envs/box2d/bipedal_walker.py
         np.testing.assert_array_equal(goal, (s[:, 0] > 190 * (14 / 30)) & ~fall)
