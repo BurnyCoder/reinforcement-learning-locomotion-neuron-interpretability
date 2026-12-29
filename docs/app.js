@@ -545,6 +545,20 @@ function logText(id, value, follow) {
 
 function renderMonitor(data) {
   if (data.status) renderStatus(data.status);
+  const phases = $("phase-counts");
+  phases.replaceChildren();
+  show("phase-note",data.counts?.length);
+  for (const phase of data.counts || []) {
+    const row = node(phases, "div");
+    const label = node(row, "div");
+    label.className = "row";
+    node(label, "span", phase.label);
+    node(label, "b", number(phase.done)+" / "+number(phase.planned));
+    const meter = node(row, "progress");
+    meter.max = phase.planned;
+    meter.value = phase.done;
+    meter.setAttribute("aria-label", phase.label);
+  }
   put("sample-time", data.time ? "Sampled " + new Date(data.time).toLocaleTimeString() : "");
   put("monitor-warning", data.warning || "");
   const root = $("resources");

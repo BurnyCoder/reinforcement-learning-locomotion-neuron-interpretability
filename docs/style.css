@@ -73,6 +73,10 @@ section { margin: clamp(26px, 3.5vw, 44px) 0 }
 #unit-symbolic { font-family: var(--mono); overflow-wrap: anywhere }
 #resources span { color: var(--muted); font-size: .85rem }
 #monitor .monitor-caption { font-size: .81rem; margin-top: .55rem }
+#phase-counts { margin-top: 1.2rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 235px), 1fr)); gap: .8rem 1.4rem; font-size: .86rem }
+#phase-counts:empty { display: none }
+#phase-counts b { font: 600 .84rem var(--mono) }
+#phase-counts progress { width: 100%; height: 11px; accent-color: var(--teal); display: block; margin-top: 5px }
 #monitor-warning:empty { display: none }
 #monitor-warning { color: #983813 }
 #monitor details { border-top: 1px solid var(--rule); padding-top: .8rem; margin-top: .9rem }
