@@ -22,3 +22,7 @@ This review concerns [the transfer protocol](../transfer-protocol.md) and its im
 ## Disposition
 
 Proceed with an intact pilot at each applicable release. Require reference agreement and exact replay before running that pilot's controls. Do not select candidates on held-out effects. Publish mismatches, missing pairs, reader failures and unhelpful controls alongside successful results. The [circuit split](../preregistration.md#h4--can-a-smaller-circuit-reproduce-the-behavior) remains unused throughout the neuron studies.
+
+## Launch issue before the first transfer
+
+The documented monitor initially failed to import the transfer package before it opened a trial or loaded any weights. Its own directory contains a script with the same name. Under [Python’s import rules](https://peps.python.org/pep-0420/#specification), a regular module later in the search path takes priority over an earlier directory without an initializer. The new [launcher test](../../tests/test_measure_transfer.py) reproduced the issue in a fresh interpreter. A [package initializer](../../src/transfer/__init__.py) gives the source path priority. This change leaves the controller, seeds and inference procedures intact.
