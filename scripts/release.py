@@ -27,6 +27,11 @@ def publish():
         selection = sorted(set(paths.decode().split("\0")[:-1]) | {"README.md"})
         if any(not Path(p).is_file() for p in selection):
             raise ValueError("This release includes deletions. Reconcile the Hub before publishing.")
+        if len(selection) > 300:
+            # Keep Windows command lines short even for thousands of episode records.
+            selection = sorted(
+                {str(Path(p).parent) if p.startswith("results/") else p for p in selection}
+            )
     raw = subprocess.check_output(["git", "archive", "--format=zip", rev, "--", *selection])
     with tempfile.TemporaryDirectory(dir=".") as name:
         root = Path(name)
