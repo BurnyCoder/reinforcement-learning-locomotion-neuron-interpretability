@@ -48,10 +48,12 @@ def distribution(root, data):
     for phase in ("replicate", "bearings"):
         rows = data[phase]["outcomes"]
         sample = []
+        stable = []
         for i in range(data[phase]["n"]):
             with np.load(root / phase / f"{i:03d}.npz") as f:
                 names = f["names"].tolist()
                 pose = f["pose"]
+                stable.append(bool(f["stable"][0]))
                 a = float(np.degrees(np.arctan2(*f["axis"][::-1])))
                 sample.append(
                     [
@@ -64,6 +66,14 @@ def distribution(root, data):
                 )
         for j, r in enumerate(rows):
             x = np.array(sample)[:, j + 1]
+            ix = int(np.argmax(abs(x)))
+            r["diagnostic"] = {
+                "stable_n": sum(stable),
+                "stable_mean": float(x[stable].mean()),
+                "extreme": ix,
+                "extreme_effect": float(x[ix]),
+                "omit_one": float(np.delete(x, ix).mean()),
+            }
             np.testing.assert_allclose(x.mean(), r["arms"]["full"]["effect"]["mean"], atol=1e-10)
             if phase == "replicate":
                 np.testing.assert_allclose(

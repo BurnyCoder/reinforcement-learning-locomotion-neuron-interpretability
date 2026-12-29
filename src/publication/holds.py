@@ -235,6 +235,8 @@ def summary(r, data):
         "the signed perturbation magnitude recorded in the corresponding full treatment."
     )
     if gen := data.get("bearings"):
+        if data.get("effects"):
+            r.typ.append("#pagebreak()")
         r.section("Do the directions persist around the full circle?")
         r.text(
             f"The exploratory check includes {gen['n']} fresh starts with uniformly distributed "
@@ -260,6 +262,30 @@ def summary(r, data):
             "peer or random-direction arms. The estimates are averages over directions and "
             "do not guarantee the same sign at every bearing."
         )
+        if data.get("effects"):
+            from .hold_gallery import SITE
+
+            note = (
+                "Each point shows the change relative to the original for a single start. "
+                "Positive values follow the predicted direction. Vertical scales are shared "
+                "within each row. Gold markers identify the filmed starts. Extreme yaw values "
+                "include full turns and rotations near a vertical torso axis."
+            )
+            r.md.append(f"![{note}]({SITE}ant-bearings.svg)")
+            r.typ.append(f'#figure(image("../docs/ant-bearings.svg",width:100%), caption: [{note}])')
+            r.text(
+                "Post hoc yaw check. The largest absolute difference in each sample came "
+                "from an inverted unedited body. A rotation in projection can then be hard "
+                "to interpret. We keep all starts in the main calculation."
+            )
+            for label, study in [("Narrow sector", test), ("Full circle", gen)]:
+                check = study["outcomes"][1]["diagnostic"]
+                r.text(
+                    f"{label}. Excluding start {check['extreme']} "
+                    f"({check['extreme_effect']:+.1f} degrees) gives a mean of "
+                    f"{check['omit_one']:+.1f} degrees. Restricting to the {check['stable_n']} "
+                    f"starts with a stable original gives {check['stable_mean']:+.1f} degrees."
+                )
     r.text(
         "Simultaneous changes across several motion measures imply that an edit can have more "
         "than one consequence. Holding even a naturally observed value across strides can "

@@ -1033,13 +1033,13 @@ function plotTrials(h, j, clip, suffix) {
     const host = node(plots,"div");
     host.id = "plot-" + key;
     const title = (k ? "Full circle" : "Narrow sector") + "   /   goal angle";
-    const root = chart(host.id,476,252,title);
-    svg(root,"text",{x:51,y:18,"font-weight":700,fill:color},title);
-    const x = a => 52+196*(1+a/extent);
+    const root = chart(host.id,500,252,title);
+    svg(root,"text",{x:78,y:18,"font-weight":700,fill:color},title);
+    const x = a => 79+194*(1+a/extent);
     for (const v of [hi,0,lo]) {
-      line(root,52,y(v),444,y(v), v===0 ? "#426065" : "#d3ddda", v===0 ? 1.5 : 1);
+      line(root,79,y(v),467,y(v), v===0 ? "#426065" : "#d3ddda", v===0 ? 1.5 : 1);
       if (v===0 || Math.abs(y(v)-y(0))>16) {
-        svg(root,"text",{x:44,y:y(v)+5,"text-anchor":"end"},tick(v));
+        svg(root,"text",{x:70,y:y(v)+5,"text-anchor":"end"},tick(v));
       }
     }
     for (const a of [-extent,0,extent]) {

@@ -188,6 +188,10 @@ def render(base, root, data):
     from .records import notebooks
 
     notebooks(base, data)
+    if (h := data.get("ledger", {}).get("holds")) and h.get("effects"):
+        from .hold_plot import scatter
+
+        (base / "docs/ant-bearings.svg").write_text(scatter(h), encoding="utf-8", newline="\n")
     if panel := data.get("language", {}).get("panel"):
         from .reader_display import pattern_chart
 
