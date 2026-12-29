@@ -3,7 +3,7 @@
 import numpy as np
 import pytest
 
-from publication.transfer_effect_audit import projections, verify_interval, peer_order
+from publication.transfer_effect_audit import peer_order, projections, verify_interval
 
 
 def test_donor_projection_reverses_and_identical_is_zero():
