@@ -48,6 +48,7 @@ def test_axis_sign_inversion_and_absorbing_first_arrival():
 
 def test_all_caps_against_independent_mujoco_world_transforms():
     from contextlib import closing
+
     from locomotion.ant import Ant
 
     rng = np.random.default_rng(42)
