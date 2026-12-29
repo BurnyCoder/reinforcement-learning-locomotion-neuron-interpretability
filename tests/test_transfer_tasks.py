@@ -6,11 +6,11 @@ from pathlib import Path
 
 import pytest
 
-from transfer.legacy import BASE
-
 
 @pytest.mark.parametrize("index", [0, 1, 2, 3, 4, 5])
 def test_environment_replay_in_isolation(index):
+    from transfer.legacy import BASE
+
     if not (BASE / "hopper-210.xml").exists():
         pytest.skip("Optional transfer environment was not installed")
     run = subprocess.run(
@@ -26,8 +26,9 @@ def test_environment_replay_in_isolation(index):
 def exercise(index):
     """Output at every step must match, even for an edit restored twice in a row."""
     import numpy as np
-    from transfer.actor import KEYS
     from transfer.tasks import make
+
+    from transfer.actor import KEYS
 
     key = KEYS[index]
     env = make(key)
