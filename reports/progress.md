@@ -30,7 +30,7 @@ The remaining 2,536 Qwen targets and 2,792 Gemma panels would use about 2.45 hou
 | Later policy | Stage | Rules | Qwen | Gemma | Matched starts |
 | --- | --- | ---: | ---: | ---: | ---: |
 | MountainCar ARS | Neuron study complete | 16/16 | 32/32 | 32/32 | 127/128 |
-| MountainCar PPO | Writing | 128/128 | 256/256 | 0/256 | — |
+| MountainCar PPO | Inputs frozen | 128/128 | 256/256 | 0/256 | — |
 | PointMass | Awaiting pilot | 0/500 | 0/1000 | 0/1000 | — |
 | Swimmer | Awaiting pilot | 0/128 | 0/256 | 0/256 | — |
 | Hopper | Awaiting pilot | 0/512 | 0/1024 | 0/1024 | — |
@@ -72,6 +72,8 @@ Whole-computer means by transfer phase include other programs and concurrent run
 | MountainCar PPO | fit | 5 | 24.6% | 56.9% | 29.4% | 22.5% | 6.31% | 0.56% |
 | MountainCar PPO | steer-discovery | 3 | 55.5% | 58.7% | 1.7% | 23.1% | — | 1.82% |
 | MountainCar PPO | llm-write | 45 | 39.4% | 63.5% | 66.7% | 57.2% | 0.61% | 0.93% |
+| MountainCar PPO | llm-calibrate | 11 | 28.8% | 65.1% | 13.1% | 58.7% | 0.75% | 0.81% |
+| MountainCar PPO | freeze | 4 | 37.2% | 70.1% | 1.2% | 45.1% | 5.87% | 0.58% |
 
 ## Ant snapshot from the archived records
 
@@ -191,6 +193,8 @@ With one pair, Gemma chose A on 54.7% of exact, 54.7% of reversed and 27.3% of u
 
 All checkpoints are pretrained. No hosted inference or GPU rental charges were incurred. Electricity is unmetered. The [run matrix](runs.md) lists the remaining models and circuits. See the [local monitor](http://127.0.0.1:18436/) for live progress.
 <!-- end-measured-progress -->
+
+2026-12-29 20:17:48 UTC · MountainCar PPO · [pre-test review](reviews/19-car-ppo.md). Local Gemma failed validation. All of its subsequent blind predictions must carry that limitation. A [literal velocity check](experiments/car-ppo/direction.md) examines a narrower, explicitly identified set of Qwen claims. The policy test remains unopened at this snapshot.
 
 2026-12-29 20:11:09 UTC · The [MountainCar film and sustained comparisons](experiments/car-hold/experiment.md) are ready. The additional controls were designed after viewing the original delay. The [PPO writer](experiments/car-ppo/experiment.md) has finished locally. Next come reader calibration and a pre-test freeze, followed by new starts and blind scoring. No new controller was trained. Time estimates use observed local inference speeds and exclude service interruptions.
 

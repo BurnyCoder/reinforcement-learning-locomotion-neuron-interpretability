@@ -1,5 +1,5 @@
 <!-- run-record -->
-# MountainCar PPO · Writing
+# MountainCar PPO · Inputs frozen
 
 [Checkpoint](https://huggingface.co/sb3/ppo-MountainCarContinuous-v0/tree/2111a66bf69db028cd2db582aa004d58a735effd) · [Raw records](../../../results/transfer/car-ppo/) · [Protocol and design choices](../../transfer-protocol.md) · [Resource use](../../progress.md) · [Interpretation](learnings.md)
 
@@ -26,4 +26,6 @@ In the intact pilot, 3.01% of motor values were exactly at a command limit. The 
 Discovery yielded 128 varying and 0 constant responses. All retain individual records.
 
 Qwen provided 256 descriptions with all required fields in 256 requests, including the control panel. 10 exceeded the word limit. No entry is filtered on length.
+
+Gemma failed calibration. Accuracy was 52.3% for a known rule, 47.7% for its reversal and 53.9% without a description.
 <!-- end-run-record -->

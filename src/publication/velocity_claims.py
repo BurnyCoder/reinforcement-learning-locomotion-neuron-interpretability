@@ -1,7 +1,7 @@
-"""Exploratory check of literal sign orderings in the first car writer.
+"""Exploratory checks of literal sign orderings in both MountainCar writers.
 
-Target IDs and signs were fixed in reports/experiments/car-ars/direction.md at
-b50dfdba before any test observations. No additional language model is involved.
+The ARS IDs and signs were fixed in reports/experiments/car-ars/direction.md at
+b50dfdba. PPO uses its own exact grammar. No additional language model is involved.
 """
 
 import numpy as np
@@ -30,27 +30,34 @@ def side_difference(obs, values):
     return (values[:, 0, :] - values[:, 1, :]) * np.sign(velocity[:, :1])
 
 
-def results(effect, tree):
+def results(effect, tree, key="car-ars", directions=None):
     """Percentile intervals use entire resets and the same draws across targets."""
     from transfer.actor import stream
 
     n = len(effect)
-    if not n or effect.shape != (n, 32) or tree.shape != (n, 16):
+    width = {"car-ars": 16, "car-ppo": 128}[key]
+    if key == "car-ars":
+        directions = DIRECTIONS
+    if not directions or any(
+        i < 0 or i >= 2 * width or s not in (-1, 1) for i, s in directions.items()
+    ):
+        raise ValueError("Invalid velocity targets")
+    if not n or effect.shape != (n, 2 * width) or tree.shape != (n, width):
         raise ValueError("Incomplete opposite-pass data")
-    gen = np.random.default_rng(stream("car-ars", "test", 0, 810))
+    gen = np.random.default_rng(stream(key, "test", 0, 810))
     draws = gen.integers(n, size=(10000, n))
 
     def interval(x):
         return np.quantile(x[draws].mean(axis=1), [0.025, 0.975]).tolist()
 
     out = {}
-    for i, sign in sorted(DIRECTIONS.items()):
+    for i, sign in sorted(directions.items()):
         delta = sign * effect[:, i]
         score = (1 + np.sign(delta)) / 2
         live = delta != 0
         # A tree predicting the wrong side loses. Either an exact tie in the
         # response or a tied pair of tree predictions yields half credit.
-        tree_score = (1 + np.sign(effect[:, i]) * np.sign(tree[:, i])) / 2 if i < 16 else None
+        tree_score = (1 + np.sign(effect[:, i]) * np.sign(tree[:, i])) / 2 if i < width else None
         out[i] = {
             "target": i,
             "sign": sign,
@@ -72,11 +79,17 @@ def evaluate(folder, edits):
     trials = read(folder / "test/summary.json")
     hidden, observations = [], []
     if (
-        folder.name != "car-ars"
+        folder.name not in ("car-ars", "car-ppo")
         or edits["planned"] != len(edits["files"])
         or len(edits["missing"]) + edits["matched"] != edits["planned"]
     ):
         raise ValueError("Unexpected trial count")
+    widths = read(folder / "rules/summary.json")["widths"]
+    directions = None
+    if folder.name == "car-ppo":
+        from .ppo_velocity import selection
+
+        directions = selection(folder)
     for i in range(edits["planned"]):
         path = folder / "edits/test" / f"start_{i:03d}.npz"
         if fingerprint(path) != edits["files"][path.name]:
@@ -92,25 +105,39 @@ def evaluate(folder, edits):
                 raise ValueError("Changed original trip")
             with np.load(raw, allow_pickle=False) as trip:
                 t = pair["times"]
-                np.testing.assert_array_equal(pair["hidden"], trip["h0"][t])
+                joint = np.column_stack([trip[f"h{k}"][t] for k in range(len(widths))])
+                np.testing.assert_array_equal(pair["hidden"], joint)
                 np.testing.assert_array_equal(pair["obs"], trip["obs"][t])
             observations.append(pair["obs"])
             hidden.append(pair["hidden"])
     obs = np.stack(observations)
     h = np.vstack(hidden)
-    z = panel(folder, folder.name, {"h0": h})
-    layer = read(folder / "rules/layer-0.json")
-    fitted = np.column_stack([tree_response(t, obs.reshape(-1, 2)) for t in layer["rules"]])
-    effects = side_difference(obs, z.reshape(-1, 2, 32))
-    trees = side_difference(obs, fitted.reshape(-1, 2, 16))
-    return {"pairs": len(obs), "rows": list(results(effects, trees).values())}
+    layers = np.split(h, np.cumsum(widths)[:-1], axis=1)
+    z = panel(folder, folder.name, {f"h{k}": b for k, b in enumerate(layers)})
+    rules = [t for k in range(len(widths)) for t in read(folder / f"rules/layer-{k}.json")["rules"]]
+    fitted = np.column_stack([tree_response(t, obs.reshape(-1, 2)) for t in rules])
+    effects = side_difference(obs, z.reshape(len(obs), 2, -1))
+    trees = side_difference(obs, fitted.reshape(len(obs), 2, -1))
+    rows = results(effects, trees, folder.name, directions)
+    return {
+        "pairs": len(obs),
+        "rows": list(rows.values()),
+        "agent": folder.name,
+        "total": 2 * sum(widths),
+    }
 
 
 def describe(report, data):
     """Separate the manual subset from the full registered language score."""
+    selection = (
+        "After seeing some examples and before opening the test, a fixed grammar "
+        "selected complete velocity predictions in the first rule field."
+        if data["agent"] == "car-ppo"
+        else "After seeing Qwen’s examples and before opening the test we manually selected unqualified velocity rules."
+    )
     report.text(
-        f"Exploratory direction check on {data['pairs']} opposite passes. After seeing Qwen’s "
-        "examples and before opening the test we manually selected unqualified velocity rules. "
+        f"Exploratory direction check on {data['pairs']} opposite passes. {selection} "
+        f"The selection covered {len(data['rows'])} of {data['total']} targets. "
         "The table gives the predicted side, fraction correct with half credit for ties, "
         "uncorrected 95% reset intervals and the tree’s ordering accuracy for native targets. "
         "Mixed targets use the writer’s original rotated panel. The IDs are from the complete "
