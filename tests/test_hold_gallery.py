@@ -1,6 +1,7 @@
 """Check each README example and invalidate a mismatched poster or reset."""
 
 from pathlib import Path
+from xml.etree import ElementTree
 
 import pytest
 
@@ -31,6 +32,12 @@ def test_published_films():
         assert clip["name"] + ".mp4" in block
         assert clip["path"] in block
     assert "full circle" in block.lower()
+    from publication.hold_plot import scatter
+
+    chart = ElementTree.fromstring(scatter(d))
+    dots = chart.findall(".//*[@data-start]")
+    assert len(dots) == sum(map(len, d["effects"].values())) * len(d["movies"])
+    assert sum(dot.get("data-example") == "yes" for dot in dots) == len(d["movies"])
     d["replicate"]["outcomes"][1]["illustration"] += 1
     with pytest.raises(ValueError):
         validate(root, d)
