@@ -23,6 +23,23 @@ def main():
             page.goto(url, wait_until="domcontentloaded")
         data = expected.value.json()
         page.locator("#response").wait_for(timeout=5500)
+        if data.get("test", {}).get("audit"):
+            for phase in ("test", "pilot", "test"):
+                page.select_option("#arrival-split", phase)
+                assert str(data[phase]["starts"]) in page.locator("#pilot-count").inner_text()
+                assert page.locator("#arrival-detail").is_visible() == (phase == "test")
+            for step in (0, 1, 50, 1000):
+                page.locator("#arrival-step").fill(str(step))
+                for key, times in data["test"]["audit"]["steps"].items():
+                    hits = sum(t <= step for t in times)
+                    assert (
+                        page.locator("#arrival-" + key).inner_text()
+                        == f"{hits} / {data['test']['starts']}"
+                    )
+            for width in (1360, 390):
+                page.set_viewport_size({"width": width, "height": 920})
+                assert page.evaluate("document.documentElement.scrollWidth") == width
+                page.locator("#pilot").screenshot(path=f"artifacts/arrivals-{width}.png")
         slider = page.locator("#response-decision")
         assert page.evaluate(
             "new Set([...document.querySelectorAll('[id]')].map(e=>e.id)).size === document.querySelectorAll('[id]').length"
