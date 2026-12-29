@@ -383,6 +383,8 @@ Qwen counts saved descriptions and Gemma counts completed question panels, inclu
 ![Depth-three tree prediction skill for neurons minus random rotations. Each row uses a single pretrained controller. Car refers to MountainCar. Bars give pointwise 95% intervals over test starts and rotations. Positive values favor the original neurons. Different policies and tasks do not isolate the effect of a training algorithm.](docs/policies.svg)
 
 Depth-three tree prediction skill for neurons minus random rotations. Each row uses a single pretrained controller. Car refers to MountainCar. Bars give pointwise 95% intervals over test starts and rotations. Positive values favor the original neurons. Different policies and tasks do not isolate the effect of a training algorithm.
+
+**Which observations did Qwen pick?** The designated Swimmer comparison is pending. Here a simple predictor learns the sign from recorded trips. This leaves the original language result unchanged. [Every checkpoint, rotated control and limitation](reports/experiments/rule-fields/experiment.md)
 <!-- end-run-record -->
 
 ## Prior work and replication

@@ -5,3 +5,5 @@ The earlier reader failed to distinguish enough exact synthetic rules from their
 The [field comparison](../../field-protocol.md) tests an intermediate question. If the rule says a unit grows with velocity, we retain only “velocity”. We fit whether higher or lower velocity predicts the larger response using past examples. A rule that says the opposite would be scored identically. Even a strong result only tells us that the writer tended to name informative variables.
 
 The exact reassignment comparison keeps the frequency with which Qwen chooses each field. That matters if, for example, speed is useful for nearly all units. The [automated enumeration check](../../../tests/test_rule_fields.py) demonstrates the identity on small blocks. Read the [design review](../../reviews/27-rule-fields.md) before comparing arms.
+
+The [earlier estimates](experiment.md) show why both controls matter. In PointMass, a rule's own fields beat a shuffled assignment on average, yet the predictor using every field equally was more accurate. For MountainCar, both the native and rotated descriptions select informative variables. A comparison only against chance could conceal both facts.

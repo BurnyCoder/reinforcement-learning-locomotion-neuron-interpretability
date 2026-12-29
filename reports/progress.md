@@ -248,6 +248,8 @@ With one pair, Gemma chose A on 54.7% of exact, 54.7% of reversed and 27.3% of u
 All checkpoints are pretrained. No hosted inference or GPU rental charges were incurred. Electricity is unmetered. The [run matrix](runs.md) lists the remaining models and circuits. See the [local monitor](http://127.0.0.1:18436/) for live progress.
 <!-- end-measured-progress -->
 
+2026-12-29 22:52:06 UTC · The [field comparison](experiments/rule-fields/experiment.md) covers the earlier checkpoints retrospectively. Both MountainCar policies show predictive variable choices in both bases. In PointMass, using every field equally worked better than the named fields alone. The prospective Swimmer comparison still awaits its independent pairs.
+
 2026-12-29 22:41:45 UTC · PointMass is complete. Its [blind comparison](../results/transfer/pointmass/language/summary.json) shows a small positive native gain, but [failed calibration](../results/transfer/pointmass/language/calibrate/calibration.json) makes the language result inconclusive. The [independent replay](../results/transfer/pointmass/audit/reader.json) recovered the labels and contrasts. Swimmer is running local Qwen descriptions next.
 
 2026-12-29 22:34:05 UTC · Swimmer has completed the [discovery and validation trajectories](experiments/swimmer/experiment.md), [rule fitting](../results/transfer/swimmer/rules/summary.json) and [paired discovery screen](../results/transfer/swimmer/edits/discovery/summary.json). The local Qwen writer follows once PointMass finishes using Gemma. No Swimmer test outcomes have been collected at this checkpoint.
