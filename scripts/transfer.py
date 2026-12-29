@@ -19,6 +19,7 @@ def main():
         choices=(
             *STAGES,
             "fit",
+            "freeze",
             "score",
             "steer-discovery",
             "steer-test",
@@ -33,10 +34,25 @@ def main():
     args = parser.parse_args()
     torch.set_num_threads(1)
     torch.manual_seed(20261229)
+    root = ROOT / args.key
+    if args.jobs < 1 or (args.limit is not None and not args.stage.startswith("llm-")):
+        parser.error("Use positive jobs and limit only for language runs")
+    if args.stage == "freeze":
+        from transfer.lock import create
+
+        create(root)
+        return
+    if (root / "freeze.json").exists() and args.stage not in {
+        "test",
+        "steer-test",
+        "score",
+        "llm-judge",
+        "llm-score",
+    }:
+        parser.error("This controller has already been frozen")
     if args.stage in STAGES:
         execute(args.key, args.stage)
         return
-    root = ROOT / args.key
     if args.stage.startswith("llm-"):
         from transfer.text import run
 
@@ -52,6 +68,9 @@ def main():
     if args.stage == "fit":
         ruleset.fit(root, args.key, load(args.key)[0], args.jobs)
     elif args.stage == "score":
+        from transfer.lock import verify
+
+        verify(root)
         ruleset.compare(root, args.key, args.jobs)
 
 
