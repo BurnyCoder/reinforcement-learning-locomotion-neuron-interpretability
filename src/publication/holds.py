@@ -234,6 +234,11 @@ def summary(r, data):
         "to the selected value on each step. A pulse lasts one decision. Random directions use "
         "the signed perturbation magnitude recorded in the corresponding full treatment."
     )
+    r.text(
+        "Simultaneous changes across several motion measures imply that an edit can have more "
+        "than one consequence. Holding even a naturally observed value across strides can "
+        "put the network into a state it rarely visits on its own."
+    )
     if gen := data.get("bearings"):
         if data.get("effects"):
             r.typ.append("#pagebreak()")
@@ -286,8 +291,3 @@ def summary(r, data):
                     f"{check['omit_one']:+.1f} degrees. Restricting to the {check['stable_n']} "
                     f"starts with a stable original gives {check['stable_mean']:+.1f} degrees."
                 )
-    r.text(
-        "Simultaneous changes across several motion measures imply that an edit can have more "
-        "than one consequence. Holding even a naturally observed value across strides can "
-        "put the network into a state it rarely visits on its own."
-    )
