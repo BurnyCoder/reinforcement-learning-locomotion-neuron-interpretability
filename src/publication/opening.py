@@ -181,8 +181,16 @@ def render(base, root, data):
                 ("Rotated", *check["layers"][0]),
                 ("Random ReLU", control["delta"], *control["ci"]),
             ]
-            chart_text = plot("First layer   /   learned skill minus each control", contrasts)
+            chart_text = plot(
+                "First layer   /   learned skill minus each control", contrasts, highlight=False
+            )
             (base / "docs/feature-controls.svg").write_text(chart_text, encoding="utf-8", newline="\n")
+    if data.get("steering", {}).get("audit", {}).get("verified") and data["steering"]["candidates"]:
+        from .steering_display import control_plot
+
+        (base / "docs/steering-effects.svg").write_text(
+            control_plot(data["steering"]["candidates"]), encoding="utf-8", newline="\n"
+        )
     if audit := data.get("test", {}).get("audit"):
         from .competence import arrival_chart
 

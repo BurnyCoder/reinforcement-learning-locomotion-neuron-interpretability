@@ -96,6 +96,8 @@ def paired_means(data, units):
 
 def attach_steering(folder, inventory, result):
     """Check each frozen candidate against its own raw swaps and control draws."""
+    from .steering_audit import verify
+
     measures = []
     long = [[] for _ in result["candidates"]]
     for index in range(result["starts"]):
@@ -106,6 +108,7 @@ def attach_steering(folder, inventory, result):
             arrays = {key: data[key] for key in ablation.FIELDS}
             for candidate, rows in zip(result["candidates"], long, strict=True):
                 rows.append(ablation.summarize_start(arrays, candidate))
+    result["audit"] = verify(folder.parents[1], result, measures)
     swaps, random = np.mean(measures, axis=0)
     for i, unit in enumerate(inventory):
         unit.update(test_swap=float(swaps[i]), control=float(random[i]))
@@ -136,7 +139,10 @@ def attach(root, data):
         attach_rules(root, items, data["rules"])
     h3 = data.get("steering", {})
     if h3.get("phase") == "test" and h3.get("complete"):
+        from .steering_display import first_start
+
         attach_steering(root / "steering/test", items, h3)
+        h3["paired_paths"] = first_start(root / "steering/test", h3)
     language = data.get("language", {})
     if language.get("complete"):
         audit_path = root / "audit/blind.json"
@@ -430,6 +436,25 @@ def _steering(r, h3):
         r.text(
             "At least one early positive control lacked a positive lower bound. This short horizon "
             "can miss a later turn. An inconclusive steering result cannot exclude later control."
+        )
+    if "audit" in h3:
+        audit = h3["audit"]
+        if h3["candidates"]:
+            caption = (
+                "Each group shows the candidate swap relative to the original path, then minus "
+                "the peer and matched random directional effects. The lines show unadjusted "
+                "intervals. The tables give the simultaneous one-sided lower bounds for decisions."
+            )
+            r.md.append(f"![{caption}](../docs/steering-effects.svg)")
+            r.typ.append(
+                f'#figure(image("../docs/steering-effects.svg",width:100%), caption: [{caption}])'
+            )
+        r.text(
+            "The offline check recovered the frozen candidates, peer groups and shuffled rules, "
+            f"then reproduced all {audit['contrasts']} contrasts and their lower limits with "
+            f"{audit['resamples']:,} paired draws. The maximum absolute discrepancy between a "
+            "random edit's realized length and the intended neuron change was "
+            f"{audit['max_dose_error']:.3g} activation units."
         )
     for candidate in h3["candidates"]:
         name = f"Layer {candidate['layer']}, neuron {candidate['unit']}"

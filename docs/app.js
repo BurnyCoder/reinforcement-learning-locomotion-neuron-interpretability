@@ -52,8 +52,9 @@ function poly(root, points, stroke, width = 3, dash = "") {
 
 // Fit all paths together in simulator coordinates. The marker ring is a symbol,
 // distinct from the filled disk that shows the physical 0.20 arrival radius.
-function ground(id, original, goal, frame, edited = [], random = [], donor = null) {
+function ground(id, original, goal, frame, edited = [], random = [], donor = null, extent = []) {
   const all = [...original, ...edited, ...random, goal];
+  all.push(...extent);
   if (pair(donor)) all.push(donor);
   const bounds = [0, 1].map(d => {
     const values = all.map(p => p[d]);
@@ -545,6 +546,63 @@ function showSensitivity(record) {
   menu.onchange();
 }
 
+function showCausal(result) {
+  const views=result?.paired_paths, candidates=result?.candidates;
+  show("causal", Boolean(views?.length && candidates?.length));
+  if (!views?.length || !candidates?.length) return;
+  const menu=$("swap-unit"), draw=$("swap-draw"), side=$("swap-side"), arm=$("swap-arm"), slider=$("swap-frame");
+  menu.replaceChildren();
+  draw.replaceChildren();
+  candidates.forEach((c,i)=>{node(menu,"option","Layer "+c.layer+" · Unit "+c.unit).value=i;});
+  views[0].candidates[0].random.forEach((_,i)=>{node(draw,"option",String(i+1)).value=i;});
+  function choose() {
+    const c=candidates[+menu.value], view=views[+side.value], sample=view.candidates[+menu.value];
+    const original=view.original, edited=sample[arm.value], random=sample.random[+draw.value];
+    const status=c.supported ? "criteria met" : "criteria unmet";
+    put("swap-outcome", "Steering " + status + " on " + result.starts + " independent starts. The fitted rule predicted the sign of the change with " +
+      percent(c.sign_accuracy) + " accuracy versus " + percent(c.shuffled_accuracy) + " for shuffled rules. Both responses were zero on " +
+      c.jointly_inactive + " starts.");
+    const contrasts=$("swap-contrasts");
+    contrasts.replaceChildren();
+    for (const [k,name] of [["prediction","Sign accuracy gain"],["d5","Shift toward donor"],["over_peers","Shift minus peers"],["over_random","Shift minus random"]]) {
+      const m=c.contrasts[k], box=node(contrasts,"div");
+      node(box,"strong",name);
+      const fmt=k==="prediction" ? v=>signed(100*v,2)+" pp" : v=>signed(v,7);
+      node(box,"output",fmt(m.mean)+" · lower "+fmt(m.lower));
+    }
+    put("swap-activity","At the first decision the recorded response was "+precise(sample.responses[0])+
+        " for this target and "+precise(sample.responses[1])+" for the other goal.");
+    const trips=$("swap-trip");
+    trips.replaceChildren();
+    for (const [title,line] of [["Original",original],["Edited",edited],["Random",random]]) {
+      const box=node(trips,"div");
+      node(box,"strong",title + (line.hit ? " · reached" : " · timed out") + " at " + line.steps);
+      node(box,"output","Shift at step 5 · " + shiftText(line.d5) + ". Step 25 · " + shiftText(line.d25) + ".");
+    }
+    slider.max=Math.max(original.steps,edited.steps,random.steps);
+    slider.value=Math.min(Number(slider.value),Number(slider.max));
+    const fixed=[...edited.xy,...random.xy];
+    slider.oninput=()=>{
+      const t=+slider.value;
+      put("swap-now",t);
+      ground("swap-map",original.xy,view.goal,Math.min(t,original.steps),edited.xy.slice(0,t+1),
+        random.xy.slice(0,t+1),view.donor,fixed);
+      const distance=line=>Math.hypot(...line.xy[Math.min(t,line.steps)].map((v,i)=>v-view.goal[i]));
+      put("swap-details-all","Distance to target at this decision · original "+number(distance(original),4)+
+        ", edited "+number(distance(edited),4)+", random "+number(distance(random),4)+".");
+    };
+    slider.oninput();
+    const group=c.extended[arm.value],delta=group.versus_original;
+    put("swap-wide","Across all starts · "+arm.selectedOptions[0].textContent+". Mean absolute change per motor "+
+      number(group.action_mae,6)+". Mean torso angle difference at decision 25 or earlier arrival "+
+      number(group.angle25,2)+"°. Arrival "+percent(group.hit)+" versus "+percent(c.extended.original.hit)+
+      " originally. Paired difference "+signed(100*delta[0],2)+" percentage points ["+
+      delta.slice(1).map(v=>signed(v*100,2)).join(", ")+"]. This descriptive 95% interval has no multiplicity adjustment.");
+  }
+  for (const element of [menu,draw,side,arm]) element.onchange=choose;
+  choose();
+}
+
 function renderEvidence(data) {
   const {rules:r, language:l, steering:s} = data;
   for (const id of ["rules", "language", "steering"]) $(id).replaceChildren();
@@ -683,6 +741,7 @@ function render(data) {
   setupArrivals(data);
   showFits(data.rules);
   showSensitivity(data.secondary);
+  showCausal(data.steering);
   renderEvidence(data);
   renderResponse(data.response_curves);
 }
