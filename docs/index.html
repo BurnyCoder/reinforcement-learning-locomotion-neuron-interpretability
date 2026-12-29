@@ -215,17 +215,22 @@
               <h3>Fitted mathematical rule</h3>
               <p>The fitted tree or constant predicts the raw activation. Compare inputs after rounding to float32, as in the fitted model.</p>
               <pre id="unit-rule" tabindex="0" aria-label="Fitted rule"></pre>
+              <p id="unit-skill" hidden></p>
+              <p id="unit-symbolic" hidden></p>
             </div>
             <div>
               <h3>Local Qwen 3.5 description</h3>
-              <p>Unverified. Qwen sees standardized responses. A negative value means below the discovery mean. Raw activations are nonnegative. Independent tests will check the predictions.</p>
+              <p>Qwen sees standardized responses. A negative value means below the discovery mean. Raw activations are nonnegative. Treat each description as a hypothesis.</p>
               <p id="unit-description"></p>
+              <p id="unit-accuracy" hidden></p>
             </div>
           </div>
           <div id="swap-details" hidden>
             <h3>Five-step displacement</h3>
             <p id="swap-line">Exploratory discovery mean after a one-action swap <strong id="shift-value" class="mono"></strong></p>
-            <p id="control-line">Control from separate test trips <strong id="control-value" class="mono"></strong></p>
+            <p id="test-line" hidden>Swap on independent test starts <strong id="test-shift" class="mono"></strong></p>
+            <p id="control-line">Random direction of matched length on those same test starts <strong id="control-value" class="mono"></strong></p>
+            <p id="test-candidate" hidden></p>
             <p>Each number gives a shift from the unmodified path in simulator units. Positive values point along the axis from the original goal toward the alternative goal. A discovery estimate alone cannot establish directional control.</p>
           </div>
         </div>
