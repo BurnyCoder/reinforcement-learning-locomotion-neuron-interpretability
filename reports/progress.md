@@ -3,7 +3,7 @@
 <!-- measured-progress -->
 ## Study coverage
 
-Rules cover 1,024 of the 2,436 planned neurons (42.0%). 1 of 7 policies have completed the neuron comparisons. These counts describe coverage. They do not measure elapsed or remaining compute.
+Rules cover 1,040 of the 2,436 planned neurons (42.7%). 1 of 7 policies have completed the neuron comparisons. These counts describe coverage. They do not measure elapsed or remaining compute.
 
 The [plan](plan.md) has three stages for each controller, covering individual neurons, circuit analysis and reconstruction. Counting these equally gives 1 of 21 completed controller stages (4.8%). Circuit runs have yet to start. This coarse count assigns no partial credit to work underway.
 
@@ -11,7 +11,7 @@ The remaining 2,824 Qwen targets and 2,824 Gemma panels would use about 4.44 hou
 
 | Later policy | Stage | Rules | Qwen | Gemma | Matched starts |
 | --- | --- | ---: | ---: | ---: | ---: |
-| MountainCar ARS | Controls complete | 0/16 | 0/32 | 0/32 | — |
+| MountainCar ARS | Rules fitted | 16/16 | 0/32 | 0/32 | — |
 | MountainCar PPO | Awaiting pilot | 0/128 | 0/256 | 0/256 | — |
 | PointMass | Awaiting pilot | 0/500 | 0/1000 | 0/1000 | — |
 | Swimmer | Awaiting pilot | 0/128 | 0/256 | 0/256 | — |
@@ -26,6 +26,10 @@ Whole-computer means by transfer phase include other programs and concurrent run
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | MountainCar ARS | pilot | 5 | 15.7% | 69.1% | 9.2% | 30.8% | 6.03% | 0.62% |
 | MountainCar ARS | controls | 4 | 24.2% | 68.7% | 7.5% | 30.0% | 6.12% | 0.56% |
+| MountainCar ARS | discovery | 9 | 17.7% | 67.3% | 6.1% | 29.8% | 5.93% | 0.72% |
+| MountainCar ARS | validation | 6 | 22.0% | 67.6% | 8.0% | 28.2% | 6.07% | 0.66% |
+| MountainCar ARS | fit | 3 | 20.4% | 67.3% | 8.3% | 29.1% | 6.05% | 0.48% |
+| MountainCar ARS | steer-discovery | 2 | 23.8% | 68.3% | 13.5% | 29.0% | — | 2.03% |
 
 ## Ant snapshot from the archived records
 
@@ -145,6 +149,8 @@ With one pair, Gemma chose A on 54.7% of exact, 54.7% of reversed and 27.3% of u
 
 All checkpoints are pretrained. No hosted inference or GPU rental charges were incurred. Electricity is unmetered. The [run matrix](runs.md) lists the remaining models and circuits. See the [local monitor](http://127.0.0.1:18436/) for live progress.
 <!-- end-measured-progress -->
+
+2026-12-29 18:54:19 UTC · The [MountainCar ARS discovery stage](experiments/car-ars/experiment.md) has finished. All fitted units varied. Every [scheduled discovery trip](../results/transfer/car-ars/edits/discovery/summary.json) supplied a match. The [selection review](reviews/16-car-ars.md) records why the winner needs a new sample. The next steps are local Qwen descriptions, Gemma calibration and a pre-test freeze.
 
 2026-12-29 18:51:32 UTC · Neither [MountainCar control](experiments/car-ars/experiment.md) reached the flag. All paired contrasts agreed, so the bootstrap interval has zero width. The [review](reviews/16-car-ars.md) explains the uncertainty. The next steps are discovery, validation and the first comparison of donor responses at similar positions on opposite passes.
 
