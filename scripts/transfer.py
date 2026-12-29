@@ -14,7 +14,7 @@ from transfer.trials import ROOT, STAGES, execute
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("key", choices=KEYS)
-    parser.add_argument("stage", choices=(*STAGES, "fit", "score"))
+    parser.add_argument("stage", choices=(*STAGES, "fit", "score", "steer-discovery", "steer-test"))
     parser.add_argument("--jobs", type=int, default=4)
     args = parser.parse_args()
     torch.set_num_threads(1)
@@ -22,9 +22,14 @@ def main():
     if args.stage in STAGES:
         execute(args.key, args.stage)
         return
+    root = ROOT / args.key
+    if args.stage.startswith("steer-"):
+        from transfer.interventions import run
+
+        run(root, args.key, args.stage.removeprefix("steer-"), args.jobs)
+        return
     from transfer import ruleset
 
-    root = ROOT / args.key
     if args.stage == "fit":
         ruleset.fit(root, args.key, load(args.key)[0], args.jobs)
     elif args.stage == "score":
