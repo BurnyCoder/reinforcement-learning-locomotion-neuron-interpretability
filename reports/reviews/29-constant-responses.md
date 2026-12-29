@@ -11,3 +11,7 @@ The [original protocol](../preregistration.md#h1--primary-test-of-individual-neu
 3. Compare the sampled frames with all recorded frames on exactly the same trips. The latter contain the former. Their difference describes what subsampling missed on those trips. It is not a comparison of independent samples. Report each controller separately without a significance test or a claim about unseen policies.
 
 The [script](../../scripts/audit_activity.py) reads saved trajectories and never changes the rule input files. Run it only on a completed evaluation. Use [the transfer archive instructions](../../docs/transfer.md) to fetch the corresponding full trajectories first. The [checks](../../tests/test_activity_sampling.py) include a missed pulse, a changed constant, a zero-width mask, a reordered observation and a nonfinite value.
+
+## What the recordings show
+
+The [full Ant recordings](../../results/activity-sampling/ant-sb3.json) contain changes on the discovery trips themselves, including [a brief response on an intact trip](../../results/ant-sb3/discovery/trips/0081.npz). The [PointMass record](../../results/activity-sampling/pointmass.json) shows no departures among its sampled constants. See the [complete per-policy table](../experiments/activity-sampling/experiment.md). The initial classification still determines which coordinates enter the primary estimation. The full audit is deliberately separate.
