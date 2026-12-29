@@ -33,6 +33,12 @@ def test_clearance_distinguishes_one_foot_from_flight_and_floor_penetration():
     np.testing.assert_allclose(measured[[0, 5, 8, 9]], [1.25, -0.60375, 0.5, 0.75])
 
 
+def test_symmetric_pose_with_alternating_ankle_axes():
+    q = poses()
+    q[:, 8:15:2] = [1, -1, -1, 1]
+    np.testing.assert_allclose(signals(q, [1, 0])[:, 1:5], 0.52 - 0.4 * 2**0.5 * np.sin(1))
+
+
 def test_axis_sign_inversion_and_absorbing_first_arrival():
     q = poses(2)
     q[:, 3:7] = [np.cos(np.pi / 8), 0, np.sin(np.pi / 8), 0]

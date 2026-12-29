@@ -25,8 +25,8 @@ def vertical(state):
 def clearances(state, up):
     """Analytic forward kinematics of the four diagonal limbs, in world height.
 
-    Hip joints turn about local z. Ankle axes alternate sign relative to
-    the tangential axis, so the vertical contribution depends on sx * sy.
+    Hip joints turn about local z. The four ankle axes are (-sx*sy,1,0)
+    normalized. Their cross product with (sx,sy,0) has z = -sqrt(2)*sx.
     The minimum surface of a capsule lies on one of its two spherical ends.
     """
     zx, zy, zz = (v[:, None] for v in up)
@@ -38,7 +38,7 @@ def clearances(state, up):
     c, s = np.cos(hip), np.sin(hip)
     radial = (sx * c - sy * s) * zx + (sx * s + sy * c) * zy
     hinge = upper + 0.2 * radial
-    end = hinge + 0.4 * (radial * np.cos(ankle) - np.sqrt(2) * sx * sy * np.sin(ankle) * zz)
+    end = hinge + 0.4 * (radial * np.cos(ankle) - np.sqrt(2) * sx * np.sin(ankle) * zz)
     # The torso sphere always extends below the proximal end at its own center.
     lower = np.minimum(np.minimum(upper, hinge), end).min(axis=1) - 0.08
     return end - 0.08, np.minimum(state[:, 2] - 0.25, lower)
