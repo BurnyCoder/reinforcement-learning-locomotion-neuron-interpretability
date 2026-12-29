@@ -75,3 +75,60 @@ def test_candidate_peers_get_full_swaps_and_random_draws_are_matched():
             assert requested == 0
         else:
             assert hidden[1] == 0 and requested == 2
+
+
+def test_full_start_and_reduction_with_missing_pair(tmp_path):
+    """A two-state orbit gives a known winning unit and exactly replayable interventions."""
+    import pytest
+
+    from locomotion.runtime import save_json
+    from transfer.interventions import evaluate
+    from transfer.outcomes import summarize
+
+    params = [
+        (torch.tensor([[0.0, 1.0], [0.0, -1.0]] + [[0.0, 0.0]] * 8), torch.zeros(10)),
+        (torch.tensor([[0.013, -0.007] + [0.0] * 8]), torch.zeros(1)),
+    ]
+    actor = Actor("car-ars", params, None)
+    env = Sim()
+    trial = collect(env, actor, "discovery", 0, "actor")
+    h = trial["h0"]
+    stats = [{"mean": h.mean(0), "low": h.min(0), "high": h.max(0), "positive": (h > 0).mean(0)}]
+    save_json(tmp_path / "rules/layer-0.json", {**stats[0], "std": h.std(0), "rules": [None] * 10})
+    for split in ("discovery", "test"):
+        trial = collect(env, actor, split, 0, "actor")
+        selected = [] if split == "discovery" else report["candidates"]
+        labels = list(arms(actor.widths, selected))
+        out = tmp_path / "edits" / split
+        path = out / "start_000.npz"
+
+        def replay(signature, number=0):
+            return evaluate(
+                env,
+                actor,
+                trial,
+                path if number == 0 else out / "start_001.npz",
+                split,
+                np.ones(2),
+                stats,
+                labels,
+                signature,
+            )
+
+        assert replay("abc")
+        assert replay("abc")
+        with pytest.raises(ValueError, match="signature"):
+            replay("def")
+        report = summarize(tmp_path, env.key, split, [0], actor.widths, stats, selected)
+        save_json(out / "summary.json", report)
+        assert report["candidates"][0]["unit"] == 0
+        assert report["units"][0]["swap_projection"] > report["units"][1]["swap_projection"]
+        assert report["units"][0]["sign"] == 0.5
+        trial = collect(env, actor, split, 1, "actor")
+        trial["obs"][:, 1] = 0
+        assert not replay("abc", 1)
+        with np.load(out / "start_001.npz") as f:
+            assert not f["matched"] and f["index"] == 1
+    effects = report["candidates"][0]["effects"]["over_random"]
+    assert effects["ci"] is None
+    assert "held_mean" in report["candidates"][0]["outcomes"]
