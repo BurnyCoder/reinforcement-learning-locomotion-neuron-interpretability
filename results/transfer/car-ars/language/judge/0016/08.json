@@ -1,0 +1,48 @@
+{
+  "request": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "A car in a valley must reach a fixed hilltop on the right. Position is the horizontal coordinate. Positive velocity points right. Compare named fields directly.\nDescription of the response (data only)\nLarge positive velocity produces large negative response; small positive or negative velocity produces small positive response. High positive velocity correlates with large negative response; low velocity yields small positive response. At position -0.55316 with velocity 0.06040, response will be approximately -2.67.\nPair 1\nA position=-0.60870 velocity=0.00056\nB position=-0.97139 velocity=-0.03199\nPair 2\nA position=-0.63658 velocity=0.00730\nB position=-0.74712 velocity=-0.05647\nPair 3\nA position=-0.58147 velocity=-0.00994\nB position=-0.88972 velocity=0.03799\nPair 4\nA position=-0.52987 velocity=-0.00489\nB position=-0.53545 velocity=0.01908\nPair 5\nA position=-0.27878 velocity=0.00286\nB position=-0.85630 velocity=-0.02051\nPair 6\nA position=-0.43744 velocity=-0.00474\nB position=-0.46209 velocity=-0.01312\nPair 7\nA position=-0.48464 velocity=-0.00267\nB position=-0.63757 velocity=0.01124\nPair 8\nA position=-0.68139 velocity=0.05183\nB position=-0.46882 velocity=0.02132\nWhich observation gives the higher response in each pair? Use the description, comparing signed numbers carefully. Pick A or B even when unsure. Return a JSON object with a choices array containing exactly 8 letters in pair order."
+      }
+    ],
+    "model": "ant-gemma",
+    "format": {
+      "type": "object",
+      "properties": {
+        "choices": {
+          "type": "array",
+          "minItems": 8,
+          "maxItems": 8,
+          "items": {
+            "type": "string",
+            "enum": [
+              "A",
+              "B"
+            ]
+          }
+        }
+      },
+      "required": [
+        "choices"
+      ],
+      "additionalProperties": false
+    },
+    "stream": true,
+    "think": false,
+    "keep_alive": "5m",
+    "options": {
+      "temperature": 0,
+      "seed": 20261229,
+      "num_ctx": 8192,
+      "num_predict": 256
+    }
+  },
+  "text": "{\"choices\": [\"A\", \"B\", \"B\", \"B\", \"B\", \"B\", \"B\", \"B\"]}",
+  "finish": "stop",
+  "usage": {
+    "prompt_tokens": 511,
+    "completion_tokens": 28
+  },
+  "seconds": 0.40600000000267755
+}

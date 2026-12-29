@@ -212,6 +212,17 @@ def _interventions(r, row, detail):
             "Later outcomes refer to the suffix after the matched state. "
             "A held replacement continues until the task ends. Other changes last one decision."
         )
+        r.text(
+            "Changes in remaining decisions relative to the original, with paired 95% intervals, were "
+            + ", ".join(
+                f"{k.replace('_', ' ')} {interval(arms[k]['steps']['minus_original'])}"
+                for k in ("swap", "held_zero", "held_mean")
+            )
+            + ". A short trip can also reflect an early fall. The fraction with any activation "
+            "outside that layer’s discovery ranges was "
+            f"{data['swap_outside']['mean']:.2%} for a swap and {data['random_outside']['mean']:.2%} "
+            "for a matched random perturbation."
+        )
 
 
 def describe(r, row, detail):
