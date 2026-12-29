@@ -4,6 +4,7 @@ Only completed records become estimates. A failed gate and a missing result
 remain distinct. Quantities with different units never enter a pooled effect.
 """
 
+import hashlib
 from collections import defaultdict
 
 from locomotion.runtime import read
@@ -81,6 +82,19 @@ def agent(root, spec):
             "contrast": trial.get("contrast"),
             "pass": trial["pass"],
         }
+        receipt = _record(root / f"audit/{phase}.json")
+        if receipt:
+            digest = hashlib.sha256(
+                (root / phase / "summary.json").read_bytes().replace(b"\r\n", b"\n")
+            ).hexdigest()
+            if not (
+                receipt["verified"]
+                and receipt["key"] == key
+                and receipt["stage"] == phase
+                and receipt["summary_sha256_lf"] == digest
+            ):
+                raise ValueError(f"Stale {key} {phase} audit")
+            trials[phase]["audit"] = receipt
         if not trial["pass"]:
             failed = phase
     rules = _record(root / "rules/summary.json")

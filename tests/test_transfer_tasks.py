@@ -50,6 +50,20 @@ def exercise(index):
         assert first.dtype == np.float64
     before = env.state()
     steps = [env.step(a) for a in tape]
+    if key.startswith("car-"):
+        from publication.transfer_audit import audit_car
+
+        # A synthetic prefix exercises both the double-valued reset and stored float32 steps.
+        audit_car(
+            {
+                "state": np.stack([before, *[s.state for s in steps]]),
+                "obs": np.stack([first, *[s.obs for s in steps[:-1]]]),
+                "action": tape,
+                "arrived": np.array([False, *[s.arrived for s in steps]]),
+                "reward": np.array([s.reward for s in steps]),
+                "final_obs": steps[-1].obs,
+            }
+        )
     if key == "swimmer":
         assert steps[0].obs[-1] == np.float32(0.999)
     for start in (0, 5, 5):
