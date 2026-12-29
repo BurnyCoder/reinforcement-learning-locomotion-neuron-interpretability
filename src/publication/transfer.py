@@ -62,6 +62,7 @@ def _phase(row):
 def agent(root, spec):
     """Collect a compact summary without needing simulator packages or a running server."""
     from .ledger import AGENTS, machine, reader_timing, samples, writer_stats
+    from .usage import interval
 
     key = spec["key"]
     name = NAMES[key]
@@ -147,6 +148,7 @@ def agent(root, spec):
         "budget": edits.get("planned"),
         "completed": completed,
         "resources": {k: machine(v) for k, v in by_phase.items()},
+        "timers": [interval(read(f)) for f in sorted((root / "timers").glob("*.json"))],
     }
     row["phase"] = _phase(row)
     return row
@@ -177,10 +179,18 @@ def progress(rows):
     phase = "| Later policy | Stage | Rules | Qwen | Gemma | Matched starts |\n| --- | --- | ---: | ---: | ---: | ---: |"
     data = []
     timing = []
+    windows = []
     for row in rows:
         n = row["n"]
         matches = "—" if row["matches"] is None else f"{row['matches']}/{row['budget']}"
         name = row["name"]
+        for w in row.get("timers", []):
+            gpu = f"{w['gpu']:.1f}%" if w["gpu"] is not None else f"invalid ({w['invalid']})"
+            for label, job in w["work"].items():
+                windows.append(
+                    f"| {name} | {label} | {w['start'][:19]} | {w['elapsed']:.1f} | {gpu} | "
+                    f"{w['vram']:.1f}% | {job['cpu']:.1f}% | {job['ram']:.1f}% |"
+                )
         phase += (
             f"\n| {name} | {row['phase']} | {row['inventory']}/{n} | "
             f"{row['writer']['count']}/{2 * n} | {row['judged']}/{2 * n} | {matches} |"
@@ -206,6 +216,18 @@ def progress(rows):
         "the measurement is unavailable. See the [run matrix](runs.md) for phase order."
     )
     yield from timing
+    if windows:
+        yield (
+            "The Windows samples below isolate the dedicated model runner’s busiest GPU engine "
+            "over the entire interval and its mean dedicated video allocation. CPU covers the "
+            "local model server, runner and client as a share of total capacity. RAM is the sum "
+            "of their working sets at the end and can count shared pages twice. An invalid GPU "
+            "timer suppresses utilization for the window. The count in parentheses records how many failed."
+        )
+        yield (
+            "| Controller | Phase | UTC start | Seconds | GPU | VRAM | CPU | RAM |\n"
+            "| --- | --- | --- | ---: | ---: | ---: | ---: | ---: |\n" + "\n".join(windows)
+        )
     if data:
         yield (
             "Whole-computer means by transfer phase include other programs and concurrent runs. "

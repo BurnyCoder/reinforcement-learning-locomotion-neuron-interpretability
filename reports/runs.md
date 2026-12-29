@@ -8,6 +8,8 @@ The corrected [discovery](../results/ant-sb3/discovery/summary.json), [validatio
 
 ## Run order
 
+The [Ant language evaluation](summary.md#h2--blind-description-test) finished, including the rotated panel, deliberate reversals and sparse comparisons. The [independent audit](../results/ant-sb3/audit/blind.json) checked the observed answers and intervals. The [reader review](reviews/15-ant-language.md) explains the inconclusive result. The [transfer implementation review](reviews/14-transfer-implementation.md) identifies checks required before interpreting each new controller.
+
 The [Ant steering test](summary.md#h3--paired-intervention-test) finished. The [independent review](reviews/13-steering.md) confirmed the candidate set, paired measurements and decision thresholds. The original, swapped, random and clamped trajectories are available in the [raw records](../results/ant-sb3/steering/test/). The earlier discovery screen selected the candidates. The new starts measured their effects. No candidate met all criteria.
 
 The [primary Ant rule comparison](summary.md#h1--individual-neurons-versus-rotations) has completed. Its [review](reviews/11-neuron-prediction.md) separates the registered effect, individual layer estimates and exploratory influence checks. The [sensitivity runs](summary.md#secondary-rule-comparisons) also finished. They vary tree depth, coordinates and access to the goal, compare symbolic and linear rules, and evaluate random rectified features. [Independent verification](reviews/12-sensitivity.md) covers the positive, null and negative comparisons.
@@ -37,7 +39,7 @@ ARS stands for Augmented Random Search, which adjusts weights using returns. PPO
 <!-- run-record -->
 | Controller | Stage | Neurons | Qwen | Gemma | Tree gap | Language |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| [GoalReachAnt](experiments/ant/experiment.md) | Ant · held-out evaluation | 1,024 | 2,048 | 1,943 | +0.0599 | inconclusive |
+| [GoalReachAnt](experiments/ant/experiment.md) | Neuron study complete | 1,024 | 2,048 | 2,048 | +0.0599 | inconclusive |
 | MountainCar ARS | Awaiting pilot | 16 | 0 | 0 | — | — |
 | MountainCar PPO | Awaiting pilot | 128 | 0 | 0 | — | — |
 | PointMass | Awaiting pilot | 500 | 0 | 0 | — | — |

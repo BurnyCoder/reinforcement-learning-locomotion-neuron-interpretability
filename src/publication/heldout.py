@@ -356,7 +356,7 @@ def _text(r, h2):
         )
 
     def fmt(x):
-        return "—" if x is None else f"{x:.1%}"
+        return "—" if x is None else f"{x:.3%}"
 
     rows = []
     for name, label in (("native", "Neurons"), ("rotated", "Rotation panel")):
@@ -403,6 +403,21 @@ def _text(r, h2):
             "cannot identify what prompted a choice."
         )
         if "panel" in h2:
+            p = h2["panel"]
+            n = len(p["answers"]) // 2
+            counts = []
+            for name, targets in (("native", p["answers"][:n]), ("rotation", p["answers"][n:])):
+                unchanged = sum(a == p["absent"] for a in targets)
+                changes = sum(a != b for row in targets for a, b in zip(row, p["absent"], strict=True))
+                counts.append(
+                    f"{unchanged:,} of {n:,} {name} targets matched the full sequence "
+                    f"({changes:,} of {n * len(p['absent']):,} individual answers differed)"
+                )
+            r.text(
+                f"With no description, the common sequence was {p['absent']}. "
+                + " and ".join(counts)
+                + "."
+            )
             caption = (
                 "The share choosing A across targets at each question, with half credit for ties "
                 "in the reference ordering. Each dashed boundary starts a new request. The last "
@@ -420,6 +435,15 @@ def _text(r, h2):
                 f"and {100 * cap['rotated']['bound']:.3f} for the rotation panel. This exploratory calculation "
                 "describes how much predictions vary with the assignment. It cannot evaluate a different reader."
             )
+            a, b = [v["omit_request"] for v in (cap["native"], cap["rotated"])]
+            r.text(
+                "Each batch uses one generated answer array, so errors within it can be dependent. "
+                f"Omitting each of the {len(a)} common batches in turn gave gains ranging from "
+                f"{100 * min(a):+.3f} to {100 * max(a):+.3f} percentage points for neurons and "
+                f"from {100 * min(b):+.3f} to {100 * max(b):+.3f} for the rotation panel. "
+                "These are descriptive deletion ranges. The registered intervals resample pairs "
+                "and can understate uncertainty from dependence within a batch."
+            )
     for name, label in (
         ("native", "Neurons"),
         ("rotated", "Rotation panel"),
@@ -428,8 +452,8 @@ def _text(r, h2):
         group = h2[name]
         lo, hi = group["ci95"]
         r.text(
-            f"{label} gain contrast {100 * group['gain']:+.3f} percentage points "
-            f"(95% interval {100 * lo:+.3f} to {100 * hi:+.3f}). The decision was {group['conclusion']}."
+            f"{label} gain contrast {100 * group['gain']:+.4f} percentage points "
+            f"(95% interval {100 * lo:+.4f} to {100 * hi:+.4f}). The decision was {group['conclusion']}."
         )
     for name, label in (("native", "Neurons"), ("rotated", "Rotation panel")):
         group = h2[name]

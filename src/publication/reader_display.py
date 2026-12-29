@@ -11,7 +11,7 @@ import numpy as np
 from locomotion.runtime import read
 
 
-def assignment_limits(labels, choices, widths):
+def assignment_limits(labels, choices, widths, batch=None):
     """Reconstruct the signed contrast and an upper bound independent of answers.
 
     The valid fraction cancels across an entire permutation. See the derivation
@@ -35,6 +35,13 @@ def assignment_limits(labels, choices, widths):
         if abs(gain) > bound + 1e-12:
             raise ValueError("Gain exceeds the maximum permitted by the reader outputs")
         result[key] = {"gain": float(gain), "bound": float(bound)}
+        if batch is not None:
+            # A generated array can make choices dependent even on disjoint resets.
+            groups = np.arange(choices.shape[1]) // batch
+            scores = (labels[ids] * deltas[ids]).mean(0)
+            if groups[-1] < 1:
+                raise ValueError("Omission needs multiple reader batches")
+            result[key]["omit_request"] = [float(scores[groups != g].mean()) for g in np.unique(groups)]
     return result
 
 
@@ -97,7 +104,9 @@ def display(root, records, inventory):
         np.array(read(folder / "absent.json")["choices"]),
     )
     np.testing.assert_array_equal(panel["accuracy"], [r["accuracy"] for r in records])
-    panel["limits"] = assignment_limits(labels, np.asarray(answers), [256] * 4)
+    panel["limits"] = assignment_limits(
+        labels, np.asarray(answers), [256] * 4, inputs["reader"]["batch_pairs"]
+    )
     estimates = read(folder.parent / "summary.json")
     for key, value in panel["limits"].items():
         np.testing.assert_allclose(value["gain"], estimates[key]["gain"], rtol=0, atol=1e-12)

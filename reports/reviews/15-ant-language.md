@@ -1,0 +1,22 @@
+# Review of the blinded Ant explanation test
+
+## Decision
+
+**Inconclusive.** [The calibration rule](../preregistration.md#h2--do-words-predict-activity) requires reliable performance on known physical comparisons. [Gemma failed](../../results/ant-sb3/audit/calibration.json). The [separate single-pair trial](../../results/ant-single/audit/calibration.json) improved sensitivity to instructions but also missed its thresholds. The original batched procedure went forward for all targets. Its [held-out intervals](../summary.md#h2--blind-description-test) include zero for native, rotated and difference contrasts. No second held-out format was selected.
+
+## Independent checks
+
+- The [lock](../../results/ant-sb3/audit/lock.json) and [discovery audit](../../results/ant-sb3/audit/writer-complete.json) precede scoring. The writer received sampled discovery inputs. Validation served the known-rule checks. The [post-score audit](../../src/publication/blind.py) reconstructed the test input digest and regenerated the common pairs from start IDs. The input pair selection used no activation rank, except for the separately labeled active-versus-quiet comparison.
+- [Reader verification](../../src/publication/reader_audit.py) regenerated the prompt and answer grammar of every batch, checked the model and decoding configuration and parsed the raw completions separately. All common answers were valid. Reversals covered the prespecified first coordinate of each layer and basis. The [audit result](../../results/ant-sb3/audit/blind.json) records the number of requests, ranges of token counts and the digest of the summary.
+- The [offline calculation](../../scripts/audit_blind.py) checked the direction of every comparison from the hidden responses and assigned half credit to ties and zero to invalid replies. Permutations move entire answer sequences within each layer and basis. The audit repeated the shuffle and resampled common pair blocks, reproducing all three gains and intervals. [A signed-score identity](../experiments/ant/reader-display.md) independently recovers the gains. The [unit records](../../results/ant-sb3/language/units.json) include constant and untied-only results. A missing untied score means every common comparison tied.
+- The [interactive record](https://burnycoder.github.io/reinforcement-learning-locomotion-neuron-interpretability/#reader) displays the two five-decimal input strings and graded responses. Responses were hidden during inference. Comparing nearly equal responses can require more precision than the reader receives, or a more detailed rule than the requested description. The primary numerical predictor uses the original observations.
+
+## What went wrong with the measurement
+
+[Without a description](../../results/ant-sb3/language/judge/absent.json) the reader alternated between the two letters throughout. The [pattern display](../../docs/reader-patterns.svg) shows how often it did the same with a real description. Most complete answer sequences matched this shared control for both bases. An almost perfectly balanced marginal frequency of A and B hid this regularity. Neither balanced marginals nor valid JSON establish use of the explanation.
+
+When predictions hardly vary across descriptions, reassigning them within layers can barely change accuracy for any answer key. The [output-dependent bound](../experiments/ant/reader-display.md) formalizes this limitation. It depends only on the common responses and their reassignment. The observed performance of this reader cannot tell us whether a different reader or a human could use Qwen’s descriptions. The [one-question diagnostic](../experiments/ant/reader-diagnostic.md) is consistent with sensitivity to format. It did not isolate the effect of output position, length or attention to the description.
+
+## Statistical limits
+
+A common pair is observed for every target. Neurons are not independent replicates. The two sides of each pair come from distinct trips, but a single generated response covers several such pairs. The registered paired bootstrap may miss dependencies among answers in that response. The [whole-request omission ranges](../summary.md#h2--blind-description-test) are descriptive sensitivity checks with no confidence level. We cannot recover a reliable test by selecting only non-alternating targets or by replaying the best-looking prompt. The mathematical prediction advantage and the absence of a supported steering candidate are separate results with their own controls.

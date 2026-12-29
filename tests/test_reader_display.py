@@ -28,6 +28,20 @@ def test_assignment_bound_is_tight_for_the_best_possible_labels():
     assert 0 < results["rotated"]["bound"] == -results["rotated"]["gain"]
 
 
+def test_omitting_a_batch_keeps_every_target_and_the_same_shuffles():
+    from locomotion.language import points, shuffled
+
+    _, labels, choices, _ = fixture()
+    labels = np.tile(labels, (1, 3))
+    choices = np.tile(choices, (1, 3))
+    choices[:, 2:4] *= -1
+    result = assignment_limits(labels, choices, [2], batch=2)
+    real = points(labels, choices) - shuffled(labels, choices, widths=[2])
+    for k, actual in zip(("native", "rotated"), np.split(real, 2), strict=True):
+        check = [np.delete(actual, [j, j + 1], axis=1).mean() for j in (0, 2, 4)]
+        np.testing.assert_allclose(result[k]["omit_request"], check, atol=1e-14)
+
+
 def fixture():
     """Include a tie, an invalid choice, and a response gap below display precision."""
     values = np.array(

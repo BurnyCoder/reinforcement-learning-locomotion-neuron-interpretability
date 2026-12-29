@@ -42,7 +42,15 @@ The [transfer design](reports/transfer-protocol.md) tests fixed goals and forwar
 
 **The first language check failed.** In [calibration](results/ant-sb3/audit/calibration.json), Gemma 4 performed near chance when given even a correct rule. Reversing the rule rarely changed its choices. With no description, it always returned the same alternating sequence. The [registered language result](reports/preregistration.md#h2--do-words-predict-activity) must therefore remain inconclusive. This leaves the accuracy of Qwen’s descriptions unresolved. The numerical and intervention tests use their own evidence.
 
-Asking [one question per prompt](reports/experiments/ant/reader-diagnostic.md) made the reader more responsive to the rule. Its [overall accuracy](results/ant-single/audit/calibration.json) still fell short. The [paired breakdown](reports/progress.md) shows where this change helped and where it hurt. The [held-out display protocol](reports/experiments/ant/reader-display.md) preserves the order of the original questions, including ties and failed answers.
+Asking [one question per prompt](reports/experiments/ant/reader-diagnostic.md) made the reader more responsive to the rule. Its [overall accuracy](results/ant-single/audit/calibration.json) still fell short. The [paired breakdown](reports/progress.md) shows where this change helped and where it hurt.
+
+**Gemma usually gave the same answers without the description.** On the unseen pairs, Gemma almost always alternated A and B. The [observed gain over shuffling](reports/summary.md#h2--blind-description-test) was very small and its interval included zero. Even with the most favorable possible answer key, the observed choices could have produced only a small gain. The [reader review](reports/reviews/15-ant-language.md) explains why this leaves Qwen’s descriptions unresolved.
+
+![Fraction choosing A versus the observed response order on each common pair](docs/reader-patterns.svg)
+
+[Inspect the actual questions](https://burnycoder.github.io/reinforcement-learning-locomotion-neuron-interpretability/#reader) for any Ant neuron or rotation control. Each teal bar shows how often Gemma picked A across targets. The orange marks show how often A actually had the larger response, counting ties as half. Different columns have different observations. The repeated choices alone cannot explain why the reader responded that way.
+
+![The first Ant neuron in the explorer with Qwen’s rule, all common answers and a tied pair](docs/reader.png)
 
 [Download GoalReachAnt from Hugging Face](https://huggingface.co/BurnyCoder/GoalReachAnt) for the original Stable-Baselines3 archive, a deterministic SafeTensors export and a runnable example. [Source and verification](docs/reference.md#model-mirror) explain how these relate to the training wrapper.
 
@@ -82,7 +90,7 @@ The [neuron explorer](https://burnycoder.github.io/reinforcement-learning-locomo
 
 ![A corrected fitted rule, the unverified local Qwen explanation and an exploratory displacement](docs/qwen.png)
 
-The tree predicts the raw response. Qwen sees values measured relative to the neuron's average on discovery trips. Below-average responses appear negative in the language prompt. A fluent explanation can still be wrong. [Gemma's blinded prediction test](reports/preregistration.md#h2--do-words-predict-activity) is pending.
+The tree predicts the raw response. Qwen sees values measured relative to the neuron's average on discovery trips. Below-average responses appear negative in the language prompt. A fluent explanation can still be wrong. [Gemma's blinded prediction test](reports/summary.md#h2--blind-description-test) was inconclusive.
 
 [Archived interface example from the retired engineering run](docs/neuron.png)
 
@@ -138,7 +146,7 @@ The [run matrix](reports/runs.md) links the weights and gives the layers, interv
 <!-- run-record -->
 | Controller | Stage | Neurons | Qwen | Gemma | Tree gap | Language |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| [GoalReachAnt](reports/experiments/ant/experiment.md) | Ant · held-out evaluation | 1,024 | 2,048 | 1,943 | +0.0599 | inconclusive |
+| [GoalReachAnt](reports/experiments/ant/experiment.md) | Neuron study complete | 1,024 | 2,048 | 2,048 | +0.0599 | inconclusive |
 | MountainCar ARS | Awaiting pilot | 16 | 0 | 0 | — | — |
 | MountainCar PPO | Awaiting pilot | 128 | 0 | 0 | — | — |
 | PointMass | Awaiting pilot | 500 | 0 | 0 | — | — |
@@ -164,6 +172,6 @@ The [implementation review](reports/reviews/02-code.md) records issues found bef
 - [x] Recompute discovery and validation after the [numerical correction](reports/amendment-01.md).
 - [x] Finish Qwen descriptions and test the independent local Gemma reader on known rules. Calibration failed.
 - [x] Freeze Ant discovery and verify the complete matched goal-use test.
-- [ ] Complete the locked neuron comparisons and sensitivity tests.
+- [x] Complete the locked Ant neuron comparisons and sensitivity tests.
 - [ ] Evaluate the six remaining controllers individually.
 - [ ] Test interpretable circuit replacements, starting with MountainCar.

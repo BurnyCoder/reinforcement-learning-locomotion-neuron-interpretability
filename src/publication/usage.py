@@ -18,9 +18,20 @@ def interval(row):
         }
         for label, w in row["work"].items()
     }
-    return {
+    result = {
         "elapsed": row["elapsed"],
         "invalid": len(bad),
         "gpu": None if bad else 100 * max((e["end"] - e["start"]) / e["ticks"] for e in engines),
         "work": work,
     }
+    if "dedicated" in row:
+        samples = row["dedicated"]
+        capacity = row["video_capacity"]
+        if capacity <= 0 or not samples or not all(0 <= x <= capacity for x in samples):
+            raise ValueError("Invalid dedicated GPU allocation")
+        result.update(
+            start=row["start"],
+            vram=100 * sum(samples) / len(samples) / capacity,
+            vram_gib=sum(samples) / len(samples) / 2**30,
+        )
+    return result

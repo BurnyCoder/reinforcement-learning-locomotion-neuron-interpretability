@@ -1,4 +1,4 @@
-*Ant · held-out evaluation*
+*Ant · neuron comparisons complete*
 
 Exploratory replay checks only. These starts are excluded from the final tests.
 
@@ -39,7 +39,7 @@ The input audit reconstructed 2,048 writer prompts from 7,470 sampled discovery 
 
 The longest validation pose repeated across an eight-pair text stress check with the longest audited description used 5,764 tokenizer IDs. The local request budget was 8,192 tokens including up to 256 output tokens. This estimate excludes chat formatting and uses the separately released tokenizer.
 
-Across 1,893 samples, mean CPU utilization was 51.3% and mean RAM use was 75.9%. Peak sampled RAM was 30.81 GiB. Mean GPU utilization was 63.2% and mean video memory use was 54.4%. Peak sampled video memory was 6.47 GiB. These readings include other applications and cover only the logged intervals.
+Across 1,924 samples, mean CPU utilization was 50.9% and mean RAM use was 75.9%. Peak sampled RAM was 30.81 GiB. Mean GPU utilization was 63.2% and mean video memory use was 54.4%. Peak sampled video memory was 6.47 GiB. These readings include other applications and cover only the logged intervals.
 
 Local Gemma 4 calibration failed, leaving the language evidence inconclusive. On 128 synthetic pairs, accuracy was 49.2% for the exact rule, 50.8% for its reversal and 53.1% without a description. Valid predictions numbered 384.
 
@@ -90,6 +90,42 @@ An exploratory check after seeing the layer results omitted one held-out start a
 ]
 
 Zero-based start 70 accounted for the largest share in every layer. Of 925 native units with a defined score, 99 were worse than predicting their discovery means. Equal weighting of trips does not constrain the size of a standardized response within each trip.
+
+== H2 · Blind description test
+
+Calibration failed. All language comparisons remain inconclusive, including positive estimates.
+
+#block(breakable: false)[
+#set text(size: 8.5pt)
+#table(columns: (1.7fr, 1fr, 1fr, 1fr, 1fr, 1fr), stroke: 0.4pt + rgb("#95aeb1"), fill: (_, y) => if y == 0 {rgb("#e7f3f1")}, [Targets], [Actual], [Shuffled], [Absent], [Untied], [Valid], [Neurons], [50.168%], [50.158%], [50.159%], [50.492%], [100.000%], [Rotation panel], [49.872%], [49.862%], [49.863%], [49.858%], [100.000%])
+]
+
+#block(breakable: false)[
+#set text(size: 8.5pt)
+#table(columns: (1.7fr, 1fr, 1fr, 1fr, 1fr, 1fr, 1fr), stroke: 0.4pt + rgb("#95aeb1"), fill: (_, y) => if y == 0 {rgb("#e7f3f1")}, [Targets], [Patterns], [Mode], [Match], [First], [Null], [Gain], [Neurons], [7], [98.535%], [98.535%], [50.012%], [50.463%], [0.030%], [Rotation panel], [5], [99.414%], [99.414%], [50.009%], [49.847%], [0.011%])
+]
+
+The audit verified 8,557 reader requests against the source poses and raw choices. Each pattern is one complete answer sequence on 32 common pairs. Mode gives the share with the most frequent sequence, Match the share identical to the absent-description sequence and First the frequency of A. Null and Gain are the shuffled accuracy and absolute accuracy gain on untied pairs only. Repeated answers alone cannot identify what prompted a choice.
+
+With no description, the common sequence was ABABABABABABABABABABABABABABABAB. 1,009 of 1,024 native targets matched the full sequence (44 of 32,768 individual answers differed) and 1,018 of 1,024 rotation targets matched the full sequence (17 of 32,768 individual answers differed).
+
+#figure(image("../docs/reader-patterns.svg", width: 100%), caption: [The share choosing A across targets at each question, with half credit for ties in the reference ordering. Each dashed boundary starts a new request. The last row shows the answer without any description. The observations vary with the question, so this display cannot isolate a position effect.])
+
+The realized choices alone bound the absolute gain over the same shuffles, for any answer key. The limits were 0.266 percentage points for native targets and 0.103 for the rotation panel. This exploratory calculation describes how much predictions vary with the assignment. It cannot evaluate a different reader.
+
+Each batch uses one generated answer array, so errors within it can be dependent. Omitting each of the 4 common batches in turn gave gains ranging from +0.006 to +0.014 percentage points for neurons and from -0.007 to +0.021 for the rotation panel. These are descriptive deletion ranges. The registered intervals resample pairs and can understate uncertainty from dependence within a batch.
+
+Neurons gain contrast +0.0101 percentage points (95% interval -0.0041 to +0.0250). The decision was inconclusive.
+
+Rotation panel gain contrast +0.0100 percentage points (95% interval -0.0076 to +0.0313). The decision was inconclusive.
+
+Neuron minus rotation gain contrast +0.0001 percentage points (95% interval -0.0210 to +0.0201). The decision was inconclusive.
+
+Neurons included 21,594 exact tied comparisons. Reversed descriptions covered 4 targets with accuracy 42.188%. Active versus quiet pairs covered 329 targets with mean accuracy 49.793%.
+
+Rotation panel included 3,168 exact tied comparisons. Reversed descriptions covered 4 targets with accuracy 46.094%. Active versus quiet pairs covered 0 targets with mean accuracy —.
+
+The comparison reuses common observation pairs and resamples whole pairs. Ties receive half credit. Invalid predictions receive zero. Discovery-constant placeholders stay in both inventories. Only varying coordinates were mixed. The two diagnostic panels cover subsets of targets.
 
 == H3 · Paired intervention test
 
