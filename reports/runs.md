@@ -123,3 +123,5 @@ Maintain the run matrix, progress, raw results, experiment history and lessons. 
 Use the requested author details and disclosure in the paper. Keep source links and original licensing terms. Mark uncertainty, missing tests and negative results. Verify the public release against the archived outputs, including animations, mobile layouts, videos, figures and accessible text. Never publish credentials or unrelated local data.
 
 **Done when** every eligible checkpoint and neuron is accounted for, every missing or failed test is visible, each causal claim has matched control evidence, the simplest and larger reconstructions have been attempted, and an independent reviewer can reproduce the headline comparisons from the archived data. A negative result satisfies the research goal when the test was valid.
+
+The [additional Ant comparison](ant-posture-protocol.md) has its own identity checks, whole-network screen, frozen replication and exploratory all-bearing assessment. It adds kinematic outcomes and deliberately extrapolated levels. The original controller and the first comparison remain unchanged.

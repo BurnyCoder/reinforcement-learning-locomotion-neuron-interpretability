@@ -36,3 +36,7 @@ GoalReachAnt uses a different computation. Its [training script](https://github.
 For Ant, the useful comparison starts from the same body state under two possible goals. Copy one activation for one decision, keep the original goal, and observe whether the shift points toward the donor side. A valid scalar from a second run can still produce an unusual combination of hidden values. A failed replay, a fall, and a selective displacement each require different interpretations.
 
 [Geiger et al.](https://proceedings.neurips.cc/paper_files/paper/2021/file/4f5c422f4d49a5a807eda27434231040-Paper.pdf) test a proposed correspondence between internal components by asking whether parallel interventions give corresponding outcomes. For a simplified locomotion circuit, this motivates checking whether the same internal change still alters motion as predicted. Agreement on ordinary trips alone supports behavioral fidelity on those trips. It leaves the internal mechanism open.
+
+## Ant posture and leg motion
+
+[Li et al.](https://proceedings.neurips.cc/paper_files/paper/2022/file/3a02da3fdfd592d9a5273101c3546611-Paper-Conference.pdf) intervene on selected controller outputs. The [QDAC examples](https://adaptive-intelligent-robotics.github.io/QDAC/) characterize Ant policies by foot contact. Our [follow-up](ant-posture-protocol.md) intervenes on one fixed actor and measures the resulting pose and trajectory, including failures. It does not optimize the controller for those behaviors.

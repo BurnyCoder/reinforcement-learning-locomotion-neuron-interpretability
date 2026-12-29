@@ -62,3 +62,5 @@ The [interactive explorer](https://burnycoder.github.io/reinforcement-learning-l
 Keep the live progress dashboard and full inference logs local. Use the same saved results for the public GitHub Pages explorer, README figures, paper and experiment reports. Include unsuccessful tests and link every reported score to the underlying data and analysis.
 
 See the [prospective protocol](preregistration.md) and [implementation sequence](runs.md).
+
+The [additional Ant films](ant-posture-protocol.md) extend the earlier movement screen with new start streams, posture measurements, activation-range checks and an explicitly adverse test. Retain all earlier movies, controls and negative outcomes. Continue the [PointMass direction study](point-hold-protocol.md) separately.
