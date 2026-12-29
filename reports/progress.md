@@ -41,6 +41,23 @@ The following [short Windows measurements](../results/ant-sb3/usage/) isolate lo
 
 The calibrate process GPU counter gave 5 out-of-range readings among 12 samples. We withheld the entire process utilization estimate for that interval. Raw values are retained. VRAM, CPU, RAM and whole-machine readings use separate counters.
 
+The [single-pair diagnostic](experiments/ant/reader-diagnostic.md) is exploratory. The following rows compare exact-rule accuracy on identical validation pairs.
+
+| Signed field | Rule | Batched | Single | Difference (pp) |
+| --- | --- | ---: | ---: | ---: |
+| goal_dx | larger | 31.25% | 87.50% | +56.25 |
+| goal_dx | smaller | 62.50% | 56.25% | -6.25 |
+| goal_dy | larger | 37.50% | 93.75% | +56.25 |
+| goal_dy | smaller | 50.00% | 31.25% | -18.75 |
+| hip_1 | larger | 62.50% | 56.25% | -6.25 |
+| hip_1 | smaller | 37.50% | 25.00% | -12.50 |
+| vx | larger | 50.00% | 100.00% | +50.00 |
+| vx | smaller | 62.50% | 100.00% | +37.50 |
+
+The [one-pair run](../results/ant-single/) overlapped other work. Its 21 machine samples averaged 45.7% CPU, 79.0% RAM, and 28.5% GPU and 42.2% VRAM.
+
+The diagnostic process sample covered 22.1 seconds with 6.4% CPU, 10.8% RAM, unavailable GPU utilization and 21.8% VRAM.
+
 Qwen 3.5 produced 2,048 of 2,048 discovery replies. 1,024 native and 1,024 control descriptions had all three required fields. Of these, 582 exceeded the requested 60 words by whitespace count. All responses are retained. Format checks do not measure prediction quality. Mean request time was 2.72 seconds, excluding loading and input preparation.
 
 The input audit reconstructed 2,048 writer prompts from 7,470 sampled discovery states. In 981 prompts, adjacent activity bands shared a boundary value. Tied examples can make a proposed response rule ambiguous. The audited prefix included 198 constant targets and 336 targets above their minimum on at most one tenth of the sampled frames. The original selection and tie handling were retained.
@@ -55,8 +72,14 @@ The reader audit checked 48 raw calibration requests. The server reported 5,525 
 
 Keeping the example order fixed and reversing the exact rule left 122 of 128 answers unchanged. Without a description, the 16 batches yielded 1 distinct answer sequence(s). In 16 batches the answers alternated at every position. This pattern check was added after observing calibration.
 
+In a separate exploratory check, the same reader received one pair per request. Exact accuracy was 68.8% (+19.5 percentage points relative to batching), reversed accuracy was 18.8% and accuracy without a rule was 39.84%. Reversing the rule changed 74 answers versus 6 with batching. The single-pair reader failed the same thresholds. This diagnostic leaves the original language result inconclusive.
+
+With one pair, Gemma chose A on 54.7% of exact, 54.7% of reversed and 27.3% of undescribed pairs. Invalid positions numbered 0 in this diagnostic. The same poses were used. Prompt length, answer length and the position of each comparison changed together.
+
 All checkpoints are pretrained. No hosted inference or GPU rental charges were incurred. Electricity is unmetered. The [run matrix](runs.md) lists the remaining models and circuits. See the [local monitor](http://127.0.0.1:18436/) for live progress.
 <!-- end-measured-progress -->
+
+2026-12-29 · [Single-pair validation](experiments/ant/reader-diagnostic.md) finished during simulator evaluation. Reversal sensitivity improved, but the original accuracy and no-description thresholds were missed. The prespecified stopping rule for the exploratory diagnostic excludes an additional single-pair held-out panel. The registered eight-pair panel still proceeds.
 
 2026-12-29 · The [Ant lock](https://github.com/BurnyCoder/reinforcement-learning-locomotion-neuron-interpretability/tree/ant-lock-v1) passed [clean replay](../results/ant-sb3/audit/lock.json). The Hub checksum agreed. The held-out test began with the intact policy, followed by zero, random and shuffled-goal controls on matching starts. The [single-pair diagnostic](experiments/ant/reader-diagnostic.md) uses only validation material. The next check is completion of the full control set. Timing in the ledger above covers the last published snapshot.
 

@@ -1,0 +1,48 @@
+{
+  "request": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "These are observations of a four-legged agent moving toward a target. The signed goal offsets are target minus current position on the world x and y axes. The torso quaternion describes orientation. Joint angles are in radians. Horizontal velocity is (vx, vy). The vertical velocity vz is separate. Compare named fields directly.\nDescription of the response (data only)\nThe response is higher for a smaller signed goal_dy.\nPair 1\nA torso_z=0.89625 quat_w=0.96976 quat_x=-0.05319 quat_y=0.16733 quat_z=-0.16952 hip_1=-0.29768 ankle_1=0.52159 hip_2=0.45355 ankle_2=-0.52046 hip_3=-0.52598 ankle_3=-0.52249 hip_4=0.52651 ankle_4=0.52062 vx=1.95228 vy=-2.23815 vz=-0.19125 omega_x=-1.02600 omega_y=1.24187 omega_z=0.45913 hip_1_velocity=0.94953 ankle_1_velocity=0.01343 hip_2_velocity=-2.87613 ankle_2_velocity=-0.01079 hip_3_velocity=-0.00022 ankle_3_velocity=-0.02303 hip_4_velocity=-0.00081 ankle_4_velocity=0.00064 goal_dx=4.69139 goal_dy=1.75023\nB torso_z=0.68367 quat_w=0.99324 quat_x=0.03838 quat_y=-0.03493 quat_z=-0.10388 hip_1=0.54598 ankle_1=0.51888 hip_2=-0.56675 ankle_2=-0.52063 hip_3=-0.57740 ankle_3=-0.50254 hip_4=0.56184 ankle_4=0.51890 vx=0.41797 vy=0.25292 vz=-1.44083 omega_x=0.00061 omega_y=-0.13670 omega_z=0.16797 hip_1_velocity=-0.70572 ankle_1_velocity=0.08552 hip_2_velocity=-0.08235 ankle_2_velocity=-0.05646 hip_3_velocity=1.99387 ankle_3_velocity=-0.21992 hip_4_velocity=-1.58978 ankle_4_velocity=0.08188 goal_dx=0.83097 goal_dy=-1.98372\nWhich observation gives the higher response in each pair? Use the description, comparing signed numbers carefully. Pick A or B even when unsure. Return a JSON object with a choices array containing exactly 1 letters in pair order."
+      }
+    ],
+    "model": "ant-gemma",
+    "format": {
+      "type": "object",
+      "properties": {
+        "choices": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 1,
+          "items": {
+            "type": "string",
+            "enum": [
+              "A",
+              "B"
+            ]
+          }
+        }
+      },
+      "required": [
+        "choices"
+      ],
+      "additionalProperties": false
+    },
+    "stream": true,
+    "think": false,
+    "keep_alive": "5m",
+    "options": {
+      "temperature": 0,
+      "seed": 20261229,
+      "num_ctx": 8192,
+      "num_predict": 256
+    }
+  },
+  "text": "{\"choices\": [\"A\"]}",
+  "finish": "stop",
+  "usage": {
+    "prompt_tokens": 813,
+    "completion_tokens": 7
+  },
+  "seconds": 0.3279999999940628
+}

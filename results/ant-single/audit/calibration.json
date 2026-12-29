@@ -1,0 +1,90 @@
+{
+  "reversed_equal": 54,
+  "absent_patterns": 2,
+  "batches_per_condition": 128,
+  "absent_alternating": 0,
+  "requests": 384,
+  "batch": 1,
+  "panels": [
+    {
+      "field": "goal_dx",
+      "higher_for": "larger",
+      "exact": 0.875,
+      "wrong": 0.3125,
+      "absent": 0.4375
+    },
+    {
+      "field": "goal_dx",
+      "higher_for": "smaller",
+      "exact": 0.5625,
+      "wrong": 0.0,
+      "absent": 0.125
+    },
+    {
+      "field": "goal_dy",
+      "higher_for": "larger",
+      "exact": 0.9375,
+      "wrong": 0.6875,
+      "absent": 0.5
+    },
+    {
+      "field": "goal_dy",
+      "higher_for": "smaller",
+      "exact": 0.3125,
+      "wrong": 0.0625,
+      "absent": 0.4375
+    },
+    {
+      "field": "hip_1",
+      "higher_for": "larger",
+      "exact": 0.5625,
+      "wrong": 0.25,
+      "absent": 0.4375
+    },
+    {
+      "field": "hip_1",
+      "higher_for": "smaller",
+      "exact": 0.25,
+      "wrong": 0.1875,
+      "absent": 0.3125
+    },
+    {
+      "field": "vx",
+      "higher_for": "larger",
+      "exact": 1.0,
+      "wrong": 0.0,
+      "absent": 0.6875
+    },
+    {
+      "field": "vx",
+      "higher_for": "smaller",
+      "exact": 1.0,
+      "wrong": 0.0,
+      "absent": 0.25
+    }
+  ],
+  "accuracy": {
+    "exact": 0.6875,
+    "wrong": 0.1875,
+    "absent": 0.3984375
+  },
+  "passed": false,
+  "gate_check": true,
+  "valid": 384,
+  "a_fraction": {
+    "exact": 0.546875,
+    "wrong": 0.546875,
+    "absent": 0.2734375
+  },
+  "seconds_median": 0.34399999999732245,
+  "prompt_range": [
+    805,
+    816
+  ],
+  "output_range": [
+    7,
+    7
+  ],
+  "nominal_requests": 65536,
+  "nominal_hours": 6.262328888840146
+}
