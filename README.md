@@ -32,6 +32,8 @@ The [missed destination](results/ant-sb3/pilot/trips/0019-actor.json) is also a 
 
 In the [exploratory comparison](reports/experiments/ant/diagnostics.md), both goal changes initially moved the ant less toward the alternative than its original path did. A few decisions later, copying the entire alternative response for one action produced a more positive average shift than keeping the new goal. The individual intervals at the endpoint both include zero. [Inspect the paired difference](https://burnycoder.github.io/reinforcement-learning-locomotion-neuron-interpretability/#response) before interpreting this as evidence about steering.
 
+The [longer follow-up](reports/experiments/ant/recovery.md) checks whether an edit changes the motor command, subsequent speed and orientation, or the chance of arrival. Each intervention has a separate comparison with other neurons from its layer.
+
 ## Reproduce the Ant pilot
 
 The [corrected pilot](reports/summary.md) is complete. Ant usually found the real destination and rarely found it after the goal was shuffled. The [paired replay](results/ant-sb3/steering/pilot/summary.json) recovered the expected next action after swapping the entire hidden layer. Initial movement did not consistently follow the donor, so no neuron has earned a steering label. [Raw trips](results/ant-sb3/pilot/trips/) include the missed target and the start already inside the goal.
