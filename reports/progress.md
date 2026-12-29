@@ -7,11 +7,11 @@ Rules cover 1,040 of the 2,436 planned neurons (42.7%). 1 of 7 policies have com
 
 The [plan](plan.md) has three stages for each controller, covering individual neurons, circuit analysis and reconstruction. Counting these equally gives 1 of 21 completed controller stages (4.8%). Circuit runs have yet to start. This coarse count assigns no partial credit to work underway.
 
-The remaining 2,824 Qwen targets and 2,824 Gemma panels would use about 4.44 hours of local inference at the latest sampled rates (2.65 and 3.00 seconds per target). Prompt sizes differ by controller. Calibration, startup, simulation, estimates, reviews and publication take additional time. No fixed waiting period is scheduled between stages.
+The remaining 2,792 Qwen targets and 2,824 Gemma panels would use about 3.67 hours of local inference at the latest sampled rates (1.70 and 3.00 seconds per target). Prompt sizes differ by controller. Calibration, startup, simulation, estimates, reviews and publication take additional time. No fixed waiting period is scheduled between stages.
 
 | Later policy | Stage | Rules | Qwen | Gemma | Matched starts |
 | --- | --- | ---: | ---: | ---: | ---: |
-| MountainCar ARS | Rules fitted | 16/16 | 0/32 | 0/32 | — |
+| MountainCar ARS | Writing | 16/16 | 32/32 | 0/32 | — |
 | MountainCar PPO | Awaiting pilot | 0/128 | 0/256 | 0/256 | — |
 | PointMass | Awaiting pilot | 0/500 | 0/1000 | 0/1000 | — |
 | Swimmer | Awaiting pilot | 0/128 | 0/256 | 0/256 | — |
@@ -19,6 +19,12 @@ The remaining 2,824 Qwen targets and 2,824 Gemma panels would use about 4.44 hou
 | BipedalWalker | Awaiting pilot | 0/128 | 0/256 | 0/256 | — |
 
 Rules count native neurons. Language counts include a second panel with rotated responses and constant placeholders. Matches refer to held-out interventions. A dash means the measurement is unavailable. See the [run matrix](runs.md) for phase order.
+
+The Windows samples below isolate the dedicated model runner’s busiest GPU engine over the entire interval and its mean dedicated video allocation. CPU covers the local model server, runner and client as a share of total capacity. RAM is the sum of their working sets at the end and can count shared pages twice. An invalid GPU timer suppresses utilization for the window. The count in parentheses records how many failed.
+
+| Controller | Phase | UTC start | Seconds | GPU | VRAM | CPU | RAM |
+| --- | --- | --- | ---: | ---: | ---: | ---: | ---: |
+| MountainCar ARS | write | 2026-12-29T18:57:03 | 32.3 | 73.7% | 39.5% | 6.9% | 6.2% |
 
 Whole-computer means by transfer phase include other programs and concurrent runs. Worker means cover the stage process and its descendants. They exclude the separate inference server. Worker CPU samples require unchanged process membership. Working sets can include shared pages. A short phase can lack any eligible interval.
 
@@ -30,6 +36,7 @@ Whole-computer means by transfer phase include other programs and concurrent run
 | MountainCar ARS | validation | 6 | 22.0% | 67.6% | 8.0% | 28.2% | 6.07% | 0.66% |
 | MountainCar ARS | fit | 3 | 20.4% | 67.3% | 8.3% | 29.1% | 6.05% | 0.48% |
 | MountainCar ARS | steer-discovery | 2 | 23.8% | 68.3% | 13.5% | 29.0% | — | 2.03% |
+| MountainCar ARS | llm-write | 11 | 19.7% | 70.1% | 42.0% | 47.6% | 0.73% | 0.82% |
 
 ## Ant snapshot from the archived records
 
@@ -47,7 +54,7 @@ Whole-computer means by transfer phase include other programs and concurrent run
 | Paired steering test | 128 | 128 | Both directions per reset, with matched controls |
 | Sensitivity analysis | 1 | 1 | Alternative rules, inputs and random features |
 
-100.0% of Ant writer requests and 42.0% of projected study writer requests are archived.
+100.0% of Ant writer requests and 42.7% of projected study writer requests are archived.
 
 Latest resource sample at 2026-12-29T18:38:46.004568+00:00. Values below are sample means for the whole computer, including unrelated applications. Missing GPU samples are excluded.
 
@@ -149,6 +156,8 @@ With one pair, Gemma chose A on 54.7% of exact, 54.7% of reversed and 27.3% of u
 
 All checkpoints are pretrained. No hosted inference or GPU rental charges were incurred. Electricity is unmetered. The [run matrix](runs.md) lists the remaining models and circuits. See the [local monitor](http://127.0.0.1:18436/) for live progress.
 <!-- end-measured-progress -->
+
+2026-12-29 18:58:52 UTC · All [MountainCar ARS writer requests](../results/transfer/car-ars/language/write/) finished. The [first sample](../results/transfer/car-ars/language/write/0000.json) contains a wrong direction. The [prespecified exploratory check](experiments/car-ars/direction.md) uses exact opposite-velocity pairs to evaluate the unqualified sign rules separately. The [replay](https://burnycoder.github.io/reinforcement-learning-locomotion-neuron-interpretability/#transfer) connects the original observation to the motor and the paired pilot positions. Gemma calibration is next.
 
 2026-12-29 18:54:19 UTC · The [MountainCar ARS discovery stage](experiments/car-ars/experiment.md) has finished. All fitted units varied. Every [scheduled discovery trip](../results/transfer/car-ars/edits/discovery/summary.json) supplied a match. The [selection review](reviews/16-car-ars.md) records why the winner needs a new sample. The next steps are local Qwen descriptions, Gemma calibration and a pre-test freeze.
 

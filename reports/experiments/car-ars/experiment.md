@@ -1,5 +1,5 @@
 <!-- run-record -->
-# MountainCar ARS · Rules fitted
+# MountainCar ARS · Writing
 
 [Checkpoint](https://huggingface.co/sb3/ars-MountainCarContinuous-v0/tree/b073bb92555e8d2c32ab2b0f5e84c50789d76d63) · [Raw records](../../../results/transfer/car-ars/) · [Protocol and design choices](../../transfer-protocol.md) · [Resource use](../../progress.md) · [Interpretation](learnings.md)
 
@@ -24,4 +24,6 @@ The offline trajectory audit covered 165,242 commands across the following phase
 In the intact pilot, 0.00% of motor values were exactly at a command limit. The maximum discrepancy from computing the output constraint in double precision was 8.93e-08.
 
 Discovery yielded 16 varying and 0 constant responses. All retain individual records.
+
+Qwen provided 32 descriptions with all required fields in 32 requests, including the control panel. 1 exceeded the word limit. No entry is filtered on length.
 <!-- end-run-record -->

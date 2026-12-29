@@ -40,7 +40,7 @@ ARS stands for Augmented Random Search, which adjusts weights using returns. PPO
 | Controller | Stage | Neurons | Qwen | Gemma | Tree gap | Language |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | [GoalReachAnt](experiments/ant/experiment.md) | Neuron study complete | 1,024 | 2,048 | 2,048 | +0.0599 | inconclusive |
-| [MountainCar ARS](experiments/car-ars/experiment.md) | Rules fitted | 16 | 0 | 0 | — | — |
+| [MountainCar ARS](experiments/car-ars/experiment.md) | Writing | 16 | 32 | 0 | — | — |
 | MountainCar PPO | Awaiting pilot | 128 | 0 | 0 | — | — |
 | PointMass | Awaiting pilot | 500 | 0 | 0 | — | — |
 | Swimmer | Awaiting pilot | 128 | 0 | 0 | — | — |
