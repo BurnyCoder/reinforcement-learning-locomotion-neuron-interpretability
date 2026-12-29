@@ -5,6 +5,7 @@ and timing are descriptive checks and do not alter any thresholds.
 """
 
 import json
+from itertools import pairwise
 from math import ceil
 from statistics import median
 
@@ -124,7 +125,19 @@ def audit_calibration(root, obs):
         raise ValueError("Reported calibration does not follow from the observed answers")
     seconds, tokens, generated = zip(*timings, strict=True)
     calls = 2048 * ceil(32 / batch)
+    # Keep the real request boundaries, including a possible partial last batch.
+    absent = [
+        tuple(trial["absent"][i : i + batch])
+        for trial in calibration["panels"]
+        for i in range(0, 16, batch)
+    ]
     return {
+        "reversed_equal": int(np.sum(np.equal(predictions["exact"], predictions["wrong"]))),
+        "absent_patterns": len(set(absent)),
+        "batches_per_condition": len(absent),
+        "absent_alternating": sum(
+            len(a) > 1 and all(abs(x - y) == 2 for x, y in pairwise(a)) for a in absent
+        ),
         "requests": len(timings),
         "batch": batch,
         "panels": diagnostics,

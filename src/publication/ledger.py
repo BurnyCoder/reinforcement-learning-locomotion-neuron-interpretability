@@ -55,12 +55,14 @@ def process_window(row):
     cpu = measurements[-1]["cpu_seconds"] / (row["elapsed"] * row["logical_processors"])
     ram = mean(x["resident"] for x in measurements)
     dedicated = mean(x["dedicated"] for x in measurements)
+    invalid = sum(not 0 <= x["active"] <= 100 for x in measurements)
     return {
         "phase": row["phase"],
         "start": row["start"],
         "elapsed": row["elapsed"],
         "samples": len(measurements),
-        "gpu": mean(x["active"] for x in measurements),
+        "invalid_gpu": invalid,
+        "gpu": None if invalid else mean(x["active"] for x in measurements),
         "vram": 100 * dedicated / row["video_capacity"],
         "vram_gib": dedicated / 2**30,
         "cpu": 100 * cpu,
@@ -253,6 +255,13 @@ def operating_notes(stats):
                 "comparisons. Always choosing A would also score 50% on this balanced calibration. "
                 "The validity gates were kept as specified."
             )
+            yield (
+                f"Keeping the example order fixed and reversing the exact rule left "
+                f"{a['reversed_equal']} of {c['pairs']} answers unchanged. Without a description, "
+                f"the {a['batches_per_condition']} batches yielded {a['absent_patterns']} distinct "
+                f"answer sequence(s). In {a['absent_alternating']} batches the answers alternated "
+                "at every position. This pattern check was added after observing calibration."
+            )
 
 
 def progress_table(stats):
@@ -366,11 +375,20 @@ def progress_table(stats):
             "| --- | --- | ---: | ---: | ---: | ---: | ---: |"
         )
         for sample in sorted(windows, key=lambda x: x["start"]):
+            util = f"{sample['gpu']:.1f}%" if sample["gpu"] is not None else "unavailable"
             parts[-1] += (
                 f"\n| {sample['phase']} | {sample['start'][:19]} | {sample['elapsed']:.1f} "
                 f"| {sample['cpu']:.1f}% | {sample['ram']:.1f}% ({sample['ram_gib']:.2f} GiB) "
-                f"| {sample['gpu']:.1f}% | {sample['vram']:.1f}% ({sample['vram_gib']:.2f} GiB) |"
+                f"| {util} | {sample['vram']:.1f}% ({sample['vram_gib']:.2f} GiB) |"
             )
+        for sample in windows:
+            if sample["invalid_gpu"]:
+                parts.append(
+                    f"The {sample['phase']} process GPU counter gave {sample['invalid_gpu']} "
+                    f"out-of-range readings among {sample['samples']} samples. We withheld the "
+                    "entire process utilization estimate for that interval. Raw values are retained. "
+                    "VRAM, CPU, RAM and whole-machine readings use separate counters."
+                )
     parts.extend(operating_notes(stats))
     parts.append(
         "All checkpoints are pretrained. No hosted inference or GPU rental charges were incurred. "

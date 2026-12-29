@@ -13,7 +13,7 @@ Rules cover 1,024 of the 2,436 planned neurons (42.0%). 0 of 7 policies have com
 | Test starts | 0 | 256 | Pending |
 | Paired discovery | 32 | 32 | Choose candidates from alternate goals |
 | Qwen discovery replies | 2,048 | 2,048 | Native responses and first rotation, including constants |
-| Gemma calibration | 0 | 1 | Synthetic comparisons on validation poses |
+| Gemma calibration | 1 | 1 | Synthetic comparisons on validation poses |
 | Held-out rule comparison | 0 | 128 | Rotation fits across layers |
 | Blinded Gemma panels | 0 | 2,048 | One panel per target, including failures |
 | Paired steering test | 0 | 128 | Both directions per reset, with matched controls |
@@ -21,19 +21,25 @@ Rules cover 1,024 of the 2,436 planned neurons (42.0%). 0 of 7 policies have com
 
 100.0% of Ant writer requests and 42.0% of projected study writer requests are archived. Later policies still require archive qualification.
 
-Latest resource sample at 2026-12-29T16:12:41.820452+00:00. Values below are sample means for the whole computer, including unrelated applications. Missing GPU samples are excluded.
+Median Gemma calibration time was 0.80 seconds per request. At that rate the 8,192 standard reader batches alone would need 1.83 hours. This excludes extra controls, loading and interruptions. Calibration prompts differ from the actual descriptions.
+
+Latest resource sample at 2026-12-29T16:19:25.592144+00:00. Values below are sample means for the whole computer, including unrelated applications. Missing GPU samples are excluded.
 
 | Phase | Samples | CPU | RAM | GPU | VRAM |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | startup | 5 | 98.1% | 71.9% | 13.8% | 38.9% |
 | write | 544 | 62.7% | 76.5% | 77.1% | 70.0% |
-| Most recent samples | 6 | 34.5% | 76.4% | 80.8% | 70.1% |
+| llm-calibrate | 27 | 50.3% | 82.6% | 24.4% | 44.5% |
+| Most recent samples | 6 | 59.8% | 86.5% | 39.7% | 51.5% |
 
 The following [short Windows measurements](../results/ant-sb3/usage/) isolate local inference. GPU shows the runner's busiest engine. VRAM is the runner's dedicated allocation. CPU and RAM include the model runner, local serving process and study worker. CPU uses total logical capacity. The sum of working sets can count shared pages more than once. These samples do not cover the full run.
 
 | Phase | Start UTC | Seconds | CPU | RAM | GPU | VRAM |
 | --- | --- | ---: | ---: | ---: | ---: | ---: |
 | write | 2026-12-29T15:44:19 | 27.0 | 6.4% | 2.2% (0.69 GiB) | 72.5% | 39.6% (3.15 GiB) |
+| calibrate | 2026-12-29T16:18:58 | 13.8 | 6.3% | 10.8% (3.39 GiB) | unavailable | 21.9% (1.74 GiB) |
+
+The calibrate process GPU counter gave 5 out-of-range readings among 12 samples. We withheld the entire process utilization estimate for that interval. Raw values are retained. VRAM, CPU, RAM and whole-machine readings use separate counters.
 
 Qwen 3.5 produced 2,048 of 2,048 discovery replies. 1,024 native and 1,024 control descriptions had all three required fields. Of these, 582 exceeded the requested 60 words by whitespace count. All responses are retained. Format checks do not measure prediction quality. Mean request time was 2.72 seconds, excluding loading and input preparation.
 
@@ -41,10 +47,18 @@ The input audit reconstructed 2,048 writer prompts from 7,470 sampled discovery 
 
 The longest validation pose repeated across an eight-pair text stress check with the longest audited description used 5,764 tokenizer IDs. The local request budget was 8,192 tokens including up to 256 output tokens. This estimate excludes chat formatting and uses the separately released tokenizer.
 
-Across 549 samples, mean CPU utilization was 63.1% and mean RAM use was 76.4%. Peak sampled RAM was 30.81 GiB. Mean GPU utilization was 76.5% and mean video memory use was 69.7%. Peak sampled video memory was 6.47 GiB. These readings include other applications and cover only the logged intervals.
+Across 576 samples, mean CPU utilization was 62.5% and mean RAM use was 76.7%. Peak sampled RAM was 30.81 GiB. Mean GPU utilization was 74.0% and mean video memory use was 68.5%. Peak sampled video memory was 6.47 GiB. These readings include other applications and cover only the logged intervals.
+
+Local Gemma 4 calibration failed, leaving the language evidence inconclusive. On 128 synthetic pairs, accuracy was 49.2% for the exact rule, 50.8% for its reversal and 53.1% without a description. Valid predictions numbered 384.
+
+The reader audit checked 48 raw calibration requests. The server reported 5,525 to 5,539 prompt tokens. Gemma chose A on 50.8% of exact, 50.8% of reversed and 50.0% of undescribed comparisons. Always choosing A would also score 50% on this balanced calibration. The validity gates were kept as specified.
+
+Keeping the example order fixed and reversing the exact rule left 122 of 128 answers unchanged. Without a description, the 16 batches yielded 1 distinct answer sequence(s). In 16 batches the answers alternated at every position. This pattern check was added after observing calibration.
 
 All checkpoints are pretrained. No hosted inference or GPU rental charges were incurred. Electricity is unmetered. The [run matrix](runs.md) lists the remaining models and circuits. See the [local monitor](http://127.0.0.1:18436/) for live progress.
 <!-- end-measured-progress -->
+
+2026-12-29 · [Gemma calibration failed](../results/ant-sb3/audit/calibration.json). The reader rarely changed its choice when given the opposite rule. The registered text outcome remains inconclusive. All underlying prediction pairs and calibration responses are preserved. The next steps at this milestone are archiving the discovery manifest, checking it from a clean Git snapshot, and evaluating the untouched policy and independent comparisons.
 
 2026-12-29 · [Ant descriptions frozen](../results/ant-sb3/language/frozen.json). The [complete audit](../results/ant-sb3/audit/writer-complete.json) reconstructed every request. It includes both the native neurons and the matched control panel. [Windows process measurements](../results/ant-sb3/usage/) supplement the whole-machine data. The next step at this milestone is reader calibration on validation observations before access to test outcomes.
 

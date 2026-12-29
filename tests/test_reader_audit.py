@@ -89,6 +89,9 @@ def test_rebuilds_all_raw_pairs_from_validation_only(tmp_path):
     assert result["a_fraction"]["absent"] == 1.0
     assert result["nominal_hours"] == pytest.approx(8192 * 2 / 3600)
     assert result["gate_check"] is True
+    assert result["reversed_equal"] == 0 and result["absent_patterns"] == 1
+    assert result["absent_alternating"] == 0
+    assert result["batches_per_condition"] == 16
     obs[0, 0] += 5
     with pytest.raises(ValueError):
         audit_calibration(tmp_path, obs)
