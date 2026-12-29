@@ -297,7 +297,7 @@ def _primary(r, primary):
             "native rules with negative test skill among units with a defined score."
         )
         r.table(
-            ["Layer", "Top trip", "Top unit", "Unit ID", "Median skill", "Worse"],
+            ["Layer", "Trip share", "Unit share", "Unit ID", "Median skill", "Worse"],
             [
                 [
                     str(i),
@@ -309,6 +309,15 @@ def _primary(r, primary):
                 ]
                 for i, row in enumerate(extra["units"])
             ],
+        )
+        total = sum(row["eligible"] for row in extra["units"])
+        negative = sum(row["below_mean"] for row in extra["units"])
+        r.text(
+            f"The largest single-trip contributions came from zero-based starts "
+            f"{', '.join(map(str, extra['largest_start']))} in layer order. "
+            f"Of {total} native units with a defined score, {negative} were worse than predicting "
+            "their discovery means. Equal weighting of trips does not constrain the size of a "
+            "standardized response within each trip."
         )
 
 
