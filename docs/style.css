@@ -178,6 +178,9 @@ section { margin: clamp(26px, 3.5vw, 44px) 0 }
 #effects b { display: block; margin-top: .65rem; font-size: .95rem }
 #effects b:first-child { margin-top: 0; color: var(--teal) }
 #effects b:nth-child(3) { color: #b94318 }
+#effects b:nth-child(-n+3)::before { content: ""; display: inline-block; vertical-align: middle;
+  width: 1.8rem; border-top: 3px solid currentColor; margin-right: .4rem }
+#effects b:nth-child(3)::before { border-top-style: dashed }
 footer { border-top: 1px solid #bbccc9; padding: 1.6rem 0 2.5rem }
 footer p { font-size: .88rem; max-width: 55ch }
 @media (max-width: 990px) {
