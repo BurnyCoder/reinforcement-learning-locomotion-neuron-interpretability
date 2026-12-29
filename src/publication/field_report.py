@@ -1,0 +1,138 @@
+"""Report variable selection separately from Gemma's interpretation of the text."""
+
+import numpy as np
+
+from locomotion.language import intervals
+from locomotion.runtime import read
+
+from .blind import summary_hash
+
+NAMES = {
+    "ant-sb3": "Ant",
+    "car-ars": "Car ARS",
+    "car-ppo": "Car PPO",
+    "pointmass": "PointMass",
+    "swimmer": "Swimmer",
+    "hopper": "Hopper",
+    "walker": "Walker",
+}
+
+
+def load_fields(folder):
+    """Reject mixed source plans, misordered scores and stale confidence intervals."""
+    studies = []
+    for key in NAMES:
+        directory = folder / key
+        if not (directory / "summary.json").exists():
+            continue
+        row = read(directory / "summary.json")
+        file = directory / "freeze.json"
+        plan = read(file)
+        if row["freeze"] != summary_hash(file) or plan["key"] != key or row["key"] != key:
+            raise ValueError("Field comparison does not match the saved plan")
+        if plan["retrospective"] != row["retrospective"]:
+            raise ValueError("Changed analysis timing")
+        effects = np.asarray(row["paired_gains"])
+        if effects.shape != (2, 32) or np.unique(row["pairs"]).size != 64:
+            raise ValueError("Incomplete pairing")
+        stats = row["estimates"]
+        for name, estimate in intervals(*effects).items():
+            for kind, value in estimate.items():
+                np.testing.assert_allclose(stats[name][kind], value, rtol=0, atol=1e-12)
+        n = sum(plan["widths"])
+        counts = [bool(x) for x in plan["selected"]]
+        for i, basis in enumerate(("native", "rotated")):
+            s = stats[basis]
+            block = slice(i * n, (i + 1) * n)
+            if s["targets"] != n or s["named"] != sum(counts[block]) or s["neutral"] != 0.5:
+                raise ValueError("Invalid field coverage")
+            for name, col in (
+                ("accuracy", "assigned"),
+                ("shuffled", "shuffled"),
+                ("uniform", "uniform"),
+            ):
+                vals = np.asarray(row["per_target"][col])
+                if vals.shape != (2 * n,) or not np.all((vals >= -1e-12) & (vals <= 1 + 1e-12)):
+                    raise ValueError("Invalid field scores")
+                np.testing.assert_allclose(s[name], vals[block].mean(), atol=1e-12, rtol=0)
+            np.testing.assert_allclose(s["gain"], s["accuracy"] - s["shuffled"], atol=1e-12, rtol=0)
+        studies.append({k: row[k] for k in ("key", "retrospective", "estimates")})
+    return studies
+
+
+def pp(value):
+    """Use a signed, common percentage point scale for all three contrasts."""
+    return f"{100 * value:+.2f}".replace("-", "−")
+
+
+def interval(record):
+    lo, hi = record["ci95"]
+    return f"{pp(record['gain'])} ({pp(lo)} to {pp(hi)})"
+
+
+def finding(studies):
+    """Only Swimmer has a prospectively designated contrast here."""
+    for study in studies:
+        if study["key"] == "swimmer":
+            native = study["estimates"]["native"]
+            outcome = (
+                "supports the prediction"
+                if native["ci95"][0] > 0
+                else "contradicts the prediction at the point estimate"
+                if native["gain"] <= 0
+                else "leaves the prediction unresolved"
+            )
+            return (
+                f"Swimmer’s native gain was {interval(native)} percentage points. "
+                f"This {outcome} that Qwen names variables with useful predictive information for the particular neuron."
+            )
+    return "The designated Swimmer comparison is pending."
+
+
+def describe(r, studies):
+    """Show the baselines and coverage in both the manuscript and experiment report."""
+    r.section("Did Qwen name useful observations?")
+    r.text(
+        "We kept only literal observation names in each rule. For example, a rule mentioning velocity "
+        "gives the predictor that field. Discovery data supply the sign of its association with the response. "
+        "The predictor then ranks two new observations. We average over named fields. Missing names, zero signs "
+        "and ties receive half credit. This tests variable selection. It cannot establish that the written sign "
+        "is correct or that Gemma understands the rule."
+    )
+    r.text(
+        "Named counts targets with a literal field. Assigned is the mean accuracy using each target’s own list. "
+        "Shuffled is the exact expectation after reassigning lists within a layer and basis. Uniform uses all fields equally. "
+        "Half credit corresponds to 50%. Gains are in percentage points with paired 95% bootstrap intervals."
+    )
+    rows = []
+    for study in studies:
+        for basis in ("native", "rotated"):
+            s = study["estimates"][basis]
+            rows.append(
+                [
+                    NAMES[study["key"]] + " " + basis,
+                    f"{s['named']}/{s['targets']}",
+                    f"{s['accuracy']:.2%}",
+                    f"{s['shuffled']:.2%}",
+                    f"{s['uniform']:.2%}",
+                    interval(s),
+                ]
+            )
+    r.table(["Basis", "Named", "Assigned", "Shuffled", "Uniform", "Gain (pp)"], rows)
+    r.text(finding(studies))
+    r.text(
+        "Native minus rotated gains in percentage points follow. "
+        + ". ".join(NAMES[s["key"]] + " " + interval(s["estimates"]["difference"]) for s in studies)
+        + "."
+    )
+    earlier = [NAMES[s["key"]] for s in studies if s["retrospective"]]
+    if earlier:
+        r.text(
+            "Retrospective checks cover "
+            + ", ".join(earlier)
+            + ". Only the Swimmer native comparison has a designated decision. "
+            "The other estimates are descriptive. All calibration failures still apply."
+        )
+    url = "https://github.com/BurnyCoder/reinforcement-learning-locomotion-neuron-interpretability/blob/main/reports/field-protocol.md"
+    r.md.append(f"[Field comparison protocol and limitations]({url})")
+    r.typ.append(f'#link("{url}")[Field comparison protocol and limitations]')
