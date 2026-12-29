@@ -67,6 +67,8 @@ Read the [literature review](reports/literature-review.md), [current methods](re
 
 ## Research milestones
 
+The [implementation review](reports/reviews/02-code.md) records issues found before running the policy. The [Hub archive](https://huggingface.co/datasets/BurnyCoder/locomotion-neuron-interpretability) mirrors versioned study files. Maintainers can reproduce a release from a merged main branch with `uv run python scripts/release.py` and an authenticated Hugging Face CLI.
+
 - [x] Publish the protocol and implement the first Ant experiment.
 - [ ] Verify replay, check the matched perturbations and calibrate local language models.
 - [ ] Run the locked Ant comparisons after freezing discovery.
