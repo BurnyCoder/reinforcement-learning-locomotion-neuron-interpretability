@@ -445,10 +445,14 @@ The Stable Baselines3 1.5.1a6 reference comparison covered 10,297 decisions, 1,3
 
 #block(breakable: false)[
 #set text(size: 8.5pt)
-#table(columns: (1.7fr, 1fr, 1fr, 1fr, 1fr, 1fr, 1fr), stroke: 0.4pt + rgb("#95aeb1"), fill: (_, y) => if y == 0 {rgb("#e7f3f1")}, [Phase or arm], [Starts], [Arrivals], [Steps], [Return], [Falls], [Cap], [pilot], [32], [32/32], [321.8], [93.88], [0], [0])
+#table(columns: (1.7fr, 1fr, 1fr, 1fr, 1fr, 1fr, 1fr), stroke: 0.4pt + rgb("#95aeb1"), fill: (_, y) => if y == 0 {rgb("#e7f3f1")}, [Phase or arm], [Starts], [Arrivals], [Steps], [Return], [Falls], [Cap], [pilot], [32], [32/32], [321.8], [93.88], [0], [0], [zero], [32], [0/32], [999.0], [0.00], [0], [32], [random], [32], [0/32], [999.0], [-33.17], [0], [32])
 ]
 
-The offline trajectory audit covered 10,297 commands across the following phases (pilot). It recomputed first arrivals, stops, speed, rewards and the sampling indices from the archives. An independent calculation also reproduced each recorded position, velocity, target crossing and effort cost.
+Zero and uniform random actions use the intact pilot's reset seeds. Contrasts use arrival fractions. The original minus control estimates with paired 95% intervals are +1 (+1 to +1) for zero and +1 (+1 to +1) for random.
+
+Supplementary marginal 95% Clopper–Pearson intervals for arrival on independent resets are actor 89.11% to 100.00%, zero 0.00% to 10.89%, random 0.00% to 10.89%. These quantify each rate separately. Identical paired outcomes can give an empirical bootstrap interval of zero width even with uncertain future success.
+
+The offline trajectory audit covered 74,233 commands across the following phases (pilot, controls). It recomputed first arrivals, stops, speed, rewards and the sampling indices from the archives. An independent calculation also reproduced each recorded position, velocity, target crossing and effort cost.
 
 In the intact pilot, 3.01% of motor values were exactly at a command limit. The maximum discrepancy from computing the output constraint in double precision was 0.
 
