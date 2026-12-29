@@ -86,7 +86,8 @@ def encode(stem, frames, size, n, still, rate=10, preview_width=840):
         # Use the first of each repeated pair. One global palette avoids flashes in the text.
         filters = (
             f"[0:v]select='not(mod(n,2))',setpts=N/({rate}*TB),scale={preview_width}:-2:flags=lanczos,"
-            "split[a][b];[a]palettegen=reserve_transparent=0[p];[b][p]paletteuse=dither=bayer:bayer_scale=4"
+            "split[a][b];[a]palettegen=reserve_transparent=1:max_colors=224[p];"
+            "[b][p]paletteuse=dither=none:diff_mode=rectangle"
         )
         subprocess.run(
             ff
