@@ -2,7 +2,7 @@
 
 import pytest
 
-from publication.records import insert, remaining, matrix
+from publication.records import insert, matrix, remaining
 
 
 def test_marked_insert_preserves_human_notes(tmp_path):

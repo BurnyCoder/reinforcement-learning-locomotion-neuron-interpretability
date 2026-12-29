@@ -1,0 +1,197 @@
+"""One source of measured progress for the front page and experiment notebooks.
+
+The editable portions of each notebook stay outside the generated block.
+Calls are offline, using the same snapshot as the paper and explorer.
+"""
+
+from .heldout import Results
+from .transfer_tables import describe
+
+BEGIN = "<!-- run-record -->"
+END = "<!-- end-run-record -->"
+
+
+def insert(path, text, before=None):
+    """Update an unambiguous block, preserving any surrounding notes byte for byte."""
+    body = path.read_text(encoding="utf-8") if path.exists() else ""
+    if (
+        body.count(BEGIN) != body.count(END)
+        or body.count(BEGIN) > 1
+        or (BEGIN in body and body.index(END) < body.index(BEGIN))
+    ):
+        raise ValueError(f"Ambiguous experiment record in {path}")
+    if BEGIN in body:
+        prefix, suffix = body.split(BEGIN)[0], body.split(END)[1]
+    elif before:
+        if body.count(before) != 1:
+            raise ValueError(f"Missing or ambiguous insertion point in {path}")
+        pos = body.index(before)
+        prefix, suffix = body[:pos], "\n\n" + body[pos:]
+    else:
+        prefix, suffix = (body.rstrip() + "\n\n" if body else ""), "\n"
+    new = f"{prefix}{BEGIN}\n{text.strip()}\n{END}{suffix}"
+    if new != body:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(new, encoding="utf-8", newline="\n")
+
+
+def remaining(stats, total):
+    """Forecast inference time at the most recently measured rates, not total wall time."""
+    actors = stats.get("transfer", [])
+    writer = 2 * total - stats["writer"]["count"] - sum(a["writer"]["count"] for a in actors)
+    reader = 2 * total - stats["judged"] - sum(a["judged"] for a in actors)
+    if min(writer, reader) < 0:
+        raise ValueError("Archived calls exceed planned targets")
+    recent = [stats["writer"], *[a["writer"] for a in actors]]
+    panels = [stats["recent_judge"], *[a["timing"] for a in actors]]
+    write = next((x["recent_seconds"] for x in reversed(recent) if x.get("recent_seconds")), None)
+    judge = next(
+        (x["seconds_per_panel"] for x in reversed(panels) if x and x["seconds_per_panel"]), None
+    )
+    seconds = write * writer + judge * reader if write and judge else None
+    return {"writer": writer, "reader": reader, "seconds": seconds, "write": write, "judge": judge}
+
+
+def _reading(lang, calibration):
+    """A failed evaluator stays inconclusive irrespective of the numerical contrast."""
+    if not calibration:
+        return "—"
+    if not calibration["passed"]:
+        return "inconclusive"
+    return lang["native"]["conclusion"] if lang else "calibrated"
+
+
+def matrix(data, prefix):
+    """Show comparable quantities only. Control panels count separately from hidden sizes."""
+    s = data["ledger"]
+    rows = []
+
+    def add(key, name, started, phase, width, writer, judged, score, reading):
+        tag = f"[{name}]({prefix}{key}/experiment.md)" if started else name
+        gap = f"{score['delta']:+.4f}" if score else "—"
+        rows.append([tag, phase, f"{width:,}", f"{writer:,}", f"{judged:,}", gap, reading])
+
+    lang = data.get("language", {})
+    phase = "Neuron study complete" if s["completed"] else data.get("stage", "Ant study")
+    add(
+        "ant",
+        "GoalReachAnt",
+        True,
+        phase,
+        s["inventory"],
+        s["writer"]["count"],
+        s["judged"],
+        data.get("rules"),
+        _reading(lang, s.get("calibration", lang.get("calibration"))),
+    )
+    for row, detail in zip(s["transfer"], data["transfer"], strict=True):
+        if row["key"] != detail["key"]:
+            raise ValueError("Changed controller order")
+        add(
+            row["key"],
+            row["name"],
+            bool(row["trials"]),
+            row["phase"],
+            row["n"],
+            row["writer"]["count"],
+            row["judged"],
+            detail.get("primary"),
+            _reading(detail.get("language"), row["calibration"]),
+        )
+    r = Results()
+    r.table(["Controller", "Stage", "Neurons", "Qwen", "Gemma", "Tree gap", "Language"], rows)
+    return r.md[0] + (
+        "\n\nQwen counts saved descriptions and Gemma counts completed question panels, including "
+        "the rotated controls and failed attempts. The tree gap is test prediction skill for neurons "
+        "minus skill for rotations. A dash means no estimate. An inconclusive language result can "
+        "follow from reader calibration alone. Completing a test does not imply support for its hypothesis."
+    )
+
+
+def learnings(row, detail):
+    """Include interpretable failures and uncertainty without equating qualification with a result."""
+    trial = row["trials"]
+    ref = trial["pilot"]["metrics"]["actor"]["reference"]
+    lines = [
+        f"# {row['name']} · findings and limits",
+        "The [intact pilot](experiment.md) checks numerical agreement on the observations the policy actually visited. "
+        f"The policy reference check {'passed' if ref['pass'] else 'failed'}. "
+        "The two implementations share the archived preprocessing inputs. Both can therefore agree despite a mistake in those inputs.",
+    ]
+    if "controls" in trial:
+        ctrl = trial["controls"]["contrast"]
+        metric = "forward speed" if ctrl["metric"] == "speed" else "arrival frequency"
+        lines.append(
+            f"The intact policy {'exceeded both controls' if ctrl['pass'] else 'did not exceed both controls'} "
+            f"on mean {metric}. The paired intervals in the [results](experiment.md) describe reset uncertainty. "
+            "Neither control isolates what changed during training."
+        )
+    if model := detail.get("primary"):
+        low, high = model["ci"]
+        outcome = (
+            "favored the original units"
+            if low > 0
+            else "favored rotations"
+            if high < 0
+            else "included zero"
+        )
+        lines.append(
+            f"The interval for the tree comparison {outcome}. It describes this checkpoint and these rules. "
+            "Individual layer effects can differ from their average."
+        )
+    if c := row.get("calibration"):
+        lines.append(
+            "The reader passed calibration. Only the blinded comparisons test the actual descriptions."
+            if c["passed"]
+            else "Gemma failed the known-rule check. A gain or loss on real descriptions cannot validate or discredit Qwen’s account."
+        )
+    if row["matches"] is not None:
+        lines.append(
+            f"Paired edits were available on {row['matches']} of {row['budget']} scheduled starts. "
+            "This conditions any effect on a return to a similar state. A change to the first motor command "
+            "can be corrected on the next step."
+        )
+        for candidate in detail.get("candidates", []):
+            if "effects" not in candidate:
+                continue
+            effects = candidate["effects"]
+            labels = ("swap_projection", "over_random", "over_peers")
+            clear = all(effects[k]["ci"] is not None and effects[k]["ci"][0] > 0 for k in labels)
+            lines.append(
+                f"Layer {candidate['layer']}, unit {candidate['unit']}. "
+                + (
+                    "The donor projection and both control contrasts had positive lower bounds."
+                    if clear
+                    else "At least one of the projection or control contrasts lacked a positive lower bound."
+                )
+                + " These separate intervals are descriptive. Inspect the later physical outcomes before interpreting the command shift."
+            )
+    return "\n\n".join(lines)
+
+
+def notebooks(base, data):
+    """Only materialize per-policy pages when a full pilot is in the snapshot."""
+    reports = base / "reports"
+    notebook = reports / "experiments"
+    if not data.get("transfer") or not (notebook / "experiments.md").exists():
+        return
+    insert(base / "README.md", matrix(data, "reports/experiments/"), "## Prior work and replication")
+    insert(reports / "runs.md", matrix(data, "experiments/"), "## Milestones and checks")
+    insert(notebook / "experiments.md", matrix(data, ""))
+    lessons = []
+    for row, detail in zip(data["ledger"]["transfer"], data["transfer"], strict=True):
+        if not row["trials"]:
+            continue
+        key, name = row["key"], row["name"]
+        r = Results()
+        describe(r, row, detail)
+        model = f"https://huggingface.co/{row['model']}/tree/{row['revision']}"
+        header = (
+            f"# {name} · {row['phase']}\n\n[Checkpoint]({model}) · [Raw records](../../../results/transfer/{key}/) · "
+            "[Protocol and design choices](../../transfer-protocol.md) · [Resource use](../../progress.md) · [Interpretation](learnings.md)"
+        )
+        insert(notebook / key / "experiment.md", "\n\n".join([header, *r.md[1:]]))
+        insert(notebook / key / "learnings.md", learnings(row, detail))
+        lessons.append(f"- [{name}]({key}/learnings.md)")
+    if lessons:
+        insert(notebook / "learnings.md", "\n".join(lessons))

@@ -171,6 +171,9 @@ def summary(data):
 
 def render(base, root, data):
     """Create the version-specific Typst fragment without network or policy calls."""
+    from .records import notebooks
+
+    notebooks(base, data)
     if panel := data.get("language", {}).get("panel"):
         from .reader_display import pattern_chart
 

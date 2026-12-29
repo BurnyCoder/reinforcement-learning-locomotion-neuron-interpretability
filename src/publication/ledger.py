@@ -329,8 +329,26 @@ def progress_table(stats):
         ),
     ]
     if transfer:
+        from .records import remaining
         from .transfer import progress
 
+        parts.append(
+            f"The [plan](plan.md) has three stages for each controller, covering individual "
+            f"neurons, circuit analysis and reconstruction. Counting these equally gives "
+            f"{completed} of {3 * len(AGENTS)} completed controller stages "
+            f"({completed / (3 * len(AGENTS)):.1%}). Circuit runs have yet to start. "
+            "This coarse count assigns no partial credit to work underway."
+        )
+        work = remaining(stats, total)
+        if work["seconds"]:
+            parts.append(
+                f"The remaining {work['writer']:,} Qwen targets and {work['reader']:,} Gemma "
+                f"panels would use about {work['seconds'] / 3600:.2f} hours of local inference "
+                f"at the latest sampled rates ({work['write']:.2f} and {work['judge']:.2f} "
+                "seconds per target). Prompt sizes differ by controller. Calibration, startup, "
+                "simulation, estimates, reviews and publication take additional time. No fixed "
+                "waiting period is scheduled between stages."
+            )
         parts.extend(progress(transfer))
     parts.append("## Ant snapshot from the archived records")
     parts.append("| Phase | Complete | Planned | What it measures |\n| --- | ---: | ---: | --- |")
