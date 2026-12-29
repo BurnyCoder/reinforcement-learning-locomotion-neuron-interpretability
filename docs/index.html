@@ -311,6 +311,17 @@
         <div id="basis-grid"></div>
         <p>Prediction skill measures the fraction of squared error avoided compared with always predicting the discovery mean. Zero matches that baseline. A negative value means the rule did worse. The primary comparison averages layers equally and includes every rotation.</p>
       </article>
+      <article class="card" id="sensitivity" hidden>
+        <div class="row">
+          <span class="eyebrow">Alternative predictors · descriptive</span>
+          <label>Compare <select id="sensitivity-layer" aria-label="Sensitivity analysis layer"></select></label>
+        </div>
+        <h3>Which explanations favor individual neurons?</h3>
+        <p id="sensitivity-detail"></p>
+        <div id="alternative-grid"></div>
+        <p>The point is the skill difference. The line shows its 95% bootstrap interval. Each plot uses the same horizontal scale. A positive gap favors the original neurons. These intervals describe individual comparisons.</p>
+        <p id="random-feature-test"></p>
+      </article>
       <article class="card" id="response" hidden>
         <div class="row">
           <span class="eyebrow">Goal controls · exploratory</span>

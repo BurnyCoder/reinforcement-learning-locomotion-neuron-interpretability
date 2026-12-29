@@ -491,7 +491,7 @@ def _secondary(r, record):
             [
                 label,
                 *[
-                    f"{value:.5f}"
+                    f"{value:z.5f}"
                     for value in (result["native"], result["rotated"], result["delta"], *result["ci"])
                 ],
             ]
@@ -507,6 +507,13 @@ def _secondary(r, record):
     )
     if "audit" in record:
         audit = record["audit"]
+        caption = (
+            "First-layer comparisons for depth-three trees. Rotation preserves every learned response "
+            "up to a change of basis. Random rectified features project the physical input in new "
+            "directions with thresholds chosen to match discovery activation frequencies."
+        )
+        r.md.append(f"![{caption}](../docs/feature-controls.svg)")
+        r.typ.append(f'#figure(image("../docs/feature-controls.svg",width:100%), caption: [{caption}])')
         r.text(
             "The linear fit can use every input. An orthogonal change of the output coordinates "
             "must preserve its total squared error. The largest relative discrepancy across trips "

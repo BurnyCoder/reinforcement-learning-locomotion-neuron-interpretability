@@ -71,15 +71,15 @@ We use #link(farama + "GoalReachAnt_model.zip")[Farama’s released actor] on op
 )
 #caption[*Figure 1.* A decision in the closed loop. The next observation depends on the action just taken. The #link(farama + "reach_goal_ant.py#L110-L118")[goal offsets] point from the body to the target in world coordinates.]
 
+#pagebreak()
+= Sampling and independent evaluation
+
 #if arrivals != none [
-  #block(width: 100%)[
+  #block(width: 100%, breakable: false)[
     #arrivals
     #caption[*Figure 2.* Each column shares one initial state and one scored destination. A diamond marks an arrival before the first action. The #link("https://huggingface.co/BurnyCoder/GoalReachAnt")[downloadable actor] includes both an arrival and a timeout from this pilot. The locked test uses different starts.]
   ]
 ]
-
-#pagebreak()
-= Sampling and independent evaluation
 
 Keep all frames, goal variants and edited replays of a starting state in the same split. Use separate random streams for body and goal after checking the original #link(farama + "reach_goal_ant.py#L85-L118")[reset implementation]. Draw the natural goal uniformly in angle and uniformly in radius up to 10 from the world origin. The steering experiment uses a separate paired geometry.
 
@@ -115,7 +115,6 @@ Orthogonality preserves the denominator. A shared tree could make split gains in
 
 For the sole primary comparison, resample whole test starts and rotation draws separately in 10,000 paired replicates, recomputing ratios each time. This adapts #link("https://arxiv.org/abs/0712.1111")[Owen’s crossed resampling]. A 95% percentile interval entirely above zero supports a native advantage. An upper endpoint at or below zero contradicts it. Otherwise the result remains uncertain. Report whether the lower bound also exceeds 0.02. Intervals condition on the fitted rules and checkpoint.
 
-#pagebreak()
 = H2 · Can a reader use the written explanation?
 
 Local #link("https://huggingface.co/unsloth/Qwen3.5-4B-GGUF")[Qwen 3.5] receives four examples each of high, middle and low activity on discovery trips. It writes one description for each neuron and each matched direction from the first rotation. Freeze these descriptions before a separate local #link("https://huggingface.co/google/gemma-4-E2B-it-qat-q4_0-gguf")[Gemma 4] sees pairs of new observations. Its task is to predict the stronger response without seeing the weights, recorded values or correct answers.
@@ -168,7 +167,9 @@ On shared inputs, require an upper 95% bound below 5% of action range for normal
 
 The original coordinates had a prediction advantage under the fixed rule budget. The gap was largest at the input side of the network and small near the motors. This depth pattern is descriptive. In the last layer, the single missed trip supplied over half of the baseline squared error despite equal averaging across trips. The pooled score weights large deviations from the discovery mean strongly. The separate deletion analysis shows that retaining or dropping any one start preserves the direction of the overall result.
 
-Rectification or the choice of physical coordinates could contribute to this result. The sensitivity tests compare random rectified features matched for activation frequency, vary rule complexity and withhold goal inputs. The language reader failed on known comparisons independently of the mathematical rules. Even clear prose and a valid response format provide no substitute for that check.
+Withholding goal offsets from the predictor reduced average skill. The native advantage persisted with several tree depths and short formulas, and vanished under an unrestricted linear predictor as expected from orthogonal invariance. A second first-layer control reverses the ordering. Random rectified features with similar discovery activation frequencies were easier to predict than the trained neurons. Raw features have different units, so isotropic draws in the original coordinates can concentrate sensitivity on variables with large scales. This comparison changes the functions themselves. These tests do not establish that learning makes units simpler.
+
+The language reader failed on known comparisons independently of the mathematical rules. Even clear prose and valid response formats provide no substitute for that check.
 
 A genuine donor value can occur in an unusual combination with other activations. #link("https://arxiv.org/abs/2311.17030")[Makelov et al.] show why a successful swap alone can misidentify a mechanism. We will flag negative post-ReLU control values and distinguish a change in the bounded motor command from a directional effect on motion. A failed short pulse leaves open the possibility of slower or distributed control.
 

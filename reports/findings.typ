@@ -39,7 +39,7 @@ The input audit reconstructed 2,048 writer prompts from 7,470 sampled discovery 
 
 The longest validation pose repeated across an eight-pair text stress check with the longest audited description used 5,764 tokenizer IDs. The local request budget was 8,192 tokens including up to 256 output tokens. This estimate excludes chat formatting and uses the separately released tokenizer.
 
-Across 932 samples, mean CPU utilization was 60.0% and mean RAM use was 76.9%. Peak sampled RAM was 30.81 GiB. Mean GPU utilization was 65.5% and mean video memory use was 60.2%. Peak sampled video memory was 6.47 GiB. These readings include other applications and cover only the logged intervals.
+Across 1,331 samples, mean CPU utilization was 57.7% and mean RAM use was 76.6%. Peak sampled RAM was 30.81 GiB. Mean GPU utilization was 64.6% and mean video memory use was 56.7%. Peak sampled video memory was 6.47 GiB. These readings include other applications and cover only the logged intervals.
 
 Local Gemma 4 calibration failed, leaving the language evidence inconclusive. On 128 synthetic pairs, accuracy was 49.2% for the exact rule, 50.8% for its reversal and 53.1% without a description. Valid predictions numbered 384.
 
@@ -89,6 +89,30 @@ An exploratory check after seeing the layer results omitted one held-out start a
 #table(columns: (1.7fr, 1fr, 1fr, 1fr, 1fr, 1fr), [Layer], [Trip share], [Unit share], [Unit ID], [Median skill], [Worse], [0], [4.3%], [1.0%], [72], [0.3660], [11/256], [1], [9.5%], [8.2%], [185], [0.2888], [18/252], [2], [18.6%], [5.5%], [24], [0.1898], [32/250], [3], [52.9%], [35.5%], [162], [0.0795], [38/167])
 ]
 
-The largest single-trip contributions came from zero-based starts 70, 70, 70, 70 in layer order. Of 925 native units with a defined score, 99 were worse than predicting their discovery means. Equal weighting of trips does not constrain the size of a standardized response within each trip.
+Zero-based start 70 accounted for the largest share in every layer. Of 925 native units with a defined score, 99 were worse than predicting their discovery means. Equal weighting of trips does not constrain the size of a standardized response within each trip.
+
+== Secondary rule comparisons
+
+Each predictor is fitted separately. Removing the goal hides the two offsets from the tree only. The policy still sees them. The body-frame tree uses torso-relative velocity and goal direction. Short formulas use at most two terms. Each comparison uses the first rotation banks from the primary analysis. These are descriptive checks.
+
+#block[
+#set text(size: 8.5pt)
+#table(columns: (1.7fr, 1fr, 1fr, 1fr, 1fr, 1fr), [Predictor], [Native], [Rotated], [Gap], [Low 95%], [High 95%], [Depth 2], [0.14048], [0.08688], [0.05360], [0.04562], [0.06381], [Depth 3], [0.17588], [0.11601], [0.05987], [0.05121], [0.07194], [Depth 4], [0.19969], [0.13935], [0.06035], [0.05085], [0.07314], [No goal], [0.14680], [0.09880], [0.04800], [0.04022], [0.05931], [Body frame], [0.16863], [0.11273], [0.05590], [0.04713], [0.06762], [Symbolic], [0.14516], [0.09499], [0.05017], [0.04495], [0.06330], [Linear], [0.24956], [0.24956], [0.00000], [0.00000], [0.00000], [Discovery mean], [0.00000], [0.00000], [0.00000], [0.00000], [0.00000])
+]
+
+These descriptive checks use 4 rotation banks. On layer zero, skill was 0.36835 for the pretrained features and 0.45200 for random rectified features. Difference -0.08365 (95% interval -0.10692 to -0.06605). The mean absolute activation-frequency mismatch was 0.000054. These controls cannot isolate the effect of training.
+
+#figure(image("../docs/feature-controls.svg",width:100%), caption: [First-layer comparisons for depth-three trees. Rotation preserves every learned response up to a change of basis. Random rectified features project the physical input in new directions with thresholds chosen to match discovery activation frequencies.])
+
+The linear fit can use every input. An orthogonal change of the output coordinates must preserve its total squared error. The largest relative discrepancy across trips was 8.69e-16. The depth-three outcomes also matched the corresponding primary scores. We independently replayed the full-precision formulas on the original test observations.
+
+== Validation of short formulas
+
+Accept the smallest expression within 0.01 discovery variances of the lowest validation error for that coordinate. The table shows mean validation squared error for each size across the varying neurons and the numbers selecting each size. A two-term expression can include products and absolute values. The discovery-constant neurons retain their original constants separately.
+
+#block[
+#set text(size: 8.5pt)
+#table(columns: (1.7fr, 1fr, 1fr, 1fr, 1fr), [Layer], [Constant], [One term], [Two terms], [Selected counts], [0], [1.5699], [1.3726], [1.2801], [22 / 15 / 219], [1], [44.2226], [44.0717], [43.7767], [33 / 28 / 191], [2], [18.1176], [17.9930], [17.9554], [42 / 11 / 197], [3], [9.4107], [9.4732], [9.4112], [49 / 20 / 98])
+]
 
 #figure(image("../docs/goal-response-discovery.png", width: 100%), caption: [Discovery control diagnostic across 32 paired starts. After five decisions the sustained goal change minus the one-action pulse was -0.021141 simulator units (pointwise paired 95% interval -0.036823 to -0.004269). The discovery endpoint was known when this time course was added. The original five-decision test and candidate set are unchanged.])

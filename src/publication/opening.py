@@ -139,6 +139,11 @@ def summary(data):
                 f"with the original instructions and {successes[1]} when following shuffled goals."
             )
         sentences.append("The primary comparison awaits the held-out prediction test.")
+    if extra := data.get("secondary", {}).get("first_layer_random_relu"):
+        sentences.append(
+            "The same trees predicted untrained, frequency-matched first-layer features "
+            f"more accurately than learned neurons (learned minus random {extra['delta']:+.4f})."
+        )
     language = data.get("language", {})
     calibration = data.get("ledger", {}).get("calibration")
     if calibration and not calibration["passed"]:
@@ -165,7 +170,19 @@ def render(base, root, data):
     if check := data.get("rules", {}).get("reproduction"):
         from .effects import primary_chart
 
-        (base / "docs/rule-effects.svg").write_text(primary_chart(check), encoding="utf-8", newline="\n")
+        (base / "docs/rule-effects.svg").write_text(
+            primary_chart(check), encoding="utf-8", newline="\n"
+        )
+        if secondary := data.get("secondary"):
+            from .effects import plot
+
+            control = secondary["first_layer_random_relu"]
+            contrasts = [
+                ("Rotated", *check["layers"][0]),
+                ("Random ReLU", control["delta"], *control["ci"]),
+            ]
+            chart_text = plot("First layer   /   learned skill minus each control", contrasts)
+            (base / "docs/feature-controls.svg").write_text(chart_text, encoding="utf-8", newline="\n")
     if audit := data.get("test", {}).get("audit"):
         from .competence import arrival_chart
 
