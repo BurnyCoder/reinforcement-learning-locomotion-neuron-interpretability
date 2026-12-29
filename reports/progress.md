@@ -240,6 +240,8 @@ With one pair, Gemma chose A on 54.7% of exact, 54.7% of reversed and 27.3% of u
 All checkpoints are pretrained. No hosted inference or GPU rental charges were incurred. Electricity is unmetered. The [run matrix](runs.md) lists the remaining models and circuits. See the [local monitor](http://127.0.0.1:18436/) for live progress.
 <!-- end-measured-progress -->
 
+2026-12-29 22:13:20 UTC · PointMass motion, its matched control checks and the rule comparison are archived. Only its local reader panel is still being evaluated. The [forward-motion checks](reviews/24-forward-motion.md) are ready. Swimmer is the next intact pilot. Its CPU-based environment and reference comparison can overlap the independent PointMass reader. No new checkpoint training or cloud resources.
+
 2026-12-29 22:09:13 UTC · The [PointMass tree score](experiments/pointmass/experiment.md) has an interval spanning zero. The shallower and deeper trees favored different bases. The local Gemma panel continues after a failed validation check, so a language advantage cannot be established. The [matched movement film](../README.md#pointmass--controlled-test-at-one-fixed-target) is independent of those labels. The next policy is the archived Swimmer PPO. It has a forward speed objective and receives a time feature.
 
 2026-12-29 22:08:39 UTC · PointMass passed the [directional hold comparison](experiments/point-hold/experiment.md) on new starts. Most controls also moved the mass. The result concerns direction. The [one-decision test](experiments/pointmass/experiment.md) yielded a positive command contrast for one candidate and an inconclusive one for the other. The local reader and rule comparisons are still separate. No controller was trained.
