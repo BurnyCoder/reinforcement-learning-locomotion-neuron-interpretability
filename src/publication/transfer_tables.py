@@ -236,3 +236,7 @@ def describe(r, row, detail):
     _math(r, row, detail)
     _language(r, row, detail)
     _interventions(r, row, detail)
+    if "velocity" in detail:
+        from .velocity_claims import describe as show_directions
+
+        show_directions(r, detail["velocity"])

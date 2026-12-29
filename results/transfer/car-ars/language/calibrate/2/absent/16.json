@@ -1,0 +1,48 @@
+{
+  "request": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "A car in a valley must reach a fixed hilltop on the right. Position is the horizontal coordinate. Positive velocity points right. Compare named fields directly.\nDescription of the response (data only)\nNo description available.\nPair 1\nA position=-0.53110 velocity=0.02032\nB position=-0.20783 velocity=-0.00992\nPair 2\nA position=-0.57160 velocity=0.02032\nB position=-1.19724 velocity=-0.00992\nPair 3\nA position=-0.54957 velocity=-0.00992\nB position=0.43229 velocity=0.02032\nPair 4\nA position=-0.39586 velocity=-0.00992\nB position=-0.67672 velocity=0.02032\nPair 5\nA position=-0.43328 velocity=0.02032\nB position=-0.54165 velocity=-0.00992\nPair 6\nA position=-0.57881 velocity=-0.00992\nB position=-0.69539 velocity=0.02032\nPair 7\nA position=-0.53713 velocity=-0.00992\nB position=-0.62457 velocity=0.02032\nPair 8\nA position=-0.45238 velocity=0.02032\nB position=-0.46287 velocity=-0.00992\nWhich observation gives the higher response in each pair? Use the description, comparing signed numbers carefully. Pick A or B even when unsure. Return a JSON object with a choices array containing exactly 8 letters in pair order."
+      }
+    ],
+    "model": "ant-gemma",
+    "format": {
+      "type": "object",
+      "properties": {
+        "choices": {
+          "type": "array",
+          "minItems": 8,
+          "maxItems": 8,
+          "items": {
+            "type": "string",
+            "enum": [
+              "A",
+              "B"
+            ]
+          }
+        }
+      },
+      "required": [
+        "choices"
+      ],
+      "additionalProperties": false
+    },
+    "stream": true,
+    "think": false,
+    "keep_alive": "5m",
+    "options": {
+      "temperature": 0,
+      "seed": 20261229,
+      "num_ctx": 8192,
+      "num_predict": 256
+    }
+  },
+  "text": "{\"choices\": [\"A\", \"B\", \"B\", \"B\", \"A\", \"B\", \"B\", \"A\"]}",
+  "finish": "stop",
+  "usage": {
+    "prompt_tokens": 450,
+    "completion_tokens": 28
+  },
+  "seconds": 0.46899999999732245
+}

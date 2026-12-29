@@ -1,5 +1,5 @@
 <!-- run-record -->
-# MountainCar ARS · Writing
+# MountainCar ARS · Inputs frozen
 
 [Checkpoint](https://huggingface.co/sb3/ars-MountainCarContinuous-v0/tree/b073bb92555e8d2c32ab2b0f5e84c50789d76d63) · [Raw records](../../../results/transfer/car-ars/) · [Protocol and design choices](../../transfer-protocol.md) · [Resource use](../../progress.md) · [Interpretation](learnings.md)
 
@@ -26,4 +26,6 @@ In the intact pilot, 0.00% of motor values were exactly at a command limit. The 
 Discovery yielded 16 varying and 0 constant responses. All retain individual records.
 
 Qwen provided 32 descriptions with all required fields in 32 requests, including the control panel. 1 exceeded the word limit. No entry is filtered on length.
+
+Gemma failed calibration. Accuracy was 51.6% for a known rule, 46.1% for its reversal and 50.8% without a description.
 <!-- end-run-record -->
