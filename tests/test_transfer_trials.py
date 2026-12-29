@@ -2,9 +2,9 @@
 
 import numpy as np
 import pytest
-from transfer.trials import aggregate, check_gate, validate_record
 
 from locomotion.runtime import save_json
+from transfer.trials import aggregate, check_gate, validate_record
 
 
 def test_gate_requires_correct_complete_previous_record(tmp_path):
