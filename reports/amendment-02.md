@@ -1,0 +1,15 @@
+# Amendment 02 · PointMass validation for the local reader
+
+**After PointMass discovery writing and before any PointMass reader answer or held-out trip.** This is a task-specific implementation amendment. Preserve [the previous procedure](transfer-protocol.md) and its original [generator](../src/transfer/prompts.py). All prior experiments, weights, prompt strings and observed results stand.
+
+## Failure and scope
+
+The original validation phase stopped during construction of synthetic panels with “Insufficient varying physical fields for reader calibration”. The [only calibration input record](../results/transfer/pointmass/language/calibrate/inputs.json) at that stage was the hash of the validation observations. The program materializes the full panel list before requesting any answer. No question was sent. Most of the [validation trial](experiments/pointmass/experiment.md) is spent at rest near a common point. In the full validation sample, at least one pair of the empirical 20th and 80th percentiles has identical five-decimal representations, and a minus sign on rounded zero does not create a meaningful distinction either. The source generator could not assemble four varying fields.
+
+## Fixed resolution
+
+For PointMass alone, give the unchanged signed-rule generator the observations with pre-decision index strictly below 100 from the original validation sample. This first tenth of each trial contains four equally weighted times per start, before most trips have finished approaching the target. All starts contribute, including those that arrive early. We inspected the [validation sample](../results/transfer/pointmass/validation/sample.npz) to check this choice. The change is informed by that distribution and has no access to the reserved test. It makes calibration specific to an early part of the task. Successful calibration would not itself establish sensitivity to distinctions between nearly stationary observations.
+
+Keep the [NumPy quantile](https://numpy.org/doc/1.26/reference/generated/numpy.quantile.html) levels, [five-decimal formatting](https://docs.python.org/3/library/string.html#format-specification-mini-language), model identity, sham conditions, prompt layout, random seed, four fields, 128 balanced choices and acceptance criteria. Verify that every printed comparison is strictly ordered numerically and recovers its intended answer. Preserve the digest of the original validation sample and bind this document, the [reader adapter](../src/supplement/pointmass_calibration.py), [entry point](../scripts/pointmass_transfer.py) and the [failure record](../results/transfer/pointmass/validation/calibration-design.json) into the PointMass freeze. If the specified window fails, stop and document it without trying another subset on observed predictions.
+
+The [original full-distribution held-out procedure](transfer-protocol.md) stays unchanged. All native and rotated descriptions stay frozen. No test frame is filtered or preferentially selected using this rule. Other controllers retain their original code path and freeze digests.
