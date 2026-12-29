@@ -74,6 +74,7 @@ uv run python run.py secondary
 # Start the same local Gemma server used for calibration.
 uv run python run.py llm-judge
 uv run python run.py llm-score
+uv run --frozen python scripts/audit_blind.py
 uv run python run.py report
 ```
 
@@ -98,6 +99,8 @@ The [primary score check](../src/publication/primary_audit.py) runs offline when
 The [calibration audit](../src/publication/reader_audit.py) regenerates the validation-only poses, rounds the target field to the precision visible in the prompt, derives the correct sign, and reconstructs every stored response from raw [structured output](https://docs.ollama.com/capabilities/structured-outputs). It checks sign balance and the original [accuracy gates](../reports/preregistration.md#h2--do-words-predict-activity). The proportion of answers choosing the first item is an extra diagnostic. A constant side preference can achieve chance accuracy without reading anything. Report a failed calibration alongside the actual judgments and keep H2 inconclusive.
 
 The [progress ledger](../reports/progress.md) initially extrapolates from the median reader calibration request. Once the blinded study begins, it uses request times from the last completed targets including their actual sparse and reversed controls. Neither estimate includes interruptions or initial data preparation. Inspect the [local monitor](http://127.0.0.1:18436/) for ongoing requests.
+
+The [post-score audit](../src/publication/blind.py) requires a complete language panel. It verifies all raw reader prompts and answers, the independent start IDs, the hidden answer key, the sparse pairs and deliberate reversals. It reconstructs the shuffled accuracy from permutation indices and the interval from whole pair blocks. Counts of repeated sequences and A choices describe how the reader responds. They have no role in selecting neurons or deciding the outcome.
 
 ## System and process measurements
 

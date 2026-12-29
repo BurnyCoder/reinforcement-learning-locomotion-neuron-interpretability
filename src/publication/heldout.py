@@ -129,6 +129,16 @@ def attach(root, data):
         attach_steering(root / "steering/test", items, h3)
     language = data.get("language", {})
     if language.get("complete"):
+        audit_path = root / "audit/blind.json"
+        if audit_path.is_file():
+            from .blind import summary_hash
+
+            audit = read(audit_path)
+            if not audit["verified"] or audit["summary_sha256"] != summary_hash(
+                root / "language/summary.json"
+            ):
+                raise ValueError("The published panel differs from the verified reader output")
+            language["audit"] = audit
         records = read(root / "language/units.json")["units"]
         if [row["target"] for row in records] != list(range(2 * len(items))):
             raise ValueError("Incomplete or reordered language scores")
@@ -282,6 +292,31 @@ def _text(r, h2):
             ]
         )
     r.table(["Targets", "Actual", "Shuffled", "Absent", "Untied", "Valid"], rows)
+    if "audit" in h2:
+        audit = h2["audit"]
+        rows = []
+        for key, label in (("native", "Neurons"), ("rotated", "Rotation panel")):
+            response = audit[key]
+            rows.append(
+                [
+                    label,
+                    str(response["answer_patterns"]),
+                    fmt(response["single_pattern_fraction"]),
+                    fmt(response["same_as_absent"]),
+                    fmt(response["first_fraction"]),
+                    fmt(h2[key]["untied_shuffled_accuracy"]),
+                    fmt(h2[key]["untied_gain"]),
+                ]
+            )
+        r.table(["Targets", "Patterns", "Mode", "Match", "First", "Null", "Gain"], rows)
+        r.text(
+            f"The audit verified {audit['requests']:,} reader requests against the source poses and raw "
+            f"choices. Each pattern is one complete answer sequence on {audit['pair_blocks']} common "
+            "pairs. Mode gives the share with the most frequent sequence, Match the share identical "
+            "to the absent-description sequence and First the frequency of A. Null and Gain are the "
+            "shuffled accuracy and absolute accuracy gain on untied pairs only. Repeated answers alone "
+            "cannot identify what prompted a choice."
+        )
     for name, label in (
         ("native", "Neurons"),
         ("rotated", "Rotation panel"),
