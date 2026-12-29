@@ -104,6 +104,15 @@ def matrix(data, prefix):
 
         link = {"": "../../", "experiments/": "../", "reports/experiments/": ""}[prefix]
         panel = f"\n\n![{CAPTION}]({link}docs/policies.svg)\n\n{CAPTION}"
+    if fields := data.get("field_checks"):
+        from .field_report import finding
+
+        panel += (
+            "\n\n**Which observations did Qwen pick?** "
+            + finding(fields)
+            + " Here a simple predictor learns the sign from recorded trips. This leaves the original language result unchanged. "
+            + f"[Every checkpoint, rotated control and limitation]({prefix}rule-fields/experiment.md)"
+        )
     return (
         r.md[0]
         + (
@@ -189,6 +198,18 @@ def notebooks(base, data):
     insert(reports / "runs.md", matrix(data, "experiments/"), "## Milestones and checks")
     insert(notebook / "experiments.md", matrix(data, ""))
     lessons = []
+    if fields := data.get("field_checks"):
+        from .field_report import describe as describe_fields
+
+        r = Results()
+        describe_fields(r, fields)
+        intro = (
+            "# Qwen and the choice of observations\n\n"
+            "[Design](../../field-protocol.md) · [Raw records](../../../results/rule-fields/) · "
+            "[Reproduction](../../../docs/rule-fields.md) · [Interpretation](learnings.md)"
+        )
+        insert(notebook / "rule-fields/experiment.md", "\n\n".join([intro, *r.md[1:]]))
+        lessons.append("- [Predictive information in Qwen’s selected fields](rule-fields/learnings.md)")
     if point := data["ledger"].get("point_hold"):
         from .point_report import describe as describe_point
 
