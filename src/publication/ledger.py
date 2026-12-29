@@ -49,6 +49,26 @@ def machine(rows):
     }
 
 
+def process_window(row):
+    """Keep short Windows process samples separate from system occupancy."""
+    measurements = row["samples"]
+    cpu = measurements[-1]["cpu_seconds"] / (row["elapsed"] * row["logical_processors"])
+    ram = mean(x["resident"] for x in measurements)
+    dedicated = mean(x["dedicated"] for x in measurements)
+    return {
+        "phase": row["phase"],
+        "start": row["start"],
+        "elapsed": row["elapsed"],
+        "samples": len(measurements),
+        "gpu": mean(x["active"] for x in measurements),
+        "vram": 100 * dedicated / row["video_capacity"],
+        "vram_gib": dedicated / 2**30,
+        "cpu": 100 * cpu,
+        "ram": 100 * ram / row["ram_capacity"],
+        "ram_gib": ram / 2**30,
+    }
+
+
 def samples(root):
     """The monitor writes one JSON object per line. Ignore an unfinished trailing record."""
     rows = []
@@ -150,6 +170,7 @@ def rollup(root: Path):
         "calibration": calibration,
         "trips": {name: trips(name) for name in ("pilot", "discovery", "validation", "test")},
         "machine": machine(rows),
+        "process": [process_window(read(f)) for f in sorted((root / "usage").glob("*.json"))],
         "recent": machine(rows[-6:]),
         "by_phase": {phase: machine(group) for phase, group in groups.items()},
         "rules": record("rules/summary.json").get("rotations", 0),
@@ -332,6 +353,24 @@ def progress_table(stats):
                 for k in ("cpu", "ram", "gpu", "vram")
             ]
             parts[-1] += f"\n| {group} | {row['samples']} | " + " | ".join(measures) + " |"
+    if windows := stats.get("process"):
+        parts.append(
+            "The following [short Windows measurements](../results/ant-sb3/usage/) isolate local "
+            "inference. GPU shows the runner's busiest engine. VRAM is the runner's dedicated "
+            "allocation. CPU and RAM include the model runner, local serving process and study "
+            "worker. CPU uses total logical capacity. The sum of working sets can count shared "
+            "pages more than once. These samples do not cover the full run."
+        )
+        parts.append(
+            "| Phase | Start UTC | Seconds | CPU | RAM | GPU | VRAM |\n"
+            "| --- | --- | ---: | ---: | ---: | ---: | ---: |"
+        )
+        for sample in sorted(windows, key=lambda x: x["start"]):
+            parts[-1] += (
+                f"\n| {sample['phase']} | {sample['start'][:19]} | {sample['elapsed']:.1f} "
+                f"| {sample['cpu']:.1f}% | {sample['ram']:.1f}% ({sample['ram_gib']:.2f} GiB) "
+                f"| {sample['gpu']:.1f}% | {sample['vram']:.1f}% ({sample['vram_gib']:.2f} GiB) |"
+            )
     parts.extend(operating_notes(stats))
     parts.append(
         "All checkpoints are pretrained. No hosted inference or GPU rental charges were incurred. "
