@@ -367,11 +367,51 @@ function bindControls() {
   };
 }
 
-function renderPilot(p) {
+// Count first hits from the independently checked trip records. The headline
+// always shows the complete horizon even when an early decision is selected.
+function setupArrivals(data) {
+  const split = $("arrival-split"), slider = $("arrival-step");
+  const ready = Boolean(data.test?.complete && data.test.audit?.steps);
+  split.options[0].disabled = !ready;
+  if (!ready) split.value = "pilot";
+  else if (!split.dataset.ready) {
+    split.value = "test";
+    split.dataset.ready = "1";
+  }
+  split.onchange = () => {
+    const test = split.value === "test";
+    renderPilot(test ? data.test : data.pilot, test);
+    show("arrival-detail", test);
+    if (!test) return;
+    $("arrival-chart").src = "./first-hits.svg";
+    const {steps} = data.test.audit;
+    const tally = $("arrival-tally");
+    tally.replaceChildren();
+    for (const [arm, label] of Object.entries(labels)) {
+      const box = node(tally, "div", label);
+      node(box, "output").id = "arrival-" + arm;
+    }
+    slider.oninput = () => {
+      put("arrival-number", slider.value);
+      for (const [arm, times] of Object.entries(steps)) {
+        const hits = times.filter(t => t <= Number(slider.value)).length;
+        put("arrival-" + arm, hits + " / " + data.test.starts);
+      }
+    };
+    slider.oninput();
+  };
+  split.onchange();
+}
+
+function renderPilot(p, test) {
   const rows = Object.keys(labels).filter(k => finite(p?.success?.[k]));
   show("pilot", rows.length > 0);
   if (!rows.length) return;
-  put("pilot-count", (p.complete ? "Pilot" : "Partial pilot") + " · " + p.starts + " starts");
+  put("pilot-count", p.starts + " starts");
+  put("arrival-note", test ?
+    "The goal-use check " + (p.competent ? "passed" : "failed") +
+    ". We resampled starts in pairs. Reuse of shuffled goals makes the interval approximate." :
+    "These engineering trials check the setup. The formal test uses separate starts.");
   $("success").replaceChildren();
   for (const key of rows) bar($("success"), labels[key], p.success[key], false);
   put("gain", finite(p.gain) ? signed(p.gain * 100, 1) + " pp" : "Pending");
@@ -529,7 +569,7 @@ function render(data) {
   if (!monitorStarted) renderStatus(data.status);
   setupExplorer(data.example, data.units);
   setupInventory(data.inventory);
-  renderPilot(data.pilot);
+  setupArrivals(data);
   renderEvidence(data);
   renderResponse(data.response_curves);
 }

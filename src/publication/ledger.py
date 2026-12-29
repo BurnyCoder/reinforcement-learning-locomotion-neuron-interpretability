@@ -288,9 +288,16 @@ def operating_notes(stats):
             f"Exact accuracy was {a['accuracy']['exact']:.1%} "
             f"({100 * change['exact_change']:+.1f} percentage points relative to batching), "
             f"reversed accuracy was {a['accuracy']['wrong']:.1%} and accuracy without a rule was "
-            f"{a['accuracy']['absent']:.1%}. Reversing the rule changed {signs['single']} "
+            f"{a['accuracy']['absent']:.2%}. Reversing the rule changed {signs['single']} "
             f"answers versus {signs['original']} with batching. The single-pair reader {result} "
             "the same thresholds. This diagnostic leaves the original language result inconclusive."
+        )
+        side = a["a_fraction"]
+        yield (
+            f"With one pair, Gemma chose A on {side['exact']:.1%} of exact, {side['wrong']:.1%} "
+            f"of reversed and {side['absent']:.1%} of undescribed pairs. Invalid positions numbered "
+            f"{change['invalid_positions']['single']} in this diagnostic. The same poses were used. "
+            "Prompt length, answer length and the position of each comparison changed together."
         )
 
 
@@ -420,11 +427,29 @@ def progress_table(stats):
                     "VRAM, CPU, RAM and whole-machine readings use separate counters."
                 )
     if single := stats.get("single"):
+        parts.append(
+            "The [single-pair diagnostic](experiments/ant/reader-diagnostic.md) is exploratory. "
+            "The following rows compare exact-rule accuracy on identical validation pairs."
+        )
+        groups = single["change"]["groups"]
+        parts.append(
+            "| Signed field | Rule | Batched | Single | Difference (pp) |\n"
+            "| --- | --- | ---: | ---: | ---: |\n"
+            + "\n".join(
+                f"| {g['field']} | {g['higher_for']} | {g['original']:.2%} | "
+                f"{g['single']:.2%} | {100 * g['exact_change']:+.2f} |"
+                for g in groups
+            )
+        )
         if m := single.get("machine"):
+            gpu_note = (
+                f"{m['gpu']:.1f}% GPU and {m['vram']:.1f}% VRAM"
+                if m["gpu_samples"]
+                else "no available GPU measurements"
+            )
             parts.append(
                 f"The [one-pair run](../results/ant-single/) overlapped other work. Its {m['samples']} "
-                f"machine samples averaged {m['cpu']:.1f}% CPU, {m['ram']:.1f}% RAM, "
-                f"{m['gpu']:.1f}% GPU and {m['vram']:.1f}% VRAM."
+                f"machine samples averaged {m['cpu']:.1f}% CPU, {m['ram']:.1f}% RAM, and {gpu_note}."
             )
         for w in single["process"]:
             gpu = f"{w['gpu']:.1f}% GPU" if w["gpu"] is not None else "unavailable GPU utilization"
