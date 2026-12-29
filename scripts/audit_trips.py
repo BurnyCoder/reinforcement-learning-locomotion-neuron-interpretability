@@ -30,7 +30,8 @@ def audit(folder: Path) -> dict:
 
 
 if __name__ == "__main__":
-    for split in ("pilot", "discovery", "validation"):
+    for split in ("pilot", "discovery", "validation", "test"):
         folder = Path("results/ant-sb3") / split
-        if (folder / "summary.json").is_file():
+        path = folder / "summary.json"
+        if path.is_file() and json.loads(path.read_text())["complete"]:
             print(json.dumps(audit(folder)))

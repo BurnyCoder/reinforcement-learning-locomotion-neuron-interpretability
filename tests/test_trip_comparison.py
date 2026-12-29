@@ -5,8 +5,8 @@ from xml.etree import ElementTree as ET
 import numpy as np
 import pytest
 
-from locomotion.runtime import save_json, read, seed
-from publication.competence import compare, arrival_chart
+from locomotion.runtime import read, save_json, seed
+from publication.competence import arrival_chart, compare
 
 
 def fixture(folder):

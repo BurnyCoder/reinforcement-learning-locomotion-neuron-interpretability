@@ -113,6 +113,14 @@ def chart(rows):
 def summary(data):
     """Report each stage only after its complete output is available."""
     sentences = []
+    test = data.get("test", {})
+    if test.get("complete"):
+        n = test["starts"]
+        hits = [round(n * test["success"][arm]) for arm in ("actor", "shuffled")]
+        sentences.append(
+            f"On {n} held-out starts, the actor reached {hits[0]} destinations when given the "
+            f"correct target and {hits[1]} when following shuffled goals."
+        )
     if primary := data.get("rules"):
         verdict, _ = criterion(primary["ci"])
         low, high = primary["ci"]
@@ -123,7 +131,7 @@ def summary(data):
         )
     else:
         pilot = data.get("pilot", {})
-        if pilot.get("complete"):
+        if pilot.get("complete") and not test.get("complete"):
             n = pilot["starts"]
             successes = [round(n * pilot["success"][arm]) for arm in ("actor", "shuffled")]
             sentences.append(
@@ -154,6 +162,10 @@ def summary(data):
 
 def render(base, root, data):
     """Create the version-specific Typst fragment without network or policy calls."""
+    if audit := data.get("test", {}).get("audit"):
+        from .competence import arrival_chart
+
+        (base / "docs/first-hits.svg").write_text(arrival_chart(audit), encoding="utf-8", newline="\n")
     source = f"#let measured = [{summary(data)}]\n"
     if data.get("pilot", {}).get("complete"):
         rows = trials(root / "pilot/trips", data["pilot"])
