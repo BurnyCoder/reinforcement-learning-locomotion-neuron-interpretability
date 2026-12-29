@@ -62,6 +62,34 @@ section { margin: clamp(26px, 3.5vw, 44px) 0 }
 .progress { background: #e0eee8; padding: .8rem 1rem; border-radius: 8px; display: flex; align-items: center; gap: 1rem; flex-wrap: wrap }
 .progress progress { flex: 1; min-width: 90px; height: 12px; accent-color: var(--teal) }
 #status { margin-bottom: 12px }
+#films { scroll-margin-block: 1.15rem }
+#films .section-title { margin-bottom: .6rem }
+#films > p { max-width: 90ch; color: var(--muted) }
+#film-options, #film-bands, #film-dots { display:grid; gap: .75rem; margin:1.1rem 0; grid-template-columns: repeat(2, minmax(0, 1fr)) }
+#film-options { grid-template-columns: repeat(3,minmax(0,1fr)); margin-bottom: .7rem }
+#film-options button { padding: .8rem 1rem; text-align:left; line-height:1.42; border-radius: 10px }
+#film-options button span { display:block; font: .85rem/1.5 var(--mono); color: var(--muted) }
+#film-options button strong { font-size:clamp(1rem,1.6vw,1.23rem) }
+#film-options [aria-pressed=true] { color:#fff; background:var(--ink); border-color:var(--ink) }
+#film-options [aria-pressed=true] span { color:var(--mint) }
+#film-video { background:#0d232c; border-radius: 12px; width:100%; display:block; aspect-ratio: 5/3 }
+.film-tools { margin:.75rem 0; justify-content:flex-start; gap:.68rem 1.5rem }
+#films .card { margin-top:1.15rem }
+#film-bands > div { background:#ebf4ed; padding:1rem; border-radius: 12px }
+#film-bands > div + div { background:#f0effa }
+#film-bands strong { display:block; margin-top:.22rem; letter-spacing:-.03em; font-size:1.5rem }
+#film-bands p { margin:.12rem 0 }
+#film-dots svg { width:100%; display:block; font:16px/1.2 var(--mono); fill:var(--ink) }
+#film-dots circle { fill-opacity:.64; cursor:pointer }
+#film-dots circle.picked, #film-dots circle:hover { stroke:#102f35; fill:#ffbd55; fill-opacity:1; stroke-width:2.2; r:6px }
+.film-select { justify-content:flex-start; gap:.6rem 1.2rem }
+#film-point { font:600 .94rem/1.5 var(--mono) }
+@media (max-width:760px) {
+  #film-options,#film-bands,#film-dots { grid-template-columns:1fr; gap:.44rem }
+  #film-options button { display:flex; flex-direction:column-reverse; padding:.45rem .8rem }
+  #film-video { border-radius:6px }
+  .film-tools { font-size:.88rem }
+}
 #monitor { margin-top: 12px; overflow-wrap: anywhere }
 #monitor .row { gap: .55rem 1rem }
 #monitor button { font-size: .86rem; padding: 5px 12px }

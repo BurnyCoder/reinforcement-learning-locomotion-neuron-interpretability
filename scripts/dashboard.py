@@ -24,5 +24,9 @@ def current():
 
 if __name__ == "__main__":
     load_dotenv(".env")
+    # Keep an explicit allowlist. The published clips are static and contain no local logs.
+    for name in ("ant-sideways", "ant-rotation", "ant-delay"):
+        dashboard.PUBLIC[name + ".png"] = "image/png"
+        dashboard.PUBLIC[name + ".mp4"] = "video/mp4"
     dashboard.monitor = current
     dashboard.serve()

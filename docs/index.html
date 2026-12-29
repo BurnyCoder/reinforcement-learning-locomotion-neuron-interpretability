@@ -24,6 +24,7 @@
         Ant <span>/</span> Neuron Atlas
       </a>
       <nav aria-label="Research">
+        <a id="film-nav" href="#films" hidden>Steering videos</a>
         <a id="inventory-nav" href="#inventory" hidden>Neurons</a>
         <a href="#evidence">Evidence</a>
         <a href="#transfer" id="transfer-nav" hidden>Other agents</a>
@@ -93,6 +94,42 @@
         </div>
         <p>Recent entries only. The original files stay in the local logs folder.</p>
       </details>
+    </section>
+
+    <section id="films" aria-label="Sustained single neuron trials" hidden>
+      <div class="section-title">
+        <h2>What happens when one neuron stays active?</h2>
+        <span class="mono">MuJoCo · half speed</span>
+      </div>
+      <p>Each row of cameras starts with the same body and goal. Watch the original policy in teal,
+        a random change of the same size in purple, and a single neuron held at its discovery maximum in orange.
+        The arrow tracks the torso. The map shows where the body travels.</p>
+      <div id="film-options" role="group" aria-label="Choose an intervention"></div>
+      <video id="film-video" aria-describedby="film-example" controls muted loop playsinline preload="metadata"></video>
+      <div class="row film-tools">
+        <button type="button" id="film-release">Pause at release</button>
+        <a href="#inventory" id="film-neuron">Inspect this neuron</a>
+        <a id="film-mp4">Full video ↗</a>
+        <a id="film-raw">Raw poses ↗</a>
+      </div>
+      <p id="film-example" aria-live="polite"></p>
+      <article class="card">
+        <div class="row">
+          <h3 id="film-effect"></h3>
+          <a href="https://github.com/BurnyCoder/reinforcement-learning-locomotion-neuron-interpretability/blob/main/reports/experiments/ant-hold/experiment.md">All arms and intervals ↗</a>
+        </div>
+        <div id="film-bands"></div>
+        <div id="film-dots"></div>
+        <div class="row film-select">
+          <label>Sample <select id="film-sample"><option value="replicate">Narrow sector</option><option value="bearings">Full circle</option></select></label>
+          <label>Start <select id="film-id"></select></label>
+          <a id="film-observation">Raw trial ↗</a>
+        </div>
+        <p id="film-point" aria-live="polite"></p>
+        <p>Each dot represents one start. The horizontal axis is the initial target angle from world +x. Vertical position shows the change relative to an unedited run. The two panels have different angle ranges and share the same vertical scale. The ring marks the selected start.</p>
+        <p id="film-limit"></p>
+        <p>Holding a response is a different experiment from the <a href="#causal">one-decision target swap</a>. A single neuron may affect several movements.</p>
+      </article>
     </section>
 
     <!-- The initial diagram describes the published model only. -->

@@ -169,7 +169,16 @@ def summary(data):
         predictive = sum(c["contrasts"]["prediction"]["lower"] > 0 for c in h3["candidates"])
         sentences.append(
             f"Of {total} candidates selected in discovery, {predictive} passed the response-sign "
-            f"prediction test and {passed} met all steering criteria."
+            f"prediction test and {passed} met all short-swap steering criteria."
+        )
+    follow = data.get("ledger", {}).get("holds", {})
+    if "bearings" in follow:
+        rep = follow["replicate"]
+        supported = sum(r["passed"] for r in rep["outcomes"])
+        sentences.append(
+            f"In a separate sustained-intervention study, {supported} of {len(rep['outcomes'])} "
+            f"motion effects replicated over {rep['n']} starts with similarly directed goals. "
+            "Only slowing remained clear on average over a full circle of target directions."
         )
     return " ".join(sentences)
 
