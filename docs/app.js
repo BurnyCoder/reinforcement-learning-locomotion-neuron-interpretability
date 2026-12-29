@@ -739,7 +739,7 @@ function showTransfer(data) {
   function choose() {
     const r=rows.find(v=>v.key===key.value);
     const d=data.transfer.find(v=>v.key===key.value);
-    put("transfer-title",r.name+" · "+r.algorithm);
+    put("transfer-title",r.name.endsWith(r.algorithm)?r.name:r.name+" · "+r.algorithm);
     put("transfer-question",question[r.key]);
     put("transfer-phase",r.phase);
     $("transfer-source").href="https://huggingface.co/"+r.model+"/tree/"+r.revision;
@@ -749,7 +749,7 @@ function showTransfer(data) {
     r.architecture.forEach((v,i)=>{
       const box=node(shape,"div");
       node(box,"span",i===0?"Observed state":i===r.architecture.length-1?"Motor output":"Layer "+(i-1));
-      node(box,"b",number(v)+(i===0?" inputs":i===r.architecture.length-1?" bounded": " "+activation));
+      node(box,"b",number(v)+(i===0?" inputs":i===r.architecture.length-1?(v===1?" command":" commands"): " "+activation+" units"));
     });
     for (const [label,done,total] of [["Native rules",r.inventory,r.n],["Qwen descriptions",r.writer.count,r.n*2],
       ["Gemma panels",r.judged,r.n*2],["Matched test pairs",r.matches,r.budget]]) {

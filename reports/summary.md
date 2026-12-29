@@ -45,7 +45,7 @@ The input audit reconstructed 2,048 writer prompts from 7,470 sampled discovery 
 
 The longest validation pose repeated across an eight-pair text stress check with the longest audited description used 5,764 tokenizer IDs. The local request budget was 8,192 tokens including up to 256 output tokens. This estimate excludes chat formatting and uses the separately released tokenizer.
 
-Across 1,650 samples, mean CPU utilization was 54.0% and mean RAM use was 76.2%. Peak sampled RAM was 30.81 GiB. Mean GPU utilization was 63.7% and mean video memory use was 55.1%. Peak sampled video memory was 6.47 GiB. These readings include other applications and cover only the logged intervals.
+Across 1,696 samples, mean CPU utilization was 53.4% and mean RAM use was 76.1%. Peak sampled RAM was 30.81 GiB. Mean GPU utilization was 63.7% and mean video memory use was 55.0%. Peak sampled video memory was 6.47 GiB. These readings include other applications and cover only the logged intervals.
 
 Local Gemma 4 calibration failed, leaving the language evidence inconclusive. On 128 synthetic pairs, accuracy was 49.2% for the exact rule, 50.8% for its reversal and 53.1% without a description. Valid predictions numbered 384.
 
@@ -298,6 +298,20 @@ Accept the smallest expression within 0.01 discovery variances of the lowest val
 | 1 | 44.2226 | 44.0717 | 43.7767 | 33 / 28 / 191 |
 | 2 | 18.1176 | 17.9930 | 17.9554 | 42 / 11 / 197 |
 | 3 | 9.4107 | 9.4732 | 9.4112 | 49 / 20 / 98 |
+
+## Transfer to other policies
+
+[MountainCar ARS](https://huggingface.co/sb3/ars-MountainCarContinuous-v0/tree/b073bb92555e8d2c32ab2b0f5e84c50789d76d63) · Awaiting pilot
+
+[MountainCar PPO](https://huggingface.co/sb3/ppo-MountainCarContinuous-v0/tree/2111a66bf69db028cd2db582aa004d58a735effd) · Awaiting pilot
+
+[PointMass](https://huggingface.co/qgallouedec/ddpg-PointMassDMC-v0/tree/6e0c4d931208fa66bff14ae1a24aaab30092df7e) · Awaiting pilot
+
+[Swimmer](https://huggingface.co/sb3/ppo-Swimmer-v3/tree/33f1057630e96cd29243427647653bf2179864f4) · Awaiting pilot
+
+[Hopper](https://huggingface.co/sb3/ppo-Hopper-v3/tree/b29cb577cb3a22dd876300081851d47806b24cfa) · Awaiting pilot
+
+[BipedalWalker](https://huggingface.co/sb3/ppo-BipedalWalker-v3/tree/6f273ce3c816ae9331520c2eb2590e486f2bf7a3) · Awaiting pilot
 
 [Natural trips](../results/ant-sb3/test/) · [All measured units](../docs/data.json) · [Frozen inputs](../results/ant-sb3/freeze.json)
 
