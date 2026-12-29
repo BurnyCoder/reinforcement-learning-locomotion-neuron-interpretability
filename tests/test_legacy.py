@@ -23,3 +23,9 @@ def test_no_silent_fallback_for_unknown_archive():
     for index in (-1, 6):
         with pytest.raises(ValueError):
             reference_version(index)
+
+
+def test_legacy_mujoco_can_read_original_global_coordinate_system(tmp_path):
+    """MuJoCo 2.3.7 rejected the upstream unmodified Hopper-v3 XML."""
+    for index in range(6):
+        assert (tmp_path / "mujoco-2.3.3" in paths(index, tmp_path)) == (index in (3, 4))
