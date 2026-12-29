@@ -1,9 +1,9 @@
 """Check progress and phase resource estimates without reading any hidden outcomes."""
 
 import pytest
-from publication.monitor import live, process_group
 
 from locomotion.runtime import save_json
+from publication.monitor import live, process_group
 
 
 def test_resume_status_and_partial_counts(tmp_path):

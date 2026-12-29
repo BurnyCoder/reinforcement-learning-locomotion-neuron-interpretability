@@ -876,6 +876,8 @@ function renderMonitor(data) {
   }
   put("sample-time", data.time ? "Sampled " + new Date(data.time).toLocaleTimeString() : "");
   put("monitor-warning", data.warning || "");
+  show("finished-metrics",data.metrics?.length);
+  put("finished-metrics",(data.metrics || []).join("  /  "));
   const root = $("resources");
   root.replaceChildren();
   const memory = pair => percent(pair[0] / pair[1]) + " · " +
