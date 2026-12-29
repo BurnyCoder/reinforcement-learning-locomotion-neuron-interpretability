@@ -68,7 +68,8 @@ def _evaluate_features(model, features, size):
     """Reuse the dictionary across all three validation path points."""
     selected = model["selected"] if size is None else np.full(len(model["selected"]), size)
     units = np.arange(len(selected))
-    result = model["bias"][selected, units].copy()
+    # Every sample needs its own row for the in-place additions below.
+    result = np.broadcast_to(model["bias"][selected, units], (len(features), len(units))).copy()
     for k in range(2):
         result += features[:, model["terms"][k]] * model["coef"][selected, k, units]
     return result
@@ -234,7 +235,7 @@ def compare(directory, splits, stats, layer, bank, active, targets, jobs):
     for arm, depth in DEPTHS.items():
         guess = tree_predictions(inputs(x, arm), y, w, inputs(test, arm), depth, jobs)
         errors[arm] = rules._energy(truth - guess, t["start"])
-    save_npz(directory / f"basis-{layer}-{bank}.npz", **model, linear=linear, **errors)
+    save_npz(directory / f"basis-{layer}-{bank}.npz", **model, linear_weights=linear, **errors)
 
 
 def random_control(directory, d, t, stats, jobs):

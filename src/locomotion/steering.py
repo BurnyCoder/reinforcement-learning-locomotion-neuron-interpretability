@@ -62,13 +62,20 @@ def bounds(effects):
     for vector in data.T:
         estimates = vector[indices].mean(axis=1)
         lower, lo, hi = np.quantile(estimates, [0.05 / 16, 0.025, 0.975])
-        output.append(dict(mean=float(vector.mean()), lower=float(lower),
-                           ci95=[float(lo), float(hi)], nonzero=int(np.count_nonzero(vector))))
+        output.append(
+            dict(
+                mean=float(vector.mean()),
+                lower=float(lower),
+                ci95=[float(lo), float(hi)],
+                nonzero=int(np.count_nonzero(vector)),
+            )
+        )
     return output
 
 
 class Arm(NamedTuple):
     """A fixed row shared by the two directions and by every reset in a phase."""
+
     name: str
     layer: int = -1
     unit: int = -1
@@ -141,7 +148,7 @@ def _rollout(actor, env, action, horizon, held=None):
         if t == 25 or (t < 25 and (info["hit"] or t == horizon)):
             recovery = np.r_[obs[1:5], np.linalg.norm(obs[13:15])]
         if info["hit"] or t == horizon:
-            path[t + 1:] = path[t]  # Absorb early hits for both movement endpoints.
+            path[t + 1 :] = path[t]  # Absorb early hits for both movement endpoints.
             break
         action = actor.forward(obs, patch=held)[0]
     return path, recovery, t, bool(info["hit"]), fallen, commands
@@ -151,7 +158,10 @@ def _direction(actor, env, state, goals, hidden, actions, stats, arms, rng):
     """Run one recipient direction. The second row of each input is the donor."""
     records = []
     extended = []
+    baseline = reference_short = None
     for arm in arms:
+        if arm.name != "original" and baseline is None:
+            raise ValueError("The original arm must precede all edits")
         env.restore(state)
         target = int(arm.name == "goal")
         x = env.set_goal(goals[target])
@@ -163,18 +173,20 @@ def _direction(actor, env, state, goals, hidden, actions, stats, arms, rng):
         else:
             layer = arm.layer
             edit, dose = _edit(arm, hidden[0], hidden[1], stats["mean"], rng)
-            command, _, mu = actor.forward(x, patch=(layer, lambda _: edit))
+            command, _, mu = actor.forward(x, patch=(layer, lambda _, value=edit: value))
             if arm.name == "random":
                 negative = bool((edit < 0).any())
                 outside = bool(((edit < stats["low"][layer]) | (edit > stats["high"][layer])).any())
             if arm.name == "whole":
                 np.testing.assert_allclose(command, actions[1], atol=1e-6, rtol=0)
             if arm.name.startswith("held_"):
+
                 def hold(h, i=arm.unit, value=edit[arm.unit]):
                     """Leave other coordinates free to respond at every decision."""
                     h = h.copy()
                     h[i] = value
                     return h
+
                 held = (layer, hold)
         if arm.name == "original":
             np.testing.assert_array_equal(command, actions[0])
@@ -190,7 +202,7 @@ def _direction(actor, env, state, goals, hidden, actions, stats, arms, rng):
             env.restore(state)
             env.set_goal(goals[0])
             reference_short = _rollout(actor, env, command, HORIZON)
-            np.testing.assert_array_equal(reference_short[0], path[:HORIZON + 1])
+            np.testing.assert_array_equal(reference_short[0], path[: HORIZON + 1])
             np.testing.assert_array_equal(reference_short[-1], commands)
         if arm.name == "sham":
             np.testing.assert_array_equal(commands, reference_short[-1])
@@ -199,9 +211,23 @@ def _direction(actor, env, state, goals, hidden, actions, stats, arms, rng):
         d25 = shift(path[25], baseline[0][25], goals) if arm.horizon >= 25 else np.nan
         if arm.horizon == STEPS:
             extended.append(path.astype(np.float32))
-        records.append(dict(d5=d5, d25=d25, dose=dose, negative=negative, outside=outside,
-                            action=command, mu=mu, xy=path[:HORIZON + 1], recovery=recovery,
-                            steps=steps, hit=hit, fallen=fallen, commands=commands))
+        records.append(
+            dict(
+                d5=d5,
+                d25=d25,
+                dose=dose,
+                negative=negative,
+                outside=outside,
+                action=command,
+                mu=mu,
+                xy=path[: HORIZON + 1],
+                recovery=recovery,
+                steps=steps,
+                hit=hit,
+                fallen=fallen,
+                commands=commands,
+            )
+        )
     arrays = {key: np.array([row[key] for row in records]) for key in records[0]}
     arrays["long_xy"] = np.asarray(extended)
     return arrays
@@ -230,14 +256,28 @@ def _trial(actor, env, phase, index, stats, candidates):
         raise ValueError("The locked H3 design requires four 256-dimensional Ant layers")
     arms = list(_arms(layers, width, phase, candidates))
     a = _direction(actor, env, state, goals, hidden, actions, stats, arms, np.random.default_rng(left))
-    b = _direction(actor, env, state, goals[::-1], hidden[::-1], actions[::-1], stats, arms,
-                   np.random.default_rng(right))
+    b = _direction(
+        actor,
+        env,
+        state,
+        goals[::-1],
+        hidden[::-1],
+        actions[::-1],
+        stats,
+        arms,
+        np.random.default_rng(right),
+    )
     # Each row has a key (arm, layer, unit, draw), replicated in both directions.
     result = {k: np.stack([a[k], b[k]]) for k in a}
     for key, values in zip(("arm", "layer", "unit", "draw", "horizon"), zip(*arms)):
         result[key] = np.asarray(values)
-    result.update(seeds=seeds, goals=goals, obs=obs, hidden=hidden,
-                  integration=getattr(state, "integration", np.empty(0)))
+    result.update(
+        seeds=seeds,
+        goals=goals,
+        obs=obs,
+        hidden=hidden,
+        integration=getattr(state, "integration", np.empty(0)),
+    )
     if not np.isfinite(result["d5"]).all():
         raise ValueError("Nonfinite steering outcome")
     return result
@@ -257,8 +297,15 @@ def _select(records, stats):
         peers = match_peers(unit, rates, typical)
         # Only the assigned tree at the candidate's position enters H3.
         null_units = [int(rng.permutation(len(rates))[unit]) for _ in range(100)]
-        chosen.append(dict(layer=layer, unit=unit, discovery_d5=float(effect[unit]),
-                           peers=peers.tolist(), null_units=null_units))
+        chosen.append(
+            dict(
+                layer=layer,
+                unit=unit,
+                discovery_d5=float(effect[unit]),
+                peers=peers.tolist(),
+                null_units=null_units,
+            )
+        )
     return chosen
 
 
@@ -278,8 +325,11 @@ def _sign_advantage(records, candidate, models):
 
     scores = correct(unit)
     baseline = np.mean([correct(j) for j in candidate["null_units"]], axis=0)
-    candidate.update(sign_accuracy=scores.mean(), shuffled_accuracy=baseline.mean(),
-                     jointly_inactive=int(np.all(hidden == 0, axis=1).sum()))
+    candidate.update(
+        sign_accuracy=scores.mean(),
+        shuffled_accuracy=baseline.mean(),
+        jointly_inactive=int(np.all(hidden == 0, axis=1).sum()),
+    )
     return scores - baseline
 
 
@@ -295,12 +345,20 @@ def _test(records, candidate, models):
     random = own & (records["arm"] == "random")
     if (peer & swap).sum() != 8 or random.sum() != 8:
         raise ValueError("All eight peer and random controls are required")
-    effects = np.column_stack((_sign_advantage(records, candidate, models), d5,
-                               d5 - shifts[:, swap & peer].mean(axis=1),
-                               d5 - shifts[:, random].mean(axis=1)))
+    effects = np.column_stack(
+        (
+            _sign_advantage(records, candidate, models),
+            d5,
+            d5 - shifts[:, swap & peer].mean(axis=1),
+            d5 - shifts[:, random].mean(axis=1),
+        )
+    )
     contrasts = dict(zip(("prediction", "d5", "over_peers", "over_random"), bounds(effects)))
-    candidate.update(d5=d5.mean(), contrasts=contrasts,
-                     passes_contrasts=all(item["lower"] > 0 for item in contrasts.values()))
+    candidate.update(
+        d5=d5.mean(),
+        contrasts=contrasts,
+        passes_contrasts=all(item["lower"] > 0 for item in contrasts.values()),
+    )
     # Separate long-horizon recovery, ablation and arrival from the early endpoint.
     summaries = {}
     for name in ("original", "swap", "random", "mean", "zero", "held_mean", "held_zero"):
@@ -320,8 +378,19 @@ def _test(records, candidate, models):
 
 def _read_starts(paths, signature):
     """Load only score inputs. Trajectories and motor traces stay in the archives."""
-    keys = ("d5", "d25", "dose", "hidden", "obs", "hit", "steps", "fallen",
-            "negative", "outside", "recovery")
+    keys = (
+        "d5",
+        "d25",
+        "dose",
+        "hidden",
+        "obs",
+        "hit",
+        "steps",
+        "fallen",
+        "negative",
+        "outside",
+        "recovery",
+    )
     columns = {key: [] for key in keys}
     labels = {}
     for path in paths:
@@ -381,8 +450,10 @@ def run(actor, env, out: Path, phase: str, *, limit: int | None = None):
                 continue
             result = _trial(actor, env, phase, index, stats, candidates)
             runtime.save_npz(path, **result, signature=signature, index=index)
-            runtime.save_json(root / "status.json", dict(split=f"steering/{phase}", arm="paired",
-                                                        done=index + 1, planned=planned))
+            runtime.save_json(
+                root / "status.json",
+                dict(split=f"steering/{phase}", arm="paired", done=index + 1, planned=planned),
+            )
             runtime.log(f"H3 {phase} completed paired reset {index + 1}/{planned}")
     completed = [path for path in paths if path.exists()]
     records = _read_starts(completed, signature)
@@ -391,10 +462,19 @@ def run(actor, env, out: Path, phase: str, *, limit: int | None = None):
     arms = records["arm"]
     pulse = records["d5"][:, :, arms == "whole"].mean(axis=(1, 2))
     sustained = records["d5"][:, :, arms == "goal"].mean(axis=(1, 2))
-    summary = dict(phase=phase, signature=signature, starts=len(completed), planned_starts=planned,
-                   complete=complete, verified=True, inference_ready=ready, candidates=candidates,
-                   units=int((arms == "swap").sum()), whole_layer_d5=pulse.mean(),
-                   whole_goal_d5=sustained.mean())
+    summary = dict(
+        phase=phase,
+        signature=signature,
+        starts=len(completed),
+        planned_starts=planned,
+        complete=complete,
+        verified=True,
+        inference_ready=ready,
+        candidates=candidates,
+        units=int((arms == "swap").sum()),
+        whole_layer_d5=pulse.mean(),
+        whole_goal_d5=sustained.mean(),
+    )
     if complete and phase == "discovery":
         summary["candidates"] = _select(records, stats)
     if complete and phase == "pilot":
@@ -406,12 +486,17 @@ def run(actor, env, out: Path, phase: str, *, limit: int | None = None):
     if ready:
         competent = bool(runtime.read(root / "test" / "summary.json")["competent"])
         pulse_ci, goal_ci = bounds(np.column_stack((pulse, sustained)))
-        summary.update(competent=competent, pulse_interval=pulse_ci, goal_interval=goal_ci,
-                       low_sensitivity=pulse_ci["ci95"][0] <= 0)
+        summary.update(
+            competent=competent,
+            pulse_interval=pulse_ci,
+            goal_interval=goal_ci,
+            low_sensitivity=pulse_ci["ci95"][0] <= 0,
+        )
         for candidate in candidates:
             effects = _test(records, candidate, root / "rules")
-            candidate["supported"] = (competent and goal_ci["ci95"][0] > 0 and
-                                      candidate["passes_contrasts"])
+            candidate["supported"] = (
+                competent and goal_ci["ci95"][0] > 0 and candidate["passes_contrasts"]
+            )
             runtime.save_npz(out / f"contrasts_layer_{candidate['layer']}.npz", effects=effects)
     runtime.save_json(out / "summary.json", summary)
     return summary
