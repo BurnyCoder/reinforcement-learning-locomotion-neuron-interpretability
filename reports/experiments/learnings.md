@@ -3,6 +3,7 @@
 - [Ant goal handling and the distinction between activity and control](ant/learnings.md)
 
 <!-- run-record -->
+- [Predictive information in Qwen’s selected fields](rule-fields/learnings.md)
 - [PointMass direction tests](point-hold/learnings.md)
 - [MountainCar sustained interventions](car-hold/learnings.md)
 - [Ant sustained interventions](ant-hold/learnings.md)

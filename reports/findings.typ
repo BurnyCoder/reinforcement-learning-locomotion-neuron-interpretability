@@ -753,6 +753,25 @@ These estimates condition on one controller and on the states reached after the 
 
 #figure(image("../docs/point-directions.png",width:96%), caption: [Start 087, at release. The original path is teal, the first matched random direction purple and the selected unit orange. Gold outlines the goal. The scale is shared. Most control interventions also took the mass out of the goal. The joint result concerns the different predicted directions. #link("https://burnycoder.github.io/reinforcement-learning-locomotion-neuron-interpretability/point-directions.mp4")[Movie] · #link("https://github.com/BurnyCoder/reinforcement-learning-locomotion-neuron-interpretability/blob/main/results/point-hold/replicate/087.npz")[Poses]])
 
+== Did Qwen name useful observations?
+
+We kept only literal observation names in each rule. For example, a rule mentioning velocity gives the predictor that field. Discovery data supply the sign of its association with the response. The predictor then ranks two new observations. We average over named fields. Missing names, zero signs and ties receive half credit. This tests variable selection. It cannot establish that the written sign is correct or that Gemma understands the rule.
+
+Named counts targets with a literal field. Assigned is the mean accuracy using each target’s own list. Shuffled is the exact expectation after reassigning lists within a layer and basis. Uniform uses all fields equally. Half credit corresponds to 50%. Gains are in percentage points with paired 95% bootstrap intervals.
+
+#block(breakable: false)[
+#set text(size: 8.5pt)
+#table(columns: (1.7fr, 1fr, 1fr, 1fr, 1fr, 1fr), stroke: 0.4pt + rgb("#95aeb1"), fill: (_, y) => if y == 0 {rgb("#e7f3f1")}, [Basis], [Named], [Assigned], [Shuffled], [Uniform], [Gain (pp)], [Ant native], [711/1024], [51.99%], [51.73%], [51.69%], [+0.26 (+0.10 to +0.43)], [Ant rotated], [810/1024], [52.92%], [52.93%], [52.43%], [−0.01 (−0.35 to +0.33)], [Car ARS native], [16/16], [68.16%], [64.90%], [64.65%], [+3.26 (+1.78 to +4.80)], [Car ARS rotated], [16/16], [71.29%], [68.19%], [66.60%], [+3.10 (+1.54 to +4.57)], [Car PPO native], [128/128], [77.36%], [75.02%], [73.12%], [+2.34 (+1.64 to +3.07)], [Car PPO rotated], [128/128], [74.82%], [72.90%], [71.70%], [+1.92 (+1.36 to +2.47)], [PointMass native], [163/500], [50.80%], [50.52%], [52.27%], [+0.28 (+0.12 to +0.43)], [PointMass rotated], [197/500], [51.67%], [50.81%], [52.65%], [+0.86 (+0.56 to +1.15)])
+]
+
+The designated Swimmer comparison is pending.
+
+Native minus rotated gains in percentage points follow. Ant +0.27 (−0.07 to +0.61). Car ARS +0.16 (−1.67 to +2.08). Car PPO +0.42 (−0.10 to +0.96). PointMass −0.58 (−0.81 to −0.34).
+
+Retrospective checks cover Ant, Car ARS, Car PPO, PointMass. Only the Swimmer native comparison has a designated decision. The other estimates are descriptive. All calibration failures still apply.
+
+#link("https://github.com/BurnyCoder/reinforcement-learning-locomotion-neuron-interpretability/blob/main/reports/field-protocol.md")[Field comparison protocol and limitations]
+
 #figure(image("../docs/goal-response-discovery.png", width: 100%), caption: [Discovery control diagnostic across 32 paired starts. After five decisions the sustained goal change minus the one-action pulse was -0.021141 simulator units (pointwise paired 95% interval -0.036823 to -0.004269). The discovery endpoint was known when this time course was added. The original five-decision test and candidate set are unchanged.])
 
 #figure(image("../docs/goal-response-test.png", width: 100%), caption: [Steering test control diagnostic across 128 paired starts. After five decisions the sustained goal change minus the one-action pulse was -0.019817 simulator units (pointwise paired 95% interval -0.030134 to -0.009308). The discovery endpoint was known when this time course was added. The original five-decision test and candidate set are unchanged.])
