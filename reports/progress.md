@@ -3,7 +3,7 @@
 <!-- measured-progress -->
 ## Study coverage
 
-Rules cover 1,168 of the 2,436 planned neurons (47.9%). 3 of 7 policies have completed the neuron comparisons. These counts describe coverage. They do not measure elapsed or remaining compute.
+Rules cover 1,668 of the 2,436 planned neurons (68.5%). 3 of 7 policies have completed the neuron comparisons. These counts describe coverage. They do not measure elapsed or remaining compute.
 
 ### Sustained Ant follow-up
 
@@ -31,7 +31,7 @@ The remaining 2,536 Qwen targets and 2,536 Gemma panels would use about 2.18 hou
 | --- | --- | ---: | ---: | ---: | ---: |
 | MountainCar ARS | Neuron study complete | 16/16 | 32/32 | 32/32 | 127/128 |
 | MountainCar PPO | Neuron study complete | 128/128 | 256/256 | 256/256 | 128/128 |
-| PointMass | Controls complete | 0/500 | 0/1000 | 0/1000 | — |
+| PointMass | Rules fitted | 500/500 | 0/1000 | 0/1000 | — |
 | Swimmer | Awaiting pilot | 0/128 | 0/256 | 0/256 | — |
 | Hopper | Awaiting pilot | 0/512 | 0/1024 | 0/1024 | — |
 | BipedalWalker | Awaiting pilot | 0/128 | 0/256 | 0/256 | — |
@@ -82,6 +82,10 @@ Whole-computer means by transfer phase include other programs and concurrent run
 | MountainCar PPO | llm-score | 2 | 37.0% | 68.4% | 7.0% | 45.3% | 5.94% | 0.43% |
 | PointMass | pilot | 34 | 39.4% | 58.5% | 21.8% | 23.0% | 5.61% | 1.18% |
 | PointMass | controls | 10 | 29.1% | 58.1% | 18.8% | 22.8% | 5.89% | 0.83% |
+| PointMass | discovery | 71 | 35.7% | 58.0% | 19.4% | 22.8% | 5.86% | 1.04% |
+| PointMass | validation | 37 | 38.9% | 59.0% | 16.0% | 23.4% | 5.94% | 1.00% |
+| PointMass | fit | 6 | 34.5% | 58.9% | 13.7% | 24.1% | 10.17% | 0.72% |
+| PointMass | steer-discovery | 5 | 37.0% | 60.7% | 14.8% | 22.8% | 29.89% | 3.84% |
 
 ## Ant snapshot from the archived records
 
@@ -201,6 +205,10 @@ With one pair, Gemma chose A on 54.7% of exact, 54.7% of reversed and 27.3% of u
 
 All checkpoints are pretrained. No hosted inference or GPU rental charges were incurred. Electricity is unmetered. The [run matrix](runs.md) lists the remaining models and circuits. See the [local monitor](http://127.0.0.1:18436/) for live progress.
 <!-- end-measured-progress -->
+
+2026-12-29 20:52:44 UTC · Both PointMass trajectory archives now match their local SHA-256 digests on GitHub and the Hub. Downloaded discovery independently and checked every episode in the archive. The next priority is an additional Ant study of visually distinct effects. Local PointMass explanations will proceed in parallel on a different resource.
+
+2026-12-29 20:49:34 UTC · PointMass discovery and validation passed independent state and reward checks. Fitted the numerical descriptions and screened units for the matched-state experiment. The next stages are local Qwen descriptions and a separate sustained-direction screen. No controller was trained. The first public ZIP was verified on GitHub but skipped on the Hub. Its absence triggered a failed digest check, so the archive mirror is being verified separately.
 
 2026-12-29 20:37:04 UTC · PointMass · [control checks](reviews/21-pointmass.md) passed for reference, static and uniform commands. All three arms have the same horizon. The discovery and validation splits come next. The existing intervention test will swap responses at matched radial states. A separate prospective follow-up will test sustained edits using different starts.
 
