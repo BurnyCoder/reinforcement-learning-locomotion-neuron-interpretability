@@ -35,18 +35,25 @@ def audit_car(trial):
     state = trial["state"]
     np.testing.assert_array_equal(state[:-1].astype(np.float32), trial["obs"])
     np.testing.assert_array_equal(state[-1].astype(np.float32), trial["final_obs"])
-    x, v = state[:-1].astype(float).T
+    hit = car_motion(state, trial["action"])
+    np.testing.assert_array_equal(trial["arrived"], np.r_[False, hit])
     u = trial["action"][:, 0].astype(float)
+    np.testing.assert_allclose(trial["reward"], 100 * hit - 0.1 * u**2, rtol=0, atol=1e-12)
+
+
+def car_motion(state, actions):
+    """Reconstruct full or suffix transitions with the Gym equations linked above."""
+    x, v = state[:-1].astype(float).T
+    u = actions[:, 0].astype(float)
     force = np.clip(u, -1, 1)
     velocity = np.clip(v + (0.0015 * force - 0.0025 * np.cos(3 * x)), -0.07, 0.07)
     position = np.clip(x + velocity, -1.2, 0.6)
     velocity[(position == -1.2) & (velocity < 0)] = 0
     hit = (position >= 0.45) & (velocity >= 0)
-    np.testing.assert_array_equal(trial["arrived"], np.r_[False, hit])
     np.testing.assert_array_equal(state[1:], np.column_stack([position, velocity]).astype(np.float32))
-    np.testing.assert_allclose(trial["reward"], 100 * hit - 0.1 * u**2, rtol=0, atol=1e-12)
     if hit[:-1].any():
         raise AssertionError("Car continued after arrival")
+    return hit
 
 
 def audit_outcome(key, trial, row):

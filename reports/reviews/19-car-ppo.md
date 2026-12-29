@@ -9,3 +9,9 @@ The [intact pilot](../../results/transfer/car-ppo/pilot/summary.json) reproduced
 ## Do the intact and control trips differ?
 
 Under the same pilot resets, neither zero nor uniform actions reached the flag. All control trips ended at the time cap. The [control records](../../results/transfer/car-ppo/controls/summary.json) and [trajectory audit](../../results/transfer/car-ppo/audit/controls.json) support the behavioral qualification gate. These are deliberately simple controls against action-independent success. Neither tests optimality or separates the effects of normalization from the learned weights.
+
+## Discovery before language inference
+
+The [discovery trips](../../results/transfer/car-ppo/discovery/summary.json) and [validation trips](../../results/transfer/car-ppo/validation/summary.json) all reached the flag. All responses varied in discovery. [Matched visits](../../results/transfer/car-ppo/edits/discovery/summary.json) were available on every scheduled discovery start. The candidates maximize the directional command change in their own layers. A positive estimate in a selection sample is expected even with many weak effects. Do not treat those discovery means as independent evidence of a successful swap.
+
+A Windows progress-file replacement stopped one discovery process. The original task resumed using its validated start files. The [offline replay](../../results/transfer/car-ppo/audit/discovery.json) includes the complete set of starts. A [Windows-only wrapper](../../scripts/windows_transfer.py) now retries a brief permission failure on the progress indicator. It runs the unmodified study entry point and uses the original writer for all measurement and freeze files. The [reader overlap test](../../tests/test_status_read.py) covers interference with the status file and propagation of errors on other paths.

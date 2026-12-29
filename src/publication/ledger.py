@@ -147,6 +147,7 @@ def rollup(root: Path):
     """Only count fully persisted records, even with multiple active processes."""
     from .transfer import statuses
     from .holds import read_study
+    from .car_control import sample as car_control
 
     def record(path):
         file = root / path
@@ -191,6 +192,7 @@ def rollup(root: Path):
     return {
         "transfer": statuses(root.parent),
         "holds": read_study(root.parent / "ant-hold"),
+        "car_hold": car_control(root.parent / "car-hold"),
         "single": single,
         "writer": qwen,
         "audit": max(audits, key=lambda a: a["writer_records"], default=None),
@@ -334,6 +336,11 @@ def progress_table(stats):
         from .holds import progress as hold_progress
 
         parts.extend(hold_progress(stats["holds"]))
+    if car := stats.get("car_hold"):
+        from .car_control import progress as car_progress
+
+        parts.append("### Sustained MountainCar follow-up")
+        parts.append("[Supplementary results](experiments/car-hold/experiment.md) · " + car_progress(car))
     if transfer:
         from .records import remaining
         from .transfer import progress

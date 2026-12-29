@@ -3,7 +3,7 @@
 <!-- measured-progress -->
 ## Study coverage
 
-Rules cover 1,040 of the 2,436 planned neurons (42.7%). 2 of 7 policies have completed the neuron comparisons. These counts describe coverage. They do not measure elapsed or remaining compute.
+Rules cover 1,168 of the 2,436 planned neurons (47.9%). 2 of 7 policies have completed the neuron comparisons. These counts describe coverage. They do not measure elapsed or remaining compute.
 
 ### Sustained Ant follow-up
 
@@ -19,6 +19,10 @@ Completed stages include Pilot, Discovery, Replication, Full circle. This is an 
 
 The first four percentages cover the entire machine. The last two isolate the simulation and descendants. Simulation uses CPU. Unrelated programs contribute to whole-machine GPU and memory. Short phases may lack a stable CPU sample.
 
+### Sustained MountainCar follow-up
+
+[Supplementary results](experiments/car-hold/experiment.md) · Replay worker CPU 21.1% and RAM 2.2%. Machine CPU 42.8%, RAM 59.8%, GPU 20.9% and VRAM 22.0%.
+
 The [plan](plan.md) has three stages for each controller, covering individual neurons, circuit analysis and reconstruction. Counting these equally gives 2 of 21 completed controller stages (9.5%). Circuit runs have yet to start. This coarse count assigns no partial credit to work underway.
 
 The remaining 2,792 Qwen targets and 2,792 Gemma panels would use about 2.70 hours of local inference at the latest sampled rates (1.70 and 1.78 seconds per target). Prompt sizes differ by controller. Calibration, startup, simulation, estimates, reviews and publication take additional time. No fixed waiting period is scheduled between stages.
@@ -26,7 +30,7 @@ The remaining 2,792 Qwen targets and 2,792 Gemma panels would use about 2.70 hou
 | Later policy | Stage | Rules | Qwen | Gemma | Matched starts |
 | --- | --- | ---: | ---: | ---: | ---: |
 | MountainCar ARS | Neuron study complete | 16/16 | 32/32 | 32/32 | 127/128 |
-| MountainCar PPO | Controls complete | 0/128 | 0/256 | 0/256 | — |
+| MountainCar PPO | Rules fitted | 128/128 | 0/256 | 0/256 | — |
 | PointMass | Awaiting pilot | 0/500 | 0/1000 | 0/1000 | — |
 | Swimmer | Awaiting pilot | 0/128 | 0/256 | 0/256 | — |
 | Hopper | Awaiting pilot | 0/512 | 0/1024 | 0/1024 | — |
@@ -62,6 +66,10 @@ Whole-computer means by transfer phase include other programs and concurrent run
 | MountainCar ARS | llm-score | 1 | 25.7% | 79.2% | 3.0% | 50.9% | — | 0.08% |
 | MountainCar PPO | pilot | 12 | 26.9% | 57.4% | 1.6% | 24.0% | 4.93% | 0.88% |
 | MountainCar PPO | controls | 5 | 35.7% | 57.9% | 4.2% | 23.9% | 5.87% | 0.57% |
+| MountainCar PPO | discovery | 17 | 38.5% | 58.9% | 11.1% | 22.4% | 5.99% | 0.71% |
+| MountainCar PPO | validation | 8 | 37.2% | 58.1% | 13.4% | 23.4% | 5.83% | 0.71% |
+| MountainCar PPO | fit | 5 | 24.6% | 56.9% | 29.4% | 22.5% | 6.31% | 0.56% |
+| MountainCar PPO | steer-discovery | 3 | 55.5% | 58.7% | 1.7% | 23.1% | — | 1.82% |
 
 ## Ant snapshot from the archived records
 
@@ -181,6 +189,8 @@ With one pair, Gemma chose A on 54.7% of exact, 54.7% of reversed and 27.3% of u
 
 All checkpoints are pretrained. No hosted inference or GPU rental charges were incurred. Electricity is unmetered. The [run matrix](runs.md) lists the remaining models and circuits. See the [local monitor](http://127.0.0.1:18436/) for live progress.
 <!-- end-measured-progress -->
+
+2026-12-29 20:00:09 UTC · MountainCar PPO · [natural data and rules](experiments/car-ppo/experiment.md) complete through validation. The test stays closed during Qwen writing and Gemma calibration. The [ARS replay](experiments/car-hold/experiment.md) matched both directions and the independent physical checks. Duration-matched ARS controls follow.
 
 2026-12-29 19:53:55 UTC · MountainCar PPO · [zero and random controls](experiments/car-ppo/experiment.md) all timed out. The same starts succeeded under the actor. Discovery, validation and numerical rules follow. ARS replay runs separately with its original policy and simulator version.
 

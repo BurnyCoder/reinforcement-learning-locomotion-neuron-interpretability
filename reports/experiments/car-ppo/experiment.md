@@ -1,5 +1,5 @@
 <!-- run-record -->
-# MountainCar PPO · Controls complete
+# MountainCar PPO · Rules fitted
 
 [Checkpoint](https://huggingface.co/sb3/ppo-MountainCarContinuous-v0/tree/2111a66bf69db028cd2db582aa004d58a735effd) · [Raw records](../../../results/transfer/car-ppo/) · [Protocol and design choices](../../transfer-protocol.md) · [Resource use](../../progress.md) · [Interpretation](learnings.md)
 
@@ -12,12 +12,16 @@ The Stable Baselines3 1.5.1a6 reference comparison covered 10,297 decisions, 1,3
 | pilot | 32 | 32/32 | 321.8 | 93.88 | 0 | 0 |
 | zero | 32 | 0/32 | 999.0 | 0.00 | 0 | 32 |
 | random | 32 | 0/32 | 999.0 | -33.17 | 0 | 32 |
+| discovery | 256 | 256/256 | 302.8 | 93.93 | 0 | 0 |
+| validation | 128 | 128/128 | 297.3 | 94.13 | 0 | 0 |
 
 Zero and uniform random actions use the intact pilot's reset seeds. Contrasts use arrival fractions. The original minus control estimates with paired 95% intervals are +1 (+1 to +1) for zero and +1 (+1 to +1) for random.
 
 Supplementary marginal 95% Clopper–Pearson intervals for arrival on independent resets are actor 89.11% to 100.00%, zero 0.00% to 10.89%, random 0.00% to 10.89%. These quantify each rate separately. Identical paired outcomes can give an empirical bootstrap interval of zero width even with uncertain future success.
 
-The offline trajectory audit covered 74,233 commands across the following phases (pilot, controls). It recomputed first arrivals, stops, speed, rewards and the sampling indices from the archives. An independent calculation also reproduced each recorded position, velocity, target crossing and effort cost.
+The offline trajectory audit covered 189,804 commands across the following phases (pilot, controls, discovery, validation). It recomputed first arrivals, stops, speed, rewards and the sampling indices from the archives. An independent calculation also reproduced each recorded position, velocity, target crossing and effort cost.
 
 In the intact pilot, 3.01% of motor values were exactly at a command limit. The maximum discrepancy from computing the output constraint in double precision was 0.
+
+Discovery yielded 128 varying and 0 constant responses. All retain individual records.
 <!-- end-run-record -->

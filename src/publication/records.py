@@ -179,6 +179,18 @@ def notebooks(base, data):
     insert(reports / "runs.md", matrix(data, "experiments/"), "## Milestones and checks")
     insert(notebook / "experiments.md", matrix(data, ""))
     lessons = []
+    if car := data["ledger"].get("car_hold"):
+        from .car_control import describe as describe_car
+
+        r = Results()
+        describe_car(r, car)
+        intro = (
+            "# MountainCar ARS · sustained interventions\n\n"
+            "[Protocol](../../car-hold-protocol.md) · [Raw records](../../../results/car-hold/) · "
+            "[Review](../../reviews/20-car-hold.md)"
+        )
+        insert(notebook / "car-hold/experiment.md", "\n\n".join([intro, *r.md[1:]]))
+        lessons.append("- [MountainCar sustained interventions](car-hold/learnings.md)")
     if holds := data["ledger"].get("holds"):
         from .holds import summary
 

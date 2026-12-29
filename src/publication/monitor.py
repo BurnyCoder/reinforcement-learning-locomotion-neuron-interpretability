@@ -7,6 +7,7 @@ import psutil
 from locomotion.runtime import COUNT, read
 
 from .ledger import AGENTS
+from .status_read import latest as read_progress
 from .transfer import NAMES
 
 
@@ -42,13 +43,13 @@ def live(results):
             )
         return {
             "counts": counts,
-            "status": read(recent),
+            "status": read_progress(recent),
             "metrics": ["Sustained Ant interventions · separate from the original goal swap"],
         }
     name = NAMES[root.name]
     n = 2 * AGENTS[name]
     layers = 1 if root.name == "car-ars" else 2
-    latest = read(recent)
+    latest = read_progress(recent)
     status = {
         "split": name,
         "phase": latest["phase"],

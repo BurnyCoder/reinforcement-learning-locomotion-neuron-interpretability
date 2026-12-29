@@ -1,0 +1,7 @@
+# Review of the ARS duration comparison
+
+The [supplemental design](../car-hold-protocol.md) and [original comparison](16-car-ars.md) record the order of the analyses. The delay under held suppression and the distribution used to choose the illustrative start were known first. Consequently this is an exploratory comparison with additional controls. It reuses the enrolled recipient pairs.
+
+[Full replay](../../results/car-hold/replay/summary.json) reproduced the recorded early commands, states, end position, remaining length and arrival for the original and zeroed actor. An [independent calculation](../../src/publication/transfer_audit.py) recomputed each update from the physical state and command, with the [pre-rounding finish condition](https://github.com/openai/gym/blob/v0.21.0/gym/envs/classic_control/continuous_mountain_car.py#L86-L121). The timing check confirms that the saved end position belongs to the correct decision. No held-out circuit trip or new unmatched start entered this analysis.
+
+Two visits to the same position are dependent. Average them within a trip before estimating the mean difference and resampling. A median over the individual visits, used for the illustration, has a different interpretation than the distribution of trip averages. The baseline timing is only a comparison for this particular checkpoint. Neither future seeds nor the other MountainCar policy are covered.
