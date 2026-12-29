@@ -8,8 +8,7 @@ from tempfile import TemporaryDirectory
 from locomotion.freeze import fingerprint
 from locomotion.runtime import read, save_json
 
-from .holds import heading, unit
-from .posture import label
+from .holds import unit
 
 MOVIE = "ant-highlights.mp4"
 
@@ -27,37 +26,43 @@ def chapters(clips):
 
 
 def selection(results):
-    """Read both full lists in protocol order and retain only evaluated passes."""
-    selected = []
-    for folder, title in (("ant-posture", label), ("ant-hold", heading)):
+    """Use the same evidence ordering as the README, preserving every passing clip."""
+    from .steering_gallery import ordered
+
+    def load(folder):
         root = results / folder
         report = root / "replicate/summary.json"
         movies = read(root / "movies.json")
         if movies["source"] != fingerprint(report):
             raise ValueError("Film receipt predates the reported results")
-        for row, clip in zip(read(report)["outcomes"], movies["clips"], strict=True):
-            c = row["candidate"]
-            name = f"ant-{c['name']}.mp4"
-            if clip["index"] != c["index"] or clip["name"] + ".mp4" != name:
-                raise ValueError("Mislabeled example")
-            if not row["passed"]:
-                continue
-            sha = fingerprint(results.parent / "docs" / name)
-            if clip["sha256"][name] != sha:
-                raise ValueError("Changed source movie")
-            warning = " (2x maximum)" if c.get("above") else ""
-            selected.append(
-                {
-                    "file": name,
-                    "index": c["index"],
-                    "sha256": sha,
-                    "frames": clip["frames"],
-                    "fps": clip["fps"],
-                    "title": f"{unit(c)} - {title(c)}{warning}",
-                }
-            )
-    if not selected or len({c["index"] for c in selected}) != len(selected):
-        raise ValueError("Expected distinct passing neurons")
+        return {
+            "replicate": read(report),
+            "bearings": read(root / "bearings/summary.json"),
+            "movies": movies["clips"],
+        }
+
+    selected = []
+    for row in ordered(load("ant-hold"), load("ant-posture")):
+        if not row["passed"]:
+            continue
+        c, clip = row["candidate"], row["clip"]
+        name = clip["name"] + ".mp4"
+        sha = fingerprint(results.parent / "docs" / name)
+        if clip["sha256"][name] != sha:
+            raise ValueError("Changed source movie")
+        warning = " (2x maximum)" if c.get("above") else ""
+        selected.append(
+            {
+                "file": name,
+                "index": c["index"],
+                "sha256": sha,
+                "frames": clip["frames"],
+                "fps": clip["fps"],
+                "title": f"{unit(c)} - {row['title']}{warning}",
+            }
+        )
+    if not selected:
+        raise ValueError("No passing neurons")
     return selected
 
 

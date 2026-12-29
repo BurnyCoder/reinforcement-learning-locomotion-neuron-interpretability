@@ -1,0 +1,226 @@
+"""Sort illustrations by the evidence for the stated movement, after the experiments.
+
+This is a display convention, not a pooled statistic or a new decision rule. Keep
+the original randomized comparisons, median-nearest examples and study order in
+the published raw results. See docs/video-evidence.md for tie breaking.
+"""
+
+from .car_control import showcase as car_showcase
+from .hold_gallery import SITE
+from .holds import heading, unit
+from .posture import label, level
+from .posture_film import annotated_value
+from .posture_gallery import CAPTION
+
+# The same stability target was used in both narrowly directed Ant experiments.
+STABLE = 0.90
+TIERS = (
+    "Strongest support across target directions",
+    "Effects that persisted with a caveat",
+    "Effects specific to the tested sector",
+    "Exploratory evidence from MountainCar",
+    "Movements that failed their tests",
+)
+DETAILS = {
+    **CAPTION,
+    "sideways": "The original goal points right on the map. A rightward deviation appears downward. Follow the orange path below the original.",
+    "rotation": "Compare the gold arrows at release. The body turns even as it makes less progress.",
+    "delay": "The edited Ant stays near its starting point, then catches up and reaches the goal in this example.",
+}
+TITLES = {
+    "lean": "Torso tilt",
+    "hip": "Hip 1 rotated toward negative angles",
+    "delay": "Less forward progress",
+}
+
+
+def evidence_key(row):
+    """Prioritize controlled replication, then breadth and support, with no unit mixing."""
+    tier = 4
+    if row["passed"]:
+        low = row["broad"]["ci"][0]
+        if low <= 0:
+            tier = 2
+        elif low <= row["cutoff"] or row["broad_stable"] < STABLE or row["extrapolated"]:
+            tier = 1
+        else:
+            tier = 0
+    # Stable sort leaves exact ties in study order. No preference for video appearance.
+    return tier, row["extrapolated"], -row["narrow"]["positive"]
+
+
+def ordered(holds, posture):
+    """Adapt both original protocols to the same fields, leaving the raw records in place."""
+    rows = []
+    for study, old in ((holds, True), (posture, False)):
+        if not study:
+            continue
+        for rep, circ, clip in zip(
+            study["replicate"]["outcomes"], study["bearings"]["outcomes"], study["movies"], strict=True
+        ):
+            c = rep["candidate"]
+            if (
+                circ["candidate"]["index"] != c["index"]
+                or clip["index"] != c["index"]
+                or clip["name"] != "ant-" + c["name"]
+            ):
+                raise ValueError("Video and estimate are for different neurons")
+            row = {
+                "candidate": c,
+                "name": c["name"],
+                "clip": clip,
+                "passed": rep["passed"],
+                "title": TITLES.get(c["name"], heading(c) if old else label(c)),
+                "source": "films" if old else "posture",
+                "level": f"{c['value']:.3f}" if old else level(c),
+                "narrow": rep["contrasts"]["original"] if old else rep["tests"][0],
+                "broad": circ["arms"]["full"]["effect"] if old else circ["tests"][0],
+                "cutoff": rep["margin"] if old else rep["tests"][0]["threshold"],
+                "broad_stable": circ["arms"]["full"]["stable"],
+                "arrival": rep["arms"]["full"]["arrival"],
+                "baseline": rep["arms"]["original"]["arrival"],
+                "extrapolated": bool(c.get("above") or c.get("below") or c.get("below_minimum")),
+            }
+            row["tier"] = evidence_key(row)[0]
+            rows.append(row)
+    if len({r["candidate"]["index"] for r in rows}) != len(rows):
+        raise ValueError("Duplicate neuron")
+    return sorted(rows, key=evidence_key)
+
+
+def fmt(value, c):
+    """Preserve signed units, angles and percentages from both studies."""
+    if c["name"] == "rotation":
+        return f"{value:+.1f}°".replace("-", "−")
+    return annotated_value(value, c)
+
+
+def interval(effect, c):
+    mean, lo, hi = [fmt(v, c) for v in (effect["mean"], *effect["ci"])]
+    return f"{mean} [{lo}, {hi}]"
+
+
+def support(row):
+    """Give the observable reason for the placement beside each film."""
+    tier = row["tier"]
+    primary, broad = row["narrow"], row["broad"]
+    c = row["candidate"]
+    if tier == 4:
+        return (
+            "The estimated change was in the opposite direction."
+            if primary["ci"][1] < 0
+            else "The interval includes zero. We did not establish the proposed increase."
+        )
+    if tier == 2:
+        reason = "The average across the full circle was uncertain."
+    elif tier == 1:
+        reason = f"The full-circle mean stayed positive at {fmt(broad['mean'], c)}."
+        if row["broad_stable"] < STABLE:
+            reason += f" Only {row['broad_stable']:.1%} stayed healthy and upright there."
+        if broad["ci"][0] <= row["cutoff"]:
+            reason += " Its lower bound fell short of the original size requirement."
+    else:
+        reason = f"The full-circle estimate was {interval(broad, c)}. The entire interval exceeds the original size requirement."
+    return f"{primary['positive']:.1%} of paired starts in the main test moved in the predicted direction. {reason}"
+
+
+def gallery(holds, posture, car=None):
+    """Keep the original videos, the precise estimates and links to both experiments."""
+    rows = ordered(holds, posture)
+    if not rows:
+        return ""
+    nrep = {d["replicate"]["n"] for d in (holds, posture) if d}
+    ngen = {d["bearings"]["n"] for d in (holds, posture) if d}
+    if len(nrep) != 1 or len(ngen) != 1:
+        raise ValueError("Report each study's sample size separately")
+    lines = [
+        '<a id="more-ant-neurons-in-motion"></a>\n<a id="watch-a-single-neuron-change-the-walk"></a>',
+        "## Steering videos by strength of evidence",
+    ]
+    if reel := (posture or {}).get("highlights"):
+        if [x["file"] for x in reel["sources"]] != [
+            r["clip"]["name"] + ".mp4" for r in rows if r["passed"]
+        ]:
+            raise ValueError("Rebuild the combined video in evidence order")
+        lines.append(
+            f"**[Play all {len(reel['chapters'])} replicated Ant edits in order · {reel['seconds']:.1f} seconds]"
+            f"({SITE}{reel['file']}?v={reel['sha256'][:8]})** · [Chapters and frame checks](results/ant-posture/highlights.json)"
+        )
+    passed = sum(r["passed"] for r in rows)
+    lines.extend(
+        [
+            (
+                f"**{passed} of {len(rows)} Ant edits passed** their planned tests against the original controller, matched neurons "
+                f"and random directions on {next(iter(nrep))} fresh starts per study. We put the most consistent results first, "
+                f"using {next(iter(ngen))} additional starts with goals around the full circle to check how far the effects transfer. "
+                "This [post hoc ordering](docs/video-evidence.md) leaves the original tests unchanged."
+            ),
+            (
+                "**Teal** follows the original policy. **Purple** shows the first matched random direction. **Orange** holds one neuron fixed. "
+                "Each Ant clip shows a start closest to the median effect at half speed. Select any animation for its full MP4. "
+                f"[Inspect limb and posture trials]({SITE}#posture) · [Inspect path and turning trials]({SITE}#films) · "
+                "[Compare all estimates](#ant-evidence-by-neuron)"
+            ),
+        ]
+    )
+    table = [
+        "| Movement | Neuron | Hold level | Narrow sector | Full circle | Arrived with edit / original |",
+        "| --- | --- | ---: | ---: | ---: | ---: |",
+    ]
+    for tier, heading_text in enumerate(TIERS):
+        if tier == 3 and car and car.get("clip"):
+            lines.extend(
+                [
+                    "### " + heading_text,
+                    "The delay was seen before adding the matched controls. This comparison carries less weight than a fresh, planned replication.",
+                    car_showcase(car).replace("### ", "#### ", 1),
+                ]
+            )
+        entries = [r for r in rows if r["tier"] == tier]
+        if not entries:
+            continue
+        lines.append("### " + heading_text)
+        for row in entries:
+            c, clip = row["candidate"], row["clip"]
+            title = f"{unit(c)} · {row['title']}"
+            url = SITE + clip["name"] + ".mp4"
+            warning = (
+                " **Twice the observed maximum.**"
+                if c.get("above")
+                else " **Below the observed range.**"
+                if row["extrapolated"]
+                else ""
+            )
+            verdict = "Passed" if row["passed"] else "Did not pass"
+            lines.extend(
+                [
+                    f"#### {title}",
+                    f"**{verdict}.**{warning} {support(row)}",
+                    f"{DETAILS[row['name']]} [MP4]({url}) · [Start {clip['start']:03d}]({clip['path']})",
+                    f"[![{title}. Original, matched random change and held neuron on the same Ant start.](docs/{clip['name']}.gif)]({url})",
+                ]
+            )
+            table.append(
+                f"| {row['title']} | {unit(c)} | {row['level']} | {interval(row['narrow'], c)} | "
+                f"{interval(row['broad'], c)} | {row['arrival']:.1%} / {row['baseline']:.1%} |"
+            )
+    lines.extend(
+        [
+            "### Ant evidence by neuron",
+            (
+                "Paired means and descriptive 95% intervals follow the video order. Positive values indicate the proposed change. "
+                "Angles use degrees, inverted time uses percentage points (pp), and other measures use simulator distance units. "
+                "Arrivals cover the main test through recovery. Different movements often changed together."
+            ),
+            "\n".join(table),
+            (
+                "**Path and turning** · [Design](reports/ant-clamp-protocol.md) · [Controls and uncertainty](reports/experiments/ant-hold/experiment.md) · "
+                "[Audit](reports/reviews/18-ant-holds.md) · [Reproduce the videos](docs/ant-holds.md#replay-the-films)"
+            ),
+            (
+                "**Posture and limbs** · [Design](reports/ant-posture-protocol.md) · [Cross-effects and controls](reports/experiments/ant-posture/experiment.md) · "
+                "[Audit](reports/reviews/23-ant-posture.md) · [Reproduce the videos](docs/ant-posture.md)"
+            ),
+        ]
+    )
+    return "\n\n".join(lines)

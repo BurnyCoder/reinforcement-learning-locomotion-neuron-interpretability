@@ -1,0 +1,69 @@
+"""Verify the display rule without making any new statistical decisions."""
+
+import copy
+import re
+from pathlib import Path
+
+from locomotion.runtime import read
+from publication.steering_gallery import evidence_key, gallery, ordered
+
+
+def records():
+    """Load the historical summaries without rerunning the costly simulation."""
+
+    def source(name):
+        base = Path("results") / name
+        d = {s: read(base / s / "summary.json") for s in ("replicate", "bearings")}
+        d["movies"] = read(base / "movies.json")["clips"]
+        return d
+
+    return source("ant-hold"), source("ant-posture")
+
+
+def test_order_follows_strength_in_both_studies_without_mutation():
+    original, new = records()
+    before = copy.deepcopy([original, new])
+    rows = ordered(original, new)
+    assert [r["name"] for r in rows] == [
+        "crouch",
+        "hip",
+        "delay",
+        "lean",
+        "left",
+        "rotation",
+        "sideways",
+        "foot",
+        "spring",
+        "inversion",
+    ]
+    assert [r["tier"] for r in rows] == [0, 0, 1, 1, 2, 2, 2, 2, 4, 4]
+    assert before == [original, new]
+    assert len({r["candidate"]["index"] for r in rows}) == len(rows)
+
+
+def test_failed_original_gate_and_dose_caveats_override_impressive_means():
+    old, new = records()
+    row = ordered(old, new)[0]
+    assert evidence_key({**row, "passed": False})[0] == 4
+    assert evidence_key({**row, "extrapolated": True})[0] == 1
+    assert evidence_key({**row, "broad_stable": 0.89})[0] == 1
+    assert evidence_key({**row, "broad": {"ci": [0, 9999]}})[0] == 2
+    assert evidence_key({**row, "broad": {"ci": [row["cutoff"], 9999]}})[0] == 1
+
+
+def test_all_illustrations_bound_to_pose_links_in_evidence_order():
+    old, new = records()
+    from publication.car_control import sample
+
+    car = sample(Path("results/car-hold"))
+    text = gallery(old, new, car)
+    names = re.findall(r"\(docs/([a-z-]+)\.gif\)", text)
+    expected = ["ant-" + r["name"] for r in ordered(old, new)]
+    expected.insert(-2, "car-ars")
+    assert names == expected
+    for study in (old, new):
+        for clip in study["movies"]:
+            assert clip["path"] in text and clip["name"] + ".mp4" in text
+    assert "post hoc" in text.lower()
+    assert "full circle" in text.lower()
+    assert "twice" in text.lower()

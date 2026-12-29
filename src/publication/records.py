@@ -227,12 +227,6 @@ def notebooks(base, data):
         )
         insert(notebook / "ant-hold/experiment.md", "\n\n".join([intro, *r.md[1:]]))
         lessons.append("- [Ant sustained interventions](ant-hold/learnings.md)")
-        if holds.get("movies"):
-            from .hold_gallery import showcase
-
-            insert(
-                base / "README.md", showcase(holds), "**Short rules worked better", label="ant-films"
-            )
     if posture := data["ledger"].get("posture"):
         from .posture import summary as posture_summary
 
@@ -245,14 +239,16 @@ def notebooks(base, data):
         )
         insert(notebook / "ant-posture/experiment.md", "\n\n".join([intro, *r.md[1:]]))
         lessons.append("- [Ant posture and leg motion](ant-posture/learnings.md)")
-        if posture.get("movies") and posture.get("bearings"):
-            from .posture_gallery import gallery
+    if holds and holds.get("movies") and holds.get("bearings"):
+        from .steering_gallery import gallery
 
-            insert(base / "README.md", gallery(posture), "<!-- ant-films -->", label="posture-films")
-    if car and car.get("clip"):
-        from .car_control import showcase as car_showcase
-
-        insert(base / "README.md", car_showcase(car), "**Short rules worked better", label="car-film")
+        newer = posture if posture and posture.get("movies") and posture.get("bearings") else None
+        insert(
+            base / "README.md",
+            gallery(holds, newer, car),
+            "**Short rules worked better",
+            label="posture-films",
+        )
     for row, detail in zip(data["ledger"]["transfer"], data["transfer"], strict=True):
         if not row["trials"]:
             continue

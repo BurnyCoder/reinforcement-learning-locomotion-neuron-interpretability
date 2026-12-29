@@ -3,7 +3,6 @@
 from .hold_gallery import RAW, SITE
 from .holds import unit
 from .posture import label, level
-from .posture_film import annotated_value
 
 CAPTION = {
     "left": "The initial goal is to the right in every camera. Follow the leftward coordinate in the trace below.",
@@ -19,80 +18,6 @@ CAPTION = {
 def outcome(row):
     """Distinguish a failed quantitative test from a missing experiment."""
     return "Passed" if row["passed"] else "Did not pass"
-
-
-def gallery(data):
-    """All motion is inline. Place passing comparisons first in fixed protocol order."""
-    test, extra = data["replicate"], data["bearings"]
-    n = len(test["outcomes"])
-    passed = sum(r["passed"] for r in test["outcomes"])
-    lines = [
-        "## More Ant neurons in motion",
-        (
-            f"**{passed} of {n} additional neurons met all their criteria** on {test['n']} fresh starts near the original heading. "
-            f"The [interactive videos and plots]({SITE}#posture) also show {extra['n']} starts with targets around the full circle. "
-            "Effects can overlap. A changed pose can make the task harder."
-        ),
-        (
-            "Every clip compares the **original** in teal, the **first matched random direction** in purple and **one held neuron** in orange. "
-            "The line plot follows the real poses through the hold and recovery at half speed. The activation level is marked above when it is twice the observed maximum. "
-            "Each film uses the start closest to the median signed change. Select any animation for its full-resolution MP4."
-        ),
-        (
-            "The table gives paired means and 95% intervals. Positive values follow the tested direction. "
-            "Angles use degrees, inverted time uses percentage points (pp), and the other measures use simulator distance units. "
-            "The decision also uses simultaneous lower bounds against both control groups and the applicable stability criterion."
-        ),
-    ]
-    if reel := data.get("highlights"):
-        lines.insert(
-            1,
-            f"**[Play all {len(reel['chapters'])} replicated edits in one video · "
-            f"{reel['seconds']:.1f} seconds]({SITE}{reel['file']})** · "
-            "[Chapter times and frame verification](results/ant-posture/highlights.json)\n\n"
-            "The video starts with the new results, then shows the earlier rightward shift, "
-            "torso rotation and slowdown. All the individual videos follow, including both failed tests.",
-        )
-    table = [
-        "| Movement | Neuron | Hold level | Narrow sector | Full circle | Decision |",
-        "| --- | --- | ---: | ---: | ---: | --- |",
-    ]
-    entries = list(zip(test["outcomes"], extra["outcomes"], data["movies"], strict=True))
-    for row, g, _ in entries:
-        c = row["candidate"]
-        cells = []
-        for r in (row, g):
-            t = r["tests"][0]
-            vals = [annotated_value(x, c) for x in [t["mean"], *t["ci"]]]
-            cells.append(f"{vals[0]} [{vals[1]}, {vals[2]}]")
-        table.append(
-            f"| {label(c)} | {unit(c)} | {level(c)} | {cells[0]} | {cells[1]} | {outcome(row)} |"
-        )
-    lines.append("\n".join(table))
-    for row, _, clip in sorted(entries, key=lambda x: not x[0]["passed"]):
-        c = row["candidate"]
-        warning = (
-            " **Above the observed range at twice the maximum.**"
-            if c["above"]
-            else (" **Below the observed range.**" if c["below"] else "")
-        )
-        title = f"{unit(c)} · {label(c)}"
-        video = f"{SITE}{clip['name']}.mp4"
-        lines.extend(
-            [
-                f"### {title}",
-                (
-                    f"**{outcome(row)}.**{warning} {CAPTION[c['name']]} "
-                    f"[MP4]({video}) · [Start {clip['start']:03d}]({clip['path']})"
-                ),
-                f"[![{title}. Original, matched random change and held neuron with measured trajectories.](docs/{clip['name']}.gif)]({video})",
-            ]
-        )
-    lines.append(
-        "[Protocol](reports/ant-posture-protocol.md) · [Cross-effects and controls](reports/experiments/ant-posture/experiment.md) · "
-        "[Audit](reports/reviews/23-ant-posture.md) · [Regenerate the films](docs/ant-posture.md)"
-    )
-    return "\n\n".join(lines)
 
 
 def illustrations(r, data):
