@@ -146,6 +146,7 @@ def reader_timing(complete, targets=TARGETS):
 def rollup(root: Path):
     """Only count fully persisted records, even with multiple active processes."""
     from .transfer import statuses
+    from .holds import read_study
 
     def record(path):
         file = root / path
@@ -189,6 +190,7 @@ def rollup(root: Path):
         }
     return {
         "transfer": statuses(root.parent),
+        "holds": read_study(root.parent / "ant-hold"),
         "single": single,
         "writer": qwen,
         "audit": max(audits, key=lambda a: a["writer_records"], default=None),
@@ -328,6 +330,10 @@ def progress_table(stats):
             "These counts describe coverage. They do not measure elapsed or remaining compute."
         ),
     ]
+    if stats.get("holds"):
+        from .holds import progress as hold_progress
+
+        parts.extend(hold_progress(stats["holds"]))
     if transfer:
         from .records import remaining
         from .transfer import progress

@@ -181,6 +181,18 @@ def notebooks(base, data):
     insert(reports / "runs.md", matrix(data, "experiments/"), "## Milestones and checks")
     insert(notebook / "experiments.md", matrix(data, ""))
     lessons = []
+    if holds := data["ledger"].get("holds"):
+        from .holds import summary
+
+        r = Results()
+        summary(r, holds)
+        intro = (
+            "# Ant · sustained single-unit interventions\n\n"
+            "[Protocol](../../ant-clamp-protocol.md) · [Raw records](../../../results/ant-hold/) · "
+            "[Reproduction](../../../docs/ant-holds.md) · [Review](../../reviews/17-ant-clamp-design.md)"
+        )
+        insert(notebook / "ant-hold/experiment.md", "\n\n".join([intro, *r.md[1:]]))
+        lessons.append("- [Ant sustained interventions](ant-hold/learnings.md)")
     for row, detail in zip(data["ledger"]["transfer"], data["transfer"], strict=True):
         if not row["trials"]:
             continue

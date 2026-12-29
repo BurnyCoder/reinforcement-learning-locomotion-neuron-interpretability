@@ -4,37 +4,37 @@ import numpy as np
 import pytest
 
 from locomotion.runtime import save_json
-from publication.holds import read_study, source, heading, summary
 from publication.heldout import Results
+from publication.holds import heading, read_study, source, summary
 
 
 def test_screen_only_has_no_claim(tmp_path):
     root = tmp_path / "ant-hold"
     assert not read_study(root)
-    c = dict(
-        layer=0,
-        unit=14,
-        level="maximum",
-        value=3.0,
-        screen_mean=-0.7,
-        screen_sd=0.3,
-        sign=-1,
-        name="sideways",
-        diagnostic=False,
-        index=14,
-        below_minimum=False,
-    )
+    c = {
+        "layer": 0,
+        "unit": 14,
+        "level": "maximum",
+        "value": 3.0,
+        "screen_mean": -0.7,
+        "screen_sd": 0.3,
+        "sign": -1,
+        "name": "sideways",
+        "diagnostic": False,
+        "index": 14,
+        "below_minimum": False,
+    }
     save_json(
         root / "screen/summary.json",
-        dict(
-            complete=True,
-            phase="screen",
-            candidates=[c],
-            contrasts=1,
-            n=1,
-            hashes={},
-            stable_fraction=0.75,
-        ),
+        {
+            "complete": True,
+            "phase": "screen",
+            "candidates": [c],
+            "contrasts": 1,
+            "n": 1,
+            "hashes": {},
+            "stable_fraction": 0.75,
+        },
     )
     info = read_study(root)
     assert heading(c) == "Rightward shift"
@@ -45,7 +45,7 @@ def test_screen_only_has_no_claim(tmp_path):
     assert "replicate" not in info
     save_json(
         root / "replicate/summary.json",
-        dict(complete=True, phase="replicate", lock="changed", hashes={}),
+        {"complete": True, "phase": "replicate", "lock": "changed", "hashes": {}},
     )
     with pytest.raises((ValueError, FileNotFoundError)):
         read_study(root)
