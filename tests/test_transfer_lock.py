@@ -1,9 +1,9 @@
 """Frozen transfer inputs must be portable and must precede all held-out data."""
 
 import pytest
-from transfer.lock import create, files_hash, streams, verify
 
 from locomotion.runtime import save_json
+from transfer.lock import create, files_hash, streams, verify
 
 
 def test_transfer_streams_separate():

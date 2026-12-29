@@ -63,11 +63,10 @@ def test_language_blinding_resume_evidence_and_scoring(tmp_path, monkeypatch):
     import json
     from types import SimpleNamespace
 
-    from transfer.text import Study
-    from transfer.text_scores import score
-
     from locomotion import language
     from locomotion.freeze import validate_language
+    from transfer.text import Study
+    from transfer.text_scores import score
 
     seen = []
 
