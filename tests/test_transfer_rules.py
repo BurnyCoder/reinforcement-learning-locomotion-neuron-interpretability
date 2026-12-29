@@ -56,3 +56,69 @@ def test_zero_dimensional_basis_and_deterministic_streams():
     np.testing.assert_allclose(q.T @ q, np.eye(6), atol=1e-12)
     np.testing.assert_array_equal(q, ruleset.rotation("hopper", 6, 1, 0))
     assert not np.array_equal(q, ruleset.rotation("walker", 6, 1, 0))
+
+
+def test_language_blinding_resume_evidence_and_scoring(tmp_path, monkeypatch):
+    """A synthetic alternating reader must fail calibration even with perfectly formatted data."""
+    import json
+    from types import SimpleNamespace
+
+    from locomotion import language
+    from locomotion.freeze import validate_language
+    from transfer.text import Study
+    from transfer.text_scores import score
+
+    seen = []
+
+    def fake(client, payload):
+        prompt = payload["messages"][0]["content"]
+        seen.append(prompt)
+        if client.study_model == "ant-qwen":
+            assert prompt.count("response=") == 12
+            result = {
+                "rule": "More positive velocity.",
+                "exceptions": "Uncertain.",
+                "prediction": "Higher.",
+            }
+        else:
+            assert "response=" not in prompt
+            result = {
+                "choices": list("ABABABAB")[: payload["format"]["properties"]["choices"]["maxItems"]]
+            }
+        return {"text": json.dumps(result), "finish": "stop", "usage": {}, "seconds": 0.01}
+
+    worlds(tmp_path)
+    ruleset.fit(tmp_path, "car-ars", None, 1)
+    monkeypatch.setenv("ANT_BACKEND", "ollama")
+    monkeypatch.setattr(language, "complete", fake)
+    folder = tmp_path / "language"
+    save_json(folder / "write/model.json", {"writer": "test"})
+    save_json(folder / "reader.json", {"reader": "test"})
+    s = Study(tmp_path, "car-ars")
+    qwen = SimpleNamespace(study_model="ant-qwen")
+    gemma = SimpleNamespace(study_model="ant-gemma")
+    s.write(qwen, 1)
+    assert not (folder / "frozen.json").exists()
+    s.write(qwen, None)
+    assert len(seen) == 10
+    assert not s.calibrate(gemma)["passed"]
+    validate_language(folder, 10)
+    s.judge(gemma, 3)
+    assert not (folder / "judge/truth.json").exists()
+    s.judge(gemma, None)
+    assert [i for i in range(10) if "wrong" in read(folder / f"judge/{i:04d}/choices.json")] == [
+        0,
+        3,
+        5,
+        8,
+    ]
+    result = score(s)
+    assert result["native"]["gain"] == 0 and result["native"]["conclusion"] == "inconclusive"
+    assert result["rotated"]["profile"]["answer_patterns"] == 1
+    assert result["native"]["ties"] >= 32
+    file = folder / "judge/0003/choices.json"
+    record = read(file)
+    record["choices"][0] *= -1
+    save_json(file, record)
+    with pytest.raises(ValueError):
+        score(s)
