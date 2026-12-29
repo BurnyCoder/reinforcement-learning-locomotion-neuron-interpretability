@@ -80,7 +80,7 @@ def describe_clip(row):
         ),
         "delay": (
             "Watch the orange dot on the map. Its legs move and its body turns, but the dot barely leaves the start. "
-            f"By release, teal has advanced {a:.2f} units along the goal direction, purple {b:.2f} and orange {d:.2f}. "
+            f"By release, teal has advanced {a:.2f} units along the goal direction, purple {b:.2f} and orange just {d:.3f}. "
             "When the hold ends, orange starts crossing the gap and reaches the goal after teal."
         ),
         "lean": (
@@ -96,7 +96,7 @@ def describe_clip(row):
         ),
         "rotation": (
             "Watch the gold arrows, then compare the paths below. From the start of the hold, teal turns "
-            f"{abs(a):.1f}° clockwise and purple turns {abs(b):.1f}° clockwise. Orange turns {d:.1f}° counterclockwise. "
+            f"{abs(a):.2f}° clockwise and purple turns {abs(b):.2f}° clockwise. Orange turns {d:.2f}° counterclockwise. "
             f"The displayed {effect:.1f}° is the **difference** between orange and teal. Orange travels less far toward the goal while turning."
         ),
         "sideways": (
@@ -105,7 +105,7 @@ def describe_clip(row):
             "Purple also drifts right, by less. Watch orange curve back toward the circle after release."
         ),
         "foot": (
-            "The ring tracks the tip of the same leg even when the torso hides it. All three feet rise and fall. "
+            "The ring tracks the tip of the same leg even when the torso hides it. That foot rises and falls in each panel. "
             f"Across the hold the marked foot averages {d:.3f} units above the floor for orange, {a:.3f} for teal and {b:.3f} for purple. "
             "Other legs remain available for support. Orange turns and misses the target within this clip."
         ),

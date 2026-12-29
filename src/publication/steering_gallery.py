@@ -198,9 +198,9 @@ def gallery(holds, posture, car=None, point=None):
             lines.extend(
                 [
                     f"#### {title}",
+                    f"**{verdict}.**{warning} {support(row)}",
                     describe_clip(row),
                     f"[![{title}. Original, matched random change and held neuron on the same Ant start.](docs/{clip['name']}.gif)]({url})",
-                    f"**{verdict}.**{warning} {support(row)}",
                     f"[MP4]({url}) · [Recorded start {clip['start']:03d}]({clip['path']})",
                 ]
             )

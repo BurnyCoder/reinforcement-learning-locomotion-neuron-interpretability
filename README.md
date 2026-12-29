@@ -22,7 +22,15 @@ The target direction mattered. With targets all around Ant, the lower stance and
 
 **8 of 10 Ant edits passed** their planned tests against the original controller, matched neurons and random directions on 128 fresh starts per study. We put the most consistent results first, using 64 additional starts with goals around the full circle to check how far the effects transfer. This [post hoc ordering](docs/video-evidence.md) leaves the original tests unchanged.
 
-**Teal** follows the original policy. **Purple** shows the first matched random direction. **Orange** holds one neuron fixed. Each Ant clip shows a start closest to the median effect at half speed. The hold lasts two simulated seconds. Select any animation for its full MP4. [Inspect limb and posture trials](https://burnycoder.github.io/reinforcement-learning-locomotion-neuron-interpretability/#posture) · [Inspect path and turning trials](https://burnycoder.github.io/reinforcement-learning-locomotion-neuron-interpretability/#films) · [Compare all estimates](#ant-evidence-by-neuron)
+### How to watch the Ant clips
+
+Read each row of robots from left to right. All three start with the **same body pose and goal**. **Teal** uses the trained controller unchanged. **Purple** spreads a change of the same size across the same layer in a random direction. It shows one draw from the controls. **Orange** holds the output of one neuron at the displayed value while the rest of the controller keeps responding to the body. L and U count hidden layers and neurons from zero. The ring around a hip or foot marks a body part we measure. We never move a joint by hand.
+
+**Before** the edit the three runs coincide. During **Hold** (0.20–2.20 s on the clock), watch for the orange movement to separate from both controls. At **Release** the unmodified controller takes over from each new pose. An **Arrived** panel freezes at the first hit. **Window ended** means the robot ran out of observation time. Playback is at half speed.
+
+**Read the lower panels together.** On a map, the square is the start and the gold circle is the goal. On a time plot, the shaded band marks the hold. The gold arrow on the robot follows its torso. The upper number at right compares orange with teal for this start. The mean below it averages that difference across the main test. A positive change points in the predicted direction, even for a drop in height or a loss of progress. Each clip shows the start closest to the median effect. Select an animation for the full MP4.
+
+[Inspect limb and posture trials](https://burnycoder.github.io/reinforcement-learning-locomotion-neuron-interpretability/#posture) · [Inspect path and turning trials](https://burnycoder.github.io/reinforcement-learning-locomotion-neuron-interpretability/#films) · [Compare all estimates](#ant-evidence-by-neuron)
 
 ### Strongest support across target directions
 
@@ -30,17 +38,25 @@ The target direction mattered. With targets all around Ant, the lower stance and
 
 **Passed.** The effect had the predicted sign on 100.0% of paired starts in the main test. The full-circle estimate was +0.192 [+0.171, +0.214]. The entire interval exceeds the original size requirement.
 
-The trace follows the torso center. Positive change here means the body rode lower during the hold. [MP4](https://burnycoder.github.io/reinforcement-learning-locomotion-neuron-interpretability/ant-crouch.mp4) · [Start 024](results/ant-posture/replicate/024.npz)
+Watch the orange legs spread as the torso settles close to the floor. Its mean height during the hold is 0.375, compared with 0.588 for teal and 0.555 for purple. Purple also makes little progress, yet its torso stays higher on average. The low stance and the delay are different effects.
+
+**Time to goal** · teal 4.20 s · purple 5.60 s · orange 5.65 s
 
 [![L1 U229 · Lower torso. Original, matched random change and held neuron on the same Ant start.](docs/ant-crouch.gif)](https://burnycoder.github.io/reinforcement-learning-locomotion-neuron-interpretability/ant-crouch.mp4)
+
+[MP4](https://burnycoder.github.io/reinforcement-learning-locomotion-neuron-interpretability/ant-crouch.mp4) · [Recorded start 024](results/ant-posture/replicate/024.npz)
 
 #### L2 U104 · Hip 1 rotated toward negative angles
 
 **Passed.** The effect had the predicted sign on 100.0% of paired starts in the main test. The full-circle estimate was +39.7° [+37.0°, +42.5°]. The entire interval exceeds the original size requirement.
 
-The ring tracks the joint, even when hidden. The trace shows its angle. A positive effect here means the angle became more negative. The torso also dropped. [MP4](https://burnycoder.github.io/reinforcement-learning-locomotion-neuron-interpretability/ant-hip.mp4) · [Start 040](results/ant-posture/replicate/040.npz)
+Follow the ring at the base of the leg in the overhead view. The orange hip swings toward a negative angle and stays there for much of the hold. Its mean angle is -21.8° versus +23.5° for teal and -4.2° for purple. The positive 45.3° in the score counts how far the angle **decreases** relative to teal.
+
+**Time to goal** · teal 3.20 s · purple 3.40 s · orange 4.80 s
 
 [![L2 U104 · Hip 1 rotated toward negative angles. Original, matched random change and held neuron on the same Ant start.](docs/ant-hip.gif)](https://burnycoder.github.io/reinforcement-learning-locomotion-neuron-interpretability/ant-hip.mp4)
+
+[MP4](https://burnycoder.github.io/reinforcement-learning-locomotion-neuron-interpretability/ant-hip.mp4) · [Recorded start 040](results/ant-posture/replicate/040.npz)
 
 ### Effects that persisted with a caveat
 
@@ -48,17 +64,25 @@ The ring tracks the joint, even when hidden. The trace shows its angle. A positi
 
 **Passed.** The effect had the predicted sign on 99.2% of paired starts in the main test. The full-circle mean stayed positive at +3.838. Only 76.6% stayed healthy and upright there.
 
-The edited Ant stays near its starting point, then catches up and reaches the goal in this example. [MP4](https://burnycoder.github.io/reinforcement-learning-locomotion-neuron-interpretability/ant-delay.mp4) · [Start 071](results/ant-hold/replicate/071.npz)
+Watch the orange dot on the map. Its legs move and its body turns, but the dot barely leaves the start. By release, teal has advanced 6.17 units along the goal direction, purple 1.54 and orange just 0.003. When the hold ends, orange starts crossing the gap and reaches the goal after teal.
+
+**Time to goal** · teal 3.30 s · purple 5.25 s · orange 5.05 s
 
 [![L1 U3 · Less forward progress. Original, matched random change and held neuron on the same Ant start.](docs/ant-delay.gif)](https://burnycoder.github.io/reinforcement-learning-locomotion-neuron-interpretability/ant-delay.mp4)
+
+[MP4](https://burnycoder.github.io/reinforcement-learning-locomotion-neuron-interpretability/ant-delay.mp4) · [Recorded start 071](results/ant-hold/replicate/071.npz)
 
 #### L2 U250 · Torso tilt
 
 **Passed.** **Twice the observed maximum.** The effect had the predicted sign on 98.4% of paired starts in the main test. The full-circle mean stayed positive at +5.9°. Its lower bound fell short of the original size requirement.
 
-The trace measures elevation of the indicated body axis, averaged over the hold. The gold arrow follows the torso. [MP4](https://burnycoder.github.io/reinforcement-learning-locomotion-neuron-interpretability/ant-lean.mp4) · [Start 107](results/ant-posture/replicate/107.npz)
+Follow the gold arrow fixed to the torso. It tilts upward on the orange body and the orange line settles above the other two. The body’s X axis averages 17.2° above horizontal, versus 2.9° for teal and -2.0° for purple. This measures the tilt of the body while its legs can still touch the floor.
+
+**Time to goal** · teal 2.90 s · purple 3.95 s · orange 4.65 s
 
 [![L2 U250 · Torso tilt. Original, matched random change and held neuron on the same Ant start.](docs/ant-lean.gif)](https://burnycoder.github.io/reinforcement-learning-locomotion-neuron-interpretability/ant-lean.mp4)
+
+[MP4](https://burnycoder.github.io/reinforcement-learning-locomotion-neuron-interpretability/ant-lean.mp4) · [Recorded start 107](results/ant-posture/replicate/107.npz)
 
 ### PointMass · Controlled test at one fixed target
 
@@ -70,7 +94,9 @@ The joint test **passed** on 128 new starts. Mean shifts along the predicted dir
 
 Most controls also moved the mass off target. The evidence concerns **which direction** it moved. Target membership was 100% before intervention. After release it recovered to 100% and 100% by the end of the observation window. We did not test a different target.
 
-[![PointMass travels in different directions from the same start. The gold circle marks the fixed goal.](docs/point-directions.gif)](https://burnycoder.github.io/reinforcement-learning-locomotion-neuron-interpretability/point-directions.mp4)
+Both panels start with the mass already inside the gold target. The teal dot stays near the center. Follow the orange ring in each panel. Holding the neuron on the left sends it diagonally up and right. With the other neuron held, the ring curves down and finishes to the right of center at release. The purple control in that panel travels up and right instead. After release, both orange rings return to the same target. The numbers below the plots average many starts.
+
+[![Two PointMass trials. Orange goes up and right in the left plot and curves down in the right plot. Both return to the gold target.](docs/point-directions.gif)](https://burnycoder.github.io/reinforcement-learning-locomotion-neuron-interpretability/point-directions.mp4)
 
 [MP4](https://burnycoder.github.io/reinforcement-learning-locomotion-neuron-interpretability/point-directions.mp4) · [Start 087](results/point-hold/replicate/087.npz) · [Explore individual starts and controls](https://burnycoder.github.io/reinforcement-learning-locomotion-neuron-interpretability/#point-movie)
 
@@ -82,33 +108,49 @@ Most controls also moved the mass off target. The evidence concerns **which dire
 
 **Passed.** The effect had the predicted sign on 96.9% of paired starts in the main test. The average across the full circle was uncertain.
 
-The initial goal is to the right in every camera. Follow the leftward coordinate in the trace below. [MP4](https://burnycoder.github.io/reinforcement-learning-locomotion-neuron-interpretability/ant-left.mp4) · [Start 017](results/ant-posture/replicate/017.npz)
+Use the graph below the robots. Up on this graph means left of the original direction to the goal. The orange trace first dips with the others, then crosses above zero. At release orange is 0.63 units to the left of its starting line while teal is 0.76 to the right. The gap between them is 1.39 units. Orange turns back toward the same goal.
+
+**Time to goal** · teal 3.65 s · purple no arrival by 6.20 s · orange 4.65 s
 
 [![L2 U41 · Leftward shift. Original, matched random change and held neuron on the same Ant start.](docs/ant-left.gif)](https://burnycoder.github.io/reinforcement-learning-locomotion-neuron-interpretability/ant-left.mp4)
+
+[MP4](https://burnycoder.github.io/reinforcement-learning-locomotion-neuron-interpretability/ant-left.mp4) · [Recorded start 017](results/ant-posture/replicate/017.npz)
 
 #### L3 U34 · Counterclockwise turn
 
 **Passed.** The effect had the predicted sign on 94.5% of paired starts in the main test. The average across the full circle was uncertain.
 
-Compare the gold arrows at release. The body turns even as it makes less progress. [MP4](https://burnycoder.github.io/reinforcement-learning-locomotion-neuron-interpretability/ant-rotation.mp4) · [Start 014](results/ant-hold/replicate/014.npz)
+Watch the gold arrows, then compare the paths below. From the start of the hold, teal turns 40.56° clockwise and purple turns 37.83° clockwise. Orange turns 13.79° counterclockwise. The displayed 54.3° is the **difference** between orange and teal. Orange travels less far toward the goal while turning.
+
+**Time to goal** · teal 2.95 s · purple 4.05 s · orange 4.45 s
 
 [![L3 U34 · Counterclockwise turn. Original, matched random change and held neuron on the same Ant start.](docs/ant-rotation.gif)](https://burnycoder.github.io/reinforcement-learning-locomotion-neuron-interpretability/ant-rotation.mp4)
+
+[MP4](https://burnycoder.github.io/reinforcement-learning-locomotion-neuron-interpretability/ant-rotation.mp4) · [Recorded start 014](results/ant-hold/replicate/014.npz)
 
 #### L0 U217 · Rightward shift
 
 **Passed.** The effect had the predicted sign on 93.0% of paired starts in the main test. The average across the full circle was uncertain.
 
-The original goal points right on the map. A rightward deviation appears downward. Follow the orange path below the original. [MP4](https://burnycoder.github.io/reinforcement-learning-locomotion-neuron-interpretability/ant-sideways.mp4) · [Start 035](results/ant-hold/replicate/035.npz)
+Imagine facing the gold circle to the right of the map. Your right is now **down** on the screen. Orange drifts 0.75 units to that side while teal ends the hold 0.23 units to the left. Purple also drifts right, by less. Watch orange curve back toward the circle after release.
+
+**Time to goal** · teal 3.45 s · purple 3.35 s · orange 3.55 s
 
 [![L0 U217 · Rightward shift. Original, matched random change and held neuron on the same Ant start.](docs/ant-sideways.gif)](https://burnycoder.github.io/reinforcement-learning-locomotion-neuron-interpretability/ant-sideways.mp4)
+
+[MP4](https://burnycoder.github.io/reinforcement-learning-locomotion-neuron-interpretability/ant-sideways.mp4) · [Recorded start 035](results/ant-hold/replicate/035.npz)
 
 #### L1 U165 · Foot 1 lift
 
 **Passed.** **Twice the observed maximum.** The effect had the predicted sign on 92.2% of paired starts in the main test. The average across the full circle was uncertain.
 
-The ring marks the distal tip, including when it passes behind the body. Compare the height of that foot with the whole-body clearance test. [MP4](https://burnycoder.github.io/reinforcement-learning-locomotion-neuron-interpretability/ant-foot.mp4) · [Start 061](results/ant-posture/replicate/061.npz)
+The ring tracks the tip of the same leg even when the torso hides it. That foot rises and falls in each panel. Across the hold the marked foot averages 0.463 units above the floor for orange, 0.298 for teal and 0.275 for purple. Other legs remain available for support. Orange turns and misses the target within this clip.
+
+**Time to goal** · teal 2.65 s · purple 4.45 s · orange no arrival by 6.20 s
 
 [![L1 U165 · Foot 1 lift. Original, matched random change and held neuron on the same Ant start.](docs/ant-foot.gif)](https://burnycoder.github.io/reinforcement-learning-locomotion-neuron-interpretability/ant-foot.mp4)
+
+[MP4](https://burnycoder.github.io/reinforcement-learning-locomotion-neuron-interpretability/ant-foot.mp4) · [Recorded start 061](results/ant-posture/replicate/061.npz)
 
 ### Exploratory evidence from MountainCar
 
@@ -117,6 +159,8 @@ The delay was seen before adding the matched controls. This comparison carries l
 #### A car that needs longer to climb the hill
 
 Holding MountainCar ARS neuron **8** at zero changed how the car built momentum. From the same saved state the original took **84** decisions to reach the flag, the first random direction took **82**, and the edited car took **96**. The 12-decision delay is closest to the median across individual visits.
+
+Watch the cars roll left before they climb toward the flag on the right. The push bar shows the motor command. The velocity tells you which way the car is actually moving. The graph below tracks position along the road, so its lowest point is the farthest left the car goes. Orange reverses direction later. Teal and purple are already near the flag when orange is still low on the hill. Each car freezes at its first arrival.
 
 [![Three cars start together. With unit 8 suppressed the orange car reaches the flag later.](docs/car-ars.gif)](https://burnycoder.github.io/reinforcement-learning-locomotion-neuron-interpretability/car-ars.mp4)
 
@@ -130,17 +174,25 @@ Across 127 matched starts, the average delay was **41.3 decisions** (paired 95% 
 
 **Did not pass.** The interval includes zero. We did not establish the proposed increase.
 
-The peak is measured at the lowest surface of the entire robot. Higher foot clearance by itself would not show the body leaving the ground. [MP4](https://burnycoder.github.io/reinforcement-learning-locomotion-neuron-interpretability/ant-spring.mp4) · [Start 015](results/ant-posture/replicate/015.npz)
+Watch the peaks inside the shaded band. The trace tracks the **lowest** part of the entire robot at each instant. The highest such gap is 0.179 for orange, 0.187 for teal and 0.247 for purple. Orange reaches the goal first in this clip, but that tells us about travel time. The test asked whether the whole body cleared the floor by more.
+
+**Time to goal** · teal no arrival by 6.20 s · purple 4.00 s · orange 3.10 s
 
 [![L2 U182 · Peak clearance. Original, matched random change and held neuron on the same Ant start.](docs/ant-spring.gif)](https://burnycoder.github.io/reinforcement-learning-locomotion-neuron-interpretability/ant-spring.mp4)
+
+[MP4](https://burnycoder.github.io/reinforcement-learning-locomotion-neuron-interpretability/ant-spring.mp4) · [Recorded start 015](results/ant-posture/replicate/015.npz)
 
 #### L0 U21 · Time inverted
 
 **Did not pass.** The estimated change was in the opposite direction.
 
-The trace equals one only when the torso points its local up axis below horizontal. This is a test of loss of balance. [MP4](https://burnycoder.github.io/reinforcement-learning-locomotion-neuron-interpretability/ant-inversion.mp4) · [Start 000](results/ant-posture/replicate/000.npz)
+The bodies rock as the legs move. A line would jump from zero to one if the torso tipped far enough that its up axis pointed below horizontal. All three traces overlap at zero here. No robot flips in this example. The negative mean below the example reflects other starts where the original spent more time inverted.
+
+**Time to goal** · teal 3.25 s · purple 3.10 s · orange 3.50 s
 
 [![L0 U21 · Time inverted. Original, matched random change and held neuron on the same Ant start.](docs/ant-inversion.gif)](https://burnycoder.github.io/reinforcement-learning-locomotion-neuron-interpretability/ant-inversion.mp4)
+
+[MP4](https://burnycoder.github.io/reinforcement-learning-locomotion-neuron-interpretability/ant-inversion.mp4) · [Recorded start 000](results/ant-posture/replicate/000.npz)
 
 ### Ant evidence by neuron
 
