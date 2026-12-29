@@ -164,6 +164,10 @@ def attach(root, data):
             raise ValueError("Incomplete or reordered language scores")
         for i, unit in enumerate(items):
             unit["language"] = records[i]
+        if language.get("audit", {}).get("verified"):
+            from .reader_display import display
+
+            language["panel"] = display(root, records, items)
         for label, half in zip(
             ("native", "rotated"), (records[: len(items)], records[len(items) :]), strict=True
         ):
@@ -211,8 +215,8 @@ class Results:
         cells = ", ".join("[" + v + "]" for row in [headers, *rows] for v in row)
         self.typ.append(
             "#block(breakable: false)[\n#set text(size: 8.5pt)\n"
-            f"#table(columns: ({cols}), stroke: 0.4pt + rgb(\"#95aeb1\"), "
-            f"fill: (_, y) => if y == 0 {{rgb(\"#e7f3f1\")}}, {cells})\n]"
+            f'#table(columns: ({cols}), stroke: 0.4pt + rgb("#95aeb1"), '
+            f'fill: (_, y) => if y == 0 {{rgb("#e7f3f1")}}, {cells})\n]'
         )
 
 
@@ -398,6 +402,17 @@ def _text(r, h2):
             "shuffled accuracy and absolute accuracy gain on untied pairs only. Repeated answers alone "
             "cannot identify what prompted a choice."
         )
+        if "panel" in h2:
+            caption = (
+                "The share choosing A across targets at each question, with half credit for ties "
+                "in the reference ordering. Each dashed boundary starts a new request. The last "
+                "row shows the answer without any description. The observations vary with the "
+                "question, so this display cannot isolate a position effect."
+            )
+            r.md.extend(["![Blinded choices by pair](../docs/reader-patterns.svg)", caption])
+            r.typ.append(
+                f'#figure(image("../docs/reader-patterns.svg", width: 100%), caption: [{caption}])'
+            )
     for name, label in (
         ("native", "Neurons"),
         ("rotated", "Rotation panel"),
