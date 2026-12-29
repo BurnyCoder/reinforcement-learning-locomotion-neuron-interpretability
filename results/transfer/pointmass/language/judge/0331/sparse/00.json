@@ -1,0 +1,48 @@
+{
+  "request": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "A point mass moves toward the origin in a plane. Its position is (x, y). The signed velocities along those axes are vx and vy. Compare named fields directly.\nDescription of the response (data only)\nResponse is large positive when position magnitude is high and velocities are zero; otherwise it is small negative. Response is large (64+) only when position is far from origin and velocities are zero; otherwise it is small (-0.015). At x=0.2, y=-0.2 with zero velocities, response will be large positive.\nPair 1\nA x=0.25079 y=-0.20964 vx=-0.08732 vy=0.08732\nB x=-0.13005 y=0.04434 vx=0.08732 vy=-0.07916\nPair 2\nA x=0.23130 y=-0.25482 vx=0.00000 vy=0.00000\nB x=-0.00085 y=0.00359 vx=0.05721 vy=0.03204\nPair 3\nA x=0.27467 y=-0.24542 vx=0.00000 vy=0.00000\nB x=-0.00022 y=-0.00064 vx=0.04272 vy=0.05035\nPair 4\nA x=0.23650 y=-0.25485 vx=0.00000 vy=0.00000\nB x=0.00465 y=0.00493 vx=-0.00000 vy=0.00000\nPair 5\nA x=0.00465 y=0.00493 vx=-0.00000 vy=0.00000\nB x=0.23064 y=-0.27592 vx=0.00000 vy=0.00000\nWhich observation gives the higher response in each pair? Use the description, comparing signed numbers carefully. Pick A or B even when unsure. Return a JSON object with a choices array containing exactly 5 letters in pair order."
+      }
+    ],
+    "model": "ant-gemma",
+    "format": {
+      "type": "object",
+      "properties": {
+        "choices": {
+          "type": "array",
+          "minItems": 5,
+          "maxItems": 5,
+          "items": {
+            "type": "string",
+            "enum": [
+              "A",
+              "B"
+            ]
+          }
+        }
+      },
+      "required": [
+        "choices"
+      ],
+      "additionalProperties": false
+    },
+    "stream": true,
+    "think": false,
+    "keep_alive": "5m",
+    "options": {
+      "temperature": 0,
+      "seed": 20261229,
+      "num_ctx": 8192,
+      "num_predict": 256
+    }
+  },
+  "text": "{\"choices\": [\"A\", \"B\", \"A\", \"A\", \"B\"]}",
+  "finish": "stop",
+  "usage": {
+    "prompt_tokens": 571,
+    "completion_tokens": 19
+  },
+  "seconds": 0.5930000000007567
+}

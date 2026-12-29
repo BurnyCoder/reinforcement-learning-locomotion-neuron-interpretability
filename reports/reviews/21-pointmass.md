@@ -49,3 +49,7 @@ The [independent reconstruction](../../results/transfer/pointmass/audit/edits.js
 ## Sensitivity to the prediction rule
 
 The [primary comparison](../../results/transfer/pointmass/score/summary.json) and its independent resampling audit give an overall interval spanning zero. Separate layers differ in sign. The [archived losses](../../results/transfer/pointmass/score/comparison.npz) also show a native advantage at depth two, a reversal at depth four and a reversal for the symbolic family. These secondary results use fewer rotations. A favorable setting cannot replace the original depth-three criterion. Linear and mean comparisons agree across bases to numerical precision. Both the stationary portion of each trajectory and the approach contribute to these means.
+
+## Completed blind panel
+
+The [scored panel](../../results/transfer/pointmass/language/summary.json) and [independent replay](../../results/transfer/pointmass/audit/reader.json) agree. Native accuracy is close to chance, with a small positive difference over shuffled descriptions. Its interval excludes zero by a narrow margin. The difference between native and rotated gains is unresolved. The [validation reader](../../results/transfer/pointmass/language/calibrate/calibration.json) failed the prespecified exact-rule requirement, so the numerical gain cannot establish that the written rules were understood. High tie frequency and a preference for the first choice further limit that interpretation. The later [field check](../field-protocol.md) is retrospective for this controller.

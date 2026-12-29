@@ -1,5 +1,5 @@
 <!-- run-record -->
-# PointMass · Held-out comparisons
+# PointMass · Neuron study complete
 
 [Checkpoint](https://huggingface.co/qgallouedec/ddpg-PointMassDMC-v0/tree/6e0c4d931208fa66bff14ae1a24aaab30092df7e) · [Raw records](../../../results/transfer/pointmass/) · [Protocol and design choices](../../transfer-protocol.md) · [Resource use](../../progress.md) · [Interpretation](learnings.md)
 
@@ -51,6 +51,13 @@ The primary transfer comparison uses 32 rotations and 256 new starts. The other 
 Qwen provided 1000 descriptions with all required fields in 1000 requests, including the control panel. 66 exceeded the word limit. No entry is filtered on length.
 
 Gemma failed calibration. Accuracy was 60.9% for a known rule, 49.2% for its reversal and 51.6% without a description.
+
+| Basis | Assigned | Shuffled | Gain | Low 95% | High 95% | Untied |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Native | 50.30% | 50.05% | 0.25% | 0.02% | 0.52% | 50.78% |
+| Rotated | 50.29% | 50.05% | 0.24% | -0.03% | 0.53% | 50.52% |
+
+The native description advantage is inconclusive. Gemma produced 155 distinct sequences over 500 native targets. Untied accuracy excludes exact activation ties.
 
 Matching covered 128 of 128 scheduled test starts. The estimates below condition on a match. Both directions count equally within each start.
 
