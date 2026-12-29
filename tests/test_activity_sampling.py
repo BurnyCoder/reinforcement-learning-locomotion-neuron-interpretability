@@ -3,7 +3,7 @@
 import numpy as np
 import pytest
 
-from publication.activity_sampling import tally, changed, layout
+from publication.activity_sampling import changed, layout, tally
 
 
 def test_missing_a_short_pulse_does_not_make_a_neuron_inactive():
