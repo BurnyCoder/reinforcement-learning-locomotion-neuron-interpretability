@@ -6,6 +6,7 @@ They never select or filter neurons, prompts, models or controls.
 """
 
 import hashlib
+from itertools import pairwise
 from statistics import median
 
 import numpy as np
@@ -37,16 +38,20 @@ def _points(truth, answers):
     return ((answers != 0) * (1.0 + truth * answers)) / 2
 
 
-def gains(truth, choices, width=256):
+def gains(truth, choices, width=256, *, widths=None):
     """Reconstruct each permutation with row indices instead of shuffled responses."""
     n, m = truth.shape
-    if n % (2 * width) or choices.shape != truth.shape:
+    if widths is None:
+        widths = (width,) * (n // (2 * width)) if width > 0 else ()
+    if not widths or min(widths) <= 0 or 2 * sum(widths) != n or choices.shape != truth.shape:
         raise ValueError("Unbalanced layer, pair or basis counts")
     actual = _points(truth, choices)
     baseline = np.zeros_like(actual)
     draws = np.random.default_rng([20261229, 2002, 5, 0])
-    for start in range(0, n, width):
-        group = np.arange(start, start + width)
+    # The second basis repeats the exact layer partition, including unequal widths.
+    edges = np.cumsum([0, *widths, *widths])
+    for start, stop in pairwise(edges):
+        group = np.arange(start, stop)
         allocations = np.stack([draws.permutation(group) for _ in range(100)])
         baseline[group] = _points(truth[None, group], choices[allocations]).mean(axis=0)
 
