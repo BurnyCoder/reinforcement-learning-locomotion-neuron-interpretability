@@ -147,6 +147,7 @@ def rollup(root: Path):
     """Only count fully persisted records, even with multiple active processes."""
     from .car_control import sample as car_control
     from .holds import read_study
+    from .point_report import load_point
     from .posture import read_posture
     from .transfer import statuses
 
@@ -195,6 +196,7 @@ def rollup(root: Path):
         "holds": read_study(root.parent / "ant-hold"),
         "posture": read_posture(root.parent / "ant-posture"),
         "car_hold": car_control(root.parent / "car-hold"),
+        "point_hold": load_point(root.parent / "point-hold"),
         "single": single,
         "writer": qwen,
         "audit": max(audits, key=lambda a: a["writer_records"], default=None),
@@ -342,6 +344,17 @@ def progress_table(stats):
         from .posture import progress as posture_progress
 
         parts.extend(posture_progress(posture))
+    if point := stats.get("point_hold"):
+        from .posture import resource_table
+
+        parts.append("### PointMass direction tests")
+        phases = [k for k in ("pilot", "screen", "replicate") if k in point]
+        parts.append(
+            "Verified stages include "
+            + ", ".join(phases)
+            + ". See [results](experiments/point-hold/experiment.md) and [design](point-hold-protocol.md)."
+        )
+        parts.append(resource_table(point["machine"]))
     if car := stats.get("car_hold"):
         from .car_control import progress as car_progress
 

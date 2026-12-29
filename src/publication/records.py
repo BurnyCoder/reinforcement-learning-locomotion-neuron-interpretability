@@ -189,6 +189,20 @@ def notebooks(base, data):
     insert(reports / "runs.md", matrix(data, "experiments/"), "## Milestones and checks")
     insert(notebook / "experiments.md", matrix(data, ""))
     lessons = []
+    if point := data["ledger"].get("point_hold"):
+        from .point_report import describe as describe_point
+        from .point_report import preview
+
+        r = Results()
+        describe_point(r, point)
+        intro = (
+            "# PointMass direction tests\n\n"
+            "[Protocol](../../point-hold-protocol.md) · [Raw records](../../../results/point-hold/) · "
+            "[Review](../../reviews/22-point-holds.md) · [Reproduction](../../../docs/point-holds.md)"
+        )
+        insert(notebook / "point-hold/experiment.md", "\n\n".join([intro, *r.md[1:]]))
+        lessons.append("- [PointMass direction tests](point-hold/learnings.md)")
+        insert(base / "README.md", preview(point), "**Short rules worked better", label="point-hold")
     if car := data["ledger"].get("car_hold"):
         from .car_control import describe as describe_car
 

@@ -608,12 +608,12 @@ The Stable Baselines3 1.7.0 reference comparison covered 32,000 decisions, 16,00
 
 #block(breakable: false)[
 #set text(size: 8.5pt)
-#table(columns: (1.7fr, 1fr, 1fr, 1fr, 1fr, 1fr, 1fr), stroke: 0.4pt + rgb("#95aeb1"), fill: (_, y) => if y == 0 {rgb("#e7f3f1")}, [Phase or arm], [Starts], [Arrivals], [Steps], [Return], [Falls], [Cap], [pilot], [32], [32/32], [1000.0], [886.47], [0], [32], [zero], [32], [0/32], [1000.0], [18.59], [0], [32], [random], [32], [1/32], [1000.0], [21.29], [0], [32], [discovery], [256], [256/256], [1000.0], [879.47], [0], [256], [validation], [128], [128/128], [1000.0], [882.24], [0], [128])
+#table(columns: (1.7fr, 1fr, 1fr, 1fr, 1fr, 1fr, 1fr), stroke: 0.4pt + rgb("#95aeb1"), fill: (_, y) => if y == 0 {rgb("#e7f3f1")}, [Phase or arm], [Starts], [Arrivals], [Steps], [Return], [Falls], [Cap], [pilot], [32], [32/32], [1000.0], [886.47], [0], [32], [zero], [32], [0/32], [1000.0], [18.59], [0], [32], [random], [32], [1/32], [1000.0], [21.29], [0], [32], [discovery], [256], [256/256], [1000.0], [879.47], [0], [256], [validation], [128], [128/128], [1000.0], [882.24], [0], [128], [test], [256], [256/256], [1000.0], [886.09], [0], [256])
 ]
 
 #block(breakable: false)[
 #set text(size: 8.5pt)
-#table(columns: (1.7fr, 1fr, 1fr, 1fr, 1fr, 1fr), stroke: 0.4pt + rgb("#95aeb1"), fill: (_, y) => if y == 0 {rgb("#e7f3f1")}, [Phase or arm], [Arrivals], [First entry], [Occupancy], [Closest], [Crossed], [pilot], [32/32], [131.5], [88.1%], [0.00196], [62.5%], [zero], [0/32], [—], [0.0%], [0.22169], [0.0%], [random], [1/32], [129.0], [1.7%], [0.19700], [3.1%], [discovery], [256/256], [127.5], [87.4%], [0.00263], [75.4%], [validation], [128/128], [131.0], [87.6%], [0.00298], [76.6%])
+#table(columns: (1.7fr, 1fr, 1fr, 1fr, 1fr, 1fr), stroke: 0.4pt + rgb("#95aeb1"), fill: (_, y) => if y == 0 {rgb("#e7f3f1")}, [Phase or arm], [Arrivals], [First entry], [Occupancy], [Closest], [Crossed], [pilot], [32/32], [131.5], [88.1%], [0.00196], [62.5%], [zero], [0/32], [—], [0.0%], [0.22169], [0.0%], [random], [1/32], [129.0], [1.7%], [0.19700], [3.1%], [discovery], [256/256], [127.5], [87.4%], [0.00263], [75.4%], [validation], [128/128], [131.0], [87.6%], [0.00298], [76.6%], [test], [256/256], [119.5], [88.0%], [0.00280], [69.5%])
 ]
 
 First entry is the median decision among trips that reached the target, including entries at reset. Occupancy averages each trip's fraction of post-command states inside the target. Closest averages minimum distance to the center, including reset. Crossed is the fraction entering the opposite half-plane relative to the starting radius. A lateral detour can cross that plane without ever entering the target.
@@ -622,7 +622,7 @@ Zero and uniform random actions use the intact pilot's reset seeds. Contrasts us
 
 Supplementary marginal 95% Clopper–Pearson intervals for arrival on independent resets are actor 89.11% to 100.00%, zero 0.00% to 10.89%, random 0.08% to 16.22%. These quantify each rate separately. Identical paired outcomes can give an empirical bootstrap interval of zero width even with uncertain future success.
 
-The offline trajectory audit covered 480,000 commands across the following phases (pilot, controls, discovery, validation). It checked arrivals, stops, speed, return totals and the sampling indices from the archives. The recorded physical states also reproduce the observations, proximity, control penalty and reward at each step. Arrival includes reset. Occupancy counts only states after commands, so a brief crossing need not imply staying inside.
+The offline trajectory audit covered 736,000 commands across the following phases (pilot, controls, discovery, validation, test). It checked arrivals, stops, speed, return totals and the sampling indices from the archives. The recorded physical states also reproduce the observations, proximity, control penalty and reward at each step. Arrival includes reset. Occupancy counts only states after commands, so a brief crossing need not imply staying inside.
 
 In the intact pilot, 3.51% of motor values were exactly at a command limit. The maximum discrepancy from computing the output constraint in double precision was 8.89e-08.
 
@@ -649,6 +649,20 @@ After averaging the two visits for each start, the respective median delays and 
 Delay subtracts each arm’s remaining decisions from those under suppression. Low and high give paired 95% limits. Outside counts steps with at least one hidden coordinate beyond its discovery range. All arms reached the flag. These comparisons are conditional on finding paired visits.
 
 #figure(image("../docs/car-ars.png",width:92%),caption:[Start 5, recipient 0. This example is closest to the median delay across all recipients. The extra 12 decisions illustrate a single trip. #link("https://burnycoder.github.io/reinforcement-learning-locomotion-neuron-interpretability/car-ars.mp4")[Film]])
+
+#pagebreak()
+= Changing the direction of PointMass motion
+
+The trained controller tries to stay near the origin. A large displacement can show causal influence while harming task performance. We let the controller run for 250 decisions and hold one rectified output at its discovery maximum for 80 decisions. The screen stops there. Replication includes 120 further decisions without the intervention. Each decision spans 0.02 simulated seconds. On 2 new pilot starts, restoration and reinsertion at both layers matched the original states and actions exactly across 1,600 commands including the unmodified arms.
+
+The screen examined 500 units on 16 further starts. We ranked nonconstant units by the length of the average shift from the unedited position minus the root mean square distance to that average. The next direction must be at least a right angle from the first. The table gives screen means and the frozen direction of projection. Selection can inflate both effect sizes and separation.
+
+#block(breakable: false)[
+#set text(size: 8.5pt)
+#table(columns: (1.7fr, 1fr, 1fr, 1fr, 1fr, 1fr, 1fr), stroke: 0.4pt + rgb("#95aeb1"), fill: (_, y) => if y == 0 {rgb("#e7f3f1")}, [Unit], [Held value], [Shift x], [Shift y], [Axis x], [Axis y], [Score], [L1 U142], [6.4223], [+0.13040], [+0.12990], [+0.70845], [+0.70576], [+0.18243], [L1 U18], [12.2385], [+0.01549], [-0.09882], [+0.15490], [-0.98793], [+0.09935])
+]
+
+The choice is frozen. The screen alone supplies no replication evidence.
 
 #figure(image("../docs/goal-response-discovery.png", width: 100%), caption: [Discovery control diagnostic across 32 paired starts. After five decisions the sustained goal change minus the one-action pulse was -0.021141 simulator units (pointwise paired 95% interval -0.036823 to -0.004269). The discovery endpoint was known when this time course was added. The original five-decision test and candidate set are unchanged.])
 

@@ -33,6 +33,16 @@ Completed stages include pilot, screen, replicate, bearings. See the [posture te
 
 Device totals include concurrent local language work. The Ant simulator and deterministic actor use CPU.
 
+### PointMass direction tests
+
+Verified stages include pilot, screen. See [results](experiments/point-hold/experiment.md) and [design](point-hold-protocol.md).
+
+| Stage | CPU | RAM | GPU | VRAM | Simulation CPU | Simulation RAM |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| pilot | 71.36% | 83.16% | 65.33% | 54.71% | 6.78% | 1.46% |
+| screen | 89.87% | 81.16% | 44.66% | 30.30% | 19.08% | 5.36% |
+| freeze | 93.26% | 78.11% | 55.60% | 34.68% | 4.53% | 0.48% |
+
 ### Sustained MountainCar follow-up
 
 [Supplementary results](experiments/car-hold/experiment.md) · Replay worker CPU 21.1% and RAM 2.2%. Machine CPU 42.8%, RAM 59.8%, GPU 20.9% and VRAM 22.0%. Controls worker CPU 20.6% and RAM 3.1%. Machine CPU 48.7%, RAM 59.6%, GPU 15.0% and VRAM 25.9%.
@@ -45,7 +55,7 @@ The remaining 1,536 Qwen targets and 2,536 Gemma panels would use about 1.71 hou
 | --- | --- | ---: | ---: | ---: | ---: |
 | MountainCar ARS | Neuron study complete | 16/16 | 32/32 | 32/32 | 127/128 |
 | MountainCar PPO | Neuron study complete | 128/128 | 256/256 | 256/256 | 128/128 |
-| PointMass | Inputs frozen | 500/500 | 1000/1000 | 0/1000 | — |
+| PointMass | Held-out comparisons | 500/500 | 1000/1000 | 0/1000 | — |
 | Swimmer | Awaiting pilot | 0/128 | 0/256 | 0/256 | — |
 | Hopper | Awaiting pilot | 0/512 | 0/1024 | 0/1024 | — |
 | BipedalWalker | Awaiting pilot | 0/128 | 0/256 | 0/256 | — |
@@ -104,6 +114,7 @@ Whole-computer means by transfer phase include other programs and concurrent run
 | PointMass | llm-write | 142 | 67.7% | 72.6% | 72.5% | 63.6% | 0.50% | 1.14% |
 | PointMass | llm-calibrate | 37 | 72.8% | 74.8% | 29.4% | 54.0% | 0.42% | 0.84% |
 | PointMass | freeze | 7 | 62.3% | 84.9% | 65.6% | 49.4% | 5.77% | 0.75% |
+| PointMass | test | 94 | 76.0% | 77.7% | 56.1% | 32.9% | 5.23% | 1.04% |
 
 ## Ant snapshot from the archived records
 
@@ -223,6 +234,8 @@ With one pair, Gemma chose A on 54.7% of exact, 54.7% of reversed and 27.3% of u
 
 All checkpoints are pretrained. No hosted inference or GPU rental charges were incurred. Electricity is unmetered. The [run matrix](runs.md) lists the remaining models and circuits. See the [local monitor](http://127.0.0.1:18436/) for live progress.
 <!-- end-measured-progress -->
+
+2026-12-29 21:49:04 UTC · The published Ant films passed desktop, mobile, frame, chapter and file checks. The PointMass [held-out task](experiments/pointmass/experiment.md) passed after the same validation freeze was recovered from both archives. [Direction choices](experiments/point-hold/experiment.md) are frozen separately. Local Gemma scoring and command comparisons use the same checkpoint and separate fixed inputs. Controller training and paid inference remain zero. Swimmer is next.
 
 2026-12-29 21:36:31 UTC · Ant posture replication, both failed tests, new directions, kinematic checks and movies are complete. The [gallery](../README.md#more-ant-neurons-in-motion) links every film, its original poses and the combined edit. Local PointMass writing and [amended calibration](amendment-02.md) are complete. Gemma missed the required accuracy. Keep the language claim inconclusive. The next step is to verify the published freeze before opening any PointMass test data. No controller training or paid inference.
 
