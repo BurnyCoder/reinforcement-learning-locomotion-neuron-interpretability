@@ -70,3 +70,15 @@ Use the [local server and model settings](../README.md) for Ant with `ANT_BACKEN
 3. After `steer-discovery` and both language phases, run `freeze`. The [manifest](../src/transfer/lock.py) binds the release, trials, interventions, code, seed assignments, prompts and replies. Archive it before opening `test`.
 4. Run `test` before `score`, `steer-test` and `llm-judge`. The [reader](../src/transfer/text.py) gets the same distinct held-out trips for all units in a policy. The first unit within each layer and basis also gets the reversed description.
 5. Run `llm-score` once the reader finishes. [Offline scoring](../src/transfer/text_scores.py) verifies the prompts, decoded answers, sampled rows and truth labels, then computes matched and shuffled scores. [An automated test](../tests/test_transfer_rules.py) deliberately changes an answer and requires a failure. A failed calibration leaves this policy's language result inconclusive.
+
+## Full trajectories
+
+The small analysis samples, per-episode summaries, paired interventions, original pilots and language archives stay with the source. Git also contains every original MountainCar trip. For the other transfer controllers the full-resolution actor traces for discovery, validation and test are distributed as [GitHub release assets](https://docs.github.com/en/repositories/releasing-projects-on-github/about-releases) and in the same [Hub dataset](https://huggingface.co/datasets/BurnyCoder/locomotion-neuron-interpretability) as the study. This keeps the code clone smaller and follows [GitHub Pages size guidance](https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits).
+
+Each published phase has an `archive.json` in its results folder. The manifest contains the bundle digest, byte length, both download addresses and trial count. The phase's `summary.json` gives the digest for every original compressed trajectory. Use the [restoration command](../scripts/traces.py) before replaying a published lock or intervention. For example, after all PointMass phases have been published, run
+
+```powershell
+uv run --frozen python scripts/traces.py fetch pointmass discovery validation test
+```
+
+Select only the phases that have a receipt. The other keys are `swimmer`, `hopper` and `walker`. The [checks](../src/publication/traces.py) verify every file and preserve any conflicting local changes. Restoring the raw files is unnecessary for rendering the report. Study maintainers run the same command with `publish` instead of `fetch` to create the two archives and a receipt. The command uploads only the declared actor files.
