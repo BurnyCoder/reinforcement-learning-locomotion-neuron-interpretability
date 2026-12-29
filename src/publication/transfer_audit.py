@@ -128,6 +128,41 @@ def audit_forward(key, trial):
     np.testing.assert_allclose(trial["reward"], reward, rtol=1e-11, atol=1e-11)
 
 
+def audit_walker(trial):
+    """Reconstruct Walker reward and saved velocity channels without running Box2D.
+
+    https://github.com/openai/gym/blob/v0.21.0/gym/envs/box2d/bipedal_walker.py#L401-L457
+    The registry sets a separate episode cap. A hull collision overrides the
+    reward even when the last displacement crosses the finish line.
+    """
+    state, command = trial["state"], trial["action"]
+    obs = np.vstack([trial["obs"], trial["final_obs"]])
+    n = len(command)
+    if (trial["dt"], trial["cap"]) != (1 / 50, 1600):
+        raise AssertionError("Unexpected Walker clock")
+    if state.shape != (n + 1, 8) or command.shape != (n, 4) or obs.shape != (n + 1, 24):
+        raise AssertionError("Unexpected Walker trajectory dimensions")
+    if not all(np.isfinite(a).all() for a in (state, obs, command)):
+        raise AssertionError("Nonfinite Walker record")
+    if not np.isin(obs[:, [8, 13]], [0, 1]).all() or np.any((obs[:, 14:] < 0) | (obs[:, 14:] > 1)):
+        raise AssertionError("Invalid contact indicator or lidar fraction")
+    # The original environment computes these in Python before casting the vector to float32.
+    velocity = 0.3 * state[:, 2:4].astype(float) * (np.array([600.0, 400.0]) / 30) / 50
+    np.testing.assert_array_equal(obs[:, 2:4], velocity.astype(np.float32))
+    x, fell = state[:, 0].astype(float), trial["fell"]
+    if fell[:-1].any() or np.any((x < 0) & ~fell) or np.any(abs(command) > 1):
+        raise AssertionError("Invalid fall timing or motor range")
+    arrived = (x > 190 * (14 / 30)) & ~fell
+    np.testing.assert_array_equal(trial["arrived"], arrived)
+    if arrived[:-1].any():
+        raise AssertionError("Walker continued after arrival")
+    # Reset already took an internal zero-action step. Its shaping is the first reference.
+    shaping = 130 * x / 30 - 5 * np.abs(obs[:, 0].astype(float))
+    cost = 0.00035 * 80 * np.abs(command.astype(float)).sum(axis=1)
+    reward = np.where(fell[1:], -100.0, np.diff(shaping) - cost)
+    np.testing.assert_allclose(trial["reward"], reward, rtol=1e-11, atol=1e-11)
+
+
 def audit_outcome(key, trial, row):
     """Recompute first entry, stop, speed and return using all original steps."""
     s = trial["state"]
@@ -143,8 +178,7 @@ def audit_outcome(key, trial, row):
     elif key == "pointmass":
         audit_point(trial, row)
     elif key == "walker":
-        # https://github.com/openai/gym/blob/v0.21.0/gym/envs/box2d/bipedal_walker.py
-        np.testing.assert_array_equal(goal, (s[:, 0] > 190 * (14 / 30)) & ~fall)
+        audit_walker(trial)
     elif key in ("swimmer", "hopper"):
         np.testing.assert_array_equal(goal, np.zeros(n + 1, bool))
         audit_forward(key, trial)
