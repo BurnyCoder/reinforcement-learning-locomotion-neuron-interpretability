@@ -97,6 +97,22 @@ def writer_stats(root):
     }
 
 
+def reader_timing(complete):
+    """Total request seconds per finished target, including optional control batches."""
+    recent = complete[-32:]
+    if not recent:
+        return None
+    times = [
+        read(path)["seconds"] for choices in recent for path in choices.parent.rglob("[0-9][0-9].json")
+    ]
+    return {
+        "targets": len(recent),
+        "calls": len(times),
+        "seconds_per_panel": sum(times) / len(recent),
+        "remaining_hours": (TARGETS - len(complete)) * sum(times) / len(recent) / 3600,
+    }
+
+
 def rollup(root: Path):
     """Only count fully persisted records, even with multiple active processes."""
 
@@ -123,12 +139,14 @@ def rollup(root: Path):
         groups.setdefault(phase, []).append(row)
     qwen = writer_stats(root)
     audits = [read(f) for f in (root / "audit").glob("writer-*.json")]
-    judged = count("language/judge/????/choices.json")
+    complete = sorted(root.glob("language/judge/????/choices.json"))
     calibration = record("language/calibrate/calibration.json").get("summary")
     return {
         "writer": qwen,
         "audit": max(audits, key=lambda a: a["writer_records"], default=None),
-        "judged": judged,
+        "judged": len(complete),
+        "recent_judge": reader_timing(complete),
+        "reader_audit": record("audit/calibration.json"),
         "calibration": calibration,
         "trips": {name: trips(name) for name in ("pilot", "discovery", "validation", "test")},
         "machine": machine(rows),
@@ -202,6 +220,18 @@ def operating_notes(stats):
             f"{acc['exact']:.1%} for the exact rule, {acc['wrong']:.1%} for its reversal and "
             f"{acc['absent']:.1%} without a description. Valid predictions numbered {c['valid_predictions']}."
         )
+        if a := stats.get("reader_audit"):
+            if a["accuracy"] != acc or c["passed"] != a["passed"]:
+                raise ValueError("The reader audit and calibration outcomes diverge")
+            lo, hi = a["prompt_range"]
+            side = a["a_fraction"]
+            yield (
+                f"The reader audit checked {a['requests']} raw calibration requests. The server "
+                f"reported {lo:,} to {hi:,} prompt tokens. Gemma chose A on {side['exact']:.1%} "
+                f"of exact, {side['wrong']:.1%} of reversed and {side['absent']:.1%} of undescribed "
+                "comparisons. Always choosing A would also score 50% on this balanced calibration. "
+                "The validity gates were kept as specified."
+            )
 
 
 def progress_table(stats):
@@ -272,6 +302,22 @@ def progress_table(stats):
                 f"{q['recent_seconds']:.2f} seconds. The remaining {TARGETS - q['count']:,} calls "
                 f"would take about {q['eta_hours']:.2f} hours at that rate, excluding interruptions."
             )
+    timing = stats.get("recent_judge")
+    if stats["judged"] < TARGETS and timing:
+        parts.append(
+            f"The last {timing['targets']} complete Gemma targets took {timing['calls']} "
+            f"requests, averaging {timing['seconds_per_panel']:.2f} seconds per target. "
+            f"The remaining {TARGETS - stats['judged']:,} targets would need about "
+            f"{timing['remaining_hours']:.2f} hours at this rate. Extra sparse and reversed "
+            "controls vary by target. This estimate excludes interruptions."
+        )
+    elif not timing and (audit := stats.get("reader_audit")):
+        parts.append(
+            f"Median Gemma calibration time was {audit['seconds_median']:.2f} seconds per request. "
+            f"At that rate the {audit['nominal_requests']:,} standard reader batches alone would "
+            f"need {audit['nominal_hours']:.2f} hours. This excludes extra controls, loading and "
+            "interruptions. Calibration prompts differ from the actual descriptions."
+        )
     if m := stats["machine"]:
         parts.append(
             f"Latest resource sample at {m['last']}. Values below are sample means for the "

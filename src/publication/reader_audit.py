@@ -114,9 +114,13 @@ def audit_calibration(root, obs):
         and accuracy["exact"] >= accuracy["wrong"] + 0.1
         and 0.4 <= accuracy["absent"] <= 0.6
     )
-    if calibration["summary"] != dict(
-        accuracy=accuracy, pairs=len(truth), valid_predictions=valid, complete=True, passed=passed
-    ):
+    if calibration["summary"] != {
+        "accuracy": accuracy,
+        "pairs": len(truth),
+        "valid_predictions": valid,
+        "complete": True,
+        "passed": passed,
+    }:
         raise ValueError("Reported calibration does not follow from the observed answers")
     seconds, tokens, generated = zip(*timings, strict=True)
     calls = 2048 * ceil(32 / batch)
