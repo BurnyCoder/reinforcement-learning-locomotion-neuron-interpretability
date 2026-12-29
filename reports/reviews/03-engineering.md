@@ -1,0 +1,9 @@
+# Review of the engineering pilot and discovery
+
+The [independent replay-data check](../../scripts/audit_trips.py) recomputes distance from the saved coordinates, verifies that no earlier frame crossed the arrival threshold and checks the recorded terminal outcome. It also recomputes the original goal offsets and reward sums and verifies action and hidden tensor sizes. The pilot, discovery and validation archives passed these checks. This is an internal consistency check. It cannot detect a shared error in the original environment or prove numerical equivalence to every source action.
+
+**Strength of evidence.** The [natural pilot](../../results/ant/pilot/summary.json) supports using this checkpoint in the main experiment. The `competent` field is a gate reserved for the locked test. Its false value on pilot data means unqualified for confirmatory inference. The paired interval uses a cyclic wrong-goal permutation, so it only approximates uncertainty under independent goal draws.
+
+**Negative evidence.** The [sustained goal change](../../results/ant/steering/discovery/summary.json) has a negative average early shift at the prespecified horizon. This challenges short-horizon responsiveness. Positive layer maxima were selected from these same starts and may reflect selection bias. The independent steering gate includes a positive lower bound for the sustained goal control. Do not select a longer horizon based on this finding.
+
+**Interpretability.** The [atlas](../../docs/data.json) shows fitted rules, including constant rules. A tree is an approximation to an activation and has no guarantee of out-of-sample fidelity. Word explanations are unverified predictions. The held-out rotation test, blinded reader evaluation and matched steering comparisons remain separate. The original paper protocol and its limitations still apply.
