@@ -1,0 +1,50 @@
+{
+  "request": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "A car in a valley must reach a fixed hilltop on the right. Position is the horizontal coordinate. Positive velocity points right. Compare named fields directly.\nposition=-1.07495 velocity=-0.06016 response=1.88848\nposition=-0.09852 velocity=0.06258 response=-2.27425\nposition=-0.09852 velocity=0.06258 response=-2.27425\nposition=-0.09852 velocity=0.06258 response=-2.27425\nposition=-0.09852 velocity=0.06258 response=-2.27425\nposition=-0.48658 velocity=-0.00048 response=0.206721\nposition=-0.53668 velocity=0.00499 response=0.206278\nposition=-1.06704 velocity=-0.06193 response=1.89292\nposition=-0.44095 velocity=-0.00656 response=0.206188\nposition=-1.14776 velocity=-0.05874 response=1.91762\nposition=-0.82263 velocity=0.03869 response=0.20632\nposition=-1.06022 velocity=-0.06218 response=1.88885\nThe last column is one hidden response. Give a short physical rule for when it is larger or smaller. Use the actual field names and signs. Give exceptions and a prediction for a new observation. State 'no discernible pattern' when appropriate. Avoid causal claims and references to row numbers. Use at most 60 words total. State uncertainty about weak patterns. Return a JSON object with three short strings named rule, exceptions and prediction."
+      }
+    ],
+    "model": "ant-qwen",
+    "format": {
+      "type": "object",
+      "properties": {
+        "rule": {
+          "type": "string",
+          "minLength": 1
+        },
+        "exceptions": {
+          "type": "string",
+          "minLength": 1
+        },
+        "prediction": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "rule",
+        "exceptions",
+        "prediction"
+      ],
+      "additionalProperties": false
+    },
+    "stream": true,
+    "think": false,
+    "keep_alive": "5m",
+    "options": {
+      "temperature": 0,
+      "seed": 20261229,
+      "num_ctx": 8192,
+      "num_predict": 256
+    }
+  },
+  "text": "{\n\"exceptions\": \"Repeated identical rows show no change in response.\",\n\"prediction\": \"Higher positive velocity at low negative position yields larger response.\",\n\"rule\": \"Response increases with positive velocity at low negative positions; decreases with negative velocity at low negative positions.\"\n}",
+  "finish": "stop",
+  "usage": {
+    "prompt_tokens": 471,
+    "completion_tokens": 59
+  },
+  "seconds": 1.110000000000582
+}

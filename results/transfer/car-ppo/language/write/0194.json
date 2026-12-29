@@ -1,0 +1,50 @@
+{
+  "request": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "A car in a valley must reach a fixed hilltop on the right. Position is the horizontal coordinate. Positive velocity points right. Compare named fields directly.\nposition=0.19204 velocity=-0.03032 response=1.47581\nposition=-0.62120 velocity=0.00745 response=0.27309\nposition=0.24865 velocity=-0.02830 response=1.51266\nposition=0.21697 velocity=-0.02473 response=1.47376\nposition=0.19335 velocity=-0.03082 response=1.47396\nposition=0.44440 velocity=0.03867 response=-1.73629\nposition=-0.52014 velocity=0.01509 response=0.273293\nposition=-0.59744 velocity=0.01003 response=0.273521\nposition=0.44440 velocity=0.03867 response=-1.73629\nposition=-0.64109 velocity=0.00424 response=0.27357\nposition=0.44440 velocity=0.03867 response=-1.73629\nposition=0.44440 velocity=0.03867 response=-1.73629\nThe last column is one hidden response. Give a short physical rule for when it is larger or smaller. Use the actual field names and signs. Give exceptions and a prediction for a new observation. State 'no discernible pattern' when appropriate. Avoid causal claims and references to row numbers. Use at most 60 words total. State uncertainty about weak patterns. Return a JSON object with three short strings named rule, exceptions and prediction."
+      }
+    ],
+    "model": "ant-qwen",
+    "format": {
+      "type": "object",
+      "properties": {
+        "rule": {
+          "type": "string",
+          "minLength": 1
+        },
+        "exceptions": {
+          "type": "string",
+          "minLength": 1
+        },
+        "prediction": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "rule",
+        "exceptions",
+        "prediction"
+      ],
+      "additionalProperties": false
+    },
+    "stream": true,
+    "think": false,
+    "keep_alive": "5m",
+    "options": {
+      "temperature": 0,
+      "seed": 20261229,
+      "num_ctx": 8192,
+      "num_predict": 256
+    }
+  },
+  "text": "{\n\"exceptions\": \"High positive velocity at position 0.44440 yields negative response, while low positive velocity at negative positions yields positive response.\",\n\"prediction\": \"At position 0.44440 with velocity 0.03867, response will be negative.\",\n\"rule\": \"Response is positive when velocity is small and position is negative; it becomes negative when velocity is large and positive.\"\n}",
+  "finish": "stop",
+  "usage": {
+    "prompt_tokens": 470,
+    "completion_tokens": 96
+  },
+  "seconds": 1.5780000000013388
+}

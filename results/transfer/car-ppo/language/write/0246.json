@@ -1,0 +1,50 @@
+{
+  "request": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "A car in a valley must reach a fixed hilltop on the right. Position is the horizontal coordinate. Positive velocity points right. Compare named fields directly.\nposition=-0.63840 velocity=-0.02371 response=-0.123569\nposition=-1.17053 velocity=-0.03150 response=-0.790902\nposition=-1.16568 velocity=-0.02865 response=-0.779673\nposition=0.43728 velocity=0.02117 response=1.48356\nposition=-1.16349 velocity=-0.03079 response=-0.786222\nposition=-0.45081 velocity=0.01011 response=-0.123572\nposition=0.44505 velocity=0.02044 response=1.48534\nposition=-1.17362 velocity=-0.02892 response=-0.783287\nposition=-0.44962 velocity=0.00627 response=-0.123622\nposition=0.44129 velocity=0.02247 response=1.48363\nposition=0.44953 velocity=0.02281 response=1.48609\nposition=-0.46965 velocity=-0.00539 response=-0.12368\nThe last column is one hidden response. Give a short physical rule for when it is larger or smaller. Use the actual field names and signs. Give exceptions and a prediction for a new observation. State 'no discernible pattern' when appropriate. Avoid causal claims and references to row numbers. Use at most 60 words total. State uncertainty about weak patterns. Return a JSON object with three short strings named rule, exceptions and prediction."
+      }
+    ],
+    "model": "ant-qwen",
+    "format": {
+      "type": "object",
+      "properties": {
+        "rule": {
+          "type": "string",
+          "minLength": 1
+        },
+        "exceptions": {
+          "type": "string",
+          "minLength": 1
+        },
+        "prediction": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "rule",
+        "exceptions",
+        "prediction"
+      ],
+      "additionalProperties": false
+    },
+    "stream": true,
+    "think": false,
+    "keep_alive": "5m",
+    "options": {
+      "temperature": 0,
+      "seed": 20261229,
+      "num_ctx": 8192,
+      "num_predict": 256
+    }
+  },
+  "text": "{\n\"exceptions\": \"Negative velocity correlates with negative response; positive velocity correlates with positive response.\",\n\"prediction\": \"A new observation with positive velocity will likely have a positive response.\",\n\"rule\": \"Response follows the sign of velocity: positive velocity yields positive response, negative velocity yields negative response.\"\n}",
+  "finish": "stop",
+  "usage": {
+    "prompt_tokens": 475,
+    "completion_tokens": 66
+  },
+  "seconds": 1.110000000000582
+}

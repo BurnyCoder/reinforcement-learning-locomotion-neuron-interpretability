@@ -1,5 +1,5 @@
 <!-- run-record -->
-# MountainCar PPO · Rules fitted
+# MountainCar PPO · Writing
 
 [Checkpoint](https://huggingface.co/sb3/ppo-MountainCarContinuous-v0/tree/2111a66bf69db028cd2db582aa004d58a735effd) · [Raw records](../../../results/transfer/car-ppo/) · [Protocol and design choices](../../transfer-protocol.md) · [Resource use](../../progress.md) · [Interpretation](learnings.md)
 
@@ -24,4 +24,6 @@ The offline trajectory audit covered 189,804 commands across the following phase
 In the intact pilot, 3.01% of motor values were exactly at a command limit. The maximum discrepancy from computing the output constraint in double precision was 0.
 
 Discovery yielded 128 varying and 0 constant responses. All retain individual records.
+
+Qwen provided 256 descriptions with all required fields in 256 requests, including the control panel. 10 exceeded the word limit. No entry is filtered on length.
 <!-- end-run-record -->
