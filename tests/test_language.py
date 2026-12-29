@@ -13,6 +13,7 @@ from locomotion import language as lang, prompts
 
 def test_ollama_local_chat(monkeypatch, tmp_path):
     """Keep local inference schema-constrained and record the real completion counts."""
+    monkeypatch.chdir(tmp_path)
     monkeypatch.setenv("ANT_BACKEND", "ollama")
 
     def serve(request):
