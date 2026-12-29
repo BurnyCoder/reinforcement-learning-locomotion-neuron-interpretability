@@ -13,3 +13,7 @@ The [independent check](../../src/publication/transfer_audit.py) recomputes each
 ## BipedalWalker pilot
 
 Every [intact pilot](../../results/transfer/walker/pilot/summary.json) crossed the finish without a fall or timeout. The library comparison was exact on these observations for scaled inputs, hidden responses, unbounded commands and bounded commands. The [separate audit](../../results/transfer/walker/audit/pilot.json) recovered the rewards and end conditions. Some commands reached the legal bounds. Comparing only the bounded actions could have hidden differences before clipping. Agreement here qualifies this adapter for a paired control test. It tells us nothing yet about the role of any neuron.
+
+## Matched pilot controls
+
+Neither [control](../../results/transfer/walker/controls/summary.json) finished on any of the same terrain resets. The passive body moved forward briefly and fell every time. The random controller sometimes reached the cap. A positive mean speed under either control is compatible with a failure to finish. The [audit](../../results/transfer/walker/audit/controls.json) reconciled the stops and the rewards. The observed paired finish contrast is constant across these resets. A bootstrap interval with equal endpoints reflects that sample and provides no bound against unseen terrain failures.
