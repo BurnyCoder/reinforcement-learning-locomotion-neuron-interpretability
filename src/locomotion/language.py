@@ -34,7 +34,7 @@ def examples(values, index):
     generator = rng(1, index)
     order = np.lexsort((generator.random(len(values)), values))
     middle = len(values) // 2
-    chosen = np.r_[order[:4], order[middle - 2:middle + 2], order[-4:]]
+    chosen = np.r_[order[:4], order[middle - 2 : middle + 2], order[-4:]]
     y = values[chosen]
     return generator.permutation(chosen), bool(y[3] == y[4] or y[7] == y[8])
 
@@ -50,6 +50,7 @@ def sparse_pairs(starts, y, quiet, index):
     """Secondary diagnostic only. Require a different reset for every observation."""
     gen = rng(3, index)
     used = set()
+
     # Reserve the rare active trips before choosing the more numerous quiet examples.
     def select(mask):
         chosen = []
@@ -83,7 +84,9 @@ def calibration_panels(obs):
             truth = gen.permutation([1, -1] * 8)
             rows[:, 0, col] = np.where(truth == sign, hi, lo)
             rows[:, 1, col] = np.where(truth == sign, lo, hi)
-            rules = [f"The response is higher for a {word} signed {label}." for word in ("larger", "smaller")]
+            rules = [
+                f"The response is higher for a {word} signed {label}." for word in ("larger", "smaller")
+            ]
             exact, wrong = rules[::sign]
             yield exact, wrong, rows, truth
 
@@ -143,19 +146,45 @@ def local_url(value):
     """Disable hosted inference, including implicit proxying or redirects."""
     url = urlsplit(value)
     if url.scheme != "http" or url.hostname not in {"127.0.0.1", "localhost", "::1"}:
-        raise ValueError("Use a local llama.cpp server on loopback")
+        raise ValueError("Use a local model server on loopback")
     return value.rstrip("/")
 
 
 def model_info(client, family):
     """Confirm the server model and hash its bytes once per phase."""
+    if os.getenv("ANT_BACKEND") == "ollama":
+        # Ollama creates a manifest on import. Confirm the underlying GGUF itself.
+        # https://docs.ollama.com/import and https://docs.ollama.com/api/show
+        name = "ant-" + family
+        details = client.post("/api/show", json={"model": name}).raise_for_status().json()
+        line = next(s for s in details["modelfile"].splitlines() if s.startswith("FROM "))
+        path = Path(line[5:].strip().strip('"'))
+        sha = file_sha(path)
+        expected = {
+            "qwen": "00fe7986ff5f6b463e62455821146049db6f9313603938a70800d1fb69ef11a4",
+            "gemma": "fa401b55b07ee70a54c6dae3903c783a6e65064312529ea57175cb5f8dec6634",
+        }
+        if sha != expected[family]:
+            raise ValueError("Imported GGUF differs from the intended study checkpoint")
+        version = client.get("/api/version").raise_for_status().json()["version"]
+        client.study_model = name
+        return {
+            "file": name,
+            "sha256": sha,
+            "build": "ollama-" + version,
+            "template": hashlib.sha256(details["template"].encode()).hexdigest(),
+        }
     props = client.get("/props").raise_for_status().json()
     path = Path(os.environ.get("LLAMA_MODEL_PATH") or props["model_path"])
     name = Path(props["model_path"]).name
     if path.name != name or family not in name.lower():
         raise ValueError(f"Expected {family}, got {name} with local path {path.name}")
-    return {"file": name, "sha256": file_sha(path), "build": props.get("build_info"),
-            "template": hashlib.sha256(str(props.get("chat_template")).encode()).hexdigest()}
+    return {
+        "file": name,
+        "sha256": file_sha(path),
+        "build": props.get("build_info"),
+        "template": hashlib.sha256(str(props.get("chat_template")).encode()).hexdigest(),
+    }
 
 
 def complete(client, request):
@@ -169,11 +198,31 @@ def complete(client, request):
     text = ""
     finish = None
     usage = {}
-    with client.stream("POST", "/v1/chat/completions", json=request) as response:
+    native = "format" in request
+    with client.stream(
+        "POST", "/api/chat" if native else "/v1/chat/completions", json=request
+    ) as response:
         if response.is_error:
             log(response.read().decode(errors="replace"))
             response.raise_for_status()
         for line in response.iter_lines():
+            if native and line:
+                # https://docs.ollama.com/api/chat streams newline-delimited objects.
+                part = json.loads(line)
+                if part.get("error"):
+                    raise RuntimeError(part["error"])
+                token = part.get("message", {}).get("content", "")
+                if token:
+                    text += token
+                    log("LLM chunk " + token)
+                if part.get("done"):
+                    finish = part.get("done_reason")
+                    usage = {
+                        "prompt_tokens": part.get("prompt_eval_count"),
+                        "completion_tokens": part.get("eval_count"),
+                    }
+                    break
+                continue
             if not line.startswith("data:"):
                 continue
             data = line[5:].strip()
@@ -201,11 +250,25 @@ def request_json(client, path, prompt, schema):
     """Cache every raw response, even an invalid one. Retry only transport failures."""
     payload = {
         "messages": [{"role": "user", "content": prompt}],
-        "temperature": 0, "seed": 20261229, "max_tokens": 256,
-        "stream": True, "stream_options": {"include_usage": True},
+        "temperature": 0,
+        "seed": 20261229,
+        "max_tokens": 256,
+        "stream": True,
+        "stream_options": {"include_usage": True},
         "chat_template_kwargs": {"enable_thinking": False},
         "response_format": {"type": "json_object", "schema": schema},
     }
+    if os.getenv("ANT_BACKEND") == "ollama":
+        # https://docs.ollama.com/capabilities/structured-outputs
+        payload = {
+            "messages": payload["messages"],
+            "model": client.study_model,
+            "format": schema,
+            "stream": True,
+            "think": False,
+            "keep_alive": "5m",
+            "options": {"temperature": 0, "seed": 20261229, "num_ctx": 8192, "num_predict": 256},
+        }
     if path.exists():
         result = read(path)
         if result["request"] != payload:
@@ -219,7 +282,7 @@ def request_json(client, path, prompt, schema):
                 log(f"LLM transport failure {path} {exc}")
                 if attempt == 2:
                     raise
-                sleep(2 ** attempt)
+                sleep(2**attempt)
         save_json(path, {"request": payload, **result})
     try:
         decoded = json.loads(result["text"])
@@ -232,9 +295,13 @@ def predict(client, path, description, observations, batch):
     """Partial failures count against coverage and never shift later answers."""
     choices = []
     for first in range(0, len(observations), batch):
-        rows = observations[first:first + batch]
-        data = request_json(client, path / f"{first:02}.json", prompts.reader(description, rows),
-                            prompts.reader_schema(len(rows)))
+        rows = observations[first : first + batch]
+        data = request_json(
+            client,
+            path / f"{first:02}.json",
+            prompts.reader(description, rows),
+            prompts.reader_schema(len(rows)),
+        )
         letters = data.get("choices")
         if not isinstance(letters, list) or len(letters) != len(rows):
             letters = [None] * len(rows)
@@ -269,21 +336,28 @@ def calibrate(root, client, obs, batch, limit):
     }
     valid = sum(np.count_nonzero(t[k]) for t in data for k in acc)
     result = {
-        "accuracy": acc, "pairs": sum(len(t["truth"]) for t in data),
-        "valid_predictions": int(valid), "complete": len(data) == len(panels),
+        "accuracy": acc,
+        "pairs": sum(len(t["truth"]) for t in data),
+        "valid_predictions": int(valid),
+        "complete": len(data) == len(panels),
         "passed": len(data) == len(panels) and calibrated(acc["exact"], acc["wrong"], acc["absent"]),
     }
     if result["complete"]:
-        pin(directory / "calibration.json", {
-            "summary": result, "panels": data, "reader": read(directory.parent / "reader.json"),
-        })
+        pin(
+            directory / "calibration.json",
+            {
+                "summary": result,
+                "panels": data,
+                "reader": read(directory.parent / "reader.json"),
+            },
+        )
     log(f"H2 calibration {result}")
     return result
 
 
 def write(root, client, phase, obs, values, starts, limit):
     """Freeze discovery-only explanations before the held-out panel is accessible."""
-    directory = root / "language" / phase
+    directory = root / "language" / writer_directory(phase)
     inputs = {"data_sha256": digest(obs, values, starts), "targets": values.shape[1]}
     pin(directory / "inputs.json", inputs)
     entries = []
@@ -292,21 +366,37 @@ def write(root, client, phase, obs, values, starts, limit):
     for i in indices:
         y = values[:, i]
         rows, ties = examples(y, i)
-        answer = request_json(client, directory / f"{i:04}.json",
-                              prompts.writer(obs[rows], y[rows]), prompts.WRITER_SCHEMA)
+        answer = request_json(
+            client,
+            directory / f"{i:04}.json",
+            prompts.writer(obs[rows], y[rows]),
+            prompts.WRITER_SCHEMA,
+        )
         valid = all(isinstance(answer.get(k), str) and answer[k].strip() for k in prompts.FIELDS)
         description = " ".join(answer[k].strip() for k in prompts.FIELDS) if valid else ""
         low = float(y.min())
         fraction = float(np.mean(y > low))
-        entries.append({
-            "target": i, "rows": rows.tolist(), "bands_overlap": ties, "description": description,
-            "minimum": low, "constant": fraction == 0, "sparse": 0 < fraction <= 0.1,
-        })
+        entries.append(
+            {
+                "target": i,
+                "rows": rows.tolist(),
+                "bands_overlap": ties,
+                "description": description,
+                "minimum": low,
+                "constant": fraction == 0,
+                "sparse": 0 < fraction <= 0.1,
+            }
+        )
         status = progress(root, phase, i + 1, planned)
     if phase == "write" and len(entries) == values.shape[1]:
-        pin(directory.parent / "frozen.json", {
-            "writer": read(directory / "model.json"), "inputs": inputs, "entries": entries,
-        })
+        pin(
+            directory.parent / "frozen.json",
+            {
+                "writer": read(directory / "model.json"),
+                "inputs": inputs,
+                "entries": entries,
+            },
+        )
     return {**status, "valid": sum(bool(item["description"]) for item in entries)}
 
 
@@ -323,12 +413,17 @@ def judge(root, client, batch, frozen, limit):
     obs, values, starts = language_data(root, "test")
     rows = pairs(starts)
     panel = obs[rows]
-    pin(directory / "inputs.json", {
-        "test_sha256": digest(obs, values, starts), "rows": rows.tolist(),
-        "starts": starts[rows].tolist(), "frozen_sha256": file_sha(directory.parent / "frozen.json"),
-        "reader": read(directory.parent / "reader.json"),
-        "calibration_sha256": file_sha(directory.parent / "calibrate" / "calibration.json"),
-    })
+    pin(
+        directory / "inputs.json",
+        {
+            "test_sha256": digest(obs, values, starts),
+            "rows": rows.tolist(),
+            "starts": starts[rows].tolist(),
+            "frozen_sha256": file_sha(directory.parent / "frozen.json"),
+            "reader": read(directory.parent / "reader.json"),
+            "calibration_sha256": file_sha(directory.parent / "calibrate" / "calibration.json"),
+        },
+    )
     # One shared no-description run suffices because the inputs are identical.
     absent = predict(client, directory / "absent", NONE, panel, batch)
     pin(directory / "absent.json", {"choices": absent.tolist()})
@@ -336,8 +431,11 @@ def judge(root, client, batch, frozen, limit):
         i = entry["target"]
         path = directory / f"{i:04}"
         description = entry["description"]
-        choices = (predict(client, path, description, panel, batch) if description
-                   else np.zeros(len(rows), dtype=int))
+        choices = (
+            predict(client, path, description, panel, batch)
+            if description
+            else np.zeros(len(rows), dtype=int)
+        )
         record = {"target": i, "choices": choices.tolist()}
         # A fixed stratified audit uses one target per layer and basis.
         if i % WIDTHS[0] == 0 and description:
@@ -345,10 +443,16 @@ def judge(root, client, batch, frozen, limit):
             record["wrong"] = predict(client, path / "wrong", opposite, panel, batch).tolist()
         if entry["sparse"]:
             rare = sparse_pairs(starts, values[:, i], entry["minimum"], i)
-            extra = (predict(client, path / "sparse", description, obs[rare], batch) if description
-                     else np.zeros(len(rare), dtype=int))
-            record["sparse"] = {"rows": rare.tolist(), "choices": extra.tolist(),
-                                "truth": signed_truth(values[:, i], rare).tolist()}
+            extra = (
+                predict(client, path / "sparse", description, obs[rare], batch)
+                if description
+                else np.zeros(len(rare), dtype=int)
+            )
+            record["sparse"] = {
+                "rows": rare.tolist(),
+                "choices": extra.tolist(),
+                "truth": signed_truth(values[:, i], rare).tolist(),
+            }
         pin(path / "choices.json", record)
         status = progress(root, "judge", i + 1, len(frozen))
     # The reader never gets the answer key. Missing or invalid responses stay explicit.
@@ -391,15 +495,21 @@ def score(directory, frozen):
                 extra = record["sparse"]
                 unit["sparse_n"] = len(extra["choices"])
                 if unit["sparse_n"]:
-                    unit["sparse_accuracy"] = points(np.array(extra["truth"]), np.array(extra["choices"])).mean()
+                    unit["sparse_accuracy"] = points(
+                        np.array(extra["truth"]), np.array(extra["choices"])
+                    ).mean()
         units.append(unit)
     actual = points(expected, predictions)
     baseline = shuffled(expected, predictions, widths=WIDTHS)
     for i, unit in enumerate(units):
         non_ties = expected[i] != 0
-        unit.update(accuracy=actual[i].mean(), shuffled_accuracy=baseline[i].mean(),
-                    untied_accuracy=actual[i, non_ties].mean() if non_ties.any() else None,
-                    ties=int((~non_ties).sum()), valid=int(np.count_nonzero(predictions[i])))
+        unit.update(
+            accuracy=actual[i].mean(),
+            shuffled_accuracy=baseline[i].mean(),
+            untied_accuracy=actual[i, non_ties].mean() if non_ties.any() else None,
+            ties=int((~non_ties).sum()),
+            valid=int(np.count_nonzero(predictions[i])),
+        )
     save_json(directory / "units.json", {"units": units})
     effects = (actual - baseline).reshape(2, sum(WIDTHS), -1).mean(axis=1)
     summary = intervals(*effects)
@@ -408,22 +518,31 @@ def score(directory, frozen):
         wrong = [units[i]["wrong_accuracy"] for i in indices if "wrong_accuracy" in units[i]]
         rare = [units[i]["sparse_accuracy"] for i in indices if "sparse_accuracy" in units[i]]
         summary[key].update(
-            accuracy=actual[indices].mean(), shuffled_accuracy=baseline[indices].mean(),
+            accuracy=actual[indices].mean(),
+            shuffled_accuracy=baseline[indices].mean(),
             untied_accuracy=actual[indices][mask].mean() if mask.any() else None,
             untied_shuffled_accuracy=baseline[indices][mask].mean() if mask.any() else None,
             untied_gain=(actual[indices] - baseline[indices])[mask].mean() if mask.any() else None,
-            ties=int((~mask).sum()), valid_fraction=(predictions[indices] != 0).mean(),
+            ties=int((~mask).sum()),
+            valid_fraction=(predictions[indices] != 0).mean(),
             no_description_accuracy=points(expected[indices], absent).mean(),
-            wrong_n=len(wrong), wrong_accuracy=np.mean(wrong) if wrong else None,
-            sparse_n=len(rare), sparse_accuracy=np.mean(rare) if rare else None,
+            wrong_n=len(wrong),
+            wrong_accuracy=np.mean(wrong) if wrong else None,
+            sparse_n=len(rare),
+            sparse_accuracy=np.mean(rare) if rare else None,
         )
     calibration = read(directory / "calibrate" / "calibration.json")["summary"]
     complete_pass = completed == len(frozen)
-    summary.update(completed=completed, total=len(frozen), complete=complete_pass, calibration=calibration)
+    summary.update(
+        completed=completed, total=len(frozen), complete=complete_pass, calibration=calibration
+    )
     for key in ("native", "rotated", "difference"):
         summary[key]["conclusion"] = (
-            "inconclusive" if not (complete_pass and calibration["passed"])
-            else "supported" if summary[key]["ci95"][0] > 0 else "no established advantage"
+            "inconclusive"
+            if not (complete_pass and calibration["passed"])
+            else "supported"
+            if summary[key]["ci95"][0] > 0
+            else "no established advantage"
         )
     save_json(directory / "summary.json", summary)
     return summary
@@ -435,9 +554,20 @@ def file_sha(path):
         return hashlib.file_digest(stream, "sha256").hexdigest()
 
 
+def writer_directory(phase):
+    """Keep calibration pilots from different serving engines in separate archives."""
+    return "pilot-ollama" if phase == "pilot" and os.getenv("ANT_BACKEND") == "ollama" else phase
+
+
 def run(root: Path, phase: str, *, limit: int | None = None):
     """Run a local phase or resume its first limit targets. Scoring never calls an LLM."""
-    if (limit is not None and limit < 1) or phase not in {"pilot", "write", "calibrate", "judge", "score"}:
+    if (limit is not None and limit < 1) or phase not in {
+        "pilot",
+        "write",
+        "calibrate",
+        "judge",
+        "score",
+    }:
         raise ValueError("Expected a valid language phase and positive limit")
     directory = root / "language"
     if phase in {"judge", "score"}:
@@ -447,7 +577,9 @@ def run(root: Path, phase: str, *, limit: int | None = None):
         if phase == "score":
             return score(directory, frozen)
         calibration = read(directory / "calibrate" / "calibration.json")
-        if not calibration["summary"]["complete"] or calibration["reader"] != read(directory / "reader.json"):
+        if not calibration["summary"]["complete"] or calibration["reader"] != read(
+            directory / "reader.json"
+        ):
             raise ValueError("The frozen reader must complete calibration before judgment")
     writer = phase in {"pilot", "write"}
     url = local_url(os.getenv("LLAMA_URL", "http://127.0.0.1:8080"))
@@ -456,10 +588,15 @@ def run(root: Path, phase: str, *, limit: int | None = None):
         raise ValueError("LLAMA_BATCH must be between 1 and 8 pairs")
     with httpx.Client(base_url=url, trust_env=False, timeout=300) as client:
         manifest = {
-            **model_info(client, "qwen" if writer else "gemma"), "batch_pairs": None if writer else batch,
-            "prompts_sha256": file_sha(Path(prompts.__file__)), "code_sha256": file_sha(Path(__file__)),
+            **model_info(client, "qwen" if writer else "gemma"),
+            "batch_pairs": None if writer else batch,
+            "prompts_sha256": file_sha(Path(prompts.__file__)),
+            "code_sha256": file_sha(Path(__file__)),
         }
-        pin(directory / phase / "model.json" if writer else directory / "reader.json", manifest)
+        pin(
+            directory / writer_directory(phase) / "model.json" if writer else directory / "reader.json",
+            manifest,
+        )
         if phase == "judge":
             return judge(root, client, batch, frozen, limit)
         if phase == "write":

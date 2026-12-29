@@ -135,9 +135,93 @@ function bar(parent, label, value, motor) {
 
 function selectUnit(index, focus = false) {
   app.unit = Math.max(0, Math.min(255, index));
+  $("layer").value = app.layer;
   $("unit").value = app.unit;
-  renderUnit();
+  if (app.example) renderUnit();
+  syncRecord();
   if (focus) $("matrix").children[app.unit].focus();
+}
+
+// rules.statistics gives each discovery trip equal weight. Keep the layer-major
+// order, including all constant units. The pilot trace uses separate observations.
+function setupInventory(items) {
+  const ready = Array.isArray(items) && items.length === 1024 && items.every((r, i) =>
+    r?.layer === Math.floor(i / 256) && r.unit === i % 256 && [r.positive, r.mean, r.std].every(finite));
+  app.inventory = ready ? items : null;
+  for (const id of ["inventory", "inventory-nav", "rule-link"]) show(id, ready);
+  if (!ready) return;
+  const descriptions = items.filter(r => r.description?.trim()).length;
+  put("inventory-count", number(items.length) + " neurons · " + number(descriptions) +
+    (descriptions === 1 ? " description" : " descriptions"));
+  filterRecords();
+}
+
+function filterRecords() {
+  const layer = $("browse-layer").value;
+  const query = $("find-unit").value.trim().toLowerCase();
+  const options = document.createDocumentFragment();
+  app.inventory.forEach((r, i) => {
+    if (layer !== "" && r.layer !== Number(layer)) return;
+    const id = r.layer + ":" + r.unit;
+    const match = /^\d+$/.test(query) ? r.unit === Number(query) :
+      /^\d+:\d+$/.test(query) ? id === query : [r.rule, r.description].some(s => s?.toLowerCase().includes(query));
+    if (!query || match) options.append(new Option("Layer " + r.layer + " · Unit " + r.unit, i));
+  });
+  const choice = $("browse-unit");
+  choice.replaceChildren(options);
+  const any = choice.length > 0;
+  choice.disabled = !any;
+  show("unit-record", any);
+  show("trace-link", any && app.example);
+  if (!any) {
+    put("matches", "No matches. Try another layer or clear the search.");
+    $("browse-prev").disabled = $("browse-next").disabled = true;
+    return;
+  }
+  choice.value = app.layer * 256 + app.unit;
+  chooseRecord(Math.max(0, choice.selectedIndex));
+}
+
+function chooseRecord(position) {
+  const record = app.inventory[$("browse-unit").options[position].value];
+  app.layer = record.layer;
+  selectUnit(record.unit);
+}
+
+function resetSearch() {
+  $("find-unit").value = $("browse-layer").value = "";
+  filterRecords();
+}
+
+// Keep small signed shifts visible. Fixed decimal rounding can falsely show zero.
+const precise = value => value === 0 ? "0" : String(Number(value.toPrecision(5)));
+const shiftText = v => (v > 0 ? "+" : "") + precise(v) + " units";
+
+function syncRecord() {
+  if (!app.inventory) return;
+  const choice = $("browse-unit");
+  const i = app.layer * 256 + app.unit;
+  choice.value = i;
+  // Selecting a square outside the filter restores the complete inventory.
+  if (choice.selectedIndex < 0) return resetSearch();
+  const r = app.inventory[i];
+  $("browse-prev").disabled = choice.selectedIndex === 0;
+  $("browse-next").disabled = choice.selectedIndex === choice.length - 1;
+  put("matches", number(choice.selectedIndex + 1) + " of " + number(choice.length) + " · Ordered by layer and unit");
+  put("record-id", "L" + r.layer + " · U" + r.unit);
+  const p = Math.min(1, Math.max(0, r.positive));
+  $("frequency").value = p;
+  put("positive", p < 1 && p > .99999 ? ">99.999%" : precise(100 * p) + "%");
+  put("mean", precise(r.mean));
+  put("std", precise(r.std));
+  put("constant", r.std === 0 ? "This neuron was constant on these samples." : "");
+  put("unit-rule", r.rule || "No fitted rule available.");
+  put("unit-description", r.description?.trim() || "No description available for this neuron.");
+  show("swap-details", finite(r.swap) || finite(r.control));
+  show("swap-line", finite(r.swap));
+  show("control-line", finite(r.control));
+  put("shift-value", finite(r.swap) ? shiftText(r.swap) : "");
+  put("control-value", finite(r.control) ? shiftText(r.control) : "");
 }
 
 function renderUnit() {
@@ -222,7 +306,17 @@ function setupExplorer(e, units) {
 }
 
 function bindControls() {
-  for (let l = 0; l < 4; l++) $("layer").add(new Option(l, l));
+  for (let l = 0; l < 4; l++) {
+    $("layer").add(new Option(l, l));
+    $("browse-layer").add(new Option(l, l));
+  }
+  $("browse-layer").onchange = filterRecords;
+  $("find-unit").oninput = filterRecords;
+  $("browse-unit").onchange = e => chooseRecord(e.target.selectedIndex);
+  $("browse-prev").onclick = () => chooseRecord($("browse-unit").selectedIndex - 1);
+  $("browse-next").onclick = () => chooseRecord($("browse-unit").selectedIndex + 1);
+  $("clear-search").onclick = resetSearch;
+  $("rule-link").onclick = syncRecord;
   const moves = {ArrowLeft:-1, ArrowRight:1, ArrowUp:-16, ArrowDown:16};
   for (let i = 0; i < 256; i++) {
     const button = node($("matrix"), "button");
@@ -235,7 +329,7 @@ function bindControls() {
       }
     };
   }
-  $("layer").onchange = e => { app.layer = Number(e.target.value); renderUnit(); };
+  $("layer").onchange = e => { app.layer = Number(e.target.value); selectUnit(app.unit); };
   $("unit").onchange = e => selectUnit(Number.isInteger(e.target.valueAsNumber) ? e.target.valueAsNumber : app.unit);
   $("prev").onclick = () => selectUnit(app.unit - 1);
   $("next").onclick = () => selectUnit(app.unit + 1);
@@ -342,6 +436,7 @@ function render(data) {
   put("updated", Number.isFinite(+time) ? "Updated " + time.toLocaleString() : data.updated || "");
   if (!monitorStarted) renderStatus(data.status);
   setupExplorer(data.example, data.units);
+  setupInventory(data.inventory);
   renderPilot(data.pilot);
   renderEvidence(data);
 }

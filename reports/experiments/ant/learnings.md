@@ -1,5 +1,7 @@
 # GoalReachAnt design notes
 
+**Post-pilot language settings.** The [first pilot answer](../../../results/ant/language/pilot/0000.json) paired a three-dimensional velocity with a two-dimensional goal in a dot product without specifying a projection. Fluent prose alone gives no evidence that the rule is correct. The revised shared prompt specifies horizontal velocity separately and asks for a concise answer to limit truncation. These decisions preceded the full discovery descriptions, reader calibration and all locked scoring. Preserve the pilot record separately. Neither pilot contributes to H2.
+
 [Farama's wrapper](https://github.com/Farama-Foundation/Minari-Dataset-Generation-Scripts/blob/a8b7c7736451d422c46843876dccc0e078ec922b/scripts/D4RL/antmaze/reach_goal_ant.py#L93-L118) updates the target before returning the next observation. Comparing only the returned goal to the current position could mark arrivals as misses. The adapter holds the original target through the externally scored first hit. The training threshold overrides the wrapper default.
 
 The two target coordinates are observed directly. Their predictability alone cannot identify steering. The paired intervention and random controls test that separate claim.

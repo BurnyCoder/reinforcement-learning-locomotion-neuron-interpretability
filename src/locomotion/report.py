@@ -116,6 +116,29 @@ def render(base:Path):
     if "example" in data and "steering" in data:
         from .figures import render_figures
         render_figures(base,data)
+    if (root/"rules/stats.npz").exists():
+        from .inventory import inventory
+        data["inventory"]=inventory(root)
+        if data["inventory"]:
+            units=data["inventory"]
+            constant=sum(row["std"]==0 for row in units)
+            described=sum(bool(row["description"]) for row in units)
+            screen=sum(row["swap"] is not None for row in units)
+            note=(f"Discovery produced {len(units)-constant} varying responses and {constant} "
+                  f"constant responses. The paired discovery screen covers {screen} neurons. "
+                  f"Valid Qwen discovery descriptions available at this snapshot: {described} of {len(units)}. "
+                  "Pilot replies are excluded. Discovery effects are exploratory.")
+            md.append(note)
+            typ.append(note)
+    for folder,label in (("pilot","llama.cpp"),("pilot-ollama","Ollama")):
+        rows=[_read(file) for file in sorted((root/"language"/folder).glob("????.json"))]
+        if rows:
+            mean=sum(entry["seconds"] for entry in rows)/len(rows)
+            complete=sum(entry["finish"]=="stop" for entry in rows)
+            note=(f"Local Qwen 3.5 pilot via {label}. {complete} of {len(rows)} replies finished normally, "
+                  f"averaging {mean:.2f} seconds per call. Completion does not measure explanation accuracy.")
+            md.append(note)
+            typ.append(note)
     _write(base/"docs/data.json",json.dumps(data,ensure_ascii=False,allow_nan=False,separators=(",",":")))
     _write(reports/"summary.md","\n\n".join(["# "+stage,*md,"[Design and interpretation](preregistration.md)"]))
     _write(reports/"findings.typ","\n\n".join(["*"+stage+"*",*typ]))

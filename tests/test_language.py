@@ -11,6 +11,27 @@ import pytest
 from locomotion import language as lang, prompts
 
 
+def test_ollama_local_chat(monkeypatch, tmp_path):
+    """Keep local inference schema-constrained and record the real completion counts."""
+    monkeypatch.setenv("ANT_BACKEND", "ollama")
+
+    def serve(request):
+        body = json.loads(request.content)
+        assert request.url.path == "/api/chat" and body["model"] == "ant-qwen"
+        assert body["think"] is False and body["options"]["num_ctx"] == 8192
+        assert body["format"] == prompts.reader_schema(1)
+        lines = [
+            {"message": {"content": '{"choices":["B"]}'}},
+            {"done": True, "done_reason": "stop", "prompt_eval_count": 50, "eval_count": 7},
+        ]
+        return httpx.Response(200, text="\n".join(map(json.dumps, lines)))
+
+    with httpx.Client(transport=httpx.MockTransport(serve), base_url="http://127.0.0.1") as client:
+        client.study_model = "ant-qwen"
+        assert lang.predict(client, tmp_path, "example", np.zeros((1, 2, 29)), 1).tolist() == [-1]
+    assert lang.read(tmp_path / "00.json")["usage"]["completion_tokens"] == 7
+
+
 def test_examples_preserve_tied_units_without_duplicate_rows():
     """Sampling must remain reproducible when every activation ties."""
     data = np.zeros(80)
@@ -121,15 +142,22 @@ def test_offline_pilot_resumes(tmp_path, monkeypatch):
     path = tmp_path / "pilot"
     path.mkdir()
     rng = np.random.default_rng(22)
-    np.savez(path / "sample.npz", obs=rng.normal(size=(64, 29)),
-             h=rng.normal(size=(64, 4, 256)), start=np.arange(64))
+    np.savez(
+        path / "sample.npz",
+        obs=rng.normal(size=(64, 29)),
+        h=rng.normal(size=(64, 4, 256)),
+        start=np.arange(64),
+    )
     monkeypatch.setattr(lang, "model_info", lambda *_: {"file": "Qwen", "sha256": "abc"})
     seen = []
 
     def fake(*args):
         seen.append(args)
-        return {"text": json.dumps({"rule": "right", "exceptions": "none", "prediction": "higher"}),
-                "finish": "stop", "usage": {}}
+        return {
+            "text": json.dumps({"rule": "right", "exceptions": "none", "prediction": "higher"}),
+            "finish": "stop",
+            "usage": {},
+        }
 
     monkeypatch.setattr(lang, "complete", fake)
     lang.run(tmp_path, "pilot", limit=1)
