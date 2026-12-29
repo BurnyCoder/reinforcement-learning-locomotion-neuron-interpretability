@@ -5,6 +5,7 @@ from collections import defaultdict
 from locomotion.freeze import fingerprint
 from locomotion.runtime import read
 
+from .hold_gallery import RAW, SITE
 from .holds import unit
 
 
@@ -145,12 +146,27 @@ def describe(r, data):
         "Convergence toward a similar state can make different resets yield very similar responses. "
         "The test does not establish a direction code used spontaneously, or transfer to a different target."
     )
+    if clip := data.get("clip"):
+        video = SITE + clip["name"] + ".mp4"
+        image = clip["name"] + ".png"
+        caption = (
+            f"Start {clip['start']:03d}, at release. The original path is teal, the first matched random "
+            "direction purple and the selected unit orange. Gold outlines the goal. The scale is shared. "
+            "Most control interventions also took the mass out of the goal. The joint result concerns "
+            "the different predicted directions."
+        )
+        r.md.append(
+            f"[![{caption}]({SITE}{image})]({video})\n\n[Movie]({video}) · [Poses]({RAW + clip['path']})"
+        )
+        r.typ.append(
+            f'#figure(image("../docs/{image}",width:96%), caption: [{caption} #link("{video}")[Movie] · #link("{RAW + clip["path"]}")[Poses]])'
+        )
 
 
 def preview(data):
     """Expose the frozen screen and all replicate outcomes without mixing them."""
     lines = [
-        "## Steering a point near a fixed target",
+        "### PointMass · Controlled test at one fixed target",
         (
             "PointMass tries to stay at the center. We hold one neuron at a time and measure where the mass goes. "
             "Moving away can tell us how a motor command changes even when it costs reward."
@@ -169,6 +185,20 @@ def preview(data):
             f"Mean shifts along the predicted directions were {' and '.join(values)} distance units. "
             f"The mean displacement vectors were {s['tests'][-1]['mean']:.1f}° apart."
         )
+        if clip := data.get("clip"):
+            video = SITE + clip["name"] + ".mp4"
+            lines.extend(
+                [
+                    (
+                        "Most controls also moved the mass off target. The evidence concerns **which direction** it moved. "
+                        f"Target membership was {s['initial_in']:.0%} before intervention. After release it recovered to "
+                        f"{s['arms']['0-hold']['after']:.0%} and {s['arms']['1-hold']['after']:.0%} by the end of the observation window. "
+                        "We did not test a different target."
+                    ),
+                    f"[![PointMass travels in different directions from the same start. The gold circle marks the fixed goal.](docs/{clip['name']}.gif)]({video})",
+                    f"[MP4]({video}) · [Start {clip['start']:03d}]({clip['path']}) · [Explore individual starts and controls]({SITE}#point-movie)",
+                ]
+            )
     else:
         lines.append("Replication is pending. The initial screen selected what to test.")
     lines.append(

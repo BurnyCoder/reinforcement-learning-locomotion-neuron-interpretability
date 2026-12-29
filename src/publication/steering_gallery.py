@@ -124,7 +124,7 @@ def support(row):
     return f"The effect had the predicted sign on {primary['positive']:.1%} of paired starts in the main test. {reason}"
 
 
-def gallery(holds, posture, car=None):
+def gallery(holds, posture, car=None, point=None):
     """Keep the original videos, the precise estimates and links to both experiments."""
     rows = ordered(holds, posture)
     if not rows:
@@ -169,6 +169,10 @@ def gallery(holds, posture, car=None):
         "| --- | --- | ---: | ---: | ---: | ---: |",
     ]
     for tier, heading_text in enumerate(TIERS):
+        if point and tier == (2 if point.get("result", {}).get("pass") else 4):
+            from .point_report import preview
+
+            lines.append(preview(point))
         if tier == 3 and car and car.get("clip"):
             lines.extend(
                 [

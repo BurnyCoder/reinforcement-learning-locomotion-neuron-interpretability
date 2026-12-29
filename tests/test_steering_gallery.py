@@ -67,3 +67,19 @@ def test_all_illustrations_bound_to_pose_links_in_evidence_order():
     assert "post hoc" in text.lower()
     assert "full circle" in text.lower()
     assert "twice" in text.lower()
+
+
+def test_point_movie_has_a_fixed_target_and_does_not_displace_broad_evidence():
+    from publication.point_report import load_point
+
+    row = load_point(Path("results/point-hold"))
+    if not row.get("clip"):
+        import pytest
+
+        pytest.skip("PointMass film absent")
+    old, new = records()
+    text = gallery(old, new, point=row)
+    assert text.count("docs/point-directions.gif") == 1
+    assert row["clip"]["path"] in text
+    assert text.index("ant-lean.gif") < text.index("point-directions.gif") < text.index("ant-left.gif")
+    assert "fixed target" in text.lower()

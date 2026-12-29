@@ -25,6 +25,7 @@
       </a>
       <nav aria-label="Research">
         <a id="post-nav" href="#posture" hidden>New Ant videos</a>
+        <a id="point-nav" href="#point-movie" hidden>PointMass video</a>
         <a id="film-nav" href="#films" hidden>Steering videos</a>
         <a id="inventory-nav" href="#inventory" hidden>Neurons</a>
         <a href="#evidence">Evidence</a>
@@ -178,6 +179,40 @@
         <p>Each dot represents one start. The horizontal axis is the initial target angle from world +x. Vertical position shows the change relative to an unedited run. The two panels have different angle ranges and share the same vertical scale. The ring marks the selected start.</p>
         <p id="film-limit"></p>
         <p>Holding a response is a different experiment from the <a href="#causal">one-decision target swap</a>. A single neuron may affect several movements.</p>
+      </article>
+    </section>
+
+    <section id="point-movie" aria-label="PointMass deflection comparison" hidden>
+      <div class="section-title"><h2>One start, two directions</h2><span class="mono">PointMass · DDPG</span></div>
+      <p id="point-intro"></p>
+      <video id="point-video" aria-describedby="point-intro" controls muted loop playsinline preload="metadata"></video>
+      <div class="row film-tools">
+        <button id="point-release" type="button">Pause at release</button>
+        <a id="point-download">Full video ↗</a>
+        <a id="point-source">Film positions ↗</a>
+        <a href="https://github.com/BurnyCoder/reinforcement-learning-locomotion-neuron-interpretability/blob/main/reports/experiments/point-hold/experiment.md">All contrasts ↗</a>
+      </div>
+      <article class="card">
+        <div class="row film-select">
+          <label>Neuron <select id="point-arm"></select></label>
+          <label>Compare with <select id="point-control">
+            <option value="0">Original policy</option>
+            <option value="1">Matched neurons</option>
+            <option value="2">Random directions</option>
+          </select></label>
+          <a id="point-unit" href="#transfer">Inspect the selected neuron →</a>
+        </div>
+        <h3 id="point-mean"></h3>
+        <p id="point-uncertainty"></p>
+        <p id="point-stability"></p>
+        <h3>Shift from the original position at release</h3>
+        <p>Each dot is one start, measured along the direction predicted before testing. The dashed line marks the target radius. Changing the control updates the estimate above. The plot always compares against the original.</p>
+        <div id="point-plot"></div>
+        <div class="row film-select">
+          <label>Start <select id="point-id"></select></label>
+          <span id="point-observed" class="mono"></span>
+          <a id="point-file">Recorded trial ↗</a>
+        </div>
       </article>
     </section>
 

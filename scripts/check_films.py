@@ -125,6 +125,37 @@ def main(url):
                     clip["name"],
                     "verified playback, timing, controls, start selector, unit and mobile width",
                 )
+        if (mass := ledger.get("point_hold")) and mass.get("clip"):
+            player = page.locator("#point-video")
+            page.wait_for_function("()=>document.querySelector('#point-video')?.readyState>=1")
+            assert player.evaluate("v=>v.videoWidth") == mass["clip"]["size"][0]
+            player.evaluate("v=>v.play()")
+            page.wait_for_function("()=>document.querySelector('#point-video').currentTime>.08")
+            page.locator("#point-release").click()
+            page.wait_for_function(
+                "t=>Math.abs(document.querySelector('#point-video').currentTime-t)<.01",
+                arg=mass["clip"]["release"],
+            )
+            for j, c in enumerate(mass["choices"]):
+                page.locator("#point-arm").select_option(str(j))
+                for k in range(3):
+                    page.locator("#point-control").select_option(str(k))
+                    t = mass["result"]["tests"][j * 3 + k]
+                    assert f"{t['mean']:.4f}" in page.locator("#point-mean").inner_text()
+                page.locator("#point-id").select_option("0")
+                assert page.locator("#point-plot circle").count() == mass["result"]["n"]
+                assert (
+                    f"{mass['result']['projection'][0][j]:.4f}"
+                    in page.locator("#point-observed").inner_text()
+                )
+                page.locator("#point-unit").click()
+                assert page.locator("#transfer-key").input_value() == "pointmass"
+                assert int(page.locator("#transfer-unit").input_value()) == c["index"]
+            for width in (1360, 390):
+                page.set_viewport_size({"width": width, "height": 920})
+                assert page.evaluate("document.documentElement.scrollWidth") == width
+                page.locator("#point-movie").screenshot(path=f"artifacts/point-{width}.png")
+            print("PointMass verified both units, paired starts, controls, release, play, mobile")
         if clip := ledger.get("car_hold", {}).get("clip"):
             car = ledger["car_hold"]["controls"]
             player = page.locator("#car-video")

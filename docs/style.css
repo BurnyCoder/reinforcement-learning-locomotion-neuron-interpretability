@@ -100,10 +100,10 @@ section { margin: clamp(26px, 3.5vw, 44px) 0 }
 #film-options button strong { font-size:clamp(1rem,1.6vw,1.23rem) }
 #film-options [aria-pressed=true] { color:#fff; background:var(--ink); border-color:var(--ink) }
 #film-options [aria-pressed=true] span { color:var(--mint) }
-#film-video, #car-video { background:#0d232c; border-radius: 12px; width:100%; display:block; aspect-ratio: 5/3 }
-#car-plot svg { width:100%; display:block; margin:1rem auto; max-width:790px; font:16px/1.2 var(--mono); fill:var(--ink) }
-#car-plot circle { cursor:pointer; fill:#007464; fill-opacity:.73 }
-#car-plot .picked, #car-plot circle:hover { stroke:#102f35; fill:#ffbd55; fill-opacity:1; stroke-width:2.2; r:6px }
+#film-video, #car-video, #point-video { background:#0d232c; border-radius: 12px; width:100%; display:block; aspect-ratio: 5/3 }
+:is(#car-plot, #point-plot) svg { width:100%; display:block; margin:1rem auto; max-width:790px; font:16px/1.2 var(--mono); fill:var(--ink) }
+:is(#car-plot, #point-plot) circle { cursor:pointer; fill:#007464; fill-opacity:.73 }
+:is(#car-plot, #point-plot) .picked, :is(#car-plot, #point-plot) circle:hover { stroke:#102f35; fill:#ffbd55; fill-opacity:1; stroke-width:2.2; r:6px }
 #car-point { font:600 .94rem/1.5 var(--mono) }
 .film-tools { margin:.75rem 0; justify-content:flex-start; gap:.68rem 1.5rem }
 #films .card { margin-top:1.15rem }
@@ -119,8 +119,8 @@ section { margin: clamp(26px, 3.5vw, 44px) 0 }
 @media (max-width:760px) {
   #film-options,#film-bands,#film-dots { grid-template-columns:1fr; gap:.44rem }
   #film-options button { display:flex; flex-direction:column-reverse; padding:.45rem .8rem }
-  #film-video, #car-video { border-radius:6px }
-  #car-plot svg { font-size:19px }
+  #film-video, #car-video, #point-video { border-radius:6px }
+  :is(#car-plot, #point-plot) svg { font-size:19px }
   .film-tools { font-size:.88rem }
 }
 #monitor { margin-top: 12px; overflow-wrap: anywhere }

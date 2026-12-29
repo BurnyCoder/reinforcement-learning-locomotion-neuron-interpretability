@@ -1216,6 +1216,67 @@ function plotTrials(h, j, clip, suffix) {
 }
 
 // The movie shows one recipient. The paired plot averages both visits per reset.
+// The directions and median-nearest movie are fixed by the saved screen and paired test.
+function showPointMovie(study) {
+  const clip=study?.clip, r=study?.result, player=$("point-video");
+  for (const id of ["point-movie","point-nav"]) show(id,Boolean(clip && r));
+  if (!clip || !r || player.dataset.digest===clip.digest) return;
+  player.dataset.digest=clip.digest;
+  player.src="./"+clip.name+".mp4"; player.poster="./"+clip.name+".png";
+  $("point-download").href=player.src;
+  const raw="https://github.com/BurnyCoder/reinforcement-learning-locomotion-neuron-interpretability/blob/main/";
+  $("point-source").href=raw+clip.path;
+  $("point-release").onclick=()=>{player.pause(); player.currentTime=clip.release;};
+  const angle=r.tests.at(-1), radius=r.tests[0].threshold;
+  put("point-intro","Starting from the same position, two edits pull a mass away from its target. The gold circle marks the target. Teal follows the original, purple the first matched random direction and orange the selected edit. The film shows start "+clip.start+", closest to both medians in total. The mean shifts were "+angle.mean.toFixed(1)+"° apart. The joint test "+(r.pass?"passed.":"failed."));
+  const arm=$("point-arm"),control=$("point-control"),start=$("point-id");
+  arm.replaceChildren(...study.choices.map((c,i)=>new Option("L"+c.layer+" U"+c.unit,i)));
+  start.replaceChildren(...r.projection.map((_,i)=>new Option(String(i),i)));
+  start.value=clip.start;
+  const values=r.projection.flat(), lim=Math.min(0,...values), top=Math.max(radius,...values);
+  const x=i=>84+528*i/(r.n-1), y=z=>204-170*(z-lim)/(top-lim);
+  $("point-unit").onclick=()=>{
+    const key=$("transfer-key"),unit=$("transfer-unit");
+    key.value="pointmass"; key.dispatchEvent(new Event("change"));
+    unit.value=String(study.choices[Number(arm.value)].index);
+    unit.dispatchEvent(new Event("change"));
+  };
+  function estimate(){
+    const j=Number(arm.value),k=Number(control.value),t=r.tests[3*j+k],a=r.arms[j+"-hold"];
+    put("point-mean","Average difference "+t.mean.toFixed(4)+" distance units");
+    put("point-uncertainty","Paired 95% interval "+t.ci.map(v=>v.toFixed(4)).join(" to ")+". The simultaneous lower bound was "+t.lower.toFixed(4)+
+      (t.passed?", above ":", at or below ")+"the cutoff of "+t.threshold.toFixed(4)+".");
+    put("point-stability","Inside the target on "+percent(r.initial_in)+" of starts before the edit, "+percent(a.at)+
+      " at release and "+percent(a.after)+" after recovery. Leaving the target hurts the original task.");
+  }
+  function draw(){
+    const j=Number(arm.value),host=$("point-plot");
+    host.replaceChildren();
+    const root=svg(host,"svg",{viewBox:"0 0 640 248",role:"img","aria-label":"Projected shifts by paired start, on a shared scale for both units"});
+    for(const level of [lim,top]){
+      svg(root,"line",{x1:80,x2:616,y1:y(level),y2:y(level),stroke:"#b3c9c4"});
+      svg(root,"text",{x:69,y:y(level)+5,"text-anchor":"end"},level.toFixed(3));
+    }
+    svg(root,"line",{x1:80,x2:616,y1:y(radius),y2:y(radius),stroke:"#b25516","stroke-width":2,"stroke-dasharray":"6 5"});
+    for(const i of [0,Math.floor(r.n/2),r.n-1]) svg(root,"text",{x:x(i),y:235,"text-anchor":"middle"},""+i);
+    function pick(){
+      const i=Number(start.value);
+      root.querySelector(".picked")?.classList.remove("picked");
+      const dot=root.querySelector('[data-id="'+i+'"]'); dot.classList.add("picked");root.append(dot);
+      put("point-observed",r.projection[i][j].toFixed(4)+" units"+(i===clip.start?" · film example":""));
+      $("point-file").href=raw+"results/point-hold/replicate/"+String(i).padStart(3,"0")+".npz";
+    }
+    r.projection.forEach((v,i)=>{
+      const dot=svg(root,"circle",{cx:x(i),cy:y(v[j]),r:3.3,"data-id":i});
+      svg(dot,"title",{},"Start "+i+" · "+v[j].toFixed(5));
+      dot.onclick=()=>{start.value=i;pick();};
+    });
+    start.onchange=pick;pick();estimate();
+  }
+  control.onchange=estimate;arm.onchange=draw;draw();
+  if (location.hash==="#point-movie") $("point-movie").scrollIntoView();
+}
+
 function showCarMovie(car) {
   const clip=car?.clip, results=car?.controls, player=$("car-video");
   show("car-movie",clip && results?.points);
@@ -1366,6 +1427,7 @@ function render(data) {
   showPosture(data.ledger?.posture);
   showFilms(data.ledger?.holds);
   showCarMovie(data.ledger?.car_hold);
+  showPointMovie(data.ledger?.point_hold);
 }
 
 // Private data stays in text nodes. No HTML rendering, clipboard writes or browser storage.

@@ -191,7 +191,6 @@ def notebooks(base, data):
     lessons = []
     if point := data["ledger"].get("point_hold"):
         from .point_report import describe as describe_point
-        from .point_report import preview
 
         r = Results()
         describe_point(r, point)
@@ -202,7 +201,6 @@ def notebooks(base, data):
         )
         insert(notebook / "point-hold/experiment.md", "\n\n".join([intro, *r.md[1:]]))
         lessons.append("- [PointMass direction tests](point-hold/learnings.md)")
-        insert(base / "README.md", preview(point), "**Short rules worked better", label="point-hold")
     if car := data["ledger"].get("car_hold"):
         from .car_control import describe as describe_car
 
@@ -245,7 +243,7 @@ def notebooks(base, data):
         newer = posture if posture and posture.get("movies") and posture.get("bearings") else None
         insert(
             base / "README.md",
-            gallery(holds, newer, car),
+            gallery(holds, newer, car, point),
             "**Short rules worked better",
             label="posture-films",
         )
