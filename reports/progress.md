@@ -1,5 +1,7 @@
 # Progress
 
+2026-12-29 · Corrected [discovery](../results/ant-sb3/discovery/summary.json) and [validation](../results/ant-sb3/validation/summary.json) trajectories complete. Recomputed original first arrivals, offsets and reward sums with the [independent trip check](../scripts/audit_trips.py). The corrected controller is the only one used going forward. The remaining six controllers and locked Ant tests have not run. The [reference protocol](../docs/reference.md) and [paired pilot](summary.md) explain the checks.
+
 2026-12-29 · [Both reference comparisons](../results/reference/) passed. [Corrected pilot](../results/ant-sb3/pilot/summary.json) and [paired engineering replay](../results/ant-sb3/steering/pilot/summary.json) complete. The [generated summary](summary.md) compares the historical and corrected actors on every archived action. Only the corrected data qualify for further analysis. Rerun discovery, validation, fitting and Qwen before any test. Prior entries below describe the historical version.
 
 2026-12-29 · [Reference correction](amendment-01.md). The Qwen discovery writer was stopped after an expanded action check exceeded the prospective tolerance. Its [partial replies](../results/ant/language/write/) describe retired data. Rerun the early phases under a new result root after independent SB3 and Farama comparisons. The frozen hypotheses and thresholds are unchanged.
