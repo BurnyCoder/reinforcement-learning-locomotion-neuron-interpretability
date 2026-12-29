@@ -1,5 +1,5 @@
 <!-- run-record -->
-# Swimmer · Rules fitted
+# Swimmer · Inputs frozen
 
 [Checkpoint](https://huggingface.co/sb3/ppo-Swimmer-v3/tree/33f1057630e96cd29243427647653bf2179864f4) · [Raw records](../../../results/transfer/swimmer/) · [Protocol and design choices](../../transfer-protocol.md) · [Resource use](../../progress.md) · [Interpretation](learnings.md)
 
@@ -22,4 +22,8 @@ The offline trajectory audit covered 480,000 commands across the following phase
 In the intact pilot, 48.33% of motor values were exactly at a command limit. The maximum discrepancy from computing the output constraint in double precision was 0.
 
 Discovery yielded 128 varying and 0 constant responses. All retain individual records.
+
+Qwen provided 256 descriptions with all required fields in 256 requests, including the control panel. 114 exceeded the word limit. No entry is filtered on length.
+
+Gemma failed calibration. Accuracy was 63.3% for a known rule, 57.0% for its reversal and 62.5% without a description.
 <!-- end-run-record -->

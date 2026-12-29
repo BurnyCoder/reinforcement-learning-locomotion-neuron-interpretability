@@ -1,0 +1,50 @@
+{
+  "request": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "A jointed swimmer moves along the x axis in a plane. The front orientation and joint angles are in radians. Rates are their angular velocities. The planar velocity is (vx, vy). time_left is the remaining fraction of the episode. Compare named fields directly.\nfront_angle=-1.66682 joint_1=1.74678 joint_2=0.65044 vx=0.61798 vy=-0.09499 front_rate=-0.63620 rate_1=-0.00851 rate_2=1.75211 time_left=0.51700 response=-0.0807793\nfront_angle=0.43926 joint_1=-0.07352 joint_2=-0.96169 vx=-0.48676 vy=2.33798 front_rate=-2.52046 rate_1=3.77026 rate_2=0.29646 time_left=0.93600 response=1.19003\nfront_angle=0.33973 joint_1=-0.00139 joint_2=-0.97812 vx=-0.29039 vy=2.44013 front_rate=-2.59012 rate_1=3.82036 rate_2=0.50651 time_left=0.93600 response=1.18995\nfront_angle=0.34515 joint_1=-0.00613 joint_2=-0.97877 vx=-0.30241 vy=2.43874 front_rate=-2.59022 rate_1=3.82687 rate_2=0.48649 time_left=0.93600 response=1.18997\nfront_angle=-0.42726 joint_1=-0.92543 joint_2=1.36938 vx=-0.32236 vy=-1.73964 front_rate=1.89537 rate_1=-1.86525 rate_2=-2.65011 time_left=0.16200 response=-1.45671\nfront_angle=-0.18019 joint_1=-1.37877 joint_2=1.07803 vx=0.02197 vy=-1.91593 front_rate=2.06497 rate_1=-1.29990 rate_2=-3.54968 time_left=0.06500 response=-1.46002\nfront_angle=-0.42768 joint_1=-0.92036 joint_2=1.37159 vx=-0.32160 vy=-1.73792 front_rate=1.89410 rate_1=-1.86992 rate_2=-2.64263 time_left=0.16200 response=-1.45668\nfront_angle=-1.66231 joint_1=1.74680 joint_2=0.70376 vx=0.52535 vy=-0.04617 front_rate=-0.45328 rate_1=0.00251 rate_2=1.08521 time_left=0.51700 response=-0.0815908\nfront_angle=-1.68845 joint_1=1.75190 joint_2=0.61929 vx=0.55894 vy=-0.09857 front_rate=-0.56333 rate_1=-0.21918 rate_2=2.21737 time_left=0.38800 response=-0.0792849\nfront_angle=0.33761 joint_1=0.06013 joint_2=-0.97375 vx=-0.29936 vy=2.42452 front_rate=-2.58083 rate_1=3.72505 rate_2=0.72577 time_left=0.93600 response=1.19004\nfront_angle=-0.16826 joint_1=-1.02085 joint_2=0.95903 vx=0.13974 vy=-1.92894 front_rate=2.15017 rate_1=-1.50246 rate_2=-3.51114 time_left=0.22700 response=-1.45636\nfront_angle=-1.68397 joint_1=1.74708 joint_2=0.75538 vx=0.40654 vy=0.01402 front_rate=-0.20297 rate_1=0.00493 rate_2=0.20685 time_left=0.51700 response=-0.0801671\nThe last column is one hidden response. Give a short physical rule for when it is larger or smaller. Use the actual field names and signs. Give exceptions and a prediction for a new observation. State 'no discernible pattern' when appropriate. Avoid causal claims and references to row numbers. Use at most 60 words total. State uncertainty about weak patterns. Return a JSON object with three short strings named rule, exceptions and prediction."
+      }
+    ],
+    "model": "ant-qwen",
+    "format": {
+      "type": "object",
+      "properties": {
+        "rule": {
+          "type": "string",
+          "minLength": 1
+        },
+        "exceptions": {
+          "type": "string",
+          "minLength": 1
+        },
+        "prediction": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "rule",
+        "exceptions",
+        "prediction"
+      ],
+      "additionalProperties": false
+    },
+    "stream": true,
+    "think": false,
+    "keep_alive": "5m",
+    "options": {
+      "temperature": 0,
+      "seed": 20261229,
+      "num_ctx": 8192,
+      "num_predict": 256
+    }
+  },
+  "text": "{\n\"exceptions\": \"High positive response occurs when front_angle is positive and joint_2 is negative; negative response when front_angle is negative and joint_2 is positive.\",\n\"prediction\": \"When front_angle is negative and joint_2 is positive, response will be negative.\",\n\"rule\": \"Response is larger when front_angle and joint_2 have opposite signs (one positive, one negative), and smaller when they share the same sign.\"\n}",
+  "finish": "stop",
+  "usage": {
+    "prompt_tokens": 1388,
+    "completion_tokens": 96
+  },
+  "seconds": 4.0310000000026776
+}

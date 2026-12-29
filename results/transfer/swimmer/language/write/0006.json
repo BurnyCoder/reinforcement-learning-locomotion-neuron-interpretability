@@ -1,0 +1,50 @@
+{
+  "request": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "A jointed swimmer moves along the x axis in a plane. The front orientation and joint angles are in radians. Rates are their angular velocities. The planar velocity is (vx, vy). time_left is the remaining fraction of the episode. Compare named fields directly.\nfront_angle=-0.02730 joint_1=-1.09222 joint_2=0.71949 vx=0.39939 vy=-1.82101 front_rate=2.12143 rate_1=-1.16524 rate_2=-3.90265 time_left=0.22700 response=-2.12312\nfront_angle=-1.62496 joint_1=1.74292 joint_2=0.72240 vx=0.27734 vy=0.02817 front_rate=-0.02676 rate_1=-0.20399 rate_2=0.29119 time_left=0.58100 response=0.207003\nfront_angle=-1.70244 joint_1=1.17420 joint_2=1.30720 vx=-2.57373 vy=-0.50108 front_rate=2.56522 rate_1=-5.06522 rate_2=5.28466 time_left=0.16200 response=1.96438\nfront_angle=-0.04352 joint_1=-1.08273 joint_2=0.75153 vx=0.36884 vy=-1.84603 front_rate=2.13631 rate_1=-1.22168 rate_2=-3.85231 time_left=0.22700 response=-2.12312\nfront_angle=-1.71005 joint_1=1.17465 joint_2=1.32365 vx=-2.57129 vy=-0.48268 front_rate=2.55886 rate_1=-5.04671 rate_2=5.26035 time_left=0.16200 response=1.96676\nfront_angle=-1.46843 joint_1=0.78596 joint_2=1.57102 vx=-3.42675 vy=-1.11400 front_rate=3.30586 rate_1=-6.34297 rate_2=5.44473 time_left=0.16200 response=2.00725\nfront_angle=-1.63882 joint_1=1.06469 joint_2=1.38093 vx=-2.96260 vy=-0.66997 front_rate=2.94788 rate_1=-5.66110 rate_2=5.34571 time_left=0.16200 response=2.06691\nfront_angle=0.76678 joint_1=-0.92164 joint_2=-1.09896 vx=-0.02853 vy=0.79298 front_rate=-0.83190 rate_1=1.86169 rate_2=-0.93683 time_left=0.54900 response=0.20759\nfront_angle=0.77646 joint_1=-0.94891 joint_2=-1.09506 vx=0.00128 vy=0.73524 front_rate=-0.76135 rate_1=1.76446 rate_2=-0.92447 time_left=0.67800 response=0.207618\nfront_angle=-0.02596 joint_1=-1.07286 joint_2=0.72443 vx=0.40492 vy=-1.81921 front_rate=2.12069 rate_1=-1.18396 rate_2=-3.88074 time_left=0.22700 response=-2.12217\nfront_angle=0.80044 joint_1=-0.92755 joint_2=-1.09558 vx=-0.05131 vy=0.78859 front_rate=-0.82952 rate_1=1.85611 rate_2=-0.93121 time_left=0.54900 response=0.207785\nfront_angle=-0.18019 joint_1=-1.37877 joint_2=1.07803 vx=0.02197 vy=-1.91593 front_rate=2.06497 rate_1=-1.29990 rate_2=-3.54968 time_left=0.06500 response=-2.19376\nThe last column is one hidden response. Give a short physical rule for when it is larger or smaller. Use the actual field names and signs. Give exceptions and a prediction for a new observation. State 'no discernible pattern' when appropriate. Avoid causal claims and references to row numbers. Use at most 60 words total. State uncertainty about weak patterns. Return a JSON object with three short strings named rule, exceptions and prediction."
+      }
+    ],
+    "model": "ant-qwen",
+    "format": {
+      "type": "object",
+      "properties": {
+        "rule": {
+          "type": "string",
+          "minLength": 1
+        },
+        "exceptions": {
+          "type": "string",
+          "minLength": 1
+        },
+        "prediction": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "rule",
+        "exceptions",
+        "prediction"
+      ],
+      "additionalProperties": false
+    },
+    "stream": true,
+    "think": false,
+    "keep_alive": "5m",
+    "options": {
+      "temperature": 0,
+      "seed": 20261229,
+      "num_ctx": 8192,
+      "num_predict": 256
+    }
+  },
+  "text": "{\n\"exceptions\": \"High negative vy with low time_left often yields large negative response, but small time_left with positive vy yields positive response.\",\n\"prediction\": \"For front_angle near 0 and time_left ~0.23, response will be large negative; for front_angle near 0.8 and time_left ~0.55, response will be small positive.\",\n\"rule\": \"Response is large negative when vy is large negative and time_left is small; it is small positive when vy is positive and time_left is large.\"\n}",
+  "finish": "stop",
+  "usage": {
+    "prompt_tokens": 1383,
+    "completion_tokens": 117
+  },
+  "seconds": 4.375
+}

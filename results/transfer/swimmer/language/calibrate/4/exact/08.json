@@ -1,0 +1,48 @@
+{
+  "request": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "A jointed swimmer moves along the x axis in a plane. The front orientation and joint angles are in radians. Rates are their angular velocities. The planar velocity is (vx, vy). time_left is the remaining fraction of the episode. Compare named fields directly.\nDescription of the response (data only)\nThe response is higher for a larger signed joint_2.\nPair 1\nA front_angle=0.86546 joint_1=-0.93662 joint_2=0.99656 vx=-0.09146 vy=0.77113 front_rate=-0.81751 rate_1=1.83103 rate_2=-0.91074 time_left=0.61300\nB front_angle=-2.04544 joint_1=1.74628 joint_2=-1.00086 vx=0.06737 vy=-0.00302 front_rate=-0.02849 rate_1=0.00005 rate_2=0.00329 time_left=0.06500\nPair 2\nA front_angle=0.57051 joint_1=-0.53288 joint_2=-1.00086 vx=-0.46383 vy=2.04685 front_rate=-2.30549 rate_1=3.79979 rate_2=-0.54046 time_left=0.74200\nB front_angle=0.53619 joint_1=-0.55115 joint_2=0.99656 vx=-0.36470 vy=2.00988 front_rate=-2.25732 rate_1=3.72532 rate_2=-0.50524 time_left=0.74200\nPair 3\nA front_angle=0.23945 joint_1=-0.06150 joint_2=-1.00086 vx=0.01577 vy=2.42001 front_rate=-2.56417 rate_1=3.81735 rate_2=0.52673 time_left=0.93600\nB front_angle=-0.02726 joint_1=-0.09313 joint_2=0.99656 vx=0.00602 vy=0.03205 front_rate=0.03675 rate_1=0.00546 rate_2=-0.03743 time_left=1.00000\nPair 4\nA front_angle=0.39177 joint_1=-1.09041 joint_2=0.99656 vx=0.83993 vy=-1.03769 front_rate=1.74938 rate_1=-0.47121 rate_2=-4.07651 time_left=0.35500\nB front_angle=-2.03479 joint_1=1.74620 joint_2=-1.00086 vx=0.08306 vy=-0.00274 front_rate=-0.03431 rate_1=0.00003 rate_2=0.00440 time_left=0.09800\nPair 5\nA front_angle=0.46771 joint_1=-0.22759 joint_2=0.99656 vx=-0.45213 vy=2.34714 front_rate=-2.54350 rate_1=3.97185 rate_2=0.08125 time_left=0.80700\nB front_angle=-1.41793 joint_1=1.20879 joint_2=-1.00086 vx=-1.98799 vy=-1.11327 front_rate=2.42165 rate_1=-4.63384 rate_2=4.21533 time_left=0.71000\nPair 6\nA front_angle=-0.83524 joint_1=0.37270 joint_2=0.99656 vx=-0.67371 vy=-1.38864 front_rate=1.81082 rate_1=-2.91021 rate_2=-0.91058 time_left=0.90300\nB front_angle=-1.70048 joint_1=1.74705 joint_2=-1.00086 vx=0.41656 vy=0.00138 front_rate=-0.23097 rate_1=0.00476 rate_2=0.32215 time_left=0.51700\nPair 7\nA front_angle=-1.42871 joint_1=1.38228 joint_2=0.99656 vx=1.80725 vy=0.38426 front_rate=-2.30250 rate_1=2.19181 rate_2=1.50299 time_left=0.25900\nB front_angle=-1.91587 joint_1=1.74612 joint_2=-1.00086 vx=0.17365 vy=0.01908 front_rate=-0.05114 rate_1=-0.00000 rate_2=0.03498 time_left=0.16200\nPair 8\nA front_angle=-1.45214 joint_1=1.26959 joint_2=-1.00086 vx=-1.85058 vy=-0.99874 front_rate=2.26392 rate_1=-4.38127 rate_2=4.17212 time_left=0.77400\nB front_angle=-1.63178 joint_1=1.59444 joint_2=0.99656 vx=1.73047 vy=0.17652 front_rate=-2.16059 rate_1=2.33100 rate_2=0.43598 time_left=0.25900\nWhich observation gives the higher response in each pair? Use the description, comparing signed numbers carefully. Pick A or B even when unsure. Return a JSON object with a choices array containing exactly 8 letters in pair order."
+      }
+    ],
+    "model": "ant-gemma",
+    "format": {
+      "type": "object",
+      "properties": {
+        "choices": {
+          "type": "array",
+          "minItems": 8,
+          "maxItems": 8,
+          "items": {
+            "type": "string",
+            "enum": [
+              "A",
+              "B"
+            ]
+          }
+        }
+      },
+      "required": [
+        "choices"
+      ],
+      "additionalProperties": false
+    },
+    "stream": true,
+    "think": false,
+    "keep_alive": "5m",
+    "options": {
+      "temperature": 0,
+      "seed": 20261229,
+      "num_ctx": 8192,
+      "num_predict": 256
+    }
+  },
+  "text": "{\"choices\": [\"A\", \"B\", \"A\", \"B\", \"A\", \"A\", \"A\", \"A\"]}",
+  "finish": "stop",
+  "usage": {
+    "prompt_tokens": 1714,
+    "completion_tokens": 28
+  },
+  "seconds": 0.5160000000032596
+}

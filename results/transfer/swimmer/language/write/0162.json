@@ -1,0 +1,50 @@
+{
+  "request": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "A jointed swimmer moves along the x axis in a plane. The front orientation and joint angles are in radians. Rates are their angular velocities. The planar velocity is (vx, vy). time_left is the remaining fraction of the episode. Compare named fields directly.\nfront_angle=0.09764 joint_1=-1.14345 joint_2=0.46913 vx=0.61918 vy=-1.52173 front_rate=1.91057 rate_1=-0.64192 rate_2=-4.26505 time_left=0.22700 response=1.45679\nfront_angle=-1.65908 joint_1=1.74419 joint_2=0.46957 vx=1.88781 vy=0.23603 front_rate=-2.37894 rate_1=2.77465 rate_2=-0.19345 time_left=0.38800 response=-0.947602\nfront_angle=-1.57156 joint_1=1.71097 joint_2=0.44996 vx=1.89406 vy=0.34481 front_rate=-2.41568 rate_1=2.70148 rate_2=0.11237 time_left=0.45200 response=-0.979899\nfront_angle=-1.62776 joint_1=1.66223 joint_2=0.82471 vx=-0.46933 vy=-0.29618 front_rate=0.77018 rate_1=-1.99307 rate_2=2.81038 time_left=0.58100 response=-0.310444\nfront_angle=0.09887 joint_1=-1.14132 joint_2=0.46758 vx=0.62120 vy=-1.51827 front_rate=1.90825 rate_1=-0.63940 rate_2=-4.26530 time_left=0.22700 response=1.4549\nfront_angle=-0.18019 joint_1=-1.37877 joint_2=1.07803 vx=0.02197 vy=-1.91593 front_rate=2.06497 rate_1=-1.29990 rate_2=-3.54968 time_left=0.06500 response=1.46925\nfront_angle=-1.64920 joint_1=1.73997 joint_2=0.48092 vx=1.88532 vy=0.24935 front_rate=-2.37734 rate_1=2.76530 rate_2=-0.19016 time_left=0.38800 response=-0.948967\nfront_angle=-1.57857 joint_1=1.65380 joint_2=0.83541 vx=-0.53598 vy=-0.35626 front_rate=0.86562 rate_1=-2.17913 rate_2=3.01860 time_left=0.64600 response=-0.310955\nfront_angle=-1.62851 joint_1=1.66332 joint_2=0.82857 vx=-0.46584 vy=-0.29234 front_rate=0.76629 rate_1=-1.97922 rate_2=2.78360 time_left=0.58100 response=-0.310316\nfront_angle=0.09723 joint_1=-1.14393 joint_2=0.46986 vx=0.61852 vy=-1.52301 front_rate=1.91146 rate_1=-0.64324 rate_2=-4.26457 time_left=0.22700 response=1.45728\nfront_angle=-1.52237 joint_1=1.66126 joint_2=0.47198 vx=1.88131 vy=0.39973 front_rate=-2.41510 rate_1=2.62352 rate_2=0.32589 time_left=0.45200 response=-0.952927\nfront_angle=-1.59698 joint_1=1.66588 joint_2=0.83888 vx=-0.44267 vy=-0.30257 front_rate=0.75430 rate_1=-1.94806 rate_2=2.71263 time_left=0.58100 response=-0.310361\nThe last column is one hidden response. Give a short physical rule for when it is larger or smaller. Use the actual field names and signs. Give exceptions and a prediction for a new observation. State 'no discernible pattern' when appropriate. Avoid causal claims and references to row numbers. Use at most 60 words total. State uncertainty about weak patterns. Return a JSON object with three short strings named rule, exceptions and prediction."
+      }
+    ],
+    "model": "ant-qwen",
+    "format": {
+      "type": "object",
+      "properties": {
+        "rule": {
+          "type": "string",
+          "minLength": 1
+        },
+        "exceptions": {
+          "type": "string",
+          "minLength": 1
+        },
+        "prediction": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "rule",
+        "exceptions",
+        "prediction"
+      ],
+      "additionalProperties": false
+    },
+    "stream": true,
+    "think": false,
+    "keep_alive": "5m",
+    "options": {
+      "temperature": 0,
+      "seed": 20261229,
+      "num_ctx": 8192,
+      "num_predict": 256
+    }
+  },
+  "text": "{\n\"exceptions\": \"When joint_2 exceeds 0.8, response shifts from negative to positive despite similar joint_1 and time_left.\",\n\"prediction\": \"For joint_2 near 0.47 and time_left around 0.45, response will be negative; for joint_2 near 0.83, it will be negative but slightly less so.\",\n\"rule\": \"Response is negative when joint_2 is low (~0.47) and positive when joint_2 is high (~0.83), regardless of joint_1 or time_left.\"\n}",
+  "finish": "stop",
+  "usage": {
+    "prompt_tokens": 1387,
+    "completion_tokens": 128
+  },
+  "seconds": 3.9219999999986612
+}

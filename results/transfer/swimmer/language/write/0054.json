@@ -1,0 +1,50 @@
+{
+  "request": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "A jointed swimmer moves along the x axis in a plane. The front orientation and joint angles are in radians. Rates are their angular velocities. The planar velocity is (vx, vy). time_left is the remaining fraction of the episode. Compare named fields directly.\nfront_angle=-1.67854 joint_1=1.74909 joint_2=0.60088 vx=0.65490 vy=-0.13400 front_rate=-0.72621 rate_1=-0.13589 rate_2=2.48571 time_left=0.45200 response=0.328823\nfront_angle=-1.13356 joint_1=0.64572 joint_2=1.75257 vx=-0.86385 vy=-0.97748 front_rate=1.59791 rate_1=-2.69802 rate_2=-0.59416 time_left=0.96800 response=1.4417\nfront_angle=-1.17761 joint_1=0.65174 joint_2=1.76277 vx=-1.04153 vy=-1.02386 front_rate=1.75815 rate_1=-2.98336 rate_2=-0.42913 time_left=0.96800 response=1.44581\nfront_angle=-1.68286 joint_1=1.75828 joint_2=0.44335 vx=1.68138 vy=0.16134 front_rate=-2.07802 rate_1=2.30286 rate_2=0.18392 time_left=0.38800 response=0.32973\nfront_angle=-1.78567 joint_1=1.74684 joint_2=0.68570 vx=0.58163 vy=-0.14692 front_rate=-0.68384 rate_1=-0.03525 rate_2=2.11407 time_left=0.32300 response=0.328946\nfront_angle=-0.12519 joint_1=-0.11587 joint_2=-1.04391 vx=0.86967 vy=1.54175 front_rate=-1.96332 rate_1=2.49009 rate_2=1.76249 time_left=0.13000 response=-1.8449\nfront_angle=-1.75948 joint_1=1.74802 joint_2=0.67374 vx=0.57315 vy=-0.13288 front_rate=-0.64708 rate_1=-0.08754 rate_2=2.13281 time_left=0.32300 response=0.327433\nfront_angle=-1.13460 joint_1=0.63185 joint_2=1.76004 vx=-0.87664 vy=-0.98099 front_rate=1.59644 rate_1=-2.71585 rate_2=-0.56142 time_left=0.96800 response=1.44077\nfront_angle=0.09016 joint_1=-0.42268 joint_2=-1.14183 vx=0.54263 vy=1.76689 front_rate=-2.04557 rate_1=3.11349 rate_2=0.52615 time_left=0.13000 response=-1.84085\nfront_angle=-1.10479 joint_1=0.60118 joint_2=1.75169 vx=-0.85695 vy=-1.03187 front_rate=1.64126 rate_1=-2.74677 rate_2=-0.69817 time_left=0.96800 response=1.44126\nfront_angle=-0.10226 joint_1=-0.15844 joint_2=-1.07380 vx=0.83465 vy=1.51472 front_rate=-1.91836 rate_1=2.49224 rate_2=1.65488 time_left=0.13000 response=-1.85432\nfront_angle=-0.02758 joint_1=-0.22056 joint_2=-1.10695 vx=0.71626 vy=1.57977 front_rate=-1.91403 rate_1=2.63556 rate_2=1.33855 time_left=0.13000 response=-1.85423\nThe last column is one hidden response. Give a short physical rule for when it is larger or smaller. Use the actual field names and signs. Give exceptions and a prediction for a new observation. State 'no discernible pattern' when appropriate. Avoid causal claims and references to row numbers. Use at most 60 words total. State uncertainty about weak patterns. Return a JSON object with three short strings named rule, exceptions and prediction."
+      }
+    ],
+    "model": "ant-qwen",
+    "format": {
+      "type": "object",
+      "properties": {
+        "rule": {
+          "type": "string",
+          "minLength": 1
+        },
+        "exceptions": {
+          "type": "string",
+          "minLength": 1
+        },
+        "prediction": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "rule",
+        "exceptions",
+        "prediction"
+      ],
+      "additionalProperties": false
+    },
+    "stream": true,
+    "think": false,
+    "keep_alive": "5m",
+    "options": {
+      "temperature": 0,
+      "seed": 20261229,
+      "num_ctx": 8192,
+      "num_predict": 256
+    }
+  },
+  "text": "{\n\"exceptions\": \"High positive response occurs when front_angle is near zero and joint angles are negative, suggesting a specific low-velocity state.\",\n\"prediction\": \"For a new observation with front_angle near -1.6 and negative joint angles, response will likely be small and positive.\",\n\"rule\": \"Response is large and positive when front_angle is near zero with negative joint angles; otherwise, it is small and positive when front_angle is negative.\"\n}",
+  "finish": "stop",
+  "usage": {
+    "prompt_tokens": 1381,
+    "completion_tokens": 98
+  },
+  "seconds": 4.234000000004016
+}

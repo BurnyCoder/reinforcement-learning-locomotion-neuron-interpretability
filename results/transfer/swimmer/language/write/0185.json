@@ -1,0 +1,50 @@
+{
+  "request": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "A jointed swimmer moves along the x axis in a plane. The front orientation and joint angles are in radians. Rates are their angular velocities. The planar velocity is (vx, vy). time_left is the remaining fraction of the episode. Compare named fields directly.\nfront_angle=-1.69573 joint_1=1.74815 joint_2=0.64557 vx=0.68478 vy=-0.17087 front_rate=-0.80897 rate_1=-0.09033 rate_2=2.56341 time_left=0.45200 response=-1.28057\nfront_angle=0.56744 joint_1=-0.50472 joint_2=-1.15683 vx=-0.50265 vy=2.12267 front_rate=-2.37737 rate_1=3.91202 rate_2=-0.56463 time_left=0.74200 response=1.78675\nfront_angle=-1.68154 joint_1=1.75216 joint_2=0.54695 vx=0.66612 vy=-0.15828 front_rate=-0.73361 rate_1=-0.23467 rate_2=2.79559 time_left=0.45200 response=-1.27114\nfront_angle=-0.82309 joint_1=0.48422 joint_2=1.71446 vx=-0.57758 vy=-1.28524 front_rate=1.70568 rate_1=-2.74860 rate_2=-0.86242 time_left=0.96800 response=-0.417096\nfront_angle=-0.78911 joint_1=0.58951 joint_2=1.73391 vx=-0.47550 vy=-1.17874 front_rate=1.56923 rate_1=-2.59240 rate_2=-0.68670 time_left=0.96800 response=-0.417029\nfront_angle=0.53822 joint_1=-0.36873 joint_2=-1.16294 vx=-0.53953 vy=2.25602 front_rate=-2.48962 rate_1=4.01272 rate_2=-0.28961 time_left=0.74200 response=1.78876\nfront_angle=0.60885 joint_1=-0.52144 joint_2=-1.15210 vx=-0.56063 vy=2.05641 front_rate=-2.33161 rate_1=3.83938 rate_2=-0.55698 time_left=0.74200 response=1.78682\nfront_angle=-1.26996 joint_1=0.91765 joint_2=1.59230 vx=-2.21370 vy=-1.48414 front_rate=2.71326 rate_1=-5.00787 rate_2=3.60757 time_left=0.77400 response=-0.41727\nfront_angle=-1.61031 joint_1=1.74698 joint_2=0.61082 vx=0.68539 vy=-0.09069 front_rate=-0.74658 rate_1=-0.02590 rate_2=2.16699 time_left=0.58100 response=-1.27057\nfront_angle=0.60332 joint_1=-0.52057 joint_2=-1.15420 vx=-0.55444 vy=2.06848 front_rate=-2.34162 rate_1=3.85699 rate_2=-0.56507 time_left=0.74200 response=1.79003\nfront_angle=-1.64333 joint_1=1.74677 joint_2=0.65750 vx=0.66096 vy=-0.11545 front_rate=-0.72253 rate_1=-0.00748 rate_2=1.97911 time_left=0.58100 response=-1.27491\nfront_angle=-1.38269 joint_1=1.19577 joint_2=1.34849 vx=-1.96475 vy=-1.18253 front_rate=2.43485 rate_1=-4.64176 rate_2=4.16598 time_left=0.71000 response=-0.416922\nThe last column is one hidden response. Give a short physical rule for when it is larger or smaller. Use the actual field names and signs. Give exceptions and a prediction for a new observation. State 'no discernible pattern' when appropriate. Avoid causal claims and references to row numbers. Use at most 60 words total. State uncertainty about weak patterns. Return a JSON object with three short strings named rule, exceptions and prediction."
+      }
+    ],
+    "model": "ant-qwen",
+    "format": {
+      "type": "object",
+      "properties": {
+        "rule": {
+          "type": "string",
+          "minLength": 1
+        },
+        "exceptions": {
+          "type": "string",
+          "minLength": 1
+        },
+        "prediction": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "rule",
+        "exceptions",
+        "prediction"
+      ],
+      "additionalProperties": false
+    },
+    "stream": true,
+    "think": false,
+    "keep_alive": "5m",
+    "options": {
+      "temperature": 0,
+      "seed": 20261229,
+      "num_ctx": 8192,
+      "num_predict": 256
+    }
+  },
+  "text": "{\n\"exceptions\": \"High positive response occurs when front_angle is positive and joint_2 is negative; low response occurs when front_angle is negative and joint_2 is positive.\",\n\"prediction\": \"For front_angle=0.5 and joint_2=-1.1, response will be high (~1.79).\",\n\"rule\": \"Response is large when front_angle and joint_2 have opposite signs (positive/negative), and small when they share the same sign (negative/positive).\"\n}",
+  "finish": "stop",
+  "usage": {
+    "prompt_tokens": 1383,
+    "completion_tokens": 109
+  },
+  "seconds": 3.2809999999954016
+}

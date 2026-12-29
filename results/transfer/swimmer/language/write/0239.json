@@ -1,0 +1,50 @@
+{
+  "request": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "A jointed swimmer moves along the x axis in a plane. The front orientation and joint angles are in radians. Rates are their angular velocities. The planar velocity is (vx, vy). time_left is the remaining fraction of the episode. Compare named fields directly.\nfront_angle=-1.10634 joint_1=0.65310 joint_2=1.74515 vx=-2.15470 vy=-1.79577 front_rate=2.80301 rate_1=-5.11655 rate_2=2.82303 time_left=0.77400 response=1.20405\nfront_angle=-1.10283 joint_1=0.65493 joint_2=1.74413 vx=-2.14232 vy=-1.80093 front_rate=2.79930 rate_1=-5.10770 rate_2=2.81234 time_left=0.77400 response=1.20049\nfront_angle=-1.56642 joint_1=1.53953 joint_2=0.99002 vx=-1.20897 vy=-0.61148 front_rate=1.58962 rate_1=-3.44345 rate_2=4.16368 time_left=0.58100 response=-0.0416104\nfront_angle=-2.17518 joint_1=1.74649 joint_2=0.56751 vx=0.08238 vy=-0.01922 front_rate=-0.03985 rate_1=-0.00000 rate_2=0.01556 time_left=0.03300 response=-0.041384\nfront_angle=-1.95918 joint_1=1.74610 joint_2=0.57014 vx=0.17077 vy=0.01069 front_rate=-0.05112 rate_1=0.00011 rate_2=-0.03311 time_left=0.16200 response=-0.0415329\nfront_angle=-0.02758 joint_1=-0.22056 joint_2=-1.10695 vx=0.71626 vy=1.57977 front_rate=-1.91403 rate_1=2.63556 rate_2=1.33855 time_left=0.13000 response=-1.47717\nfront_angle=-1.11784 joint_1=0.66947 joint_2=1.74119 vx=-2.16743 vy=-1.77703 front_rate=2.80304 rate_1=-5.11819 rate_2=2.87779 time_left=0.77400 response=1.20131\nfront_angle=-1.75085 joint_1=1.74722 joint_2=0.68304 vx=0.66112 vy=-0.18880 front_rate=-0.80359 rate_1=-0.04588 rate_2=2.42420 time_left=0.38800 response=-0.0415392\nfront_angle=-0.18019 joint_1=-1.37877 joint_2=1.07803 vx=0.02197 vy=-1.91593 front_rate=2.06497 rate_1=-1.29990 rate_2=-3.54968 time_left=0.06500 response=1.37049\nfront_angle=0.09016 joint_1=-0.42268 joint_2=-1.14183 vx=0.54263 vy=1.76689 front_rate=-2.04557 rate_1=3.11349 rate_2=0.52615 time_left=0.13000 response=-1.65106\nfront_angle=0.13925 joint_1=-0.49997 joint_2=-1.17577 vx=0.44745 vy=1.79269 front_rate=-2.02915 rate_1=3.25201 rate_2=0.03342 time_left=0.13000 response=-1.77237\nfront_angle=0.14797 joint_1=-0.52142 joint_2=-1.17321 vx=0.43660 vy=1.78523 front_rate=-2.02225 rate_1=3.25413 rate_2=-0.01652 time_left=0.13000 response=-1.77035\nThe last column is one hidden response. Give a short physical rule for when it is larger or smaller. Use the actual field names and signs. Give exceptions and a prediction for a new observation. State 'no discernible pattern' when appropriate. Avoid causal claims and references to row numbers. Use at most 60 words total. State uncertainty about weak patterns. Return a JSON object with three short strings named rule, exceptions and prediction."
+      }
+    ],
+    "model": "ant-qwen",
+    "format": {
+      "type": "object",
+      "properties": {
+        "rule": {
+          "type": "string",
+          "minLength": 1
+        },
+        "exceptions": {
+          "type": "string",
+          "minLength": 1
+        },
+        "prediction": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "rule",
+        "exceptions",
+        "prediction"
+      ],
+      "additionalProperties": false
+    },
+    "stream": true,
+    "think": false,
+    "keep_alive": "5m",
+    "options": {
+      "temperature": 0,
+      "seed": 20261229,
+      "num_ctx": 8192,
+      "num_predict": 256
+    }
+  },
+  "text": "{\n\"exceptions\": \"High negative response occurs when front_angle is near zero and joint_2 is negative; low response appears when front_angle is negative and joint_2 is positive.\",\n\"prediction\": \"For front_angle near zero with negative joint_2, response will be large negative.\",\n\"rule\": \"Response is large negative when front_angle is near zero and joint_2 is negative; it is small when front_angle is negative and joint_2 is positive.\"\n}",
+  "finish": "stop",
+  "usage": {
+    "prompt_tokens": 1387,
+    "completion_tokens": 101
+  },
+  "seconds": 1.9689999999973224
+}

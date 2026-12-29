@@ -67,6 +67,15 @@ Layer 0, unit 11 was selected in discovery. Mean projected command change was +0
 
 Motor MAE is the mean absolute change per bounded command component. Later outcomes refer to the suffix after the matched state. A held replacement continues until the task ends. Other changes last one decision.
 
+The next table shows the change from the original motion after five decisions or at an earlier stop. Mean x speed uses the elapsed part of that window. Other rows describe the last pose. Each column gives a signed paired mean and a pointwise 95% interval. Opposite changes can cancel across the two directions of a swap. Time is in decisions. Road height follows the rendering equation at the car’s horizontal position.
+
+| Early change | Donor swap | Random direction |
+| --- | ---: | ---: |
+| Mean x speed | +2.8148e-06 (+9.6634e-07 to +4.7402e-06) | -3.5313e-07 (-3.391e-06 to +2.6737e-06) |
+| Position | +1.4074e-05 (+4.8317e-06 to +2.3701e-05) | -1.7656e-06 (-1.6955e-05 to +1.3369e-05) |
+| Velocity | +2.2999e-06 (+1.4309e-07 to +4.495e-06) | -3.8135e-07 (-3.3889e-06 to +2.6157e-06) |
+| Road height | -0.00027736 (-0.00032199 to -0.00023434) | -4.3588e-06 (-1.6505e-05 to +7.3788e-06) |
+
 Changes in remaining decisions relative to the original, with paired 95% intervals, were swap +0.85156 (-0.10938 to +2.3867), held zero +26.215 (+20.758 to +31.781), held mean +25.738 (+20.379 to +31.219). The fraction with any activation outside that layer’s discovery ranges was 0.39% for a swap and 60.99% for a matched random perturbation.
 
 Layer 1, unit 19 was selected in discovery. Mean projected command change was +0.065314 (+0.060167 to +0.070699). Its advantage over same-layer peers was +0.042719 (+0.039212 to +0.046371), and over equal-length random directions +0.066886 (+0.06146 to +0.0726). The rule's sign accuracy gain over shuffling was +0.55254 (+0.55035 to +0.55477). Intervals are pointwise paired 95% intervals.
@@ -83,6 +92,15 @@ Layer 1, unit 19 was selected in discovery. Mean projected command change was +0
 | held zero | 0.0322 | 0.0402 | 166.2344 | 1.0000 | 0.0000 |
 
 Motor MAE is the mean absolute change per bounded command component. Later outcomes refer to the suffix after the matched state. A held replacement continues until the task ends. Other changes last one decision.
+
+The next table shows the change from the original motion after five decisions or at an earlier stop. Mean x speed uses the elapsed part of that window. Other rows describe the last pose. Each column gives a signed paired mean and a pointwise 95% interval. Opposite changes can cancel across the two directions of a swap. Time is in decisions. Road height follows the rendering equation at the car’s horizontal position.
+
+| Early change | Donor swap | Random direction |
+| --- | ---: | ---: |
+| Mean x speed | +3.0151e-07 (-3.3459e-07 to +1.0784e-06) | -1.5093e-06 (-3.6475e-06 to +6.7478e-07) |
+| Position | +1.5076e-06 (-1.673e-06 to +5.3921e-06) | -7.5463e-06 (-1.8238e-05 to +3.3739e-06) |
+| Velocity | -1.8485e-08 (-8.9671e-07 to +9.5047e-07) | -1.4734e-06 (-3.6036e-06 to +6.9681e-07) |
+| Road height | -0.00019768 (-0.00023221 to -0.00016537) | +7.6076e-06 (-1.3225e-06 to +1.6676e-05) |
 
 Changes in remaining decisions relative to the original, with paired 95% intervals, were swap -0.046875 (-0.11719 to +0.019531), held zero +16.219 (+11.504 to +21.145), held mean +16.082 (+11.348 to +21.039). The fraction with any activation outside that layer’s discovery ranges was 1.56% for a swap and 67.48% for a matched random perturbation.
 

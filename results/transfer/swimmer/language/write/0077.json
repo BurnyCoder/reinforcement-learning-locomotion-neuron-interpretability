@@ -1,0 +1,50 @@
+{
+  "request": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "A jointed swimmer moves along the x axis in a plane. The front orientation and joint angles are in radians. Rates are their angular velocities. The planar velocity is (vx, vy). time_left is the remaining fraction of the episode. Compare named fields directly.\nfront_angle=-1.66759 joint_1=1.75260 joint_2=0.57305 vx=0.64157 vy=-0.14607 front_rate=-0.69886 rate_1=-0.25236 rate_2=2.72051 time_left=0.45200 response=0.881433\nfront_angle=-2.02481 joint_1=1.74613 joint_2=0.60114 vx=0.17051 vy=0.02749 front_rate=0.04275 rate_1=0.00064 rate_2=-0.36330 time_left=0.09800 response=0.846701\nfront_angle=0.62363 joint_1=-1.06787 joint_2=-0.83129 vx=0.45315 vy=0.21854 front_rate=0.50693 rate_1=1.20521 rate_2=-4.21639 time_left=0.35500 response=-1.20821\nfront_angle=0.62469 joint_1=-1.06770 joint_2=-0.83223 vx=0.45185 vy=0.22067 front_rate=0.50385 rate_1=1.20692 rate_2=-4.20973 time_left=0.35500 response=-1.20821\nfront_angle=0.62541 joint_1=-1.06421 joint_2=-0.83417 vx=0.44797 vy=0.22387 front_rate=0.49670 rate_1=1.20751 rate_2=-4.18675 time_left=0.35500 response=-1.20821\nfront_angle=0.62686 joint_1=-1.06486 joint_2=-0.83457 vx=0.44749 vy=0.22541 front_rate=0.49535 rate_1=1.20897 rate_2=-4.18535 time_left=0.35500 response=-1.20821\nfront_angle=-1.66387 joint_1=1.74658 joint_2=0.73003 vx=0.32610 vy=0.06214 front_rate=-0.05141 rate_1=-0.01179 rate_2=-0.20901 time_left=0.58100 response=0.845989\nfront_angle=-1.69573 joint_1=1.74815 joint_2=0.64557 vx=0.68478 vy=-0.17087 front_rate=-0.80897 rate_1=-0.09033 rate_2=2.56341 time_left=0.45200 response=0.881433\nfront_angle=-0.94884 joint_1=0.68899 joint_2=1.75780 vx=-0.90420 vy=-1.32540 front_rate=1.85137 rate_1=-3.24411 rate_2=0.22844 time_left=0.90300 response=0.845706\nfront_angle=-0.92129 joint_1=0.75788 joint_2=1.76145 vx=-0.76627 vy=-1.21149 front_rate=1.69641 rate_1=-2.94778 rate_2=0.10514 time_left=0.96800 response=0.845551\nfront_angle=-1.75159 joint_1=1.74729 joint_2=0.68719 vx=0.66497 vy=-0.19634 front_rate=-0.81717 rate_1=-0.05050 rate_2=2.47657 time_left=0.38800 response=0.881434\nfront_angle=-1.68154 joint_1=1.75216 joint_2=0.54695 vx=0.66612 vy=-0.15828 front_rate=-0.73361 rate_1=-0.23467 rate_2=2.79559 time_left=0.45200 response=0.881434\nThe last column is one hidden response. Give a short physical rule for when it is larger or smaller. Use the actual field names and signs. Give exceptions and a prediction for a new observation. State 'no discernible pattern' when appropriate. Avoid causal claims and references to row numbers. Use at most 60 words total. State uncertainty about weak patterns. Return a JSON object with three short strings named rule, exceptions and prediction."
+      }
+    ],
+    "model": "ant-qwen",
+    "format": {
+      "type": "object",
+      "properties": {
+        "rule": {
+          "type": "string",
+          "minLength": 1
+        },
+        "exceptions": {
+          "type": "string",
+          "minLength": 1
+        },
+        "prediction": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "rule",
+        "exceptions",
+        "prediction"
+      ],
+      "additionalProperties": false
+    },
+    "stream": true,
+    "think": false,
+    "keep_alive": "5m",
+    "options": {
+      "temperature": 0,
+      "seed": 20261229,
+      "num_ctx": 8192,
+      "num_predict": 256
+    }
+  },
+  "text": "{\n\"exceptions\": \"High negative response occurs when front_angle is positive (~0.62) and joint_2 is negative, suggesting a specific joint configuration triggers a distinct state.\",\n\"prediction\": \"When front_angle is negative (~-1.6 to -2.0) and joint_2 is positive, response remains high (~0.88). When front_angle is positive with negative joint_2, response drops significantly below zero.\",\n\"rule\": \"Response is high (~0.88) when front_angle is negative and joint_2 is positive. It drops to negative values when front_angle is positive and joint_2 is negative. High negative response also appears when front_angle is near zero and joint_2 is positive.\"\n}",
+  "finish": "stop",
+  "usage": {
+    "prompt_tokens": 1388,
+    "completion_tokens": 157
+  },
+  "seconds": 2.75
+}

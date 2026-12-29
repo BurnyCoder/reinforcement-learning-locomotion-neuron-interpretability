@@ -78,6 +78,14 @@ Layer 0, unit 7 was selected in discovery. Mean projected command change was +0.
 
 Motor MAE is the mean absolute change per bounded command component. Later outcomes refer to the suffix after the matched state. A held replacement continues until the task ends. Other changes last one decision.
 
+The next table shows the change from the original motion after five decisions or at an earlier stop. Mean x speed uses the elapsed part of that window. Other rows describe the last pose. Each column gives a signed paired mean and a pointwise 95% interval. Opposite changes can cancel across the two directions of a swap. Positive radial speed means moving away from the target. At its exact center the radial term is set to zero.
+
+| Early change | Donor swap | Random direction |
+| --- | ---: | ---: |
+| Mean x speed | -6.0282e-06 (-1.2861e-05 to +4.9893e-07) | -2.8458e-06 (-1.6003e-05 to +9.9009e-06) |
+| Target distance | -7.0912e-06 (-1.1834e-05 to -2.7156e-06) | +2.581e-08 (-9.3201e-07 to +9.8224e-07) |
+| Outward speed | -6.8547e-06 (-3.9274e-05 to +2.4223e-05) | -3.9753e-06 (-1.4271e-05 to +5.6311e-06) |
+
 | Arm | Occupancy | Closest | Crossed |
 | --- | ---: | ---: | ---: |
 | original | 100.00% | 0.006072 | 4.69% |
@@ -107,6 +115,14 @@ Layer 1, unit 132 was selected in discovery. Mean projected command change was +
 | held zero | 0.0168 | 0.1575 | 797.4883 | 1.0000 | 0.0000 |
 
 Motor MAE is the mean absolute change per bounded command component. Later outcomes refer to the suffix after the matched state. A held replacement continues until the task ends. Other changes last one decision.
+
+The next table shows the change from the original motion after five decisions or at an earlier stop. Mean x speed uses the elapsed part of that window. Other rows describe the last pose. Each column gives a signed paired mean and a pointwise 95% interval. Opposite changes can cancel across the two directions of a swap. Positive radial speed means moving away from the target. At its exact center the radial term is set to zero.
+
+| Early change | Donor swap | Random direction |
+| --- | ---: | ---: |
+| Mean x speed | +3.2627e-07 (-3.5173e-06 to +3.2408e-06) | -8.1588e-06 (-2.507e-05 to +9.1785e-06) |
+| Target distance | -5.9655e-06 (-9.5074e-06 to -2.7742e-06) | -2.4469e-07 (-1.886e-06 to +1.4801e-06) |
+| Outward speed | -6.3101e-05 (-9.9557e-05 to -3.1495e-05) | -6.4245e-07 (-1.5084e-05 to +1.4103e-05) |
 
 | Arm | Occupancy | Closest | Crossed |
 | --- | ---: | ---: | ---: |

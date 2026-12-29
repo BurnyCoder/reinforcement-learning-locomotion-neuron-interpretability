@@ -1,0 +1,50 @@
+{
+  "request": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "A jointed swimmer moves along the x axis in a plane. The front orientation and joint angles are in radians. Rates are their angular velocities. The planar velocity is (vx, vy). time_left is the remaining fraction of the episode. Compare named fields directly.\nfront_angle=-0.66322 joint_1=-0.39358 joint_2=1.61309 vx=-0.90790 vy=-1.83582 front_rate=2.21741 rate_1=-3.15234 rate_2=-1.56558 time_left=0.22700 response=3.60213\nfront_angle=-0.66068 joint_1=-0.41159 joint_2=1.61417 vx=-0.89454 vy=-1.83358 front_rate=2.20605 rate_1=-3.12967 rate_2=-1.59035 time_left=0.22700 response=3.60145\nfront_angle=-2.13436 joint_1=1.74639 joint_2=0.62122 vx=0.05335 vy=-0.00884 front_rate=-0.02528 rate_1=0.00005 rate_2=0.00441 time_left=0.03300 response=-0.31703\nfront_angle=-0.65562 joint_1=-0.43485 joint_2=1.60759 vx=-0.85917 vy=-1.82699 front_rate=2.17678 rate_1=-3.05913 rate_2=-1.65354 time_left=0.22700 response=3.59563\nfront_angle=0.09074 joint_1=0.09051 joint_2=-1.01430 vx=0.34504 vy=2.37272 front_rate=-2.55243 rate_1=3.57344 rate_2=1.13925 time_left=0.93600 response=-3.35003\nfront_angle=-0.68943 joint_1=-0.38369 joint_2=1.63236 vx=-0.98737 vy=-1.86259 front_rate=2.26992 rate_1=-3.29709 rate_2=-1.49135 time_left=0.22700 response=3.61264\nfront_angle=-2.13305 joint_1=1.74639 joint_2=0.62122 vx=0.05369 vy=-0.00875 front_rate=-0.02535 rate_1=0.00005 rate_2=0.00448 time_left=0.03300 response=-0.317054\nfront_angle=0.08470 joint_1=0.09488 joint_2=-1.01245 vx=0.35793 vy=2.37021 front_rate=-2.55233 rate_1=3.56661 rate_2=1.15297 time_left=0.93600 response=-3.35677\nfront_angle=0.09244 joint_1=0.09631 joint_2=-1.01215 vx=0.33822 vy=2.37497 front_rate=-2.55350 rate_1=3.56950 rate_2=1.15003 time_left=0.93600 response=-3.34478\nfront_angle=0.10960 joint_1=-0.00367 joint_2=-1.05664 vx=0.34181 vy=2.34420 front_rate=-2.52931 rate_1=3.64303 rate_2=0.91838 time_left=0.93600 response=-3.36326\nfront_angle=-2.13330 joint_1=1.74639 joint_2=0.62124 vx=0.05357 vy=-0.00879 front_rate=-0.02536 rate_1=0.00005 rate_2=0.00445 time_left=0.03300 response=-0.316995\nfront_angle=-2.13961 joint_1=1.74631 joint_2=0.60328 vx=0.06460 vy=-0.01138 front_rate=-0.03034 rate_1=0.00005 rate_2=0.00439 time_left=0.06500 response=-0.316827\nThe last column is one hidden response. Give a short physical rule for when it is larger or smaller. Use the actual field names and signs. Give exceptions and a prediction for a new observation. State 'no discernible pattern' when appropriate. Avoid causal claims and references to row numbers. Use at most 60 words total. State uncertainty about weak patterns. Return a JSON object with three short strings named rule, exceptions and prediction."
+      }
+    ],
+    "model": "ant-qwen",
+    "format": {
+      "type": "object",
+      "properties": {
+        "rule": {
+          "type": "string",
+          "minLength": 1
+        },
+        "exceptions": {
+          "type": "string",
+          "minLength": 1
+        },
+        "prediction": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "rule",
+        "exceptions",
+        "prediction"
+      ],
+      "additionalProperties": false
+    },
+    "stream": true,
+    "think": false,
+    "keep_alive": "5m",
+    "options": {
+      "temperature": 0,
+      "seed": 20261229,
+      "num_ctx": 8192,
+      "num_predict": 256
+    }
+  },
+  "text": "{\n\"exceptions\": \"When front_angle is near 0 and joint_2 is negative, response becomes large negative; when front_angle is near -2.13, response is small negative.\",\n\"prediction\": \"For new data with front_angle near -0.66 and joint_2 positive, expect response around 3.6.\",\n\"rule\": \"Response is large positive when front_angle is negative (~-0.66) and joint_2 is positive (~1.6); it is large negative when front_angle is near 0 and joint_2 is negative.\"\n}",
+  "finish": "stop",
+  "usage": {
+    "prompt_tokens": 1383,
+    "completion_tokens": 126
+  },
+  "seconds": 2.313000000001921
+}

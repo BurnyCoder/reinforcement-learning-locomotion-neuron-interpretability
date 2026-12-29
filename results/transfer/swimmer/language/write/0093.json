@@ -1,0 +1,50 @@
+{
+  "request": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "A jointed swimmer moves along the x axis in a plane. The front orientation and joint angles are in radians. Rates are their angular velocities. The planar velocity is (vx, vy). time_left is the remaining fraction of the episode. Compare named fields directly.\nfront_angle=0.58512 joint_1=-0.59832 joint_2=-1.19555 vx=-0.42341 vy=1.92412 front_rate=-2.18767 rate_1=3.66360 rate_2=-0.62289 time_left=0.61300 response=-1.54765\nfront_angle=0.65267 joint_1=-0.68036 joint_2=-1.14007 vx=-0.46872 vy=1.78336 front_rate=-2.07233 rate_1=3.49861 rate_2=-0.72218 time_left=0.61300 response=-1.54765\nfront_angle=-0.74975 joint_1=0.46557 joint_2=1.69592 vx=-0.48659 vy=-1.32617 front_rate=1.71631 rate_1=-2.71801 rate_2=-0.90935 time_left=0.96800 response=0.866567\nfront_angle=-1.59197 joint_1=1.63910 joint_2=0.88436 vx=-0.69769 vy=-0.38582 front_rate=1.06797 rate_1=-2.45157 rate_2=3.06621 time_left=0.58100 response=0.615043\nfront_angle=-1.38613 joint_1=1.18400 joint_2=1.35821 vx=-2.00057 vy=-1.18662 front_rate=2.46240 rate_1=-4.68794 rate_2=4.17049 time_left=0.71000 response=0.613586\nfront_angle=-0.78911 joint_1=0.58951 joint_2=1.73391 vx=-0.47550 vy=-1.17874 front_rate=1.56923 rate_1=-2.59240 rate_2=-0.68670 time_left=0.96800 response=0.866568\nfront_angle=-0.77013 joint_1=0.52966 joint_2=1.71920 vx=-0.49100 vy=-1.26508 front_rate=1.65952 rate_1=-2.68551 rate_2=-0.80164 time_left=0.96800 response=0.866567\nfront_angle=-1.62535 joint_1=1.62662 joint_2=0.90594 vx=-0.56396 vy=-0.36539 front_rate=0.80111 rate_1=-2.19994 rate_2=3.31920 time_left=0.51700 response=0.61269\nfront_angle=0.54098 joint_1=-0.50250 joint_2=-1.16984 vx=-0.44739 vy=2.13769 front_rate=-2.38126 rate_1=3.91851 rate_2=-0.54317 time_left=0.67800 response=-1.54765\nfront_angle=-1.59497 joint_1=1.58879 joint_2=0.94301 vx=-0.88468 vy=-0.48949 front_rate=1.18634 rate_1=-2.82680 rate_2=3.79594 time_left=0.64600 response=0.616634\nfront_angle=0.61085 joint_1=-0.60229 joint_2=-1.18730 vx=-0.47358 vy=1.91552 front_rate=-2.18936 rate_1=3.67012 rate_2=-0.65262 time_left=0.61300 response=-1.54765\nfront_angle=-0.74946 joint_1=0.45678 joint_2=1.69676 vx=-0.48720 vy=-1.32678 front_rate=1.71029 rate_1=-2.71713 rate_2=-0.90144 time_left=0.96800 response=0.866567\nThe last column is one hidden response. Give a short physical rule for when it is larger or smaller. Use the actual field names and signs. Give exceptions and a prediction for a new observation. State 'no discernible pattern' when appropriate. Avoid causal claims and references to row numbers. Use at most 60 words total. State uncertainty about weak patterns. Return a JSON object with three short strings named rule, exceptions and prediction."
+      }
+    ],
+    "model": "ant-qwen",
+    "format": {
+      "type": "object",
+      "properties": {
+        "rule": {
+          "type": "string",
+          "minLength": 1
+        },
+        "exceptions": {
+          "type": "string",
+          "minLength": 1
+        },
+        "prediction": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "rule",
+        "exceptions",
+        "prediction"
+      ],
+      "additionalProperties": false
+    },
+    "stream": true,
+    "think": false,
+    "keep_alive": "5m",
+    "options": {
+      "temperature": 0,
+      "seed": 20261229,
+      "num_ctx": 8192,
+      "num_predict": 256
+    }
+  },
+  "text": "{\n\"exceptions\": \"When front_angle is negative, response is positive; when positive, response is negative. Joint angles and rates do not consistently alter this sign flip.\",\n\"prediction\": \"For a new observation with front_angle=0.5 and time_left=0.613, response will be approximately -1.55.\",\n\"rule\": \"Response is negative if front_angle is positive, and positive if front_angle is negative, regardless of joint angles or velocities.\"\n}",
+  "finish": "stop",
+  "usage": {
+    "prompt_tokens": 1387,
+    "completion_tokens": 104
+  },
+  "seconds": 2.0
+}
