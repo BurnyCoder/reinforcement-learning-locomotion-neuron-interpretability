@@ -39,7 +39,7 @@ The [transfer protocol](transfer-protocol.md) adds the paired observation rules,
 
 **Limits.** This is one trained Ant. We can test effects of changing its neurons in simulation. Differences between bodies, algorithms or checkpoints alone cannot show what caused their networks to differ. The plan was written before measurement. The [generated results](summary.md) distinguish pilot, discovery and held-out comparisons.
 
-**Primary comparison.** Fit a separate depth-three decision tree to each neuron and each coordinate in 32 random rotations per layer. Compare prediction errors on 256 new episodes. Report a paired 95% interval. A lower bound above zero for the native advantage supports simpler prediction. Test steering separately on 128 new starts in both directions. These sample counts are proposed, not measured.
+**Primary comparison.** Fit a separate depth-three decision tree to each varying neuron and each coordinate in 32 random rotations per layer. Compare prediction errors on 256 new episodes. Report a paired 95% interval. A lower bound above zero for the native advantage supports simpler prediction. Test steering separately on 128 new starts in both directions. The [measured comparison](summary.md#h1--individual-neurons-versus-rotations) and [intervention results](summary.md#h3--paired-intervention-test) retain the original budgets.
 
 ## Local language models
 
@@ -47,11 +47,11 @@ The [calibration audit](../docs/protocol.md#reader-verification) reconstructs th
 
 **Qwen 3.5 has priority.** Use local Qwen 3.5 first to explain every neuron and matched random direction. Save its predictions, counterexamples and descriptions before independent evaluation. Local Gemma 4 receives the frozen descriptions and unseen observation pairs. It cannot see Qwen’s examples, activation values or the correct answers.
 
-**Proposed sizes for the 8 GB GPU.** Run [Qwen 3.5 4B](https://huggingface.co/unsloth/Qwen3.5-4B-GGUF/blob/main/Qwen3.5-4B-Q4_K_M.gguf) and then [Gemma 4 E2B Instruct](https://huggingface.co/google/gemma-4-E2B-it-qat-q4_0-gguf/blob/main/gemma-4-E2B_q4_0-it.gguf) locally, one at a time. Test memory and accuracy on Ant inputs. If needed, use smaller batches or partial CPU execution. If calibration still fails, report the language evidence as inconclusive and keep the mathematical and causal tests independent.
+**Local models.** Run [Qwen 3.5 4B](https://huggingface.co/unsloth/Qwen3.5-4B-GGUF/blob/main/Qwen3.5-4B-Q4_K_M.gguf) and then [Gemma 4 E2B Instruct](https://huggingface.co/google/gemma-4-E2B-it-qat-q4_0-gguf/blob/main/gemma-4-E2B_q4_0-it.gguf) locally, one at a time. Both ran on the 8 GB GPU. [Calibration failed](../results/ant-sb3/audit/calibration.json), including the [separate single-pair diagnostic](experiments/ant/reader-diagnostic.md). Report the Ant language evidence as inconclusive and keep the mathematical and causal tests independent.
 
 ## How to inspect the evidence
 
-The interactive explorer will let readers select any neuron, inspect its rule and written explanation, then compare the original motion with a neuron swap and a random control from the same state. Keep immediate action, movement and eventual success separate.
+The [interactive explorer](https://burnycoder.github.io/reinforcement-learning-locomotion-neuron-interpretability/#inventory) lets readers select any Ant neuron, inspect its rule and written explanation, then compare the original motion with a neuron swap and a random control from the same state for the preselected candidates. The [blind comparison view](experiments/ant/reader-display.md) links the questions to the graded answers after verification. Keep immediate action, movement and eventual success separate.
 
 Keep the live progress dashboard and full inference logs local. Use the same saved results for the public GitHub Pages explorer, README figures, paper and experiment reports. Include unsuccessful tests and link every reported score to the underlying data and analysis.
 

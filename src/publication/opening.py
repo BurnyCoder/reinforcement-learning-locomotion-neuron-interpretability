@@ -153,9 +153,14 @@ def summary(data):
         )
     if language.get("complete"):
         native = language["native"]
+        if audit := language.get("audit"):
+            sentences.append(
+                f"For {audit['native']['same_as_absent']:.1%} of native targets, the full sequence "
+                "of answers was identical to the one obtained without a description."
+            )
         sentences.append(
-            f"The language evaluation on native neurons was {native['conclusion']} "
-            f"with a gain of {100 * native['gain']:+.2f} percentage points over shuffled descriptions."
+            f"Assigned descriptions gained {100 * native['gain']:+.2f} percentage points "
+            "over shuffled descriptions for native neurons."
         )
     h3 = data.get("steering", {})
     if h3.get("inference_ready"):

@@ -3,11 +3,11 @@
 <!-- measured-progress -->
 ## Study coverage
 
-Rules cover 1,024 of the 2,436 planned neurons (42.0%). 0 of 7 policies have completed the neuron comparisons. These counts describe coverage. They do not measure elapsed or remaining compute.
+Rules cover 1,024 of the 2,436 planned neurons (42.0%). 1 of 7 policies have completed the neuron comparisons. These counts describe coverage. They do not measure elapsed or remaining compute.
 
-The [plan](plan.md) has three stages for each controller, covering individual neurons, circuit analysis and reconstruction. Counting these equally gives 0 of 21 completed controller stages (0.0%). Circuit runs have yet to start. This coarse count assigns no partial credit to work underway.
+The [plan](plan.md) has three stages for each controller, covering individual neurons, circuit analysis and reconstruction. Counting these equally gives 1 of 21 completed controller stages (4.8%). Circuit runs have yet to start. This coarse count assigns no partial credit to work underway.
 
-The remaining 2,824 Qwen targets and 2,929 Gemma panels would use about 4.49 hours of local inference at the latest sampled rates (2.65 and 2.97 seconds per target). Prompt sizes differ by controller. Calibration, startup, simulation, estimates, reviews and publication take additional time. No fixed waiting period is scheduled between stages.
+The remaining 2,824 Qwen targets and 2,824 Gemma panels would use about 4.44 hours of local inference at the latest sampled rates (2.65 and 3.00 seconds per target). Prompt sizes differ by controller. Calibration, startup, simulation, estimates, reviews and publication take additional time. No fixed waiting period is scheduled between stages.
 
 | Later policy | Stage | Rules | Qwen | Gemma | Matched starts |
 | --- | --- | ---: | ---: | ---: | ---: |
@@ -32,15 +32,13 @@ Rules count native neurons. Language counts include a second panel with rotated 
 | Qwen discovery replies | 2,048 | 2,048 | Native responses and first rotation, including constants |
 | Gemma calibration | 1 | 1 | Synthetic comparisons on validation poses |
 | Held-out rule comparison | 128 | 128 | Rotation fits across layers |
-| Blinded Gemma panels | 1,943 | 2,048 | One panel per target, including failures |
+| Blinded Gemma panels | 2,048 | 2,048 | One panel per target, including failures |
 | Paired steering test | 128 | 128 | Both directions per reset, with matched controls |
 | Sensitivity analysis | 1 | 1 | Alternative rules, inputs and random features |
 
 100.0% of Ant writer requests and 42.0% of projected study writer requests are archived.
 
-The last 32 complete Gemma targets took 128 requests, averaging 2.97 seconds per target. The remaining 105 targets would need about 0.09 hours at this rate. Extra sparse and reversed controls vary by target. This estimate excludes interruptions.
-
-Latest resource sample at 2026-12-29T18:33:28.829298+00:00. Values below are sample means for the whole computer, including unrelated applications. Missing GPU samples are excluded.
+Latest resource sample at 2026-12-29T18:38:46.004568+00:00. Values below are sample means for the whole computer, including unrelated applications. Missing GPU samples are excluded.
 
 | Phase | Samples | CPU | RAM | GPU | VRAM |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -48,11 +46,11 @@ Latest resource sample at 2026-12-29T18:33:28.829298+00:00. Values below are sam
 | write | 544 | 62.7% | 76.5% | 77.1% | 70.0% |
 | llm-calibrate | 27 | 50.3% | 82.6% | 24.4% | 44.5% |
 | test | 56 | 39.2% | 77.8% | 21.4% | 40.4% |
-| llm-judge | 657 | 42.1% | 75.0% | 60.8% | 49.0% |
+| llm-judge | 688 | 41.4% | 75.1% | 60.8% | 49.1% |
 | score | 108 | 60.0% | 76.8% | 57.7% | 48.0% |
 | steer-test | 409 | 47.4% | 75.5% | 58.8% | 48.6% |
 | secondary | 87 | 61.1% | 77.2% | 67.0% | 49.1% |
-| Most recent samples | 6 | 19.9% | 78.6% | 72.5% | 51.3% |
+| Most recent samples | 6 | 26.7% | 79.2% | 74.0% | 51.8% |
 
 The following [short Windows measurements](../results/ant-sb3/usage/) isolate local inference. GPU shows the runner's busiest engine. VRAM is the runner's dedicated allocation. CPU and RAM include the model runner, local serving process and study worker. CPU uses total logical capacity. The sum of working sets can count shared pages more than once. These samples do not cover the full run.
 
@@ -97,6 +95,12 @@ A separate [Windows counter sample](../results/ant-sb3/timers/) lasted 62.7 seco
 | --- | ---: | ---: |
 | judge | 6.07% | 3.13% |
 
+A separate [Windows counter sample](../results/ant-sb3/timers/) lasted 62.5 seconds. The Gemma process's busiest engine averaged 56.7% over the interval. The same interval began at 2026-12-29T18:35:57.7898852Z and averaged 21.9% dedicated video memory (1.74 GiB). This uses the cumulative running times at both ends, a different statistic from averaging one-second maxima. CPU uses total capacity. RAM is the working set at the end of the interval.
+
+| Concurrent work | CPU | RAM |
+| --- | ---: | ---: |
+| judge | 6.62% | 2.82% |
+
 The [single-pair diagnostic](experiments/ant/reader-diagnostic.md) is exploratory. The following rows compare exact-rule accuracy on identical validation pairs.
 
 | Signed field | Rule | Batched | Single | Difference (pp) |
@@ -120,7 +124,7 @@ The input audit reconstructed 2,048 writer prompts from 7,470 sampled discovery 
 
 The longest validation pose repeated across an eight-pair text stress check with the longest audited description used 5,764 tokenizer IDs. The local request budget was 8,192 tokens including up to 256 output tokens. This estimate excludes chat formatting and uses the separately released tokenizer.
 
-Across 1,893 samples, mean CPU utilization was 51.3% and mean RAM use was 75.9%. Peak sampled RAM was 30.81 GiB. Mean GPU utilization was 63.2% and mean video memory use was 54.4%. Peak sampled video memory was 6.47 GiB. These readings include other applications and cover only the logged intervals.
+Across 1,924 samples, mean CPU utilization was 50.9% and mean RAM use was 75.9%. Peak sampled RAM was 30.81 GiB. Mean GPU utilization was 63.2% and mean video memory use was 54.4%. Peak sampled video memory was 6.47 GiB. These readings include other applications and cover only the logged intervals.
 
 Local Gemma 4 calibration failed, leaving the language evidence inconclusive. On 128 synthetic pairs, accuracy was 49.2% for the exact rule, 50.8% for its reversal and 53.1% without a description. Valid predictions numbered 384.
 
@@ -134,6 +138,8 @@ With one pair, Gemma chose A on 54.7% of exact, 54.7% of reversed and 27.3% of u
 
 All checkpoints are pretrained. No hosted inference or GPU rental charges were incurred. Electricity is unmetered. The [run matrix](runs.md) lists the remaining models and circuits. See the [local monitor](http://127.0.0.1:18436/) for live progress.
 <!-- end-measured-progress -->
+
+2026-12-29 · [Ant neuron studies complete](summary.md). The [blind reader audit](../results/ant-sb3/audit/blind.json) reproduced the language scores. Nearly every answer sequence matched the no-description control. Calibration failed and the score gain over shuffling was uncertain. The [reader review](reviews/15-ant-language.md) distinguishes this measurement failure from the positive numerical result and the negative steering test. Next comes the smallest fixed-goal policy, MountainCar ARS, with an intact pilot before its controls. The current projection above covers language calls only. All other controllers and circuits use previously trained weights.
 
 2026-12-29 · [H3 complete](summary.md#h3--paired-intervention-test). Several candidates passed the sign prediction comparison. None passed all steering criteria. The held destination produced a clear shift at the later horizon, with weak sensitivity at the registered endpoint. [Reconstruction and limitations](reviews/13-steering.md) cover both controls and the paired intervals. The remaining Ant run is Gemma’s blinded reading. The six other policies have tested simulators and a [transfer pipeline](../docs/transfer.md) awaiting their intact pilots. The next step is offline verification once every reader panel is available. The workload estimate above refers only to the outstanding Ant reading time.
 

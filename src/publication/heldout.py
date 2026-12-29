@@ -356,7 +356,7 @@ def _text(r, h2):
         )
 
     def fmt(x):
-        return "—" if x is None else f"{x:.1%}"
+        return "—" if x is None else f"{x:.3%}"
 
     rows = []
     for name, label in (("native", "Neurons"), ("rotated", "Rotation panel")):
@@ -403,6 +403,21 @@ def _text(r, h2):
             "cannot identify what prompted a choice."
         )
         if "panel" in h2:
+            p = h2["panel"]
+            n = len(p["answers"]) // 2
+            counts = []
+            for name, targets in (("native", p["answers"][:n]), ("rotation", p["answers"][n:])):
+                unchanged = sum(a == p["absent"] for a in targets)
+                changes = sum(a != b for row in targets for a, b in zip(row, p["absent"], strict=True))
+                counts.append(
+                    f"{unchanged:,} of {n:,} {name} targets matched the full sequence "
+                    f"({changes:,} of {n * len(p['absent']):,} individual answers differed)"
+                )
+            r.text(
+                f"With no description, the common sequence was {p['absent']}. "
+                + " and ".join(counts)
+                + "."
+            )
             caption = (
                 "The share choosing A across targets at each question, with half credit for ties "
                 "in the reference ordering. Each dashed boundary starts a new request. The last "
@@ -437,8 +452,8 @@ def _text(r, h2):
         group = h2[name]
         lo, hi = group["ci95"]
         r.text(
-            f"{label} gain contrast {100 * group['gain']:+.3f} percentage points "
-            f"(95% interval {100 * lo:+.3f} to {100 * hi:+.3f}). The decision was {group['conclusion']}."
+            f"{label} gain contrast {100 * group['gain']:+.4f} percentage points "
+            f"(95% interval {100 * lo:+.4f} to {100 * hi:+.4f}). The decision was {group['conclusion']}."
         )
     for name, label in (("native", "Neurons"), ("rotated", "Rotation panel")):
         group = h2[name]
