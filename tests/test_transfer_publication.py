@@ -52,3 +52,27 @@ def test_transfer_rule_uses_physical_fields_and_original_activation_scale():
     assert response_rule(None, np.float64(3), 0.0, ["x"]) == "activation = 3.0"
     with pytest.raises(ValueError):
         response_rule(None, 0.0, 1.0, ["x"])
+
+
+def test_fixed_pilot_example_preserves_time_and_normalization(tmp_path):
+    """Keep the original pilot separate from a score on the held-out states."""
+    from locomotion.freeze import fingerprint
+    from locomotion.runtime import save_npz
+    from publication.transfer import pilot_example
+
+    p = tmp_path / "pilot/sample.npz"
+    x = np.arange(6.0).reshape(3, 2)
+    save_npz(p, obs=x, h0=x, frame=[0, 5, 0], action=x[:, :1] / 6, start=[0, 0, 1])
+    save_json(
+        p.with_name("summary.json"),
+        {"widths": [2], "sample_digest": fingerprint(p), "fields": ["x", "v"]},
+    )
+    save_json(tmp_path / "rules/layer-0.json", {"rules": [None, None], "mean": [1, 2], "std": [0, 0]})
+    example = pilot_example(tmp_path, True)
+    assert example["frame"] == [0, 5] and example["obs"] == x[:2].tolist()
+    assert example["pred"] == [[1, 2], [1, 2]]
+    assert example["hidden"] == x[:2].tolist()
+    assert "pred" not in pilot_example(tmp_path, False)
+    p.write_bytes(b"changed")
+    with pytest.raises(ValueError):
+        pilot_example(tmp_path, False)
