@@ -1,0 +1,50 @@
+{
+  "request": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "These are observations of a four-legged agent moving toward a target. The signed goal offsets are target minus current position on the world x and y axes. The torso quaternion describes orientation. Joint angles are in radians. Horizontal velocity is (vx, vy). The vertical velocity vz is separate. Compare named fields directly.\ntorso_z=0.26478 quat_w=0.09642 quat_x=0.43309 quat_y=-0.88349 quat_z=-0.15030 hip_1=-0.52572 ankle_1=1.22313 hip_2=0.52418 ankle_2=-0.52168 hip_3=0.52643 ankle_3=-0.59937 hip_4=-0.52573 ankle_4=1.22564 vx=-0.02451 vy=0.22709 vz=-0.03427 omega_x=0.45174 omega_y=0.35185 omega_z=0.26978 hip_1_velocity=-0.00208 ankle_1_velocity=0.00163 hip_2_velocity=-0.00604 ankle_2_velocity=-0.00323 hip_3_velocity=-0.00002 ankle_3_velocity=-0.42554 hip_4_velocity=0.00354 ankle_4_velocity=-0.09961 goal_dx=2.39242 goal_dy=-1.77067 response=-5.33883\ntorso_z=0.77517 quat_w=0.98874 quat_x=-0.08933 quat_y=0.08831 quat_z=0.08138 hip_1=-0.02232 ankle_1=1.05844 hip_2=-0.58259 ankle_2=-0.49737 hip_3=-0.37304 ankle_3=-0.68766 hip_4=0.57440 ankle_4=0.52052 vx=0.38203 vy=3.28836 vz=0.44303 omega_x=-0.51661 omega_y=0.93727 omega_z=4.42278 hip_1_velocity=-9.13219 ankle_1_velocity=6.77962 hip_2_velocity=-12.71427 ankle_2_velocity=-0.80687 hip_3_velocity=-13.69067 ankle_3_velocity=-1.45705 hip_4_velocity=-0.60088 ankle_4_velocity=0.00639 goal_dx=1.99242 goal_dy=8.45572 response=9.27371\ntorso_z=0.38544 quat_w=0.98447 quat_x=0.00759 quat_y=0.01228 quat_z=-0.17497 hip_1=0.52630 ankle_1=0.52072 hip_2=0.02642 ankle_2=-0.52222 hip_3=0.29716 ankle_3=-0.52057 hip_4=0.39725 ankle_4=0.52199 vx=3.30044 vy=1.87747 vz=0.23220 omega_x=0.32500 omega_y=-1.05936 omega_z=-1.72994 hip_1_velocity=-0.00272 ankle_1_velocity=-0.00108 hip_2_velocity=8.97398 ankle_2_velocity=0.00004 hip_3_velocity=-1.62467 ankle_3_velocity=-0.00178 hip_4_velocity=-4.11470 ankle_4_velocity=0.01142 goal_dx=1.05393 goal_dy=0.28652 response=-0.0402436\ntorso_z=0.41075 quat_w=0.55019 quat_x=0.04606 quat_y=0.00849 quat_z=-0.83372 hip_1=-0.00040 ankle_1=0.52069 hip_2=0.46843 ankle_2=-0.52070 hip_3=-0.52652 ankle_3=-0.52188 hip_4=-0.50481 ankle_4=0.52140 vx=-0.99962 vy=3.81036 vz=-1.44054 omega_x=0.04838 omega_y=-2.61957 omega_z=0.65267 hip_1_velocity=-10.09274 ankle_1_velocity=-0.00205 hip_2_velocity=-2.24811 ankle_2_velocity=-0.00012 hip_3_velocity=-0.00021 ankle_3_velocity=0.01445 hip_4_velocity=0.78708 ankle_4_velocity=0.00591 goal_dx=-0.16150 goal_dy=4.31321 response=15.9437\ntorso_z=0.48595 quat_w=0.98272 quat_x=-0.02718 quat_y=0.10275 quat_z=-0.15153 hip_1=0.47449 ankle_1=0.52055 hip_2=0.52594 ankle_2=-0.52123 hip_3=-0.52661 ankle_3=-0.49688 hip_4=-0.24798 ankle_4=0.68935 vx=-1.75929 vy=0.71562 vz=-0.13854 omega_x=-2.09836 omega_y=-1.92130 omega_z=-1.94057 hip_1_velocity=-1.59800 ankle_1_velocity=-0.00277 hip_2_velocity=-0.04597 ankle_2_velocity=-0.02446 hip_3_velocity=0.01762 ankle_3_velocity=-0.76961 hip_4_velocity=6.74133 ankle_4_velocity=2.16260 goal_dx=-6.93009 goal_dy=-4.28003 response=-0.0398391\ntorso_z=0.25929 quat_w=-0.14270 quat_x=0.50024 quat_y=-0.83893 quat_z=-0.15996 hip_1=-0.52539 ankle_1=1.22283 hip_2=0.53204 ankle_2=-0.52186 hip_3=0.52621 ankle_3=-0.52285 hip_4=-0.52582 ankle_4=0.63266 vx=0.11886 vy=0.10907 vz=0.00609 omega_x=-0.05208 omega_y=0.51473 omega_z=0.39889 hip_1_velocity=0.00239 ankle_1_velocity=0.00234 hip_2_velocity=-0.25538 ankle_2_velocity=-0.00010 hip_3_velocity=-0.00125 ankle_3_velocity=-0.00060 hip_4_velocity=-0.00039 ankle_4_velocity=0.64012 goal_dx=2.52156 goal_dy=-1.69710 response=-5.60693\ntorso_z=0.26601 quat_w=0.10921 quat_x=0.46496 quat_y=-0.86809 quat_z=-0.13528 hip_1=-0.52587 ankle_1=1.22337 hip_2=0.48460 ankle_2=-0.52214 hip_3=0.52648 ankle_3=-0.92829 hip_4=-0.52588 ankle_4=1.22943 vx=-0.16223 vy=0.33418 vz=-0.18273 omega_x=0.68397 omega_y=0.20338 omega_z=0.30866 hip_1_velocity=-0.00137 ankle_1_velocity=0.00304 hip_2_velocity=-1.58465 ankle_2_velocity=-0.00921 hip_3_velocity=0.00017 ankle_3_velocity=-2.98237 hip_4_velocity=0.00161 ankle_4_velocity=-0.21401 goal_dx=2.43930 goal_dy=-1.75220 response=-5.25222\ntorso_z=0.80178 quat_w=0.28990 quat_x=0.46439 quat_y=-0.71216 quat_z=-0.43947 hip_1=0.52204 ankle_1=0.52199 hip_2=-0.53560 ankle_2=-0.57425 hip_3=-0.12322 ankle_3=-0.51974 hip_4=-0.52626 ankle_4=0.52614 vx=-1.47155 vy=-1.62913 vz=1.74964 omega_x=3.95230 omega_y=-1.54108 omega_z=-2.97219 hip_1_velocity=-0.06133 ankle_1_velocity=0.00181 hip_2_velocity=2.06890 ankle_2_velocity=-2.04114 hip_3_velocity=1.21508 ankle_3_velocity=-2.61911 hip_4_velocity=-0.00739 ankle_4_velocity=-6.08543 goal_dx=0.21208 goal_dy=0.64363 response=-7.7704\ntorso_z=0.90289 quat_w=0.95993 quat_x=-0.11404 quat_y=-0.19065 quat_z=0.17080 hip_1=0.63729 ankle_1=0.52067 hip_2=0.13639 ankle_2=-1.23196 hip_3=-0.52684 ankle_3=-0.52064 hip_4=-0.52901 ankle_4=0.50527 vx=-3.26074 vy=1.13077 vz=-0.81828 omega_x=0.97158 omega_y=3.22225 omega_z=1.64145 hip_1_velocity=-0.30559 ankle_1_velocity=-0.00148 hip_2_velocity=-5.31909 ankle_2_velocity=-11.36246 hip_3_velocity=0.01131 ankle_3_velocity=-0.00012 hip_4_velocity=0.10369 ankle_4_velocity=0.10540 goal_dx=-4.75928 goal_dy=1.52420 response=10.6714\ntorso_z=0.52150 quat_w=0.99038 quat_x=-0.02888 quat_y=0.11281 quat_z=0.07471 hip_1=0.42998 ankle_1=0.52133 hip_2=0.52584 ankle_2=-0.52691 hip_3=-0.52630 ankle_3=-0.52018 hip_4=-0.11442 ankle_4=0.59848 vx=-1.46555 vy=-0.77363 vz=-0.33041 omega_x=-1.50231 omega_y=-1.65882 omega_z=-1.69065 hip_1_velocity=-4.15780 ankle_1_velocity=0.00537 hip_2_velocity=-0.00670 ankle_2_velocity=-0.18108 hip_3_velocity=-0.00106 ankle_3_velocity=-0.02330 hip_4_velocity=5.58133 ankle_4_velocity=2.97891 goal_dx=-5.45133 goal_dy=-5.30265 response=-0.0401531\ntorso_z=0.84556 quat_w=0.96224 quat_x=0.05213 quat_y=-0.22123 quat_z=0.14975 hip_1=0.57095 ankle_1=0.52109 hip_2=0.52574 ankle_2=-0.52091 hip_3=-0.52600 ankle_3=-0.52187 hip_4=-0.52652 ankle_4=0.52083 vx=-2.82982 vy=-2.55253 vz=-1.66748 omega_x=-0.56091 omega_y=0.20283 omega_z=0.54089 hip_1_velocity=-1.07590 ankle_1_velocity=0.02428 hip_2_velocity=0.00004 ankle_2_velocity=-0.00334 hip_3_velocity=0.00495 ankle_3_velocity=-0.02681 hip_4_velocity=0.00108 ankle_4_velocity=-0.00152 goal_dx=-4.23768 goal_dy=-1.37724 response=11.9943\ntorso_z=0.46881 quat_w=0.89152 quat_x=-0.01272 quat_y=-0.07551 quat_z=-0.44646 hip_1=0.44388 ankle_1=0.49834 hip_2=-0.52735 ankle_2=-0.52101 hip_3=0.52796 ankle_3=-0.52113 hip_4=0.52608 ankle_4=0.89522 vx=0.49710 vy=-0.30582 vz=-0.30865 omega_x=-1.34101 omega_y=-1.55407 omega_z=0.16679 hip_1_velocity=-3.18203 ankle_1_velocity=-5.33023 hip_2_velocity=0.10503 ankle_2_velocity=0.01152 hip_3_velocity=-1.43287 ankle_3_velocity=-0.00458 hip_4_velocity=0.00815 ankle_4_velocity=0.20562 goal_dx=1.34736 goal_dy=-0.59187 response=-0.0402483\nThe last column is one hidden response. Give a short physical rule for when it is larger or smaller. Use the actual field names and signs. Give exceptions and a prediction for a new observation. State 'no discernible pattern' when appropriate. Avoid causal claims and references to row numbers. Use at most 60 words total. State uncertainty about weak patterns. Return a JSON object with three short strings named rule, exceptions and prediction."
+      }
+    ],
+    "model": "ant-qwen",
+    "format": {
+      "type": "object",
+      "properties": {
+        "rule": {
+          "type": "string",
+          "minLength": 1
+        },
+        "exceptions": {
+          "type": "string",
+          "minLength": 1
+        },
+        "prediction": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "rule",
+        "exceptions",
+        "prediction"
+      ],
+      "additionalProperties": false
+    },
+    "stream": true,
+    "think": false,
+    "keep_alive": "5m",
+    "options": {
+      "temperature": 0,
+      "seed": 20261229,
+      "num_ctx": 8192,
+      "num_predict": 256
+    }
+  },
+  "text": "{\n\"exceptions\": \"High joint velocities or large goal offsets may override the simple response rule.\",\n\"prediction\": \"When goal_dy is positive and large, response becomes positive; otherwise it stays near zero.\",\n\"rule\": \"Response is positive if goal_dy > 0 and large, negative if goal_dy < 0 and large, otherwise near zero.\"\n}",
+  "finish": "stop",
+  "usage": {
+    "prompt_tokens": 4038,
+    "completion_tokens": 78
+  },
+  "seconds": 2.5320000000028813
+}

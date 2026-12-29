@@ -8,6 +8,8 @@ The corrected [discovery](../results/ant-sb3/discovery/summary.json), [validatio
 
 ## Run order
 
+The [Qwen writer](../results/ant-sb3/language/write/model.json) has completed the full Ant [description inventory](../results/ant-sb3/language/frozen.json). The [final prompt audit](../results/ant-sb3/audit/writer-complete.json) reproduced the inputs and verified the saved texts. The current backend is a dedicated local Ollama server with the pinned GGUF weights, following the [inference retry](experiments/ant/learnings.md). The measured [progress ledger](progress.md) supersedes the workload examples below for phases that have run.
+
 The [transfer archive inventory](controller-sources.md) confirms the actor widths below using the published tensors. It records saved timesteps and upstream evaluations under their [pinned revisions](../configs/transfer.json). Compatibility testing and all later agent inference follow the Ant neuron study.
 
 | Order and actor | Hidden layer widths | Task | Main intervention question |
