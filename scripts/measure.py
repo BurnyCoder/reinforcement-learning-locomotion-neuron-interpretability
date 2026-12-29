@@ -47,6 +47,8 @@ def measure(stage, arguments, period=10):
             raise ValueError("Expected a transfer controller and stage")
         root = Path("results/transfer") / arguments[0]
         runner = "windows_transfer.py" if sys.platform == "win32" else "transfer.py"
+        if arguments[0] == "pointmass":
+            runner = "pointmass_transfer.py"
         stage, entry = arguments[1], ["-I", "scripts/" + runner]
         if stage in ("pilot", "controls", "discovery", "validation", "test", "fit", "freeze"):
             period = 2

@@ -1,6 +1,7 @@
 """Known-rule validation must remain balanced, visible and isolated to PointMass."""
 
 from pathlib import Path
+
 import numpy as np
 import pytest
 
