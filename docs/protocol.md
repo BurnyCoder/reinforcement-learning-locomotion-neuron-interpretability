@@ -47,6 +47,7 @@ uv run python run.py steer-discovery
 uv run python run.py llm-write
 # Launch the Gemma reader only after completing the Qwen writer.
 uv run python scripts/measure.py llm-calibrate
+uv run --frozen python scripts/audit_reader.py
 uv run python run.py freeze
 ```
 
@@ -85,6 +86,12 @@ Use `uv run --frozen python scripts/measure.py STAGE` instead of `uv run --froze
 Run `uv run --frozen python run.py report` to rebuild from local data. To publish while the queue is active, stage the intended records, source and report templates with Git, then run `uv run --frozen python scripts/render_staged.py`. This renders a temporary copy of the exact staged tree. Review and stage the generated outputs without adding newer responses to the same snapshot. The export never queries a policy or language model.
 
 The [dataset release command](../scripts/release.py) mirrors a snapshot already merged into the GitHub main branch. For an additive update, `uv run --frozen python scripts/release.py --since PREVIOUS_COMMIT` selects changed filenames plus the dataset card. Use the GitHub revision linked in the previous dataset card. A file-backed [Git archive](https://git-scm.com/docs/git-archive) keeps the command length independent of the number of reader requests. Only committed changes are extracted for [Hub upload](https://huggingface.co/docs/huggingface_hub/en/guides/upload). Model files are published separately.
+
+## Reader verification
+
+The [calibration audit](../src/publication/reader_audit.py) regenerates the validation-only poses, rounds the target field to the precision visible in the prompt, derives the correct sign, and reconstructs every stored response from raw [structured output](https://docs.ollama.com/capabilities/structured-outputs). It checks sign balance and the original [accuracy gates](../reports/preregistration.md#h2--do-words-predict-activity). The proportion of answers choosing the first item is an extra diagnostic. A constant side preference can achieve chance accuracy without reading anything. Report a failed calibration alongside the actual judgments and keep H2 inconclusive.
+
+The [progress ledger](../reports/progress.md) initially extrapolates from the median reader calibration request. Once the blinded study begins, it uses request times from the last completed targets including their actual sparse and reversed controls. Neither estimate includes interruptions or initial data preparation. Inspect the [local monitor](http://127.0.0.1:18436/) for ongoing requests.
 
 ## Transfer source verification
 

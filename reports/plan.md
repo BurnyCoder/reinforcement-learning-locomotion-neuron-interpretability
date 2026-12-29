@@ -39,6 +39,8 @@ Can a simple rule predict when a neuron responds, and does changing that neuron 
 
 ## Local language models
 
+The [calibration audit](../docs/protocol.md#reader-verification) reconstructs the reader inputs without accessing the held-out test. It checks which side is correct from the numbers actually printed. Report left-side preferences in all three conditions since guessing a fixed position scores at chance on the balanced examples. These diagnostics preserve the original calibration gates. For the [time estimate](progress.md), use the observed median calibration request until real evaluation batches are available, then use measured cost per completed target, including optional comparisons.
+
 **Qwen 3.5 has priority.** Use local Qwen 3.5 first to explain every neuron and matched random direction. Save its predictions, counterexamples and descriptions before independent evaluation. Local Gemma 4 receives the frozen descriptions and unseen observation pairs. It cannot see Qwen’s examples, activation values or the correct answers.
 
 **Proposed sizes for the 8 GB GPU.** Run [Qwen 3.5 4B](https://huggingface.co/unsloth/Qwen3.5-4B-GGUF/blob/main/Qwen3.5-4B-Q4_K_M.gguf) and then [Gemma 4 E2B Instruct](https://huggingface.co/google/gemma-4-E2B-it-qat-q4_0-gguf/blob/main/gemma-4-E2B_q4_0-it.gguf) locally, one at a time. Test memory and accuracy on Ant inputs. If needed, use smaller batches or partial CPU execution. If calibration still fails, report the language evidence as inconclusive and keep the mathematical and causal tests independent.
