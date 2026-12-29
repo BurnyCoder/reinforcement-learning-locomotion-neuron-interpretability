@@ -1,0 +1,50 @@
+# Neuron interpretability in locomotion agents, starting with Ant
+
+Can a simple rule predict when a neuron responds, and does changing that neuron steer the agent as predicted? Start with [GoalReachAnt](https://github.com/Farama-Foundation/Minari-Dataset-Generation-Scripts/blob/a8b7c7736451d422c46843876dccc0e078ec922b/scripts/D4RL/antmaze/GoalReachAnt_model.zip), a four-legged agent that receives the destination relative to its body position. Then test how well the method transfers to simpler agents.
+
+## In scope
+
+- Start with Ant. Then study MountainCar, PointMass, Swimmer, Hopper and BipedalWalker in order of movement complexity. Together they cover variable destinations, fixed finishes and forward travel.
+
+- Study neurons in the network that chooses the agent’s actions. Draw on [Goodfire’s neuron study](https://www.goodfire.com/research/neurons-as-an-interpretable-basis) and [companion essay](https://already-clean.goodfire.com/).
+
+- Use existing networks trained by reinforcement learning alone. Keep the weights fixed. Fit explanations separately. Do not retrain the agents or use the maze planner.
+
+- Run both language models locally first. Use the GPU where it helps. Any switch to a paid or hosted service requires a separate decision.
+
+- **First, study individual neurons across all agents.** For every hidden neuron in each action network, fit a mathematical rule, generate a language model explanation and test the description with a separate language model. Perform causal interventions and compare with random controls. Preserve failures and neurons that stay constant.
+
+- **Next, trace circuits in the simplest agents.** Identify how neurons work together to turn observations into actions. Replace parts of the network with interpretable rules and test what behavior survives.
+
+- **Then attempt reconstruction for every agent.** Measure which actions and movement patterns the proposed rules reproduce, where they fail and what remains unexplained. Complete understanding is a research goal, not an assumed outcome.
+
+## The first experiment
+
+**Change the goal from the same starting pose.** Place two targets five units away, 90° apart. Record each neuron’s response to both targets. Then keep the original destination and copy just one neuron’s value from the alternate run for a single decision. Compare where the ant moves over the next five decisions. The alternate run supplies the value, so we call it the donor.
+
+| What we want to know | Evidence to collect | What would weaken the claim |
+| --- | --- | --- |
+| Are the network’s own neurons easier to explain? | Compare short rules fitted to each neuron with equally short rules fitted to random mixtures of the same layer. | Both predict new episodes equally well, or the mixtures do better. |
+| Can another model use the explanation? | Give a second model just the description and fresh paired observations. Score its predictions against recorded activity. | Shuffling descriptions gives similar accuracy, or the reader fails known rules. |
+| Does the neuron influence steering? | Measure how far the agent shifts toward the alternative goal after the swap. | An equally large random change does as much, or only the motor signal changes. |
+| Can the explanation replace computation? | Run the agent using simplified rules. Test both destination success and responses to interventions. | The rules imitate normal actions but fail during a new turn or a disturbance. |
+
+**Which Ant?** Use the [released controller](https://github.com/Farama-Foundation/Minari-Dataset-Generation-Scripts/blob/a8b7c7736451d422c46843876dccc0e078ec922b/scripts/D4RL/antmaze/GoalReachAnt_model.zip) and its [training configuration](https://github.com/Farama-Foundation/Minari-Dataset-Generation-Scripts/blob/a8b7c7736451d422c46843876dccc0e078ec922b/scripts/D4RL/antmaze/train_ant.py#L27-L52). The network reads 27 body measurements and two goal offsets. Four layers of 256 hidden neurons drive eight motors. The [environment](https://github.com/Farama-Foundation/Minari-Dataset-Generation-Scripts/blob/a8b7c7736451d422c46843876dccc0e078ec922b/scripts/D4RL/antmaze/reach_goal_ant.py#L90-L154) replaces the target on arrival. Score the first visit within 0.20 units of the original target before that switch.
+
+**Limits.** This is one trained Ant. We can test effects of changing its neurons in simulation. Differences between bodies, algorithms or checkpoints alone cannot show what caused their networks to differ. No model performance or causal effects have been measured for this plan.
+
+**Primary comparison.** Fit a separate depth-three decision tree to each neuron and each coordinate in 32 random rotations per layer. Compare prediction errors on 256 new episodes. Report a paired 95% interval. A lower bound above zero for the native advantage supports simpler prediction. Test steering separately on 128 new starts in both directions. These sample counts are proposed, not measured.
+
+## Local language models
+
+**Qwen 3.5 has priority.** Use local Qwen 3.5 first to explain every neuron and matched random direction. Save its predictions, counterexamples and descriptions before independent evaluation. Local Gemma 4 receives the frozen descriptions and unseen observation pairs. It cannot see Qwen’s examples, activation values or the correct answers.
+
+**Proposed sizes for the 8 GB GPU.** Run [Qwen 3.5 4B](https://huggingface.co/unsloth/Qwen3.5-4B-GGUF/blob/main/Qwen3.5-4B-Q4_K_M.gguf) and then [Gemma 4 E2B Instruct](https://huggingface.co/google/gemma-4-E2B-it-qat-q4_0-gguf/blob/main/gemma-4-E2B_q4_0-it.gguf) locally, one at a time. Test memory and accuracy on Ant inputs. If needed, use smaller batches or partial CPU execution. If calibration still fails, report the language evidence as inconclusive and keep the mathematical and causal tests independent.
+
+## How to inspect the evidence
+
+The interactive explorer will let readers select any neuron, inspect its rule and written explanation, then compare the original motion with a neuron swap and a random control from the same state. Keep immediate action, movement and eventual success separate.
+
+Keep the live progress dashboard and full inference logs local. Use the same saved results for the public GitHub Pages explorer, README figures, paper and experiment reports. Include unsuccessful tests and link every reported score to the underlying data and analysis.
+
+See the [prospective protocol](preregistration.md) and [implementation sequence](runs.md).

@@ -1,0 +1,30 @@
+# What can a single neuron tell us about locomotion?
+
+A four-legged agent can move toward a target while many of its neurons follow the rhythm of its gait. A neuron that responds more on leftward trips might simply respond to the stance of a particular leg. The study asks whether a short physical rule predicts that response on new trips, then whether changing the response shifts the animal toward the alternative goal.
+
+This is a focused review for the experimental design. The findings below belong to the cited authors. The [comparison of existing approaches](state-of-the-art-review.md) and [methods review](standardized-methods-review.md) explain the proposed tests and their limits.
+
+## What counts as an explanation?
+
+[Cammarata’s Goodfire essay](https://already-clean.goodfire.com/) proposes studying a network’s own neurons and the signals they pass to one another. It treats apparently unrelated examples as a reason to look for a common computation. That working hypothesis suggests looking for rules that unify several poses or movement phases, while leaving room for multiple functions or unexplained activity.
+
+[Tigges et al.](https://www.goodfire.com/research/neurons-as-an-interpretable-basis) test distinct claims about a language model. They remove weak activations, trace upstream and downstream interactions, test descriptions on new text, and substitute simulated activations. Their random-direction comparisons in Figures 19–21 ask how much function a small set of directions preserves and how specifically those directions connect to other units.
+
+GoalReachAnt uses a different computation. Its [training script](https://github.com/Farama-Foundation/Minari-Dataset-Generation-Scripts/blob/a8b7c7736451d422c46843876dccc0e078ec922b/scripts/D4RL/antmaze/train_ant.py#L22-L54) specifies rectified linear units (ReLUs). A ReLU outputs zero for any negative input. Goodfire’s signed activations, expert routing and activation thresholds therefore cannot simply be transferred to this controller. Quiet states can tie exactly. Single-step commands also change which observations the policy sees next.
+
+## Evidence from control policies
+
+| Study | What the authors tested | Consequence for this study |
+| --- | --- | --- |
+| [Wang et al., CoRL, Figure 3 and Appendix E.2](https://proceedings.mlr.press/v229/wang23c/wang23c.pdf) | They fit shallow regression trees from physical state to individual responses in compact HalfCheetah controllers. Their examples relate activity to gait and early touchdown. | Compare equally short rules for the actor’s own coordinates and random mixtures. A tree can predict a correlated variable without identifying its role in control. |
+| [Rush et al., sections 3.4–3.6](https://www.frontiersin.org/journals/robotics-and-ai/articles/10.3389/frobt.2024.1324404/full) | They held selected signals at their normal walking averages and measured recovery from a sideways disturbance. Gradient-based selection beat random removal for some recurrent signals and performed worse for others. | Use actual movement after an intervention, compare matched controls, and keep early motor output separate from recovery. Their question concerned balance in a recurrent controller. |
+| [Obaru, Unitree G1 study](https://doi.org/10.3389/frobt.2026.1957291) | Across independently trained humanoid controllers, disabling particular joint outputs affected balance. The study explicitly limits the screen to the output layer. | Removing an actuator command has an anatomical interpretation. A hidden neuron can affect several commands. Repeated starts with one Ant cannot estimate variation across trained policies. |
+| [Acero and Li, sections III–IV](https://arxiv.org/html/2403.14328v1) | They trained interpretable substitutes to imitate locomotion commands. Symbolic policies deteriorated as expert assistance declined, while the boosting models sustained locomotion in their tests. | Test a replacement both on saved observations and while it controls its own trajectory. Compare direct action imitation with replacing proposed internal computations. |
+
+## What a successful intervention would mean
+
+[Zhang and Nanda](https://arxiv.org/pdf/2309.16042) showed that intervention design and scoring can change localization conclusions in language models. [Makelov et al., section 3](https://arxiv.org/pdf/2311.17030#page=8) give a construction where replacing a projection recruits a normally dormant pathway. A change in the expected direction can thus occur even when the proposed explanation of ordinary computation is wrong.
+
+For Ant, the useful comparison starts from the same body state under two possible goals. Copy one activation for one decision, keep the original goal, and observe whether the shift points toward the donor side. A valid scalar from a second run can still produce an unusual combination of hidden values. A failed replay, a fall, and a selective displacement each require different interpretations.
+
+[Geiger et al.](https://proceedings.neurips.cc/paper_files/paper/2021/file/4f5c422f4d49a5a807eda27434231040-Paper.pdf) test a proposed correspondence between internal components by asking whether parallel interventions give corresponding outcomes. For a simplified locomotion circuit, this motivates checking whether the same internal change still alters motion as predicted. Agreement on ordinary trips alone supports behavioral fidelity on those trips. It leaves the internal mechanism open.
