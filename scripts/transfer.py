@@ -14,7 +14,21 @@ from transfer.trials import ROOT, STAGES, execute
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("key", choices=KEYS)
-    parser.add_argument("stage", choices=(*STAGES, "fit", "score", "steer-discovery", "steer-test"))
+    parser.add_argument(
+        "stage",
+        choices=(
+            *STAGES,
+            "fit",
+            "score",
+            "steer-discovery",
+            "steer-test",
+            "llm-write",
+            "llm-calibrate",
+            "llm-judge",
+            "llm-score",
+        ),
+    )
+    parser.add_argument("--limit", type=int)
     parser.add_argument("--jobs", type=int, default=4)
     args = parser.parse_args()
     torch.set_num_threads(1)
@@ -23,6 +37,11 @@ def main():
         execute(args.key, args.stage)
         return
     root = ROOT / args.key
+    if args.stage.startswith("llm-"):
+        from transfer.text import run
+
+        run(root, args.key, args.stage.removeprefix("llm-"), args.limit)
+        return
     if args.stage.startswith("steer-"):
         from transfer.interventions import run
 
