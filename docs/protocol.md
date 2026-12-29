@@ -34,6 +34,8 @@ Use a second terminal for `uv run python run.py llm-pilot`. After completing val
 
 ## Discovery and held-out comparisons
 
+For the [local Ollama runner](https://docs.ollama.com/import), this study initially used the default prompt cache. After the first saved batch we set `$env:LLAMA_ARG_CACHE_RAM='512'` in the server terminal before `ollama serve`. The [llama.cpp server cache size](https://github.com/ggml-org/llama.cpp/blob/master/tools/server/README.md) is in MiB. Check the actual server logs for the effective limit. The setting does not reduce the per-request context. All completed records are reused after checking model, input and prompt fingerprints.
+
 The Windows [Ollama import](https://docs.ollama.com/import) is an alternative local runner for the same two GGUF files. In a separate PowerShell terminal set `$env:OLLAMA_HOST='127.0.0.1:18435'`, `$env:OLLAMA_NO_CLOUD='1'`, `$env:OLLAMA_MAX_LOADED_MODELS='1'` and `$env:OLLAMA_MODELS` to an empty dedicated folder. Run `ollama serve`. Use the same host variable in the client terminal. Create two single-line Modelfiles, each containing `FROM` followed by the absolute path to the respective GGUF. Run `ollama create ant-qwen -f qwen.Modelfile` and `ollama create ant-gemma -f gemma.Modelfile`. Set `ANT_BACKEND=ollama` and `LLAMA_URL=http://127.0.0.1:18435` in the project .env. The same study commands will now use [local structured chat](https://docs.ollama.com/api/chat) with one model at a time. Both weights are verified on import use. Select the backend before discovery descriptions and keep it throughout.
 
 ```powershell

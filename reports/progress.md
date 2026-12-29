@@ -1,5 +1,7 @@
 # Progress
 
+2026-12-29 · Local Qwen 3.5 resumed on the corrected actor data. The [archived writer responses](../results/ant-sb3/language/write/) use discovery inputs. Responses are standardized before presentation to the writer. Raw fitted activations stay in the original units. The [snapshot](summary.md) reports saved coverage and machine-wide samples. See the [local monitor](http://127.0.0.1:18436/) for the current queue. Gemma 4 has yet to judge these descriptions. No blind results are available.
+
 2026-12-29 · [Verified actor](../results/reference/), [fitted mathematical rules](../results/ant-sb3/rules/) and [steering discovery](../results/ant-sb3/steering/discovery/summary.json) complete. See the [regenerated report](summary.md) and [independent review](reviews/05-corrected.md). The language pass uses the corrected data, starting with Qwen. Gemma calibration, the locked comparison and the independent steering test remain pending. No new policy training or external inference is involved.
 
 2026-12-29 · Corrected [discovery](../results/ant-sb3/discovery/summary.json) and [validation](../results/ant-sb3/validation/summary.json) trajectories complete. Recomputed original first arrivals, offsets and reward sums with the [independent trip check](../scripts/audit_trips.py). The corrected controller is the only one used going forward. The remaining six controllers and locked Ant tests have not run. The [reference protocol](../docs/reference.md) and [paired pilot](summary.md) explain the checks.
