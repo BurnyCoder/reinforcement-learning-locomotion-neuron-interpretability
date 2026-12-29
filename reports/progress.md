@@ -31,7 +31,7 @@ The remaining 2,536 Qwen targets and 2,536 Gemma panels would use about 2.18 hou
 | --- | --- | ---: | ---: | ---: | ---: |
 | MountainCar ARS | Neuron study complete | 16/16 | 32/32 | 32/32 | 127/128 |
 | MountainCar PPO | Neuron study complete | 128/128 | 256/256 | 256/256 | 128/128 |
-| PointMass | Awaiting pilot | 0/500 | 0/1000 | 0/1000 | — |
+| PointMass | Pilot complete | 0/500 | 0/1000 | 0/1000 | — |
 | Swimmer | Awaiting pilot | 0/128 | 0/256 | 0/256 | — |
 | Hopper | Awaiting pilot | 0/512 | 0/1024 | 0/1024 | — |
 | BipedalWalker | Awaiting pilot | 0/128 | 0/256 | 0/256 | — |
@@ -80,6 +80,7 @@ Whole-computer means by transfer phase include other programs and concurrent run
 | MountainCar PPO | steer-test | 8 | 67.7% | 71.9% | 37.1% | 42.4% | 35.84% | 5.80% |
 | MountainCar PPO | score | 4 | 56.0% | 70.1% | 48.5% | 45.1% | 17.06% | 0.75% |
 | MountainCar PPO | llm-score | 2 | 37.0% | 68.4% | 7.0% | 45.3% | 5.94% | 0.43% |
+| PointMass | pilot | 34 | 39.4% | 58.5% | 21.8% | 23.0% | 5.61% | 1.18% |
 
 ## Ant snapshot from the archived records
 
@@ -199,6 +200,8 @@ With one pair, Gemma chose A on 54.7% of exact, 54.7% of reversed and 27.3% of u
 
 All checkpoints are pretrained. No hosted inference or GPU rental charges were incurred. Electricity is unmetered. The [run matrix](runs.md) lists the remaining models and circuits. See the [local monitor](http://127.0.0.1:18436/) for live progress.
 <!-- end-measured-progress -->
+
+2026-12-29 20:34:53 UTC · The [PointMass pilot](experiments/pointmass/experiment.md) reproduced every motor and hidden response of the reference implementation and reached the target from every pilot start. The next phase uses those same resets for zero and uniform actions, before any candidate selection or language inference.
 
 2026-12-29 20:32:09 UTC · PointMass · [reward and observation checks](reviews/21-pointmass.md) cover each step, including paired rewards with the same sum. Qualification starts with the unmodified DDPG pilot. The adapter distinguishes entering the target from staying inside it.
 
