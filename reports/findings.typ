@@ -17,7 +17,7 @@ The two seed designs reuse body states. The simulator versions repeat the same c
 
 Paired pilot replays across 2 starts. No-change and whole-layer action checks passed. Tested 16 single-unit swaps per direction. Mean signed displacement after five decisions was -0.01182 for the layer pulse and -0.04930 for the sustained goal change. Positive values indicate movement toward the donor relative to the unchanged path.
 
-Discovery produced 925 varying responses and 99 constant responses. The paired discovery screen covers 1024 neurons. Valid Qwen discovery descriptions available at this snapshot: 0 of 1024. Pilot replies are excluded. Discovery effects are exploratory.
+Discovery produced 925 varying responses and 99 constant responses. The paired discovery screen covers 1024 neurons. Valid Qwen discovery descriptions available at this snapshot: 47 of 1024. Pilot replies are excluded. Discovery effects are exploratory.
 
 The discovery screen selected 4 candidates on 32 paired starts. Each estimate uses the same data that selected its layer maximum. These magnitudes are optimistically selected and require fresh controls.
 
@@ -30,3 +30,7 @@ Layer 2, neuron 243. Mean signed shift +0.003170 simulator units.
 Layer 3, neuron 34. Mean signed shift +0.002682 simulator units.
 
 Across discovery starts the whole-layer pulse averaged +0.009308 and the sustained goal change averaged -0.011833. This short horizon may be insensitive to turning. Indices start at zero.
+
+Across 21 machine-wide samples, mean CPU utilization was 88.4% and peak sampled RAM use was 30.81 GiB. Peak sampled GPU memory was 5.81 GiB and mean GPU utilization was 36.1%. These readings include other applications and cover only the logged intervals.
+
+Qwen discovery calls, including rotated controls. 47 of 2048 archived, 47 normal completions. Mean time 3.23 s per call. Per-call timing excludes model verification and data preparation.

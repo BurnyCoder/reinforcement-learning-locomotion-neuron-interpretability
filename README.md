@@ -28,6 +28,10 @@ The [corrected pilot](reports/summary.md) is complete. Ant usually found the rea
 
 The [neuron explorer](https://burnycoder.github.io/reinforcement-learning-locomotion-neuron-interpretability/#inventory) combines fitted rules, discovery swaps and local language descriptions as they become available. A positive shift means the edited ant moved farther along the direction from the original target to the alternative than the original ant did. Selection uses the same discovery trips. The independent steering test will compare the selected neurons with matched peers and random changes of the same size.
 
+![A corrected fitted rule, the unverified local Qwen explanation and an exploratory displacement](docs/qwen.png)
+
+The tree predicts the raw response. Qwen sees values measured relative to the neuron's average on discovery trips. Below-average responses appear negative in the language prompt. A fluent explanation can still be wrong. [Gemma's blinded prediction test](reports/preregistration.md#h2--do-words-predict-activity) is pending.
+
 [Archived interface example from the retired engineering run](docs/neuron.png)
 
 Install [uv](https://docs.astral.sh/uv/), clone the repository and run the following from the root. The first pilot downloads the pinned Farama checkpoint and validates its digest. No training or hosted language service is required.
