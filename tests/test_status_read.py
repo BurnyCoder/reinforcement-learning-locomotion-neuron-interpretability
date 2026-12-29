@@ -1,8 +1,10 @@
 """Status observers must leave the active writer free to atomically replace its file."""
 
-import pytest
 import json
-from publication.status_read import open_shared, latest
+
+import pytest
+
+from publication.status_read import latest, open_shared
 
 
 def test_atomic_replace_keeps_old_reader_working(tmp_path):

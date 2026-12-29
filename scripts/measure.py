@@ -14,8 +14,9 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 from locomotion.dashboard import resources
-from locomotion.runtime import ROOT, START, read
+from locomotion.runtime import ROOT, START
 from publication.monitor import WorkerMeter
+from publication.status_read import latest
 
 
 def measure(stage, arguments, period=10):
@@ -59,7 +60,7 @@ def measure(stage, arguments, period=10):
             # Several independent workers may share the dashboard's last update.
             # Run identifies the measured interval, status is context only.
             try:
-                row["status"] = read(root / "status.json")
+                row["status"] = latest(root / "status.json")
             except (ValueError, OSError):
                 row["status"] = {}
             print(json.dumps(row), file=out, flush=True)
