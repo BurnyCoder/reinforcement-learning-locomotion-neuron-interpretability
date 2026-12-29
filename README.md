@@ -220,11 +220,19 @@ Asking [one question per prompt](reports/experiments/ant/reader-diagnostic.md) m
 
 **We checked the controller against Farama.** The original NumPy implementation slightly changed some commands. We corrected it and retired those traces from the main study. The corrected actor reproduced every tested motor value and hidden response in Stable-Baselines3. Its motion and rewards matched Farama through arrival or timeout. See the [measured comparison](reports/summary.md), [rerun instructions](docs/reference.md), [original data](results/ant/) and [amendment](reports/amendment-01.md).
 
-![Recorded pilot trajectory in MuJoCo with the goal, path and distance](docs/ant.gif)
+### What the unmodified Ant looks like
 
-The animation reconstructs the [first recorded trip](results/ant-sb3/pilot/trips/0000-actor.json) at half speed. The gold sphere marks the destination. The top view shows the arrival radius. The final pose precedes the last action, whose outcome is shown separately.
+These are separate pilot trips with **no neuron edits**. The camera follows Ant on the left. On the right, the white square marks where it started, the teal line traces its path, and the dot marks its current position. The gold sphere on the floor and the circle on the map mark the same goal. Here the map keeps the world's positive Y direction up. The goal can be anywhere on the map.
 
-![Recorded pilot timeout with the trajectory and goal shown at five times normal speed](docs/miss.gif)
+**A successful trip.** Follow the teal dot as Ant curves toward the upper left. It still looks just outside the gold circle in the last frame. The camera shows poses immediately before each command, so the final action carries Ant the rest of the way. Compare “Distance now” beside the map with “Final distance” in the bottom strip.
+
+![Unedited Ant approaches the gold target. The top view shows the route, and the footer records arrival after the last visible pose.](docs/ant.gif)
+
+The [first recorded trip](results/ant-sb3/pilot/trips/0000-actor.json) plays at half speed. Arrival requires entering the circle. Ant can stop short of its exact center.
+
+**A timeout.** The target is now toward the lower right. The path bends left and remains far from the circle. Compare how little the remaining distance changes with how far the simulation clock advances. This longer trip is sped up, so compare the map and clock across the two clips.
+
+![Unedited Ant veers left of a distant target and runs out of time. Sampled poses play at five times normal speed.](docs/miss.gif)
 
 The [missed destination](results/ant-sb3/pilot/trips/0019-actor.json) is also a real trajectory. The controller registered an unhealthy state and never reached its goal before the cap. The same miss occurred in the [original Farama environment](results/reference/comparison-0.29.0.json) with the study's separate body and goal seeds. The different playback speeds are labeled.
 

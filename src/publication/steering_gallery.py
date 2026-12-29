@@ -6,11 +6,11 @@ the published raw results. See docs/video-evidence.md for tie breaking.
 """
 
 from .car_control import showcase as car_showcase
+from .clip_notes import describe_clip, guide
 from .hold_gallery import SITE
 from .holds import heading, unit
 from .posture import label, level
 from .posture_film import annotated_value
-from .posture_gallery import CAPTION
 
 # The same stability target was used in both narrowly directed Ant experiments.
 STABLE = 0.90
@@ -21,12 +21,6 @@ TIERS = (
     "Exploratory evidence from MountainCar",
     "Movements that failed their tests",
 )
-DETAILS = {
-    **CAPTION,
-    "sideways": "The original goal points right on the map. A rightward deviation appears downward. Follow the orange path below the original.",
-    "rotation": "Compare the gold arrows at release. The body turns even as it makes less progress.",
-    "delay": "The edited Ant stays near its starting point, then catches up and reaches the goal in this example.",
-}
 TITLES = {
     "lean": "Torso tilt",
     "hip": "Hip 1 rotated toward negative angles",
@@ -55,8 +49,13 @@ def ordered(holds, posture):
     for study, old in ((holds, True), (posture, False)):
         if not study:
             continue
-        for rep, circ, clip in zip(
-            study["replicate"]["outcomes"], study["bearings"]["outcomes"], study["movies"], strict=True
+        for slot, (rep, circ, clip) in enumerate(
+            zip(
+                study["replicate"]["outcomes"],
+                study["bearings"]["outcomes"],
+                study["movies"],
+                strict=True,
+            )
         ):
             c = rep["candidate"]
             if (
@@ -66,6 +65,7 @@ def ordered(holds, posture):
             ):
                 raise ValueError("Video and estimate are for different neurons")
             row = {
+                "slot": slot,
                 "candidate": c,
                 "name": c["name"],
                 "clip": clip,
@@ -155,10 +155,8 @@ def gallery(holds, posture, car=None, point=None):
                 f"using {next(iter(ngen))} additional starts with goals around the full circle to check how far the effects transfer. "
                 "This [post hoc ordering](docs/video-evidence.md) leaves the original tests unchanged."
             ),
+            guide(rows),
             (
-                "**Teal** follows the original policy. **Purple** shows the first matched random direction. **Orange** holds one neuron fixed. "
-                "Each Ant clip shows a start closest to the median effect at half speed. The hold lasts two simulated seconds. "
-                "Select any animation for its full MP4. "
                 f"[Inspect limb and posture trials]({SITE}#posture) · [Inspect path and turning trials]({SITE}#films) · "
                 "[Compare all estimates](#ant-evidence-by-neuron)"
             ),
@@ -200,9 +198,10 @@ def gallery(holds, posture, car=None, point=None):
             lines.extend(
                 [
                     f"#### {title}",
-                    f"**{verdict}.**{warning} {support(row)}",
-                    f"{DETAILS[row['name']]} [MP4]({url}) · [Start {clip['start']:03d}]({clip['path']})",
+                    describe_clip(row),
                     f"[![{title}. Original, matched random change and held neuron on the same Ant start.](docs/{clip['name']}.gif)]({url})",
+                    f"**{verdict}.**{warning} {support(row)}",
+                    f"[MP4]({url}) · [Recorded start {clip['start']:03d}]({clip['path']})",
                 ]
             )
             table.append(

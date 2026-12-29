@@ -195,7 +195,15 @@ def preview(data):
                         f"{s['arms']['0-hold']['after']:.0%} and {s['arms']['1-hold']['after']:.0%} by the end of the observation window. "
                         "We did not test a different target."
                     ),
-                    f"[![PointMass travels in different directions from the same start. The gold circle marks the fixed goal.](docs/{clip['name']}.gif)]({video})",
+                    (
+                        "Both panels start with the mass already inside the gold target. "
+                        "The teal dot stays near the center. Follow the orange ring in each panel. "
+                        "Holding the neuron on the left sends it diagonally up and right. "
+                        "With the other neuron held, the ring curves down and finishes to the right of center at release. "
+                        "The purple control in that panel travels up and right instead. "
+                        "After release, both orange rings return to the same target. The numbers below the plots average many starts."
+                    ),
+                    f"[![Two PointMass trials. Orange goes up and right in the left plot and curves down in the right plot. Both return to the gold target.](docs/{clip['name']}.gif)]({video})",
                     f"[MP4]({video}) · [Start {clip['start']:03d}]({clip['path']}) · [Explore individual starts and controls]({SITE}#point-movie)",
                 ]
             )
