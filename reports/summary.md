@@ -39,13 +39,13 @@ Layer 3, neuron 34. Mean signed shift +0.002682 simulator units.
 
 Across discovery starts the whole-layer pulse averaged +0.009308 and the sustained goal change averaged -0.011833. This short horizon may be insensitive to turning. Indices start at zero.
 
-Qwen 3.5 produced 1,070 of 2,048 discovery replies. 1,024 native and 46 control descriptions had all three required fields. Of these, 327 exceeded the requested 60 words by whitespace count. All responses are retained. Format checks do not measure prediction quality. Mean request time was 2.82 seconds, excluding loading and input preparation.
+Qwen 3.5 produced 1,442 of 2,048 discovery replies. 1,024 native and 418 control descriptions had all three required fields. Of these, 441 exceeded the requested 60 words by whitespace count. All responses are retained. Format checks do not measure prediction quality. Mean request time was 2.77 seconds, excluding loading and input preparation.
 
 The input audit reconstructed 1,024 writer prompts from 7,470 sampled discovery states. In 882 prompts, adjacent activity bands shared a boundary value. Tied examples can make a proposed response rule ambiguous. The audited prefix included 99 constant targets and 336 targets above their minimum on at most one tenth of the sampled frames. The original selection and tie handling were retained.
 
 The longest validation pose repeated across an eight-pair text stress check with the longest audited description used 5,764 tokenizer IDs. The local request budget was 8,192 tokens including up to 256 output tokens. This estimate excludes chat formatting and uses the separately released tokenizer.
 
-Across 296 samples, mean CPU utilization was 58.6% and mean RAM use was 71.6%. Peak sampled RAM was 30.81 GiB. Mean GPU utilization was 76.3% and mean video memory use was 69.6%. Peak sampled video memory was 6.47 GiB. These readings include other applications and cover only the logged intervals.
+Across 394 samples, mean CPU utilization was 62.9% and mean RAM use was 73.8%. Peak sampled RAM was 30.81 GiB. Mean GPU utilization was 76.2% and mean video memory use was 69.8%. Peak sampled video memory was 6.47 GiB. These readings include other applications and cover only the logged intervals.
 
 ![Goal response over five decisions, discovery](../docs/goal-response-discovery.png)
 

@@ -312,6 +312,9 @@ def render(base: Path):
     _write(reports / "findings.typ", "\n\n".join(["*" + stage + "*", *typ]))
     src = reports / "paper.typ"
     if src.is_file():
+        from publication import opening
+
+        opening.render(base, root, data)
         if shutil.which("typst"):
             subprocess.run(["typst", "compile", "--root", str(base.resolve()), str(src),
                             str(src.with_suffix(".pdf"))], check=True)

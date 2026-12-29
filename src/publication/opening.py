@@ -1,0 +1,158 @@
+"""Build the manuscript opening and paired pilot examples from archived evidence.
+
+The introduction is always regenerated. Display rates are checked against the
+same-start raw arm records, including time-zero hits.
+"""
+
+from xml.etree import ElementTree as ET
+
+from locomotion.runtime import read
+
+from .heldout import criterion
+
+LABELS = {
+    "actor": "Original actor",
+    "shuffled": "Shuffled goal",
+    "random": "Random actions",
+    "zero": "Zero actions",
+}
+
+
+def trials(folder, pilot):
+    """Match reset seeds and scoring targets across conditions, then check every rate."""
+    rows = {key: [] for key in LABELS}
+    for i in range(pilot["starts"]):
+        keys = set()
+        for arm in LABELS:
+            record = read(folder / f"{i:04d}-{arm}.json")
+            if (record["arm"], record["start_id"]) != (arm, i):
+                raise ValueError(f"Incorrect trial ID at {i}")
+            keys.add((record["body_seed"], record["goal_seed"], record["start_distance"]))
+            immediate = record["steps"] == 0
+            if immediate != (record["start_distance"] <= 0.20) or (immediate and not record["hit"]):
+                raise ValueError(f"Time-zero arrival mismatch at {i}")
+            rows[arm].append("inside" if immediate else "hit" if record["hit"] else "miss")
+        if len(keys) != 1:
+            raise ValueError(f"Different initial states in comparison {i}")
+    for arm, states in rows.items():
+        rate = (len(states) - states.count("miss")) / len(states)
+        if states.count("inside") != pilot["time_zero"] or rate != pilot["success"][arm]:
+            raise ValueError(f"Pilot arrival mismatch for {arm}")
+    return rows
+
+
+def chart(rows):
+    """Render a vector matrix. Shapes as well as color distinguish outcomes."""
+    n = len(rows["actor"])
+    ink, teal, clay = "#102f35", "#007464", "#a13e12"
+    root = ET.Element(
+        "svg",
+        {
+            "xmlns": "http://www.w3.org/2000/svg",
+            "width": "1080",
+            "height": "244",
+            "viewBox": "0 0 1080 244",
+            "role": "img",
+            "aria-labelledby": "title",
+        },
+    )
+    ET.SubElement(
+        root, "title", id="title"
+    ).text = f"Pilot arrivals in all {n} starts and four conditions"
+    ET.SubElement(root, "rect", width="1080", height="244", fill="#f3f6f4", rx="14")
+
+    def text(x, y, label, bold=False, size=20):
+        element = ET.SubElement(root, "text", x=str(x), y=str(y), fill=ink)
+        element.set("font-family", "Arial, sans-serif")
+        element.set("font-weight", "bold" if bold else "normal")
+        element.set("font-size", str(size))
+        element.text = label
+
+    def symbol(parent, x, y, state):
+        if state == "hit":
+            ET.SubElement(parent, "circle", cx=str(x), cy=str(y), r="8", fill=teal)
+        elif state == "miss":
+            ET.SubElement(
+                parent,
+                "rect",
+                x=str(x - 6),
+                y=str(y - 2),
+                width="12",
+                height="4",
+                fill="#72888a",
+                rx="2",
+            )
+        else:
+            ET.SubElement(parent, "path", d=f"M{x},{y - 10} l10,10 -10,10 -10,-10 z", fill=clay)
+
+    text(22, 31, "GoalReachAnt   /   Pilot", True, 22)
+    for x, label, state in (
+        (399, "Arrived", "hit"),
+        (552, "Timeout", "miss"),
+        (703, "Inside at reset", "inside"),
+    ):
+        symbol(root, x, 25, state)
+        text(x + 17, 31, label)
+    text(965, 31, "Hits", True)
+    for i, (arm, label) in enumerate(LABELS.items()):
+        y = 73 + i * 38
+        text(22, y + 7, label, True)
+        states = rows[arm]
+        for j, state in enumerate(states):
+            cell = ET.SubElement(root, "g", {"data-result": state})
+            ET.SubElement(cell, "title").text = f"{label}, start {j}, {state}"
+            symbol(cell, 195 + int(748 * (j + 0.5) / n), y, state)
+        text(965, y + 7, f"{n - states.count('miss')} / {n}", True)
+    for j in range(0, n, 4):
+        x = 195 + int(748 * (j + 0.5) / n)
+        text(x - 5 if j < 10 else x - 10, 230, str(j), size=17)
+    text(22, 230, "Start index", size=17)
+    return ET.tostring(root, encoding="unicode")
+
+
+def summary(data):
+    """Report each stage only after its complete output is available."""
+    sentences = []
+    if primary := data.get("rules"):
+        verdict, _ = criterion(primary["ci"])
+        low, high = primary["ci"]
+        sentences.append(
+            f"On held-out starts, the advantage of neurons over rotations was {primary['delta']:+.4f} "
+            f"in prediction skill (95% interval {low:+.4f} to {high:+.4f}). "
+            f"The registered primary prediction was {verdict}."
+        )
+    else:
+        pilot = data.get("pilot", {})
+        if pilot.get("complete"):
+            n = pilot["starts"]
+            successes = [round(n * pilot["success"][arm]) for arm in ("actor", "shuffled")]
+            sentences.append(
+                f"In an engineering pilot, the actor reached {successes[0]} of {n} destinations "
+                f"with the original instructions and {successes[1]} when following shuffled goals."
+            )
+        sentences.append("The primary comparison awaits the held-out prediction test.")
+    language = data.get("language", {})
+    if language.get("complete"):
+        native = language["native"]
+        sentences.append(
+            f"The language evaluation on native neurons was {native['conclusion']} "
+            f"with a gain of {100 * native['gain']:+.2f} percentage points over shuffled descriptions."
+        )
+    h3 = data.get("steering", {})
+    if h3.get("inference_ready"):
+        total = len(h3["candidates"])
+        passed = sum(c["supported"] for c in h3["candidates"])
+        sentences.append(f"Of {total} prespecified candidates, {passed} met all steering criteria.")
+    return " ".join(sentences)
+
+
+def render(base, root, data):
+    """Create the version-specific Typst fragment without network or policy calls."""
+    source = f"#let measured = [{summary(data)}]\n"
+    if data.get("pilot", {}).get("complete"):
+        rows = trials(root / "pilot/trips", data["pilot"])
+        (base / "docs/paired-pilot.svg").write_text(chart(rows), encoding="utf-8", newline="\n")
+        source += '#let arrivals = image("../docs/paired-pilot.svg", width: 100%)\n'
+    else:
+        source += "#let arrivals = none\n"
+    (base / "reports/opening.typ").write_text(source, encoding="utf-8", newline="\n")

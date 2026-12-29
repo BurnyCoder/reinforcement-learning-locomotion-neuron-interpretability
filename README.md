@@ -22,6 +22,10 @@ The animation reconstructs the [first recorded trip](results/ant-sb3/pilot/trips
 
 The [missed destination](results/ant-sb3/pilot/trips/0019-actor.json) is also a real trajectory. The controller registered an unhealthy state and never reached its goal before the cap. The same miss occurred in the [original Farama environment](results/reference/comparison-0.29.0.json) with the study's separate body and goal seeds. The different playback speeds are labeled.
 
+![Every paired pilot start for the original actor, shuffled goals, random actions and zero actions](docs/paired-pilot.svg)
+
+Each column has the same initial pose and scored destination across conditions. A diamond means the body started inside the arrival radius. The zero-action controller earns its only hit there. The [chart generator](src/publication/opening.py) checks the initial distances, seed pairs and arrival rates against the [raw records](results/ant-sb3/pilot/trips/).
+
 **Study record** · [Live explorer](https://burnycoder.github.io/reinforcement-learning-locomotion-neuron-interpretability/) · [Generated findings](reports/summary.md) · [Paper](reports/paper.pdf) · [Preregistration](reports/preregistration.md) · [Design review](reports/reviews/01-design.md) · [Progress](reports/progress.md) · [Hugging Face collection](https://huggingface.co/collections/BurnyCoder/locomotion-neuron-interpretability-6b33b844d785d4a0848371bf)
 
 ![Ant pilot, first-hit comparison, controller and trace](docs/overview.png)
