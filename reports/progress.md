@@ -206,6 +206,8 @@ With one pair, Gemma chose A on 54.7% of exact, 54.7% of reversed and 27.3% of u
 All checkpoints are pretrained. No hosted inference or GPU rental charges were incurred. Electricity is unmetered. The [run matrix](runs.md) lists the remaining models and circuits. See the [local monitor](http://127.0.0.1:18436/) for live progress.
 <!-- end-measured-progress -->
 
+2026-12-29 20:56:38 UTC · Additional Ant films are the immediate priority. The added protocol distinguishes torso posture, joint motion and whole-body flight. PointMass explanation writing is running locally on the GPU. The two PointMass bundles passed independent download and per-episode verification. No paid inference or policy training.
+
 2026-12-29 20:52:44 UTC · Both PointMass trajectory archives now match their local SHA-256 digests on GitHub and the Hub. Downloaded discovery independently and checked every episode in the archive. The next priority is an additional Ant study of visually distinct effects. Local PointMass explanations will proceed in parallel on a different resource.
 
 2026-12-29 20:49:34 UTC · PointMass discovery and validation passed independent state and reward checks. Fitted the numerical descriptions and screened units for the matched-state experiment. The next stages are local Qwen descriptions and a separate sustained-direction screen. No controller was trained. The first public ZIP was verified on GitHub but skipped on the Hub. Its absence triggered a failed digest check, so the archive mirror is being verified separately.
