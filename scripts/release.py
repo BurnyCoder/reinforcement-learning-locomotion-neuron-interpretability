@@ -1,7 +1,6 @@
 """Publish a reproducible snapshot of a pushed commit, never the working tree."""
 
 import argparse
-import io
 import subprocess
 import tempfile
 import zipfile
@@ -9,6 +8,34 @@ from pathlib import Path
 
 REPO = "BurnyCoder/reinforcement-learning-locomotion-neuron-interpretability"
 DATA = "BurnyCoder/locomotion-neuron-interpretability"
+
+
+def archive_paths(files):
+    """Keep the Windows command short even when many nested panels were added."""
+    if len(" ".join(files)) < 12000:
+        return files
+    paths = sorted({"/".join(f.split("/")[:3]) if f.startswith("results/") else f for f in files})
+    # An empty path list requests a full Git archive. extract() still uses the exact names.
+    return paths if len(" ".join(paths)) < 12000 else []
+
+
+def extract(path, destination, selection):
+    """Extract exactly the committed delta, even when Git bundled whole directories."""
+    with zipfile.ZipFile(path) as archive:
+        available = {info.filename for info in archive.infolist() if not info.is_dir()}
+        members = set(selection) if selection else available
+        if members - available:
+            raise ValueError("Selected files missing from the committed snapshot")
+        for name in members:
+            file = Path(name)
+            if (
+                file.suffix.lower() in {".gguf", ".zip", ".pt", ".pth", ".pkl", ".pem", ".safetensors"}
+                or file.name.lower() == ".env"
+                or ".." in file.parts
+                or file.is_absolute()
+            ):
+                raise ValueError(f"Unexpected artifact {name}")
+        archive.extractall(destination, members=sorted(members))
 
 
 def publish():
@@ -27,22 +54,27 @@ def publish():
         selection = sorted(set(paths.decode().split("\0")[:-1]) | {"README.md"})
         if any(not Path(p).is_file() for p in selection):
             raise ValueError("This release includes deletions. Reconcile the Hub before publishing.")
-        if len(selection) > 300:
-            # Keep Windows command lines short even for thousands of episode records.
-            selection = sorted(
-                {str(Path(p).parent) if p.startswith("results/") else p for p in selection}
-            )
-    raw = subprocess.check_output(["git", "archive", "--format=zip", rev, "--", *selection])
-    with tempfile.TemporaryDirectory(dir=".") as name:
-        root = Path(name)
-        with zipfile.ZipFile(io.BytesIO(raw)) as archive:
-            for file in archive.namelist():
-                if (
-                    Path(file).suffix in {".gguf", ".zip", ".pt", ".pkl", ".pem"}
-                    or Path(file).name == ".env"
-                ):
-                    raise ValueError(f"Unexpected artifact {file}")
-            archive.extractall(root)
+    Path("artifacts").mkdir(exist_ok=True)
+    with tempfile.TemporaryDirectory(dir="artifacts") as name:
+        root = Path(name) / "upload"
+        # A file-backed Git archive avoids duplicating the full replay corpus in RAM.
+        # https://git-scm.com/docs/git-archive
+        bundle = Path(name) / "snapshot.zip"
+        subprocess.run(
+            [
+                "git",
+                "archive",
+                "--format=zip",
+                "-0",
+                "-o",
+                str(bundle),
+                rev,
+                "--",
+                *archive_paths(selection),
+            ],
+            check=True,
+        )
+        extract(bundle, root, selection)
         card = root / "README.md"
         card.write_text(
             "---\npretty_name: Locomotion neuron interpretability\ntags:\n- reinforcement-learning\n"
@@ -52,8 +84,7 @@ def publish():
             "Research artifacts for simulated locomotion. Use the included Python scripts to read "
             "the per-start NumPy archives and JSON summaries when available. The "
             "[GoalReachAnt checkpoint](https://huggingface.co/BurnyCoder/GoalReachAnt) is hosted "
-            "separately. No personal data are required.\n\n"
-            + card.read_text(encoding="utf-8"),
+            "separately. No personal data are required.\n\n" + card.read_text(encoding="utf-8"),
             encoding="utf-8",
         )
         subprocess.run(
