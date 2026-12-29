@@ -1,5 +1,7 @@
 # Progress
 
+2026-12-29 · [Reference correction](amendment-01.md). The Qwen discovery writer was stopped after an expanded action check exceeded the prospective tolerance. Its [partial replies](../results/ant/language/write/) describe retired data. Rerun the early phases under a new result root after independent SB3 and Farama comparisons. The frozen hypotheses and thresholds are unchanged.
+
 2026-12-29 · Local inference retry succeeded. The [Ollama pilot](../results/ant/language/pilot-ollama/) used the same Qwen checkpoint and revised shared coordinate description. [Timing and sampled system consumption](summary.md) include a long initial call. The [engineering review](reviews/03-engineering.md) separates data consistency from scientific findings. Next comes the full Qwen discovery pass, then Gemma calibration. The locked test is still unopened. No remote inference or rental costs were incurred.
 
 2026-12-29 · [Discovery](../results/ant/discovery/summary.json), [validation](../results/ant/validation/summary.json), [native rules](../results/ant/rules/) and [paired discovery](../results/ant/steering/discovery/summary.json) completed. The [first Qwen pilot](../results/ant/language/pilot/) produced complete JSON answers. No model was trained. The first server subsequently exited and its executable was no longer present. The retry uses the installed local Ollama runtime and the same weights. The test splits remain sealed. See [the decision log](experiments/ant/learnings.md).

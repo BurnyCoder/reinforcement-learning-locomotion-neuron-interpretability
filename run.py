@@ -14,6 +14,7 @@ def main():
     parser.add_argument(
         "phase",
         choices=[
+            "reference",
             "pilot",
             "discovery",
             "validation",
@@ -86,6 +87,13 @@ def main():
     import truststore
 
     truststore.inject_into_ssl()
+    if phase == "reference":
+        from locomotion.parity import run
+
+        return run()
+    import torch
+
+    torch.set_num_threads(1)
     from threadpoolctl import threadpool_limits
 
     from locomotion import rollouts, steering

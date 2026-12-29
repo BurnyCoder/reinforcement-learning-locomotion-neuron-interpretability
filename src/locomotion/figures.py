@@ -250,7 +250,7 @@ def _footer(c, p):
                               "at least one failed simulator health check.")):
         c.text(968, 1773+i*37, line, 21, INK, width=565)
     c.text(64, 1962, "Libor “Burny” Burian    /    Hypercurious Lab", 20, INK, True)
-    c.text(1535, 1962, "Source    results/ant/pilot    +    results/ant/steering", 19, MUTED, anchor="rm")
+    c.text(1535, 1962, "Source    results/ant-sb3/pilot    +    results/ant-sb3/steering", 19, MUTED, anchor="rm")
 
 
 def render_figures(base: Path, data: dict):

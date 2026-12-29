@@ -1,5 +1,7 @@
 # Which neurons steer a walking agent?
 
+**Engineering correction.** An expanded PyTorch check found a motor discrepancy that the initial single-reset check missed. The [amendment](reports/amendment-01.md) retires the NumPy discovery run and retains its records for comparison. No locked tests have been opened. Treat the original figures below as historical until the reference replay is complete.
+
 Imagine a four-legged robot that must walk to a target. If a neuron lights up when the target is to its left, what does that tell us? It may help the robot steer, or it may just respond when a particular leg is bent.
 
 We test these possibilities in [Farama's GoalReachAnt](https://github.com/Farama-Foundation/Minari-Dataset-Generation-Scripts/blob/a8b7c7736451d422c46843876dccc0e078ec922b/scripts/D4RL/antmaze/GoalReachAnt_model.zip). We hold the body still, change the target, and then copy a single neuron's response from the alternative goal for one decision. We measure the motor command, the subsequent path and whether the robot reaches the original goal.

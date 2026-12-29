@@ -1,5 +1,6 @@
 """Publish a reproducible snapshot of a pushed commit, never the working tree."""
 
+import argparse
 import io
 import subprocess
 import tempfile
@@ -14,7 +15,19 @@ def publish():
     """Only distribute versioned research artifacts and third-party source links."""
     rev = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()
     subprocess.run(["git", "merge-base", "--is-ancestor", rev, "origin/main"], check=True)
-    raw = subprocess.check_output(["git", "archive", "--format=zip", rev])
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--since", help="Last mirrored GitHub commit for additive updates")
+    since = parser.parse_args().since
+    selection = []
+    if since:
+        subprocess.run(["git", "merge-base", "--is-ancestor", since, rev], check=True)
+        paths = subprocess.check_output(
+            ["git", "diff", "--name-only", "--no-renames", "-z", since, rev]
+        )
+        selection = sorted(set(paths.decode().split("\0")[:-1]) | {"README.md"})
+        if any(not Path(p).is_file() for p in selection):
+            raise ValueError("This release includes deletions. Reconcile the Hub before publishing.")
+    raw = subprocess.check_output(["git", "archive", "--format=zip", rev, "--", *selection])
     with tempfile.TemporaryDirectory(dir=".") as name:
         root = Path(name)
         with zipfile.ZipFile(io.BytesIO(raw)) as archive:
