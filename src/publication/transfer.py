@@ -346,6 +346,10 @@ def attach(root, data):
         if edits.get("complete"):
             details["candidates"] = edits["candidates"]
             details["identical"] = edits.get("identical_fraction")
+            if row["key"] == "car-ars" and edits.get("matched"):
+                from .velocity_claims import evaluate
+
+                details["velocity"] = evaluate(folder, edits)
         output.append(details)
     data["transfer"] = output
 
