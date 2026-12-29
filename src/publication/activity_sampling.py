@@ -71,7 +71,7 @@ def changed(proof, sample=False):
     return np.flatnonzero(proof["sample_changes" if sample else "different"]).tolist()
 
 
-def _hidden(data, widths):
+def hidden(data, widths):
     """Ant stores layer-major responses together. Transfer actors use one array per layer."""
     if "h" in data:
         h = data["h"]
@@ -109,7 +109,7 @@ def audit(root):
     for split in SPLITS:
         folder, meta, sample = source(root, split)
         with np.load(sample) as data:
-            full_sample = _hidden(data, widths)
+            full_sample = hidden(data, widths)
             if split == "discovery":
                 np.testing.assert_array_equal(np.ptp(full_sample, axis=0) == 0, std.ravel() == 0)
                 reference = full_sample[0, ids]
@@ -132,7 +132,7 @@ def audit(root):
             if fingerprint(path) != expected:
                 raise ValueError(f"Unverified trajectory {path}")
             with np.load(path) as trial:
-                a = _hidden(trial, widths)
+                a = hidden(trial, widths)
                 if len(a) != max(1, len(trial["action"])):
                     raise ValueError("Missing or repeated frames")
                 ix = sample_index(len(trial["action"]))

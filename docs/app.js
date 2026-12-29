@@ -214,7 +214,7 @@ function syncRecord() {
   put("positive", p < 1 && p > .99999 ? ">99.999%" : precise(100 * p) + "%");
   put("mean", precise(r.mean));
   put("std", precise(r.std));
-  put("constant", r.std === 0 ? "This neuron was constant on these samples." : "");
+  put("constant", r.std === 0 ? constantNote("ant-sb3",r) : "");
   put("unit-rule", r.rule || "No fitted rule available.");
   put("unit-description", r.description?.trim() || "No description available for this neuron.");
   show("swap-details", finite(r.swap) || finite(r.control));
@@ -1071,7 +1071,7 @@ function showTransfer(data) {
       put("transfer-formula",u?"Short formula · "+u.formula:"");
       show("transfer-tree",u); put("transfer-rule",u?.rule || "");
       let note=[];
-      if (u?.std===0) note.push("Constant on the discovery sample.");
+      if (u?.std===0) note.push(constantNote(r.key,u));
       if (finite(u?.skill)) note.push("Held-out tree skill "+number(u.skill,5)+".");
       if (u?.swap) note.push("The command moved "+signed(u.swap.swap_projection,6)+" along the donor direction. "+
         "Relative to matched peers "+signed(u.swap.over_peers,6)+", relative to random directions "+signed(u.swap.over_random,6)+
@@ -1502,7 +1502,22 @@ function showFilms(h) {
   if(location.hash==="#films") $("films").scrollIntoView();
 }
 
+// A constant discovery sample may miss a short pulse. Show the complete
+// counts on intact trajectories separately from the sample used for scoring.
+function constantNote(key,unit) {
+  const label="Constant on the discovery sample.";
+  const check=app.sampling?.[key];
+  if (!check) return label;
+  const j=check.units.findIndex(([l,u])=>l===unit.layer && u===unit.unit);
+  if (j<0) return label;
+  return label+" Frames with a different value in the full recordings · "+
+    Object.entries(check.splits).map(([name,s])=>
+      name+" "+number(s.different[j],0)+"/"+number(s.frames,0)
+    ).join(" · ")+".";
+}
+
 function render(data) {
+  app.sampling=data.activity_sampling;
   put("stage", data.stage);
   app.calibration = data.language?.calibration?.passed;
   const time = new Date(data.updated);
