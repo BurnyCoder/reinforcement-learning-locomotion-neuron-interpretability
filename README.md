@@ -12,7 +12,9 @@ The controllers have already learned from rewards. We keep their weights fixed. 
 
 [Inspect the random rotations](https://burnycoder.github.io/reinforcement-learning-locomotion-neuron-interpretability/#fit-summary) to see how individual draws differ. Prediction tells us what a neuron responds to. The steering trials test how changing that response affects movement.
 
-**No candidate passed the steering test.** Several rules predicted which target would make a neuron more active. Copying that activity changed the motor commands. The ant's path did not reliably shift toward the other target more than it did under the matched controls. [Compare the swaps](https://burnycoder.github.io/reinforcement-learning-locomotion-neuron-interpretability/#causal) with random changes of the same size, from the same pose.
+**No Ant candidate passed the original five-decision steering test.** Several rules predicted which target would make a neuron more active. Copying that activity changed the motor commands. The ant's path did not reliably shift toward the other target more than it did under the matched controls. [Compare the swaps](https://burnycoder.github.io/reinforcement-learning-locomotion-neuron-interpretability/#causal) with random changes of the same size, from the same pose.
+
+**A hill-climbing neuron changed the push.** In the [smallest policy](reports/experiments/car-ars/experiment.md), a neuron responded more on the leftward pass. Swapping its value changed the command toward the one used on the opposite pass more than matched controls did. Holding that neuron at zero delayed arrival. The cars still reached the flag. The [review](reports/reviews/16-car-ars.md) also explains a case where Qwen got the direction backwards.
 
 ![Candidate displacement compared with the original path, matched peers and random directions](docs/steering-effects.svg)
 
@@ -149,7 +151,7 @@ The [run matrix](reports/runs.md) links the weights and gives the layers, interv
 | Controller | Stage | Neurons | Qwen | Gemma | Tree gap | Language |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | [GoalReachAnt](reports/experiments/ant/experiment.md) | Neuron study complete | 1,024 | 2,048 | 2,048 | +0.0599 | inconclusive |
-| [MountainCar ARS](reports/experiments/car-ars/experiment.md) | Inputs frozen | 16 | 32 | 0 | — | inconclusive |
+| [MountainCar ARS](reports/experiments/car-ars/experiment.md) | Neuron study complete | 16 | 32 | 32 | +0.0628 | inconclusive |
 | MountainCar PPO | Awaiting pilot | 128 | 0 | 0 | — | — |
 | PointMass | Awaiting pilot | 500 | 0 | 0 | — | — |
 | Swimmer | Awaiting pilot | 128 | 0 | 0 | — | — |

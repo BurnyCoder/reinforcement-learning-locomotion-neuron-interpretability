@@ -3,15 +3,15 @@
 <!-- measured-progress -->
 ## Study coverage
 
-Rules cover 1,040 of the 2,436 planned neurons (42.7%). 1 of 7 policies have completed the neuron comparisons. These counts describe coverage. They do not measure elapsed or remaining compute.
+Rules cover 1,040 of the 2,436 planned neurons (42.7%). 2 of 7 policies have completed the neuron comparisons. These counts describe coverage. They do not measure elapsed or remaining compute.
 
-The [plan](plan.md) has three stages for each controller, covering individual neurons, circuit analysis and reconstruction. Counting these equally gives 1 of 21 completed controller stages (4.8%). Circuit runs have yet to start. This coarse count assigns no partial credit to work underway.
+The [plan](plan.md) has three stages for each controller, covering individual neurons, circuit analysis and reconstruction. Counting these equally gives 2 of 21 completed controller stages (9.5%). Circuit runs have yet to start. This coarse count assigns no partial credit to work underway.
 
-The remaining 2,792 Qwen targets and 2,824 Gemma panels would use about 3.67 hours of local inference at the latest sampled rates (1.70 and 3.00 seconds per target). Prompt sizes differ by controller. Calibration, startup, simulation, estimates, reviews and publication take additional time. No fixed waiting period is scheduled between stages.
+The remaining 2,792 Qwen targets and 2,792 Gemma panels would use about 2.70 hours of local inference at the latest sampled rates (1.70 and 1.78 seconds per target). Prompt sizes differ by controller. Calibration, startup, simulation, estimates, reviews and publication take additional time. No fixed waiting period is scheduled between stages.
 
 | Later policy | Stage | Rules | Qwen | Gemma | Matched starts |
 | --- | --- | ---: | ---: | ---: | ---: |
-| MountainCar ARS | Inputs frozen | 16/16 | 32/32 | 0/32 | — |
+| MountainCar ARS | Neuron study complete | 16/16 | 32/32 | 32/32 | 127/128 |
 | MountainCar PPO | Awaiting pilot | 0/128 | 0/256 | 0/256 | — |
 | PointMass | Awaiting pilot | 0/500 | 0/1000 | 0/1000 | — |
 | Swimmer | Awaiting pilot | 0/128 | 0/256 | 0/256 | — |
@@ -26,6 +26,7 @@ The Windows samples below isolate the dedicated model runner’s busiest GPU eng
 | --- | --- | --- | ---: | ---: | ---: | ---: | ---: |
 | MountainCar ARS | write | 2026-12-29T18:57:03 | 32.3 | 73.7% | 39.5% | 6.9% | 6.2% |
 | MountainCar ARS | calibrate | 2026-12-29T19:01:23 | 12.2 | 55.6% | 21.7% | 7.0% | 11.5% |
+| MountainCar ARS | judge | 2026-12-29T19:05:12 | 32.4 | 45.9% | 21.7% | 6.9% | 11.5% |
 
 Whole-computer means by transfer phase include other programs and concurrent runs. Worker means cover the stage process and its descendants. They exclude the separate inference server. Worker CPU samples require unchanged process membership. Working sets can include shared pages. A short phase can lack any eligible interval.
 
@@ -40,6 +41,11 @@ Whole-computer means by transfer phase include other programs and concurrent run
 | MountainCar ARS | llm-write | 11 | 19.7% | 70.1% | 42.0% | 47.6% | 0.73% | 0.82% |
 | MountainCar ARS | llm-calibrate | 11 | 16.1% | 73.7% | 17.5% | 63.8% | 0.74% | 0.81% |
 | MountainCar ARS | freeze | 4 | 20.3% | 77.3% | 3.2% | 49.6% | 6.03% | 0.48% |
+| MountainCar ARS | test | 13 | 30.7% | 76.7% | 11.8% | 50.9% | 5.98% | 0.65% |
+| MountainCar ARS | llm-judge | 8 | 51.7% | 81.8% | 32.1% | 54.0% | 1.54% | 0.78% |
+| MountainCar ARS | steer-test | 5 | 65.0% | 83.0% | 48.0% | 54.9% | 29.85% | 3.29% |
+| MountainCar ARS | score | 2 | 54.5% | 83.4% | 14.5% | 53.5% | 8.10% | 0.50% |
+| MountainCar ARS | llm-score | 1 | 25.7% | 79.2% | 3.0% | 50.9% | — | 0.08% |
 
 ## Ant snapshot from the archived records
 
@@ -159,6 +165,8 @@ With one pair, Gemma chose A on 54.7% of exact, 54.7% of reversed and 27.3% of u
 
 All checkpoints are pretrained. No hosted inference or GPU rental charges were incurred. Electricity is unmetered. The [run matrix](runs.md) lists the remaining models and circuits. See the [local monitor](http://127.0.0.1:18436/) for live progress.
 <!-- end-measured-progress -->
+
+2026-12-29 19:09:49 UTC · The [MountainCar ARS neuron study](experiments/car-ars/experiment.md) finished. Its [independent review](reviews/16-car-ars.md) verified the matched-pair motor result and found opposite outcomes for two literal language predictions. The next priority is a separate Ant study of sustained interventions with matched controls and motion videos. The original Ant test, its negative result, the rest of the controller roster and the reserved circuit splits stay intact.
 
 2026-12-29 19:02:30 UTC · Gemma [failed calibration](../results/transfer/car-ars/language/calibrate/calibration.json) despite valid answer formats. The [manual check](reviews/16-car-ars.md) recovered the answer key from the printed observations. Numerical and causal comparisons remain independent. [The lock](../results/transfer/car-ars/freeze.json) precedes test trials. Test runs follow after verification on both hosts.
 

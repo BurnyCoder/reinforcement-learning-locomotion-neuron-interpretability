@@ -67,6 +67,8 @@ The [analysis](../src/transfer/outcomes.py) compares commands along the line bet
 
 ## Local descriptions and reading
 
+After both intervention phases, run `uv run --frozen python scripts/audit_transfer_edits.py car-ars` with the corresponding key. The [independent audit](../src/publication/transfer_effect_audit.py) recomputes the original and donor command comparison, distances, scalar selection, peer ranks, selected paired contrasts and duration, arrival, speed and fall comparisons using the recorded interventions. It checks the stored motor values and sampled outcomes without re-running the simulation.
+
 Use the [local server and model settings](../README.md) for Ant with `ANT_BACKEND=ollama`, `LLAMA_BATCH=8` and the loopback `LLAMA_URL` in the project’s private `.env`. These phases use the [registered protocol](../reports/transfer-protocol.md#numerical-and-language-comparisons) and the [same decoding and request cache](../src/locomotion/language.py) as Ant. All phases accept one controller key. Launch each separately using `uv run --frozen python scripts/measure.py transfer car-ars PHASE`, replacing `PHASE` with the phase name.
 
 1. Run `llm-write` after `fit`. Qwen receives labeled discovery observations only. The [glossary and examples](../src/transfer/prompts.py) use each body's actual input columns. A constant unit keeps its place in each comparison.
