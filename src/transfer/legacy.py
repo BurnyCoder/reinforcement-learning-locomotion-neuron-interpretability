@@ -25,7 +25,9 @@ def reference_version(index):
 
 def paths(index, root=BASE):
     """Release-specific policy code, Gym source and the shared optional dependencies."""
-    return [root / reference_version(index), root / "gym-0.21.0", root / "common"]
+    # Hopper uses global coordinates. https://github.com/Farama-Foundation/Gymnasium/issues/597
+    physics = [root / "mujoco-2.3.3"] if index in (3, 4) else []
+    return [root / reference_version(index), root / "gym-0.21.0", *physics, root / "common"]
 
 
 def activate(index):

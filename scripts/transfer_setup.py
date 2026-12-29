@@ -40,7 +40,7 @@ def package(url, filename, digest):
 
 
 def setup():
-    """Only the project venv supplies NumPy, PyTorch, MuJoCo, SciPy and the Ant dependencies."""
+    """Keep the original project environment and isolate the old XML reader."""
     truststore.inject_into_ssl()
     gym = package(
         GYM, "gym-0.21.0.tar.gz", "0fd1ce165c754b4017e37a617b097c032b8c3feb8a0394ccc8777c7c50dddff3"
@@ -69,6 +69,7 @@ def setup():
         ("common", ["-r", "configs/transfer-requirements.txt"]),
         ("1.5.1a8", ["stable-baselines3==1.5.1a8", "sb3-contrib==1.5.1a8"]),
         ("1.7.0", ["stable-baselines3==1.7.0"]),
+        ("mujoco-2.3.3", ["mujoco==2.3.3"]),
     ):
         subprocess.run(
             [
@@ -85,26 +86,45 @@ def setup():
             ],
             check=True,
         )
-    for i in range(3):
+    for i in range(4):
         subprocess.run([sys.executable, "-I", __file__, "--imports", str(i)], check=True)
 
 
 def imports(i):
-    """Check that the legacy imports are isolated. No simulation or model calls."""
+    """Check library imports and compile the unmodified XML. No policy or simulation steps."""
+    from locomotion.runtime import save_json
     from transfer.legacy import activate
 
     gym, sb3 = activate(i)
-    print(gym.__version__, sb3.__version__)
+    report = {"gym": gym.__version__, "sb3": sb3.__version__, "policy_evaluated": False}
     if i == 0:
         import Box2D
         import sb3_contrib
 
-        print(sb3_contrib.__version__, Box2D.__version__)
+        report.update(contrib=sb3_contrib.__version__, box2d=Box2D.__version__)
     if i == 2:
         from dm_control import suite
 
         if ("point_mass", "easy") not in suite.ALL_TASKS:
             raise RuntimeError("The Control Suite does not include point_mass/easy")
+        report["task"] = "point_mass/easy"
+    if i == 3:
+        import mujoco
+
+        if mujoco.__version__ != "2.3.3":
+            raise RuntimeError("Unexpected XML compiler")
+        report["mujoco"] = mujoco.__version__
+        for name in ("hopper", "swimmer"):
+            xml = Path(gym.__file__).parent / "envs/mujoco/assets" / f"{name}.xml"
+            model = mujoco.MjModel.from_xml_path(str(xml))
+            report[name] = {
+                "sha256": hashlib.sha256(xml.read_bytes()).hexdigest(),
+                "nq": model.nq,
+                "nv": model.nv,
+                "nu": model.nu,
+            }
+    print(report)
+    save_json(Path("results/sources/imports") / f"check-{i}.json", report)
 
 
 if __name__ == "__main__":
