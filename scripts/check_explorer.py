@@ -23,6 +23,22 @@ def main():
             page.goto(url, wait_until="domcontentloaded")
         data = expected.value.json()
         page.locator("#response").wait_for(timeout=5500)
+        if "rules" in data:
+            rules = data["rules"]
+            assert page.locator("#fit-summary").is_visible()
+            select = page.locator("#rotation")
+            for number in range(rules["rotations"]):
+                select.fill(str(number))
+                for layer, scores in enumerate(rules["layer_scores"]):
+                    actual = page.locator(f"#mix-{layer}").inner_text()
+                    assert float(actual) == round(scores[1 + number], 5)
+            for width in (1360, 390):
+                page.set_viewport_size({"width": width, "height": 920})
+                assert page.evaluate("document.documentElement.scrollWidth") == width
+                page.locator("#fit-summary").screenshot(path=f"artifacts/rules-{width}.png")
+        else:
+            assert page.locator("#fit-summary").count() == 1
+            assert not page.locator("#fit-summary").is_visible()
         if data.get("test", {}).get("audit"):
             for phase in ("test", "pilot", "test"):
                 page.select_option("#arrival-split", phase)
