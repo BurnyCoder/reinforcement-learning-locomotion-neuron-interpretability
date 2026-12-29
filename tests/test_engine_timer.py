@@ -32,3 +32,16 @@ def test_bad_timers_suppress_whole_gpu_estimate(end):
     measured = interval(row)
     assert measured["gpu"] is None and measured["invalid"] == 1
     assert measured["work"]["score"]["cpu"] == 25
+
+
+def test_dedicated_memory_and_timer_use_the_same_interval():
+    row = sample()
+    row.update(video_capacity=1024, dedicated=[100, 256, 412], start="2026-12-29T18:35:00Z")
+    measured = interval(row)
+    assert measured["vram"] == 25
+    assert measured["start"] == row["start"]
+    row["engines"][0]["end"] = 0
+    assert interval(row)["gpu"] is None and interval(row)["vram"] == 25
+    row["dedicated"] = [1100]
+    with pytest.raises(ValueError):
+        interval(row)
