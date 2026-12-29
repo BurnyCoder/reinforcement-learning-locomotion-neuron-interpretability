@@ -1,0 +1,19 @@
+# Additional MountainCar intervention and film
+
+**Exploratory extension.** We already know that suppressing the selected unit of the [small ARS controller](experiments/car-ars/experiment.md) delayed arrival on average. We have inspected the distribution of those delays. The [existing random controls](../src/transfer/edits.py) match a one-command donor swap. Comparing those directly with a sustained suppression would conflate strength and duration. This follow-up adds sustained directional and single-neuron controls to that result before rendering its example. No extra inference on reserved circuit starts is permitted. Keep these exploratory results separate from the primary [transfer protocol](transfer-protocol.md).
+
+## Question and prediction
+
+Does holding the selected response at zero delay this controller more than repeating changes of the same size along random directions, or holding comparable units at zero? Use the unit already chosen from discovery. Average the two recipient directions on each matched test reset. Use a larger number of remaining decisions to the first arrival or the horizon as the positive delay direction. Report the change in arrival fraction too. Effects that disappear relative to the controls count against an interpretation specific to this unit. Differences in fraction reaching the flag complicate any timing comparison.
+
+## Comparisons
+
+Restore the actual matched states and remaining budget with [Gym's dynamics](https://github.com/openai/gym/blob/v0.21.0/gym/envs/classic_control/continuous_mountain_car.py#L86-L121). Before using the added controls, verify exact reproduction of the existing unedited and held-zero results, including the first five actions, physical states, final outcome, and remaining decisions. Save the complete trajectories of these arms. Reject a mismatch.
+
+For every paired direction, run a separate hold at zero for each of the eight [discovery peers](../results/transfer/car-ars/edits/discovery/summary.json). The original peer match was for donor swaps. The zeroing magnitude can differ by neuron. Also run eight unit-length Gaussian directions in the same layer, fixed across decisions within a rollout. Seed each with NumPy entropy `[20261229, 951, reset index, recipient index, draw]`. For each decision add the vector multiplied by the signed change recorded at that decision in the held-zero branch. Use zero after that branch terminates. Check the realized length within float32 tolerance. Random perturbations can create negative hidden responses, so include coordinate range checks for all arms. Save each outcome and the first random trajectory on every branch.
+
+Average random and peer draws within recipient, then average the two recipients within start. Report the mean delay relative to each comparator, a percentile interval using 10,000 paired reset draws with entropy `[20261229, 952]`, success, the median and fraction delayed. These intervals are descriptive. No revised threshold or new claim of confirmation is attached to them.
+
+## Selection and display
+
+Use the matched recipient closest to the median delay across both directions and all usable starts. Break ties by lower reset index and then earlier recipient. Do not select by the random result. Show the original, first signed-length-matched direction and continuous suppression on identical axes. The [road profile](https://github.com/openai/gym/blob/v0.21.0/gym/envs/classic_control/continuous_mountain_car.py#L123-L142) is drawn in the environment's coordinates. The car follows the actual position at each decision and stops on arrival. Mark the remaining-decision clock and the actual commands separately. Show the example beside the all-start estimate. A comparison movie illustrates a specific time course. It does not estimate the population effect.

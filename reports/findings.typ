@@ -437,6 +437,21 @@ Exploratory direction check on 127 opposite passes. After seeing Qwen’s exampl
 
 The signed gap subtracts the standardized response on the other pass from the one on the predicted side. The ordering test is descriptive. These statements represent a selected subset of the explanations. Neither a positive nor a negative result settles the blind reading question.
 
+== MountainCar PPO
+
+The released PPO controller has widths 2 → 64 → 64 → 1 from input to motor. The archive records 20,000 training steps and seed 0. The policy remains fixed.
+
+The Stable Baselines3 1.5.1a6 reference comparison covered 10,297 decisions, 1,318,016 hidden values and 10,297 motor values. Maximum absolute discrepancies were 0 for hidden values and 0 for bounded commands. This checks the adapter on the archived inputs. It does not reproduce the original hardware.
+
+#block(breakable: false)[
+#set text(size: 8.5pt)
+#table(columns: (1.7fr, 1fr, 1fr, 1fr, 1fr, 1fr, 1fr), stroke: 0.4pt + rgb("#95aeb1"), fill: (_, y) => if y == 0 {rgb("#e7f3f1")}, [Phase or arm], [Starts], [Arrivals], [Steps], [Return], [Falls], [Cap], [pilot], [32], [32/32], [321.8], [93.88], [0], [0])
+]
+
+The offline trajectory audit covered 10,297 commands across the following phases (pilot). It recomputed first arrivals, stops, speed, rewards and the sampling indices from the archives. An independent calculation also reproduced each recorded position, velocity, target crossing and effort cost.
+
+In the intact pilot, 3.01% of motor values were exactly at a command limit. The maximum discrepancy from computing the output constraint in double precision was 0.
+
 #figure(image("../docs/goal-response-discovery.png", width: 100%), caption: [Discovery control diagnostic across 32 paired starts. After five decisions the sustained goal change minus the one-action pulse was -0.021141 simulator units (pointwise paired 95% interval -0.036823 to -0.004269). The discovery endpoint was known when this time course was added. The original five-decision test and candidate set are unchanged.])
 
 #figure(image("../docs/goal-response-test.png", width: 100%), caption: [Steering test control diagnostic across 128 paired starts. After five decisions the sustained goal change minus the one-action pulse was -0.019817 simulator units (pointwise paired 95% interval -0.030134 to -0.009308). The discovery endpoint was known when this time course was added. The original five-decision test and candidate set are unchanged.])

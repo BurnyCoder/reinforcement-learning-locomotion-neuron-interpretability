@@ -26,7 +26,7 @@ The remaining 2,792 Qwen targets and 2,792 Gemma panels would use about 2.70 hou
 | Later policy | Stage | Rules | Qwen | Gemma | Matched starts |
 | --- | --- | ---: | ---: | ---: | ---: |
 | MountainCar ARS | Neuron study complete | 16/16 | 32/32 | 32/32 | 127/128 |
-| MountainCar PPO | Awaiting pilot | 0/128 | 0/256 | 0/256 | — |
+| MountainCar PPO | Pilot complete | 0/128 | 0/256 | 0/256 | — |
 | PointMass | Awaiting pilot | 0/500 | 0/1000 | 0/1000 | — |
 | Swimmer | Awaiting pilot | 0/128 | 0/256 | 0/256 | — |
 | Hopper | Awaiting pilot | 0/512 | 0/1024 | 0/1024 | — |
@@ -60,6 +60,7 @@ Whole-computer means by transfer phase include other programs and concurrent run
 | MountainCar ARS | steer-test | 5 | 65.0% | 83.0% | 48.0% | 54.9% | 29.85% | 3.29% |
 | MountainCar ARS | score | 2 | 54.5% | 83.4% | 14.5% | 53.5% | 8.10% | 0.50% |
 | MountainCar ARS | llm-score | 1 | 25.7% | 79.2% | 3.0% | 50.9% | — | 0.08% |
+| MountainCar PPO | pilot | 12 | 26.9% | 57.4% | 1.6% | 24.0% | 4.93% | 0.88% |
 
 ## Ant snapshot from the archived records
 
@@ -179,6 +180,8 @@ With one pair, Gemma chose A on 54.7% of exact, 54.7% of reversed and 27.3% of u
 
 All checkpoints are pretrained. No hosted inference or GPU rental charges were incurred. Electricity is unmetered. The [run matrix](runs.md) lists the remaining models and circuits. See the [local monitor](http://127.0.0.1:18436/) for live progress.
 <!-- end-measured-progress -->
+
+2026-12-29 19:50:49 UTC · MountainCar PPO · [intact pilot](experiments/car-ppo/experiment.md) and [independent review](reviews/19-car-ppo.md) complete. Policy and physical checks passed. Next run the same starts with zero and uniform commands. [Additional ARS control design](car-hold-protocol.md) precedes any new sustained-control outcomes.
 
 2026-12-29 19:47:08 UTC · Ant movies and explanatory tables · [the gallery](https://burnycoder.github.io/reinforcement-learning-locomotion-neuron-interpretability/#films) uses the median rule with a synchronized original and random control. All clips passed local Chrome decoding, seek and inventory tests. [Yaw sensitivity](experiments/ant-hold/experiment.md#do-the-directions-persist-around-the-full-circle) preserves the sector finding. The next policy is MountainCar PPO.
 

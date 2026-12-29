@@ -53,6 +53,8 @@ The [calibration audit](../docs/protocol.md#reader-verification) reconstructs th
 
 ## How to inspect the evidence
 
+The [sustained Ant movies](https://burnycoder.github.io/reinforcement-learning-locomotion-neuron-interpretability/#films) compare the original walk with a random direction and a single held response. The [supplementary protocol](ant-clamp-protocol.md) specifies how we selected these effects. They do not replace the earlier goal-swap test. The [additional MountainCar evaluation](car-hold-protocol.md) asks whether repeated suppression has a larger effect on arrival time than controls of the same duration.
+
 The [interactive explorer](https://burnycoder.github.io/reinforcement-learning-locomotion-neuron-interpretability/#inventory) lets readers select any Ant neuron, inspect its rule and written explanation, then compare the original motion with a neuron swap and a random control from the same state for the preselected candidates. The [blind comparison view](experiments/ant/reader-display.md) links the questions to the graded answers after verification. Keep immediate action, movement and eventual success separate.
 
 Keep the live progress dashboard and full inference logs local. Use the same saved results for the public GitHub Pages explorer, README figures, paper and experiment reports. Include unsuccessful tests and link every reported score to the underlying data and analysis.
