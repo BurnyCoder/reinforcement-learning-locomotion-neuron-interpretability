@@ -11,7 +11,7 @@ The remaining 2,824 Qwen targets and 2,824 Gemma panels would use about 4.44 hou
 
 | Later policy | Stage | Rules | Qwen | Gemma | Matched starts |
 | --- | --- | ---: | ---: | ---: | ---: |
-| MountainCar ARS | Pilot complete | 0/16 | 0/32 | 0/32 | — |
+| MountainCar ARS | Controls complete | 0/16 | 0/32 | 0/32 | — |
 | MountainCar PPO | Awaiting pilot | 0/128 | 0/256 | 0/256 | — |
 | PointMass | Awaiting pilot | 0/500 | 0/1000 | 0/1000 | — |
 | Swimmer | Awaiting pilot | 0/128 | 0/256 | 0/256 | — |
@@ -25,6 +25,7 @@ Whole-computer means by transfer phase include other programs and concurrent run
 | Controller | Phase | Samples | CPU | RAM | GPU | VRAM | Worker CPU | Worker RAM |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | MountainCar ARS | pilot | 5 | 15.7% | 69.1% | 9.2% | 30.8% | 6.03% | 0.62% |
+| MountainCar ARS | controls | 4 | 24.2% | 68.7% | 7.5% | 30.0% | 6.12% | 0.56% |
 
 ## Ant snapshot from the archived records
 
@@ -144,6 +145,8 @@ With one pair, Gemma chose A on 54.7% of exact, 54.7% of reversed and 27.3% of u
 
 All checkpoints are pretrained. No hosted inference or GPU rental charges were incurred. Electricity is unmetered. The [run matrix](runs.md) lists the remaining models and circuits. See the [local monitor](http://127.0.0.1:18436/) for live progress.
 <!-- end-measured-progress -->
+
+2026-12-29 18:51:32 UTC · Neither [MountainCar control](experiments/car-ars/experiment.md) reached the flag. All paired contrasts agreed, so the bootstrap interval has zero width. The [review](reviews/16-car-ars.md) explains the uncertainty. The next steps are discovery, validation and the first comparison of donor responses at similar positions on opposite passes.
 
 2026-12-29 18:49:47 UTC · [MountainCar ARS](experiments/car-ars/experiment.md) passed intact replay, including the independent physics check. See the [pilot review](reviews/16-car-ars.md) for what the reference comparison can establish. The paired zero and random commands follow this pilot.
 

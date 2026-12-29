@@ -1,5 +1,5 @@
 <!-- run-record -->
-# MountainCar ARS · Pilot complete
+# MountainCar ARS · Controls complete
 
 [Checkpoint](https://huggingface.co/sb3/ars-MountainCarContinuous-v0/tree/b073bb92555e8d2c32ab2b0f5e84c50789d76d63) · [Raw records](../../../results/transfer/car-ars/) · [Protocol and design choices](../../transfer-protocol.md) · [Resource use](../../progress.md) · [Interpretation](learnings.md)
 
@@ -10,8 +10,12 @@ The Stable Baselines3 1.5.1a8 reference comparison covered 6,987 decisions, 111,
 | Phase or arm | Starts | Arrivals | Steps | Return | Falls | Cap |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | pilot | 32 | 32/32 | 218.3 | 96.58 | 0 | 0 |
+| zero | 32 | 0/32 | 999.0 | 0.00 | 0 | 32 |
+| random | 32 | 0/32 | 999.0 | -33.07 | 0 | 32 |
 
-The offline trajectory audit covered 6,987 commands across the following phases (pilot). It recomputed first arrivals, stops, speed, rewards and the sampling indices from the archives. An independent calculation also reproduced each recorded position, velocity, target crossing and effort cost.
+Zero and uniform random actions use the intact pilot's reset seeds. Contrasts use arrival fractions. The original minus control estimates with paired 95% intervals are +1 (+1 to +1) for zero and +1 (+1 to +1) for random.
+
+The offline trajectory audit covered 70,923 commands across the following phases (pilot, controls). It recomputed first arrivals, stops, speed, rewards and the sampling indices from the archives. An independent calculation also reproduced each recorded position, velocity, target crossing and effort cost.
 
 In the intact pilot, 0.00% of motor values were exactly at a command limit. The maximum discrepancy from computing the output constraint in double precision was 8.93e-08.
 <!-- end-run-record -->
