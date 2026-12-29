@@ -3,7 +3,7 @@
 <!-- measured-progress -->
 ## Study coverage
 
-Rules cover 1,668 of the 2,436 planned neurons (68.5%). 3 of 7 policies have completed the neuron comparisons. These counts describe coverage. They do not measure elapsed or remaining compute.
+Rules cover 1,796 of the 2,436 planned neurons (73.7%). 3 of 7 policies have completed the neuron comparisons. These counts describe coverage. They do not measure elapsed or remaining compute.
 
 ### Sustained Ant follow-up
 
@@ -57,7 +57,7 @@ The remaining 1,536 Qwen targets and 2,536 Gemma panels would use about 1.71 hou
 | MountainCar ARS | Neuron study complete | 16/16 | 32/32 | 32/32 | 127/128 |
 | MountainCar PPO | Neuron study complete | 128/128 | 256/256 | 256/256 | 128/128 |
 | PointMass | Held-out comparisons | 500/500 | 1000/1000 | 0/1000 | 128/128 |
-| Swimmer | Controls complete | 0/128 | 0/256 | 0/256 | — |
+| Swimmer | Rules fitted | 128/128 | 0/256 | 0/256 | — |
 | Hopper | Awaiting pilot | 0/512 | 0/1024 | 0/1024 | — |
 | BipedalWalker | Awaiting pilot | 0/128 | 0/256 | 0/256 | — |
 
@@ -122,6 +122,10 @@ Whole-computer means by transfer phase include other programs and concurrent run
 | PointMass | score | 10 | 95.3% | 86.9% | 81.8% | 52.1% | 17.45% | 1.00% |
 | Swimmer | pilot | 36 | 52.5% | 91.6% | 69.6% | 59.6% | 5.10% | 1.03% |
 | Swimmer | controls | 10 | 46.5% | 89.8% | 74.0% | 62.1% | 5.15% | 0.74% |
+| Swimmer | discovery | 59 | 53.4% | 87.6% | 72.9% | 61.5% | 5.67% | 0.88% |
+| Swimmer | validation | 31 | 55.1% | 87.7% | 71.8% | 61.4% | 5.83% | 0.85% |
+| Swimmer | fit | 6 | 54.4% | 88.0% | 72.7% | 61.6% | 9.63% | 0.65% |
+| Swimmer | steer-discovery | 4 | 69.7% | 89.3% | 79.8% | 61.4% | 22.61% | 2.79% |
 
 ## Ant snapshot from the archived records
 
@@ -241,6 +245,8 @@ With one pair, Gemma chose A on 54.7% of exact, 54.7% of reversed and 27.3% of u
 
 All checkpoints are pretrained. No hosted inference or GPU rental charges were incurred. Electricity is unmetered. The [run matrix](runs.md) lists the remaining models and circuits. See the [local monitor](http://127.0.0.1:18436/) for live progress.
 <!-- end-measured-progress -->
+
+2026-12-29 22:34:05 UTC · Swimmer has completed the [discovery and validation trajectories](experiments/swimmer/experiment.md), [rule fitting](../results/transfer/swimmer/rules/summary.json) and [paired discovery screen](../results/transfer/swimmer/edits/discovery/summary.json). The local Qwen writer follows once PointMass finishes using Gemma. No Swimmer test outcomes have been collected at this checkpoint.
 
 2026-12-29 22:25:31 UTC · The existing Swimmer PPO actor passed its [paired controls](../results/transfer/swimmer/controls/summary.json) and [independent checks](../results/transfer/swimmer/audit/controls.json). Next come discovery and validation trajectories, then numerical prediction and the within-trip screen. The PointMass reader is still running locally.
 

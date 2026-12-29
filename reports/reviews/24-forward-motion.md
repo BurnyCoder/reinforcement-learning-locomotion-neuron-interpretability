@@ -17,3 +17,7 @@ The [pilot trace summary](../../results/transfer/swimmer/pilot/summary.json) rec
 ## Paired Swimmer controls
 
 The [paired comparisons](../../results/transfer/swimmer/controls/summary.json) favor PPO in mean forward speed against both passive and uniform random commands. The [command audit](../../results/transfer/swimmer/audit/controls.json) independently recovered the control observations and rewards and verified the stop flags. All arms ran to the same cap, so exposure length cannot explain this speed difference. This check supports proceeding to discovery. It does not show that a particular hidden unit controls speed or timing.
+
+## Swimmer discovery and validation
+
+All episodes lasted to the cap, with similar mean forward speeds in the [discovery](../../results/transfer/swimmer/discovery/summary.json) and [validation](../../results/transfer/swimmer/validation/summary.json) sets. The [state checks](../../results/transfer/swimmer/audit/validation.json) include the post-command observation at the cap. Every [native response](../../results/transfer/swimmer/rules/summary.json) varied in discovery. Each screened trip supplied an eligible pair of states. The [selected units](../../results/transfer/swimmer/edits/discovery/summary.json) maximized command projection within each layer in discovery. Their selected estimates can be optimistic. A transferred response could reflect remaining time or phase of the stroke instead of a particular joint. Use the independent test for performance, and keep physical movement and changes in motor commands distinct.
