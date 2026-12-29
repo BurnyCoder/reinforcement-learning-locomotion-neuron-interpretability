@@ -1,0 +1,5 @@
+<!-- run-record -->
+# MountainCar PPO · findings and limits
+
+The [intact pilot](experiment.md) checks numerical agreement on the observations the policy actually visited. The policy reference check passed. The two implementations share the archived preprocessing inputs. Both can therefore agree despite a mistake in those inputs.
+<!-- end-run-record -->

@@ -1,0 +1,759 @@
+{
+  "key": "car-ppo",
+  "stage": "pilot",
+  "complete": true,
+  "pass": true,
+  "summary": {
+    "actor": {
+      "starts": 32,
+      "decisions": 10297,
+      "first_median": 297.0,
+      "arrived": 32,
+      "fell": 0,
+      "cap": 0,
+      "steps": {
+        "mean": 321.78125,
+        "sd": 92.45669758010695
+      },
+      "return": {
+        "mean": 93.88055034614038,
+        "sd": 0.9872992440089194
+      },
+      "speed": {
+        "mean": 0.00323529836829666,
+        "sd": 0.0007541250681313442
+      },
+      "reference": {
+        "decisions": 10297,
+        "motors": 10297,
+        "hidden_values": 1318016,
+        "max_scaled_error": 0.0,
+        "max_hidden_error": 0.0,
+        "max_raw_error": 0.0,
+        "max_action_error": 0.0,
+        "tolerance": 1e-06,
+        "pass": true
+      }
+    }
+  },
+  "rows": {
+    "actor": [
+      {
+        "seed": 214249046,
+        "steps": 363,
+        "return": 93.14056853274408,
+        "arrived": true,
+        "first": 363,
+        "fell": false,
+        "cap": false,
+        "speed": 0.002793277349394557,
+        "reference": {
+          "decisions": 363,
+          "motors": 363,
+          "hidden_values": 46464,
+          "max_scaled_error": 0.0,
+          "max_hidden_error": 0.0,
+          "max_raw_error": 0.0,
+          "max_action_error": 0.0,
+          "tolerance": 1e-06,
+          "pass": true
+        }
+      },
+      {
+        "seed": 1277237706,
+        "steps": 276,
+        "return": 92.1739426149977,
+        "arrived": true,
+        "first": 276,
+        "fell": false,
+        "cap": false,
+        "speed": 0.003334927576313175,
+        "reference": {
+          "decisions": 276,
+          "motors": 276,
+          "hidden_values": 35328,
+          "max_scaled_error": 0.0,
+          "max_hidden_error": 0.0,
+          "max_raw_error": 0.0,
+          "max_action_error": 0.0,
+          "tolerance": 1e-06,
+          "pass": true
+        }
+      },
+      {
+        "seed": 3766186257,
+        "steps": 236,
+        "return": 94.69512990927701,
+        "arrived": true,
+        "first": 236,
+        "fell": false,
+        "cap": false,
+        "speed": 0.004377235842798306,
+        "reference": {
+          "decisions": 236,
+          "motors": 236,
+          "hidden_values": 30208,
+          "max_scaled_error": 0.0,
+          "max_hidden_error": 0.0,
+          "max_raw_error": 0.0,
+          "max_action_error": 0.0,
+          "tolerance": 1e-06,
+          "pass": true
+        }
+      },
+      {
+        "seed": 4128919772,
+        "steps": 451,
+        "return": 94.4063432356893,
+        "arrived": true,
+        "first": 451,
+        "fell": false,
+        "cap": false,
+        "speed": 0.0021952639109101718,
+        "reference": {
+          "decisions": 451,
+          "motors": 451,
+          "hidden_values": 57728,
+          "max_scaled_error": 0.0,
+          "max_hidden_error": 0.0,
+          "max_raw_error": 0.0,
+          "max_action_error": 0.0,
+          "tolerance": 1e-06,
+          "pass": true
+        }
+      },
+      {
+        "seed": 1663963286,
+        "steps": 267,
+        "return": 94.92794923024184,
+        "arrived": true,
+        "first": 267,
+        "fell": false,
+        "cap": false,
+        "speed": 0.003516910626334018,
+        "reference": {
+          "decisions": 267,
+          "motors": 267,
+          "hidden_values": 34176,
+          "max_scaled_error": 0.0,
+          "max_hidden_error": 0.0,
+          "max_raw_error": 0.0,
+          "max_action_error": 0.0,
+          "tolerance": 1e-06,
+          "pass": true
+        }
+      },
+      {
+        "seed": 4123843679,
+        "steps": 205,
+        "return": 94.69474870295255,
+        "arrived": true,
+        "first": 205,
+        "fell": false,
+        "cap": false,
+        "speed": 0.00422946221220176,
+        "reference": {
+          "decisions": 205,
+          "motors": 205,
+          "hidden_values": 26240,
+          "max_scaled_error": 0.0,
+          "max_hidden_error": 0.0,
+          "max_raw_error": 0.0,
+          "max_action_error": 0.0,
+          "tolerance": 1e-06,
+          "pass": true
+        }
+      },
+      {
+        "seed": 63308167,
+        "steps": 265,
+        "return": 94.75237653288028,
+        "arrived": true,
+        "first": 265,
+        "fell": false,
+        "cap": false,
+        "speed": 0.0035787221140943484,
+        "reference": {
+          "decisions": 265,
+          "motors": 265,
+          "hidden_values": 33920,
+          "max_scaled_error": 0.0,
+          "max_hidden_error": 0.0,
+          "max_raw_error": 0.0,
+          "max_action_error": 0.0,
+          "tolerance": 1e-06,
+          "pass": true
+        }
+      },
+      {
+        "seed": 3667600275,
+        "steps": 516,
+        "return": 94.63321231393505,
+        "arrived": true,
+        "first": 516,
+        "fell": false,
+        "cap": false,
+        "speed": 0.0018791195274838796,
+        "reference": {
+          "decisions": 516,
+          "motors": 516,
+          "hidden_values": 66048,
+          "max_scaled_error": 0.0,
+          "max_hidden_error": 0.0,
+          "max_raw_error": 0.0,
+          "max_action_error": 0.0,
+          "tolerance": 1e-06,
+          "pass": true
+        }
+      },
+      {
+        "seed": 1067778926,
+        "steps": 268,
+        "return": 94.58446880857537,
+        "arrived": true,
+        "first": 268,
+        "fell": false,
+        "cap": false,
+        "speed": 0.0035314502277079348,
+        "reference": {
+          "decisions": 268,
+          "motors": 268,
+          "hidden_values": 34304,
+          "max_scaled_error": 0.0,
+          "max_hidden_error": 0.0,
+          "max_raw_error": 0.0,
+          "max_action_error": 0.0,
+          "tolerance": 1e-06,
+          "pass": true
+        }
+      },
+      {
+        "seed": 3882550544,
+        "steps": 298,
+        "return": 93.6534553772722,
+        "arrived": true,
+        "first": 298,
+        "fell": false,
+        "cap": false,
+        "speed": 0.003471939585078113,
+        "reference": {
+          "decisions": 298,
+          "motors": 298,
+          "hidden_values": 38144,
+          "max_scaled_error": 0.0,
+          "max_hidden_error": 0.0,
+          "max_raw_error": 0.0,
+          "max_action_error": 0.0,
+          "tolerance": 1e-06,
+          "pass": true
+        }
+      },
+      {
+        "seed": 777546496,
+        "steps": 234,
+        "return": 94.69978259479323,
+        "arrived": true,
+        "first": 234,
+        "fell": false,
+        "cap": false,
+        "speed": 0.004549919933911898,
+        "reference": {
+          "decisions": 234,
+          "motors": 234,
+          "hidden_values": 29952,
+          "max_scaled_error": 0.0,
+          "max_hidden_error": 0.0,
+          "max_raw_error": 0.0,
+          "max_action_error": 0.0,
+          "tolerance": 1e-06,
+          "pass": true
+        }
+      },
+      {
+        "seed": 933195998,
+        "steps": 424,
+        "return": 95.11825749352894,
+        "arrived": true,
+        "first": 424,
+        "fell": false,
+        "cap": false,
+        "speed": 0.002298482087777624,
+        "reference": {
+          "decisions": 424,
+          "motors": 424,
+          "hidden_values": 54272,
+          "max_scaled_error": 0.0,
+          "max_hidden_error": 0.0,
+          "max_raw_error": 0.0,
+          "max_action_error": 0.0,
+          "tolerance": 1e-06,
+          "pass": true
+        }
+      },
+      {
+        "seed": 3410548926,
+        "steps": 308,
+        "return": 91.96209697827672,
+        "arrived": true,
+        "first": 308,
+        "fell": false,
+        "cap": false,
+        "speed": 0.0033913371201837986,
+        "reference": {
+          "decisions": 308,
+          "motors": 308,
+          "hidden_values": 39424,
+          "max_scaled_error": 0.0,
+          "max_hidden_error": 0.0,
+          "max_raw_error": 0.0,
+          "max_action_error": 0.0,
+          "tolerance": 1e-06,
+          "pass": true
+        }
+      },
+      {
+        "seed": 4201549350,
+        "steps": 329,
+        "return": 94.94215685101592,
+        "arrived": true,
+        "first": 329,
+        "fell": false,
+        "cap": false,
+        "speed": 0.002903755935860867,
+        "reference": {
+          "decisions": 329,
+          "motors": 329,
+          "hidden_values": 42112,
+          "max_scaled_error": 0.0,
+          "max_hidden_error": 0.0,
+          "max_raw_error": 0.0,
+          "max_action_error": 0.0,
+          "tolerance": 1e-06,
+          "pass": true
+        }
+      },
+      {
+        "seed": 1652740455,
+        "steps": 296,
+        "return": 94.5954725233491,
+        "arrived": true,
+        "first": 296,
+        "fell": false,
+        "cap": false,
+        "speed": 0.0034690333849218837,
+        "reference": {
+          "decisions": 296,
+          "motors": 296,
+          "hidden_values": 37888,
+          "max_scaled_error": 0.0,
+          "max_hidden_error": 0.0,
+          "max_raw_error": 0.0,
+          "max_action_error": 0.0,
+          "tolerance": 1e-06,
+          "pass": true
+        }
+      },
+      {
+        "seed": 296285760,
+        "steps": 301,
+        "return": 92.97817811244938,
+        "arrived": true,
+        "first": 301,
+        "fell": false,
+        "cap": false,
+        "speed": 0.003452064615045971,
+        "reference": {
+          "decisions": 301,
+          "motors": 301,
+          "hidden_values": 38528,
+          "max_scaled_error": 0.0,
+          "max_hidden_error": 0.0,
+          "max_raw_error": 0.0,
+          "max_action_error": 0.0,
+          "tolerance": 1e-06,
+          "pass": true
+        }
+      },
+      {
+        "seed": 1400054618,
+        "steps": 455,
+        "return": 93.34428685286163,
+        "arrived": true,
+        "first": 455,
+        "fell": false,
+        "cap": false,
+        "speed": 0.0021736452066244603,
+        "reference": {
+          "decisions": 455,
+          "motors": 455,
+          "hidden_values": 58240,
+          "max_scaled_error": 0.0,
+          "max_hidden_error": 0.0,
+          "max_raw_error": 0.0,
+          "max_action_error": 0.0,
+          "tolerance": 1e-06,
+          "pass": true
+        }
+      },
+      {
+        "seed": 966033603,
+        "steps": 522,
+        "return": 92.42521336530994,
+        "arrived": true,
+        "first": 522,
+        "fell": false,
+        "cap": false,
+        "speed": 0.0018999514879299215,
+        "reference": {
+          "decisions": 522,
+          "motors": 522,
+          "hidden_values": 66816,
+          "max_scaled_error": 0.0,
+          "max_hidden_error": 0.0,
+          "max_raw_error": 0.0,
+          "max_action_error": 0.0,
+          "tolerance": 1e-06,
+          "pass": true
+        }
+      },
+      {
+        "seed": 691619340,
+        "steps": 268,
+        "return": 93.44304803855955,
+        "arrived": true,
+        "first": 268,
+        "fell": false,
+        "cap": false,
+        "speed": 0.003476404382246304,
+        "reference": {
+          "decisions": 268,
+          "motors": 268,
+          "hidden_values": 34304,
+          "max_scaled_error": 0.0,
+          "max_hidden_error": 0.0,
+          "max_raw_error": 0.0,
+          "max_action_error": 0.0,
+          "tolerance": 1e-06,
+          "pass": true
+        }
+      },
+      {
+        "seed": 624441070,
+        "steps": 298,
+        "return": 93.68824514959138,
+        "arrived": true,
+        "first": 298,
+        "fell": false,
+        "cap": false,
+        "speed": 0.0034710562896600214,
+        "reference": {
+          "decisions": 298,
+          "motors": 298,
+          "hidden_values": 38144,
+          "max_scaled_error": 0.0,
+          "max_hidden_error": 0.0,
+          "max_raw_error": 0.0,
+          "max_action_error": 0.0,
+          "tolerance": 1e-06,
+          "pass": true
+        }
+      },
+      {
+        "seed": 3267416876,
+        "steps": 330,
+        "return": 93.52419171074773,
+        "arrived": true,
+        "first": 330,
+        "fell": false,
+        "cap": false,
+        "speed": 0.00293080990887293,
+        "reference": {
+          "decisions": 330,
+          "motors": 330,
+          "hidden_values": 42240,
+          "max_scaled_error": 0.0,
+          "max_hidden_error": 0.0,
+          "max_raw_error": 0.0,
+          "max_action_error": 0.0,
+          "tolerance": 1e-06,
+          "pass": true
+        }
+      },
+      {
+        "seed": 2591331456,
+        "steps": 334,
+        "return": 92.71038734091063,
+        "arrived": true,
+        "first": 334,
+        "fell": false,
+        "cap": false,
+        "speed": 0.002885270013280041,
+        "reference": {
+          "decisions": 334,
+          "motors": 334,
+          "hidden_values": 42752,
+          "max_scaled_error": 0.0,
+          "max_hidden_error": 0.0,
+          "max_raw_error": 0.0,
+          "max_action_error": 0.0,
+          "tolerance": 1e-06,
+          "pass": true
+        }
+      },
+      {
+        "seed": 1701322001,
+        "steps": 204,
+        "return": 94.80573942741516,
+        "arrived": true,
+        "first": 204,
+        "fell": false,
+        "cap": false,
+        "speed": 0.0043805728626063805,
+        "reference": {
+          "decisions": 204,
+          "motors": 204,
+          "hidden_values": 26112,
+          "max_scaled_error": 0.0,
+          "max_hidden_error": 0.0,
+          "max_raw_error": 0.0,
+          "max_action_error": 0.0,
+          "tolerance": 1e-06,
+          "pass": true
+        }
+      },
+      {
+        "seed": 1539600797,
+        "steps": 265,
+        "return": 94.51549241725216,
+        "arrived": true,
+        "first": 265,
+        "fell": false,
+        "cap": false,
+        "speed": 0.0035640226011039973,
+        "reference": {
+          "decisions": 265,
+          "motors": 265,
+          "hidden_values": 33920,
+          "max_scaled_error": 0.0,
+          "max_hidden_error": 0.0,
+          "max_raw_error": 0.0,
+          "max_action_error": 0.0,
+          "tolerance": 1e-06,
+          "pass": true
+        }
+      },
+      {
+        "seed": 887036940,
+        "steps": 296,
+        "return": 94.56075831295354,
+        "arrived": true,
+        "first": 296,
+        "fell": false,
+        "cap": false,
+        "speed": 0.0034702634258046727,
+        "reference": {
+          "decisions": 296,
+          "motors": 296,
+          "hidden_values": 37888,
+          "max_scaled_error": 0.0,
+          "max_hidden_error": 0.0,
+          "max_raw_error": 0.0,
+          "max_action_error": 0.0,
+          "tolerance": 1e-06,
+          "pass": true
+        }
+      },
+      {
+        "seed": 2006206421,
+        "steps": 307,
+        "return": 92.14000678891617,
+        "arrived": true,
+        "first": 307,
+        "fell": false,
+        "cap": false,
+        "speed": 0.0033996027941916775,
+        "reference": {
+          "decisions": 307,
+          "motors": 307,
+          "hidden_values": 39296,
+          "max_scaled_error": 0.0,
+          "max_hidden_error": 0.0,
+          "max_raw_error": 0.0,
+          "max_action_error": 0.0,
+          "tolerance": 1e-06,
+          "pass": true
+        }
+      },
+      {
+        "seed": 2747814348,
+        "steps": 486,
+        "return": 93.27072768401462,
+        "arrived": true,
+        "first": 486,
+        "fell": false,
+        "cap": false,
+        "speed": 0.0020542780710340806,
+        "reference": {
+          "decisions": 486,
+          "motors": 486,
+          "hidden_values": 62208,
+          "max_scaled_error": 0.0,
+          "max_hidden_error": 0.0,
+          "max_raw_error": 0.0,
+          "max_action_error": 0.0,
+          "tolerance": 1e-06,
+          "pass": true
+        }
+      },
+      {
+        "seed": 3099920706,
+        "steps": 202,
+        "return": 94.69456908108656,
+        "arrived": true,
+        "first": 202,
+        "fell": false,
+        "cap": false,
+        "speed": 0.004372318794818281,
+        "reference": {
+          "decisions": 202,
+          "motors": 202,
+          "hidden_values": 25856,
+          "max_scaled_error": 0.0,
+          "max_hidden_error": 0.0,
+          "max_raw_error": 0.0,
+          "max_action_error": 0.0,
+          "tolerance": 1e-06,
+          "pass": true
+        }
+      },
+      {
+        "seed": 232094206,
+        "steps": 267,
+        "return": 94.80230496395268,
+        "arrived": true,
+        "first": 267,
+        "fell": false,
+        "cap": false,
+        "speed": 0.003489998410217216,
+        "reference": {
+          "decisions": 267,
+          "motors": 267,
+          "hidden_values": 34176,
+          "max_scaled_error": 0.0,
+          "max_hidden_error": 0.0,
+          "max_raw_error": 0.0,
+          "max_action_error": 0.0,
+          "tolerance": 1e-06,
+          "pass": true
+        }
+      },
+      {
+        "seed": 2783079398,
+        "steps": 274,
+        "return": 92.44451995544337,
+        "arrived": true,
+        "first": 274,
+        "fell": false,
+        "cap": false,
+        "speed": 0.003366924691081109,
+        "reference": {
+          "decisions": 274,
+          "motors": 274,
+          "hidden_values": 35072,
+          "max_scaled_error": 0.0,
+          "max_hidden_error": 0.0,
+          "max_raw_error": 0.0,
+          "max_action_error": 0.0,
+          "tolerance": 1e-06,
+          "pass": true
+        }
+      },
+      {
+        "seed": 259625801,
+        "steps": 487,
+        "return": 93.21221000873469,
+        "arrived": true,
+        "first": 487,
+        "fell": false,
+        "cap": false,
+        "speed": 0.0020501187746074442,
+        "reference": {
+          "decisions": 487,
+          "motors": 487,
+          "hidden_values": 62336,
+          "max_scaled_error": 0.0,
+          "max_hidden_error": 0.0,
+          "max_raw_error": 0.0,
+          "max_action_error": 0.0,
+          "tolerance": 1e-06,
+          "pass": true
+        }
+      },
+      {
+        "seed": 1394474463,
+        "steps": 265,
+        "return": 94.63777016676359,
+        "arrived": true,
+        "first": 265,
+        "fell": false,
+        "cap": false,
+        "speed": 0.0035714080213962744,
+        "reference": {
+          "decisions": 265,
+          "motors": 265,
+          "hidden_values": 33920,
+          "max_scaled_error": 0.0,
+          "max_hidden_error": 0.0,
+          "max_raw_error": 0.0,
+          "max_action_error": 0.0,
+          "tolerance": 1e-06,
+          "pass": true
+        }
+      }
+    ]
+  },
+  "files": {
+    "actor/0000.npz": "ee678c4d37013cf0d5721ea4a2dac3f31404468788d9701bc6cfa99228c4d403",
+    "actor/0001.npz": "13e1ffbf343639b018416fc2e90e6403a4606912bce971259c4702bc93728677",
+    "actor/0002.npz": "f5954df8c6f575f9916edd087218813e5e50bb947de1ecf3703498d9420626a5",
+    "actor/0003.npz": "a28d0c07e7cbbdc7a26f16b315fa3d2d5df00c076cd91d0e02240f2f90d19910",
+    "actor/0004.npz": "2678cb4cc24bff94191686eeb33aba76c9ba8c4969c243ce0712f9fdff588841",
+    "actor/0005.npz": "6eb563df302810ab8df0986c68d98df556c313fd53d11b8ee93a5abc7de45b6d",
+    "actor/0006.npz": "a99b0feb0c9befadf2aa1a6b4c56a8f2617b9ad3c6ac099eb82db868ebeaa235",
+    "actor/0007.npz": "e6763b469729c0467adc8ff5d40fd2be1b0159762be06fb03de486d008003df0",
+    "actor/0008.npz": "27edfcf4684341d7bce50ba895f3854ccae0768893e4519cb7c1185d1a3a5fd1",
+    "actor/0009.npz": "bcd457d3257404179b16c65fc6465b5e434cfce2180d0d5b8e88efd1f7ccb54c",
+    "actor/0010.npz": "0af5674285f1dc195db0b5f6bd84442500d8d98d1aad0480944c4be84fc23aaa",
+    "actor/0011.npz": "f114bcd70babe7870d62fe965de136c42d551ca51343a864ca476809fa2cd1a0",
+    "actor/0012.npz": "51ec552932ea106fe47031fc91f01cf19a7bcfa76f3e6e3eda806fc25fc328cf",
+    "actor/0013.npz": "a5a2f2a6b7138fdabe1d9fc2241cf82f18863b6b7b189603956d0994371a8782",
+    "actor/0014.npz": "0490d90482e9454495192a9b87c38309ae6ec3567f50cf3198e33b1942b63814",
+    "actor/0015.npz": "bccc42ca8d32cf4c89d21704099d39e0a01fab1e3753874414830a3e06e61718",
+    "actor/0016.npz": "1d533b5f4c65fd668ae3e3400b96dbfa17cec82bd61b8bc52c3ee70fe4cdd653",
+    "actor/0017.npz": "345cf9c6d97203225bac2c77d545bf60cbb5c94114726aea926ccc006bf6c803",
+    "actor/0018.npz": "3aaf697ba7a8f459ba516878673149fe98c4bf12de3f8c162ddabd957196019a",
+    "actor/0019.npz": "469070110dfbf23907c4c537278e35c3f0436a68f47e0b1cef1a91e572292e70",
+    "actor/0020.npz": "3eb422fe649f91fe817fc89de484c2c2fb53af722ea267baf034201e83147c74",
+    "actor/0021.npz": "64d7622db61ebf3a05d9024c3971d31c83a7d3bb943cbba0646f800e82da1440",
+    "actor/0022.npz": "1dd2dedecf6a0356ca88981793ac340c472cb196a2b530c217da1caee9972b67",
+    "actor/0023.npz": "81f2b0e7599ed7c903202d404322240947c1257fb34ed0b01de304edac4e17b8",
+    "actor/0024.npz": "22ec7360007bdbe08a77a303254c9a4afdb5f4f1f57dd1c7e58f9d726eec3c3d",
+    "actor/0025.npz": "4e0203946ae5b04e98ea263e800da40edda39c29bb37d7439aa75953488688d9",
+    "actor/0026.npz": "05e2503f6ad5d5dd3fbbd6c878f1dee3643c489549193f0421763dfde1dab117",
+    "actor/0027.npz": "4b32ec45b7bfff8fb1b2e460a52323c55fbcb4fd04f12bf3f83ae7f0da49e610",
+    "actor/0028.npz": "ccf694cffdd2e93196f0d41cac2622672e378b42510b0c4079c8c41b057bd9b6",
+    "actor/0029.npz": "e6d100c6026c00d41b81137a36a35ae61d90ff098d0634f76b3b540e9e7a6e57",
+    "actor/0030.npz": "d3d8a86f1046ee0d31c1ddb8989562de8f7e3e5df6ff98acb89aeb221d8249f9",
+    "actor/0031.npz": "d34fa051997b0c731be046f191f8a279088fe58d44a15a97f0ce0aac24ba0058"
+  },
+  "widths": [
+    64,
+    64
+  ],
+  "fields": [
+    "position",
+    "velocity"
+  ],
+  "sb3": "1.5.1a6",
+  "sample_digest": "5ca359d2bd14233b16b6e31f12bc8996904085028bf3472e2669856778b0178c"
+}
