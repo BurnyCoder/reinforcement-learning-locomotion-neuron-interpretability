@@ -662,6 +662,10 @@ def evidence(data):
         from .posture import summary as posture_summary
 
         posture_summary(r, posture)
+        if posture.get("movies"):
+            from .posture_gallery import illustrations
+
+            illustrations(r, posture)
     if data.get("transfer"):
         from .transfer import sections
 

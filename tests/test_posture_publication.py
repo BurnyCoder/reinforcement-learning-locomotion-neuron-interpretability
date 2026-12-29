@@ -43,8 +43,8 @@ def test_limb_and_sign_are_taken_from_the_frozen_channel():
 
 
 def test_gallery_keeps_failed_outcomes_and_labels_excessive_dose():
-    from publication.posture_gallery import gallery
     from posture.selection import NAMES
+    from publication.posture_gallery import gallery
 
     rows = []
     clips = []
