@@ -1,5 +1,43 @@
 # Progress
 
+<!-- measured-progress -->
+## Ant snapshot from the archived records
+
+Rules cover 1,024 of the 2,436 planned neurons (42.0%). 0 of 7 policies have completed the neuron comparisons. These counts describe coverage. They do not measure elapsed or remaining compute.
+
+| Phase | Complete | Planned | What it measures |
+| --- | ---: | ---: | --- |
+| Pilot starts | 32 | 32 | 31 goals reached in saved original trials |
+| Discovery starts | 256 | 256 | 251 goals reached in saved original trials |
+| Validation starts | 128 | 128 | 124 goals reached in saved original trials |
+| Test starts | 0 | 256 | Pending |
+| Paired discovery | 32 | 32 | Choose candidates from alternate goals |
+| Qwen discovery replies | 439 | 2,048 | Native responses and first rotation, including constants |
+| Gemma calibration | 0 | 1 | Synthetic comparisons on validation poses |
+| Held-out rule comparison | 0 | 128 | Rotation fits across layers |
+| Blinded Gemma panels | 0 | 2,048 | One panel per target, including failures |
+| Paired steering test | 0 | 128 | Both directions per reset, with matched controls |
+| Sensitivity analysis | 0 | 1 | Alternative rules, inputs and random features |
+
+21.4% of Ant writer requests and 9.0% of projected study writer requests are archived. Later policies still require archive qualification.
+
+At the snapshot, the last 30 Qwen calls averaged 2.86 seconds. The remaining 1,609 calls would take about 1.28 hours at that rate, excluding interruptions.
+
+Latest resource sample at 2026-12-29T14:58:31.324828+00:00. Values below are sample means for the whole computer, including unrelated applications. Missing GPU samples are excluded.
+
+| Phase | Samples | CPU | RAM | GPU | VRAM |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| startup | 5 | 98.1% | 71.9% | 13.8% | 38.9% |
+| write | 119 | 48.5% | 71.7% | 73.7% | 66.2% |
+| Most recent samples | 6 | 45.2% | 70.1% | 83.5% | 68.7% |
+
+Qwen 3.5 produced 439 of 2,048 discovery replies. 439 native and 0 control descriptions had all three required fields. Of these, 148 exceeded the requested 60 words by whitespace count. All responses are retained. Format checks do not measure prediction quality. Mean request time was 2.84 seconds, excluding loading and input preparation.
+
+Across 124 samples, mean CPU utilization was 50.5% and mean RAM use was 71.7%. Peak sampled RAM was 30.81 GiB. Mean GPU utilization was 71.3% and mean video memory use was 65.1%. Peak sampled video memory was 5.99 GiB. These readings include other applications and cover only the logged intervals.
+
+All checkpoints are pretrained. No hosted inference or GPU rental charges were incurred. Electricity is unmetered. The [run matrix](runs.md) lists the remaining models and circuits. See the [local monitor](http://127.0.0.1:18436/) for live progress.
+<!-- end-measured-progress -->
+
 2026-12-29 · Published [Farama's GoalReachAnt](https://huggingface.co/BurnyCoder/GoalReachAnt/tree/70fa37e7162f2dd750f16b9b4c56c3673b9b6106) as a separate model alongside the [study dataset](https://huggingface.co/datasets/BurnyCoder/locomotion-neuron-interpretability). A [fresh download](../results/reference/hub-download.json) matched the original ZIP and all deterministic tensors. The standalone example reproduced the corrected pilot actions and the first trip. The older archive used in the original SB3 comparison has a different decision count. These checks cover separate archives and are not independent samples of policy quality. Qwen's discovery run continued during the upload.
 
 2026-12-29 · Local Qwen 3.5 resumed on the corrected actor data. The [archived writer responses](../results/ant-sb3/language/write/) use discovery inputs. Responses are standardized before presentation to the writer. Raw fitted activations stay in the original units. The [snapshot](summary.md) reports saved coverage and machine-wide samples. See the [local monitor](http://127.0.0.1:18436/) for the current queue. Gemma 4 has yet to judge these descriptions. No blind results are available.

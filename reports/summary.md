@@ -19,11 +19,13 @@ Separate body and goal seeds. 31 of 32 starts reached their target. Across 2,306
 
 The two seed designs reuse body states. The simulator versions repeat the same cases. Rewards and joint states matched through first hit or timeout. At arrival the adapter kept the scored destination while Farama supplied a new one. These are engineering checks on PyTorch 2.16.0+cpu and MuJoCo 2.3.7.
 
+The downloaded SafeTensors actor was compared separately on the corrected pilot. Across 2,306 decisions (18,448 commands) the maximum absolute error was 0. The standalone replay ended after 33 decisions at distance 0.1874.
+
 [Reference runs and numerical correction](../docs/reference.md)
 
 Paired pilot replays across 2 starts. No-change and whole-layer action checks passed. Tested 16 single-unit swaps per direction. Mean signed displacement after five decisions was -0.01182 for the layer pulse and -0.04930 for the sustained goal change. Positive values indicate movement toward the donor relative to the unchanged path.
 
-Discovery produced 925 varying responses and 99 constant responses. The paired discovery screen covers 1024 neurons. Valid Qwen discovery descriptions available at this snapshot: 47 of 1024. Pilot replies are excluded. Discovery effects are exploratory.
+Discovery produced 925 varying responses and 99 constant responses. The paired discovery screen covers 1024 neurons. Valid Qwen discovery descriptions available at this snapshot: 439 of 1024. Pilot replies are excluded. Discovery effects are exploratory.
 
 The discovery screen selected 4 candidates on 32 paired starts. Each estimate uses the same data that selected its layer maximum. These magnitudes are optimistically selected and require fresh controls.
 
@@ -37,8 +39,8 @@ Layer 3, neuron 34. Mean signed shift +0.002682 simulator units.
 
 Across discovery starts the whole-layer pulse averaged +0.009308 and the sustained goal change averaged -0.011833. This short horizon may be insensitive to turning. Indices start at zero.
 
-Across 21 machine-wide samples, mean CPU utilization was 88.4% and peak sampled RAM use was 30.81 GiB. Peak sampled GPU memory was 5.81 GiB and mean GPU utilization was 36.1%. These readings include other applications and cover only the logged intervals.
+Qwen 3.5 produced 439 of 2,048 discovery replies. 439 native and 0 control descriptions had all three required fields. Of these, 148 exceeded the requested 60 words by whitespace count. All responses are retained. Format checks do not measure prediction quality. Mean request time was 2.84 seconds, excluding loading and input preparation.
 
-Qwen discovery calls, including rotated controls. 47 of 2048 archived, 47 normal completions. Mean time 3.23 s per call. Per-call timing excludes model verification and data preparation.
+Across 124 samples, mean CPU utilization was 50.5% and mean RAM use was 71.7%. Peak sampled RAM was 30.81 GiB. Mean GPU utilization was 71.3% and mean video memory use was 65.1%. Peak sampled video memory was 5.99 GiB. These readings include other applications and cover only the logged intervals.
 
 [Design and interpretation](preregistration.md)
