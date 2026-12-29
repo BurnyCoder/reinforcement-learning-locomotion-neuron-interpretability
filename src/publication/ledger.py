@@ -122,10 +122,12 @@ def rollup(root: Path):
         phase = row.get("run") or row["status"].get("phase", "startup")
         groups.setdefault(phase, []).append(row)
     qwen = writer_stats(root)
+    audits = [read(f) for f in (root / "audit").glob("writer-*.json")]
     judged = count("language/judge/????/choices.json")
     calibration = record("language/calibrate/calibration.json").get("summary")
     return {
         "writer": qwen,
+        "audit": max(audits, key=lambda a: a["writer_records"], default=None),
         "judged": judged,
         "calibration": calibration,
         "trips": {name: trips(name) for name in ("pilot", "discovery", "validation", "test")},
@@ -159,6 +161,26 @@ def operating_notes(stats):
             "by whitespace count. All responses are retained. Format checks do not measure prediction quality. "
             f"Mean request time was {q['mean_seconds']:.2f} seconds, excluding loading and input preparation."
         )
+    if audit := stats.get("audit"):
+        size = audit["writer_records"]
+        if size > q["count"]:
+            raise ValueError("Audit extends beyond this snapshot of the writer archive")
+        yield (
+            f"The input audit reconstructed {size:,} writer prompts from {audit['discovery_frames']:,} "
+            f"sampled discovery states. In {audit['bands_overlap']:,} prompts, adjacent activity "
+            "bands shared a boundary value. Tied examples can make a proposed response rule ambiguous. "
+            f"The audited prefix included {audit['constant']:,} constant targets and {audit['sparse']:,} "
+            "targets above their minimum on at most one tenth of the sampled frames. "
+            "The original selection and tie handling were retained."
+        )
+        if check := audit.get("reader_probe"):
+            yield (
+                f"The longest validation pose repeated across an eight-pair text stress check with the "
+                f"longest audited description used {check['eight_pair_stress_prompt']:,} tokenizer IDs. "
+                f"The local request budget was {check['context']:,} tokens including up to "
+                f"{check['generation_budget']} output tokens. This estimate excludes chat formatting and "
+                "uses the separately released tokenizer."
+            )
     m = stats["machine"]
     if m:
         details = (
