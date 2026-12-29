@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102f35">
+  <title>Ant · Neuron Atlas</title>
+  <meta name="description" content="Follow an Ant controller from observations through hidden neurons to motor commands, then examine what changes when a neuron is edited.">
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to study</a>
+  <header>
+    <div class="wrap mast">
+      <a class="brand" href="./" aria-label="Ant Neuron Atlas home">
+        <svg width="35" height="35" viewBox="0 0 36 36" aria-hidden="true">
+          <g stroke="currentColor" stroke-width="2.6" fill="none" stroke-linecap="round">
+            <path d="M4 13 9 5 18 18 27 5 32 13 M4 23 9 31 18 18 27 31 32 23"/>
+            <circle cx="18" cy="18" r="5.6" fill="#102f35"/>
+          </g>
+        </svg>
+        Ant <span>/</span> Neuron Atlas
+      </a>
+      <nav aria-label="Research">
+        <a href="#evidence">Evidence</a>
+        <a href="https://github.com/BurnyCoder/reinforcement-learning-locomotion-neuron-interpretability/blob/main/reports/plan.md">Plan</a>
+        <a href="https://github.com/BurnyCoder/reinforcement-learning-locomotion-neuron-interpretability">GitHub ↗</a>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap" id="main">
+    <div class="headline">
+      <div>
+        <p class="eyebrow">Locomotion study &nbsp; / &nbsp; GoalReachAnt</p>
+        <h1>Which neurons steer the ant?</h1>
+        <p class="lead">A four-legged robot sees its body state and the offset to a target. We test which neurons track those signals and whether changing one can alter the robot’s path.</p>
+      </div>
+      <div class="stamp">
+        <strong id="stage">Loading study status…</strong>
+        <span id="updated"></span>
+        <span id="notice" role="status"></span>
+      </div>
+    </div>
+    <noscript>Enable JavaScript to inspect saved trials. The plan and the protocol are available below.</noscript>
+    <section class="progress" id="status" aria-label="Local progress" aria-live="polite" hidden>
+      <strong id="status-title"></strong>
+      <progress id="progress" aria-label="Current stage"></progress>
+      <span class="mono" id="counts"></span>
+    </section>
+
+    <!-- The initial diagram describes the published model only. -->
+    <section class="architecture" id="architecture" aria-label="Controller architecture">
+      <h2>From sensing to movement</h2>
+      <ol>
+        <li><b>29</b><strong>Observations</strong><span>Body pose, velocity and goal offset</span></li>
+        <li><b>4 × 256</b><strong>Hidden neurons</strong><span>Each layer sets negative responses to zero</span></li>
+        <li><b>8</b><strong>Motor commands</strong><span>One hip and one ankle on each leg</span></li>
+      </ol>
+      <p>The simulator advances the body, which supplies the next observation. This is the <a href="https://github.com/Farama-Foundation/minari-dataset-generation-scripts/blob/a8b7c7736451d422c46843876dccc0e078ec922b/scripts/D4RL/antmaze/train_ant.py#L31-L55">published controller</a> with its weights held fixed.</p>
+    </section>
+
+    <section id="explorer" hidden>
+      <div class="section-title">
+        <h2>Inside a single trip</h2>
+        <span class="mono" id="trip"></span>
+      </div>
+      <div class="grid">
+        <article class="card track">
+          <div class="row"><h3>Ground track</h3><span class="tag" id="decision"></span></div>
+          <div class="row legends">
+            <span class="key start">Start</span><span class="key actual">Original path</span>
+            <span class="key goal">Target</span><span id="distance"></span>
+          </div>
+          <div id="map" class="map"></div>
+          <div class="player">
+            <button type="button" id="play">Play</button>
+            <input id="frame" aria-label="Recorded frame" type="range" min="0" max="0" value="0">
+            <output id="frame-count" for="frame"></output>
+          </div>
+          <p>Top view in simulator units. The marker shows the position before the selected action. Lines join sampled positions. Playback advances one sample at a time.</p>
+        </article>
+        <article class="card units">
+          <div class="row">
+            <h3>Neuron browser</h3>
+            <span id="unit-region" class="tag"></span>
+          </div>
+          <div class="select-unit">
+            <div class="row"><label for="layer">Layer</label><select id="layer"></select></div>
+            <div class="row">
+              <label for="unit">Unit</label>
+              <button type="button" id="prev" aria-label="Previous unit">−</button>
+              <input id="unit" type="number" min="0" max="255" value="0">
+              <button type="button" id="next" aria-label="Next unit">+</button>
+            </div>
+          </div>
+          <div class="unit-grid">
+            <div>
+              <div id="matrix" aria-label="Select a neuron within this layer"></div>
+              <div class="scale mono"><span>0</span><i></i><span id="peak"></span></div>
+            </div>
+            <div class="trace">
+              <span class="eyebrow">Activation now</span>
+              <div id="activation" class="value"></div>
+              <div id="neuron-chart"></div>
+              <p id="unit-stats"></p>
+            </div>
+          </div>
+          <p>Each square is one neuron. Darker shades indicate stronger responses, scaled to the layer’s peak on this trip. Indices start at zero. Use the arrow keys to move through the grid.</p>
+          <div id="unit-detail" hidden></div>
+        </article>
+        <article class="card">
+          <div class="row"><h3>Physical signal</h3><strong id="signal-value" class="mono"></strong></div>
+          <select id="signal" aria-label="Observation shown in the trace"></select>
+          <div id="signal-chart"></div>
+          <p>Compare the selected input with the neuron above at the same decisions. A shared pattern alone cannot establish cause and effect.</p>
+        </article>
+        <article class="card">
+          <div class="row"><h3>Motor commands</h3><span class="mono">−1 &nbsp; / &nbsp; +1</span></div>
+          <div id="motors"></div>
+          <p>Commands are bounded and signed. Each bar starts at zero. The same value can produce different movement depending on the pose and ground contact.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="pilot" hidden>
+      <div class="section-title"><h2>Does the ant reach its goal?</h2><span id="pilot-count" class="mono"></span></div>
+      <article class="card compare">
+        <div>
+          <h3>First arrivals</h3>
+          <div id="success"></div>
+          <p>The goal is reached within 0.20 units, with up to 1,000 decisions per start. For the shuffled control the ant sees a different goal, while scoring uses the original one.</p>
+        </div>
+        <div>
+          <span class="eyebrow">Original minus shuffled</span>
+          <div class="value" id="gain"></div>
+          <p id="gain-ci"></p>
+          <p id="pilot-stats"></p>
+          <p>These engineering trials check the setup. The formal test uses separate starts.</p>
+        </div>
+      </article>
+    </section>
+
+    <section id="evidence">
+      <div class="section-title">
+        <h2>How we test each claim</h2>
+        <a href="https://github.com/BurnyCoder/reinforcement-learning-locomotion-neuron-interpretability/blob/main/reports/preregistration.md">Read the protocol ↗</a>
+      </div>
+      <div class="study">
+        <article>
+          <span class="eyebrow">H1 &nbsp; / &nbsp; Primary test</span>
+          <h3>Predict activity</h3>
+          <p>Fit equally short decision trees to individual neurons and to random mixtures of their layer. Compare prediction errors on unseen trips.</p>
+          <div id="rules"></div>
+        </article>
+        <article>
+          <span class="eyebrow">H2 &nbsp; / &nbsp; Language</span>
+          <h3>Test a written rule</h3>
+          <p>Qwen 3.5 describes when the neuron responds. Gemma 4 uses the description to predict which of two new observations produces the larger response. Shuffled descriptions provide a control.</p>
+          <div id="language"></div>
+        </article>
+        <article>
+          <span class="eyebrow">H3 &nbsp; / &nbsp; Intervention</span>
+          <h3>Change a single neuron</h3>
+          <p>Hold the pose fixed and change the goal. Copy one response back to the original run for one action. Measure displacement toward the other goal after five decisions and compare it with matched changes.</p>
+          <div id="steering"></div>
+        </article>
+        <article>
+          <span class="eyebrow">H4 &nbsp; / &nbsp; Reconstruction</span>
+          <h3>Replace a circuit</h3>
+          <p>After the neuron studies, substitute short rules for parts of the network. Test whether the smaller circuit preserves commands, successful trips and responses to intervention.</p>
+        </article>
+      </div>
+      <article class="card track" id="paired" hidden>
+        <div class="row"><h3>Paths from the same start</h3><span id="paired-id" class="tag"></span></div>
+        <div class="row legends" id="paired-legend"></div>
+        <div id="paired-map" class="map"></div>
+        <p id="paired-note"></p>
+      </article>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap">
+      <p>One pretrained Ant controller. Findings apply to this checkpoint and the simulated conditions tested.</p>
+      <nav aria-label="Sources">
+        <a href="./data.json">Saved data</a>
+        <a href="https://github.com/BurnyCoder/reinforcement-learning-locomotion-neuron-interpretability/blob/main/reports/runs.md">Run matrix</a>
+        <a href="https://github.com/Farama-Foundation/minari-dataset-generation-scripts/blob/a8b7c7736451d422c46843876dccc0e078ec922b/scripts/D4RL/antmaze/GoalReachAnt_model.zip">Ant weights</a>
+        <a href="https://www.goodfire.com/research/neurons-as-an-interpretable-basis">Goodfire study</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>
