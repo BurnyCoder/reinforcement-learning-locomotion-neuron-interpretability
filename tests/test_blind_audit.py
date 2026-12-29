@@ -23,16 +23,17 @@ def test_common_rows_cover_distinct_resets():
         verify_rows(starts, rows)
 
 
-def test_independent_null_and_intervals_agree_with_fixed_shuffling():
+@pytest.mark.parametrize("sizes", [(4, 4), (5, 3), (300, 200)])
+def test_independent_null_and_intervals_agree_with_fixed_shuffling(sizes):
     gen = np.random.default_rng(42)
-    truth = gen.integers(-1, 2, size=(16, 32))
-    predictions = gen.integers(-1, 2, size=(16, 32))
-    direct, shuffled, result = gains(truth, predictions, width=4)
+    truth = gen.integers(-1, 2, size=(2 * sum(sizes), 32))
+    predictions = gen.integers(-1, 2, size=truth.shape)
+    direct, shuffled, result = gains(truth, predictions, widths=sizes)
     reference = language.points(truth, predictions)
-    baseline = language.shuffled(truth, predictions, widths=(4, 4))
+    baseline = language.shuffled(truth, predictions, widths=sizes)
     np.testing.assert_equal(direct, reference)
     np.testing.assert_equal(shuffled, baseline)
-    effects = (reference - baseline).reshape(2, 8, 32).mean(axis=1)
+    effects = (reference - baseline).reshape(2, sum(sizes), 32).mean(axis=1)
     original = language.intervals(*effects)
     for k in original:
         np.testing.assert_allclose(result[k], [original[k]["gain"], *original[k]["ci95"]])
