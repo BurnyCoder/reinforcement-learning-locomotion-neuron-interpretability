@@ -114,6 +114,12 @@ def aggregate(starts, candidate):
     for ref, target in (("original", baseline), ("peers", peers)):
         for name, result in zip(INTERVENTIONS, paired_differences(hits, target), strict=True):
             table[name]["versus_" + ref] = result.tolist()
+    # d25 is already the difference from the original in each direction.
+    names = ("goal", "swap")
+    shifts = np.array([[s[k]["d25"] for k in names] for s in starts])
+    intervals = paired_differences(shifts, np.zeros(len(starts)))
+    for name, result in zip(names, intervals, strict=True):
+        table[name]["shift25"] = result.tolist()
     return table
 
 
@@ -138,6 +144,11 @@ def describe(report, candidate):
             ]
         )
     report.table(["Arm", "Raw", "Motor", "Shift", "Speed", "Angle", "Steps", "Hit", "Flag"], rows)
+    _, low, high = arms["swap"]["shift25"]
+    report.text(
+        "At decision 25 the pointwise paired 95% interval for the swap's signed shift was "
+        f"{low:+.4f} to {high:+.4f}."
+    )
     random = arms["random"]
     report.text(
         f"Random perturbations made a coordinate negative in {random['negative']:.1%} of trials "

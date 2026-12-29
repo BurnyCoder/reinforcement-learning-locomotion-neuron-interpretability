@@ -488,6 +488,12 @@ def _steering(r, h3):
     )
     extended = [c for c in h3["candidates"] if "extended" in c]
     if extended:
+        avg, lo, hi = extended[0]["extended"]["goal"]["shift25"]
+        r.text(
+            "By decision 25, keeping the alternative goal visible gave a signed shift of "
+            f"{avg:+.4f} (pointwise paired 95% interval {lo:+.4f} to {hi:+.4f}). "
+            "This descriptive recovery check leaves the five-decision criterion unchanged."
+        )
         r.text(
             "The following tables show mean absolute command changes per motor before and after "
             "the output nonlinearity. Shift is projected displacement at decision 25. Speed is "
