@@ -171,12 +171,11 @@ def _operating_notes(root):
 
 def render(base: Path):
     """No simulation, parameter fitting or network calls during publication."""
-    root = base / "results/ant"
+    root = base / "results/ant-sb3"
     reports = base / "reports"
     stage = "Awaiting the Ant pilot"
-    md = typ = [
-        "No experimental estimates have been released. The tests and thresholds are prospective."
-    ]
+    md = ["The corrected replay is pending. See the [numerical correction](amendment-01.md)."]
+    typ = ["The corrected replay is pending. Historical approximate results are excluded."]
     data = {}
     for name, file in (
         ("pilot", "pilot/summary"),

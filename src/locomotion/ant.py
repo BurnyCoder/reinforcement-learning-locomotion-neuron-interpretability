@@ -42,6 +42,8 @@ class Actor:
 
     def __post_init__(self):
         """Reject unexpected checkpoint layouts before recording any behavior."""
+        import torch
+
         widths = (29, 256, 256, 256, 256, 8)
         if len(self.weights) != 5 or len(self.biases) != 5:
             raise ValueError("Expected five affine maps")
@@ -52,6 +54,13 @@ class Actor:
                 if array.dtype != np.float32 or not np.isfinite(array).all():
                     raise ValueError(f"Expected finite float32 weights in layer {i}")
                 array.flags.writeable = False
+        # Own a single CPU copy per tensor. Never expose the read-only NumPy
+        # checkpoint arrays as writable storage to PyTorch or a patch callback.
+        layers = tuple(
+            (torch.tensor(w, device="cpu"), torch.tensor(b, device="cpu"))
+            for w, b in zip(self.weights, self.biases, strict=True)
+        )
+        object.__setattr__(self, "_layers", layers)
 
     @classmethod
     def load(cls, directory: Path) -> "Actor":
@@ -64,23 +73,37 @@ class Actor:
         A patch replaces one *post*-activation array before downstream computation.
         No further rectification is applied to an edited value.
         """
-        x = np.asarray(obs, dtype=np.float32)
-        if x.shape[-1:] != (29,) or (patch is not None and patch[0] not in range(4)):
+        import torch
+        from torch.nn import functional as F
+
+        # A contiguous, writable copy also accepts read-only and reversed views.
+        values = np.array(obs, dtype=np.float32, order="C", copy=True)
+        if values.shape[-1:] != (29,) or (patch is not None and patch[0] not in range(4)):
             raise ValueError("Expected 29 features and a patch layer in 0..3")
+        leading = values.shape[:-1]
         trace = []
-        for layer in range(4):
-            x = np.maximum(x @ self.weights[layer].T + self.biases[layer], 0)
-            if patch is not None and patch[0] == layer:
-                replacement = np.asarray(patch[1](x), dtype=np.float32)
-                if replacement.shape != x.shape or not np.isfinite(replacement).all():
-                    raise ValueError("A patch must preserve shape and yield finite values")
-                x = replacement
-            trace.append(x)
-        mu = x @ self.weights[4].T + self.biases[4]
-        # Preserve SB3's float32 rounding when unscaling to the [-1, 1] motor box.
-        # https://github.com/DLR-RM/stable-baselines3/blob/v2.0.0/stable_baselines3/common/policies.py#L318-L351
-        action = -1.0 + 0.5 * (np.tanh(mu) + 1.0) * 2.0
-        return action, np.stack(trace, axis=-2), mu
+        with torch.inference_mode():
+            # SB3 adds a batch axis for single observations. Retain its exact
+            # Linear and ReLU kernels, including the affine bias accumulation.
+            # https://github.com/DLR-RM/stable-baselines3/blob/v2.0.0/stable_baselines3/sac/policies.py#L133-L172
+            x = torch.from_numpy(values.reshape(-1, 29))
+            for layer in range(4):
+                x = F.relu(F.linear(x, *self._layers[layer]))
+                hidden = x.numpy().reshape(*leading, 256)
+                if patch is not None and patch[0] == layer:
+                    replacement = np.array(patch[1](hidden), dtype=np.float32, order="C", copy=True)
+                    if replacement.shape != hidden.shape or not np.isfinite(replacement).all():
+                        raise ValueError("A patch must preserve shape and yield finite values")
+                    hidden = replacement
+                    x = torch.from_numpy(hidden.reshape(-1, 256))
+                trace.append(hidden)
+            mu = F.linear(x, *self._layers[4])
+            # Deterministic SquashedDiagGaussianDistribution uses torch.tanh.
+            # SB3 then unscales in NumPy, preserving float32 rounding even for [-1, 1].
+            # https://github.com/DLR-RM/stable-baselines3/blob/v2.0.0/stable_baselines3/common/policies.py#L314-L351
+            scaled = torch.tanh(mu).numpy()
+            action = -1.0 + 0.5 * (scaled + 1.0) * 2.0
+            return action.reshape(*leading, 8), np.stack(trace, axis=-2), mu.numpy().reshape(*leading, 8)
 
     def reference(self, obs: np.ndarray) -> np.ndarray:
         """Independently apply PyTorch's affine maps and deterministic SAC mode.

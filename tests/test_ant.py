@@ -5,6 +5,7 @@ Use synthetic weights only. The experiment checks the real artifact separately.
 
 import numpy as np
 import pytest
+import torch
 
 from locomotion.ant import ACTION_NAMES, OBS_NAMES, Actor, Ant
 from locomotion.checkpoint import ARCHIVE_NAME, fetch_checkpoint
@@ -43,17 +44,69 @@ def test_action_reference_and_layer_swaps(actor):
     assert np.min(hidden) >= 0
     recipient, donor = obs[:2]
     original, _, _ = actor.forward(recipient)
-    target, donor_h, _ = actor.forward(donor)
+    target, donor_h, donor_mu = actor.forward(donor)
     for layer in range(4):
         sham, _, _ = actor.forward(recipient, patch=(layer, lambda h: h.copy()))
-        swapped, edited, _ = actor.forward(recipient, patch=(layer, lambda _: donor_h[layer]))
+        swapped, edited, swapped_mu = actor.forward(recipient, patch=(layer, lambda _: donor_h[layer]))
         np.testing.assert_array_equal(sham, original)
-        np.testing.assert_array_equal(edited[layer], donor_h[layer])
-        np.testing.assert_allclose(swapped, target, rtol=0, atol=1e-6)
+        np.testing.assert_array_equal(edited[layer:], donor_h[layer:])
+        np.testing.assert_array_equal(swapped_mu, donor_mu)
+        np.testing.assert_array_equal(swapped, target)
     with pytest.raises(ValueError):
         actor.forward(recipient, patch=(4, lambda h: h))
     with pytest.raises(ValueError):
         actor.forward(recipient, patch=(0, lambda h: h[0]))
+
+
+def test_large_single_observations_match_torch_modules(actor):
+    """Compare every hidden value, mean and action for one-observation SB3 batches.
+
+    Large velocities amplify differences from changing the float32 reduction order.
+    Construct separate Linear modules directly from the synthetic fixture.
+    """
+    rng = np.random.default_rng(16)
+    observations = rng.normal(size=(96, 29)) * np.geomspace(1, 1000, 96)[:, None]
+    low, high = -np.ones(8, np.float32), np.ones(8, np.float32)
+    with torch.random.fork_rng(devices=[]), torch.no_grad():
+        layers = []
+        for weight, bias in zip(actor.weights, actor.biases, strict=True):
+            layer = torch.nn.Linear(weight.shape[1], weight.shape[0])
+            layer.weight.copy_(torch.tensor(weight))
+            layer.bias.copy_(torch.tensor(bias))
+            layers.append(layer)
+        for row in observations:
+            x = torch.tensor(row.reshape(1, 29)).float()
+            trace = []
+            for layer in layers[:-1]:
+                x = torch.relu(layer(x))
+                trace.append(x.numpy()[0])
+            mu = layers[-1](x)
+            scaled = torch.tanh(mu).numpy()
+            target = low + 0.5 * (scaled + 1.0) * (high - low)
+            action, hidden, mean = actor.forward(row)
+            np.testing.assert_array_equal(hidden, np.stack(trace))
+            np.testing.assert_array_equal(mean, mu.numpy()[0])
+            np.testing.assert_array_equal(action, target[0])
+
+
+def test_nested_patch_axes_and_negative_strides(actor):
+    """Patches retain leading axes and can supply signed, noncontiguous NumPy views."""
+    obs = np.random.default_rng(11).normal(size=(2, 3, 29)).astype(np.float32)[..., ::-1]
+    obs.flags.writeable = False
+    donor = np.full((2, 3, 256), -0.75, dtype=np.float32)[..., ::-1]
+
+    def replace(values):
+        assert isinstance(values, np.ndarray) and values.shape == donor.shape
+        assert torch.is_inference_mode_enabled()
+        return donor
+
+    actions, hidden, means = actor.forward(obs, patch=(2, replace))
+    assert actions.shape == means.shape == (2, 3, 8)
+    assert hidden.shape == (2, 3, 4, 256)
+    np.testing.assert_array_equal(hidden[..., 2, :], donor)
+    flat = actor.forward(obs.reshape(-1, 29), patch=(2, lambda _: donor.reshape(-1, 256)))
+    for array, expected in zip((actions, hidden, means), flat, strict=True):
+        np.testing.assert_array_equal(array, expected.reshape(array.shape))
 
 
 @pytest.fixture

@@ -7,7 +7,7 @@ import numpy as np
 
 START = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S.%fZ")
 COUNT = {"pilot":32, "discovery":256, "validation":128, "test":256, "circuit":256}
-ROOT = Path("results/ant")
+ROOT = Path("results/ant-sb3")
 
 
 def seed(split, index, channel=0):
