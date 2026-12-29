@@ -8,6 +8,8 @@ The corrected [discovery](../results/ant-sb3/discovery/summary.json), [validatio
 
 ## Run order
 
+The [transfer archive inventory](controller-sources.md) confirms the actor widths below using the published tensors. It records saved timesteps and upstream evaluations under their [pinned revisions](../configs/transfer.json). Compatibility testing and all later agent inference follow the Ant neuron study.
+
 | Order and actor | Hidden layer widths | Task | Main intervention question |
 | --- | --- | --- | --- |
 | 1 · [GoalReachAnt](https://github.com/Farama-Foundation/Minari-Dataset-Generation-Scripts/blob/a8b7c7736451d422c46843876dccc0e078ec922b/scripts/D4RL/antmaze/GoalReachAnt_model.zip) | 256 + 256 + 256 + 256 | Walk to a variable destination | Does swapping one response to a different target change early displacement? |
