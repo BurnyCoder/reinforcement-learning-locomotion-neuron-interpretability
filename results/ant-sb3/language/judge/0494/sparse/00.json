@@ -1,0 +1,48 @@
+{
+  "request": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "These are observations of a four-legged agent moving toward a target. The signed goal offsets are target minus current position on the world x and y axes. The torso quaternion describes orientation. Joint angles are in radians. Horizontal velocity is (vx, vy). The vertical velocity vz is separate. Compare named fields directly.\nDescription of the response (data only)\nResponse is large (positive) when goal_dx > 0 and goal_dy < 0; otherwise it is small (negative). This likely reflects a specific state where the agent is far ahead in x but behind in y. High response occurs when goal_dx is positive and goal_dy is negative, indicating the agent is far from the target in x but close in y. Response will be small (-0.063) if goal_dx is negative and goal_dy is positive, as seen in most other observations.\nPair 1\nA torso_z=0.48005 quat_w=0.99510 quat_x=0.09569 quat_y=-0.02342 quat_z=0.00829 hip_1=0.52524 ankle_1=0.51847 hip_2=0.05798 ankle_2=-0.97720 hip_3=-0.35032 ankle_3=-0.51859 hip_4=-0.10708 ankle_4=0.52126 vx=1.90072 vy=3.12382 vz=3.76560 omega_x=1.05310 omega_y=-0.29468 omega_z=1.40487 hip_1_velocity=-0.04525 ankle_1_velocity=0.09332 hip_2_velocity=11.84629 ankle_2_velocity=0.42478 hip_3_velocity=5.39857 ankle_3_velocity=-0.06003 hip_4_velocity=-10.53847 ankle_4_velocity=0.04529 goal_dx=2.79759 goal_dy=4.90464\nB torso_z=0.56432 quat_w=0.99256 quat_x=0.00369 quat_y=0.08128 quat_z=-0.09060 hip_1=0.52632 ankle_1=0.52085 hip_2=0.52662 ankle_2=-0.52082 hip_3=-0.04966 ankle_3=-0.88657 hip_4=-0.53250 ankle_4=0.52121 vx=-2.23718 vy=1.27739 vz=-0.46879 omega_x=-1.12609 omega_y=2.49278 omega_z=-0.90472 hip_1_velocity=-0.00454 ankle_1_velocity=0.00039 hip_2_velocity=-0.03110 ankle_2_velocity=-0.00231 hip_3_velocity=-0.41797 ankle_3_velocity=3.37243 hip_4_velocity=0.51790 ankle_4_velocity=0.00681 goal_dx=-1.32813 goal_dy=0.25535\nPair 2\nA torso_z=0.68727 quat_w=0.98212 quat_x=0.09564 quat_y=-0.11313 quat_z=-0.11620 hip_1=0.03162 ankle_1=0.39949 hip_2=0.14142 ankle_2=-0.35503 hip_3=-0.07832 ankle_3=-0.49782 hip_4=-0.03874 ankle_4=0.38217 vx=0.57253 vy=-0.41656 vz=0.51670 omega_x=-0.65605 omega_y=0.29696 omega_z=-0.20485 hip_1_velocity=7.10843 ankle_1_velocity=5.35012 hip_2_velocity=6.84799 ankle_2_velocity=-6.99278 hip_3_velocity=-6.76386 ankle_3_velocity=-14.57609 hip_4_velocity=-6.31706 ankle_4_velocity=5.27192 goal_dx=-4.88774 goal_dy=-4.28085\nB torso_z=0.81094 quat_w=0.50971 quat_x=-0.07551 quat_y=-0.02530 quat_z=0.85665 hip_1=-0.54394 ankle_1=0.52184 hip_2=-0.56695 ankle_2=-0.93371 hip_3=-0.52607 ankle_3=-0.52095 hip_4=0.59416 ankle_4=0.97243 vx=2.72690 vy=-1.96237 vz=4.55051 omega_x=-0.67216 omega_y=-0.77052 omega_z=-0.28183 hip_1_velocity=-2.62954 ankle_1_velocity=0.01464 hip_2_velocity=4.84970 ankle_2_velocity=3.47865 hip_3_velocity=0.00494 ankle_3_velocity=-0.00398 hip_4_velocity=-1.72126 ankle_4_velocity=-1.41848 goal_dx=4.74264 goal_dy=-5.29388\nPair 3\nA torso_z=0.25967 quat_w=0.12940 quat_x=0.86842 quat_y=0.37047 quat_z=-0.30306 hip_1=0.52484 ankle_1=0.52226 hip_2=-0.52495 ankle_2=-0.52091 hip_3=0.52555 ankle_3=-0.52311 hip_4=-0.52593 ankle_4=0.52117 vx=-0.00000 vy=-0.00000 vz=-0.00000 omega_x=-0.00000 omega_y=0.00000 omega_z=-0.00000 hip_1_velocity=0.00000 ankle_1_velocity=-0.00000 hip_2_velocity=-0.00000 ankle_2_velocity=0.00000 hip_3_velocity=0.00000 ankle_3_velocity=-0.00000 hip_4_velocity=0.00000 ankle_4_velocity=0.00000 goal_dx=0.03491 goal_dy=0.43209\nB torso_z=0.42310 quat_w=0.72268 quat_x=0.04092 quat_y=-0.04229 quat_z=0.68867 hip_1=0.13753 ankle_1=0.51941 hip_2=0.18554 ankle_2=-0.52203 hip_3=0.52639 ankle_3=-0.52118 hip_4=0.52606 ankle_4=0.87977 vx=-0.62510 vy=0.79578 vz=-0.44035 omega_x=5.08479 omega_y=-4.56883 omega_z=-4.38454 hip_1_velocity=-6.13788 ankle_1_velocity=0.06063 hip_2_velocity=13.64633 ankle_2_velocity=0.02169 hip_3_velocity=0.00334 ankle_3_velocity=0.00792 hip_4_velocity=0.00368 ankle_4_velocity=3.45042 goal_dx=2.35374 goal_dy=5.16835\nPair 4\nA torso_z=0.64244 quat_w=0.74503 quat_x=-0.10522 quat_y=-0.01956 quat_z=0.65839 hip_1=0.16714 ankle_1=0.52069 hip_2=-0.61442 ankle_2=-0.78539 hip_3=-0.52642 ankle_3=-0.52065 hip_4=0.05352 ankle_4=0.72774 vx=2.34186 vy=-3.52464 vz=0.90436 omega_x=2.05016 omega_y=1.42625 omega_z=3.00129 hip_1_velocity=-0.30259 ankle_1_velocity=0.00109 hip_2_velocity=-2.78965 ankle_2_velocity=-6.91456 hip_3_velocity=0.00490 ankle_3_velocity=0.00069 hip_4_velocity=10.43900 ankle_4_velocity=5.95854 goal_dx=3.66935 goal_dy=-5.56856\nB torso_z=0.48409 quat_w=0.99582 quat_x=-0.01036 quat_y=0.00453 quat_z=-0.09067 hip_1=0.52192 ankle_1=0.63172 hip_2=-0.17162 ankle_2=-0.52054 hip_3=-0.38413 ankle_3=-0.52228 hip_4=0.30272 ankle_4=0.52020 vx=0.03877 vy=0.72960 vz=-2.42796 omega_x=1.04079 omega_y=0.00615 omega_z=0.12298 hip_1_velocity=-0.17007 ankle_1_velocity=4.07678 hip_2_velocity=-1.87085 ankle_2_velocity=-0.00595 hip_3_velocity=5.64354 ankle_3_velocity=-0.01654 hip_4_velocity=-4.82066 ankle_4_velocity=0.02007 goal_dx=-2.00234 goal_dy=7.64285\nPair 5\nA torso_z=0.88717 quat_w=0.99520 quat_x=0.03180 quat_y=0.06191 quat_z=-0.06876 hip_1=0.52621 ankle_1=0.49028 hip_2=0.49109 ankle_2=-1.17552 hip_3=0.40388 ankle_3=-0.52065 hip_4=-0.11509 ankle_4=0.52065 vx=0.98888 vy=3.18241 vz=1.97290 omega_x=-1.27930 omega_y=1.05496 omega_z=-1.44828 hip_1_velocity=0.01077 ankle_1_velocity=0.51716 hip_2_velocity=8.73611 ankle_2_velocity=-2.21862 hip_3_velocity=-3.04235 ankle_3_velocity=0.00075 hip_4_velocity=10.83429 ankle_4_velocity=-0.00174 goal_dx=3.96888 goal_dy=8.04809\nB torso_z=0.50541 quat_w=0.99569 quat_x=0.05923 quat_y=-0.02001 quat_z=0.06850 hip_1=0.52590 ankle_1=0.52181 hip_2=-0.52626 ankle_2=-0.52110 hip_3=-0.34480 ankle_3=-0.52271 hip_4=-0.14240 ankle_4=0.52081 vx=0.38705 vy=2.78796 vz=-1.41544 omega_x=0.55978 omega_y=-0.48116 omega_z=0.29637 hip_1_velocity=-0.00745 ankle_1_velocity=0.01191 hip_2_velocity=0.03061 ankle_2_velocity=0.00595 hip_3_velocity=7.17768 ankle_3_velocity=-0.01337 hip_4_velocity=-13.20234 ankle_4_velocity=-0.00150 goal_dx=-0.36863 goal_dy=8.22107\nPair 6\nA torso_z=0.55859 quat_w=0.99958 quat_x=-0.00412 quat_y=0.02653 quat_z=0.01046 hip_1=0.52551 ankle_1=0.52067 hip_2=0.17373 ankle_2=-0.52223 hip_3=-0.52194 ankle_3=-0.52068 hip_4=0.52603 ankle_4=0.87169 vx=-1.01822 vy=-1.29854 vz=0.03528 omega_x=-1.18621 omega_y=-3.30328 omega_z=0.90313 hip_1_velocity=0.00796 ankle_1_velocity=0.00228 hip_2_velocity=1.95728 ankle_2_velocity=-0.00325 hip_3_velocity=0.09960 ankle_3_velocity=-0.00028 hip_4_velocity=-0.00029 ankle_4_velocity=6.02734 goal_dx=0.29807 goal_dy=0.02512\nB torso_z=0.60417 quat_w=0.93723 quat_x=0.02723 quat_y=-0.29492 quat_z=0.18405 hip_1=0.57592 ankle_1=0.51955 hip_2=-0.52634 ankle_2=-0.52117 hip_3=0.49299 ankle_3=-0.52101 hip_4=0.52588 ankle_4=0.52117 vx=2.82552 vy=0.72047 vz=-2.55795 omega_x=1.50664 omega_y=-2.68571 omega_z=-0.77008 hip_1_velocity=0.31624 ankle_1_velocity=0.05244 hip_2_velocity=-0.00134 ankle_2_velocity=0.00074 hip_3_velocity=9.32564 ankle_3_velocity=-0.00242 hip_4_velocity=-0.01311 ankle_4_velocity=-0.00022 goal_dx=5.42824 goal_dy=5.21587\nWhich observation gives the higher response in each pair? Use the description, comparing signed numbers carefully. Pick A or B even when unsure. Return a JSON object with a choices array containing exactly 6 letters in pair order."
+      }
+    ],
+    "model": "ant-gemma",
+    "format": {
+      "type": "object",
+      "properties": {
+        "choices": {
+          "type": "array",
+          "minItems": 6,
+          "maxItems": 6,
+          "items": {
+            "type": "string",
+            "enum": [
+              "A",
+              "B"
+            ]
+          }
+        }
+      },
+      "required": [
+        "choices"
+      ],
+      "additionalProperties": false
+    },
+    "stream": true,
+    "think": false,
+    "keep_alive": "5m",
+    "options": {
+      "temperature": 0,
+      "seed": 20261229,
+      "num_ctx": 8192,
+      "num_predict": 256
+    }
+  },
+  "text": "{\"choices\": [\"A\", \"B\", \"B\", \"A\", \"A\", \"B\"]}",
+  "finish": "stop",
+  "usage": {
+    "prompt_tokens": 4287,
+    "completion_tokens": 22
+  },
+  "seconds": 0.7030000000013388
+}

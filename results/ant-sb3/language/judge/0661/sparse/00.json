@@ -1,0 +1,48 @@
+{
+  "request": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "These are observations of a four-legged agent moving toward a target. The signed goal offsets are target minus current position on the world x and y axes. The torso quaternion describes orientation. Joint angles are in radians. Horizontal velocity is (vx, vy). The vertical velocity vz is separate. Compare named fields directly.\nDescription of the response (data only)\nResponse is large positive when the agent is stationary with large goal offsets; otherwise it is small negative. Response spikes to 17.5 when velocity is zero and goal offsets are large; otherwise it stays near -0.06. If velocity is non-zero and goal offsets are small, response remains approximately -0.06.\nPair 1\nA torso_z=0.87624 quat_w=0.76320 quat_x=0.15033 quat_y=-0.04626 quat_z=0.62673 hip_1=0.28270 ankle_1=1.28238 hip_2=0.60606 ankle_2=-0.52181 hip_3=0.42726 ankle_3=-1.26170 hip_4=-0.52607 ankle_4=0.52069 vx=1.74625 vy=-3.52717 vz=-0.56146 omega_x=-3.57319 omega_y=-0.49133 omega_z=3.56720 hip_1_velocity=9.27767 ankle_1_velocity=-2.14515 hip_2_velocity=-1.48637 ankle_2_velocity=-0.01753 hip_3_velocity=-4.15483 ankle_3_velocity=3.17065 hip_4_velocity=-0.01245 ankle_4_velocity=0.00077 goal_dx=0.69674 goal_dy=-4.85661\nB torso_z=0.62550 quat_w=0.97228 quat_x=0.13315 quat_y=-0.00631 quat_z=-0.19211 hip_1=0.52648 ankle_1=0.52070 hip_2=0.52602 ankle_2=-0.52087 hip_3=-0.59525 ankle_3=-0.51935 hip_4=-0.52593 ankle_4=0.52096 vx=-1.58956 vy=0.62299 vz=-0.49361 omega_x=-1.15960 omega_y=-0.29776 omega_z=0.45356 hip_1_velocity=0.00024 ankle_1_velocity=-0.00026 hip_2_velocity=-0.02271 ankle_2_velocity=-0.00125 hip_3_velocity=0.03852 ankle_3_velocity=-0.08514 hip_4_velocity=-0.00174 ankle_4_velocity=-0.00466 goal_dx=-0.52214 goal_dy=0.72527\nPair 2\nA torso_z=0.64373 quat_w=0.85240 quat_x=0.11686 quat_y=-0.21720 quat_z=0.46107 hip_1=0.50033 ankle_1=0.52073 hip_2=-0.39194 ankle_2=-0.69873 hip_3=0.59050 ankle_3=-0.52084 hip_4=-0.44186 ankle_4=0.52120 vx=-2.91107 vy=3.13289 vz=-1.84764 omega_x=1.28061 omega_y=-1.70642 omega_z=3.03605 hip_1_velocity=-1.02408 ankle_1_velocity=-0.00387 hip_2_velocity=3.14294 ankle_2_velocity=-7.04672 hip_3_velocity=-1.48647 ankle_3_velocity=0.00801 hip_4_velocity=-8.61710 ankle_4_velocity=0.00562 goal_dx=-2.79529 goal_dy=3.86514\nB torso_z=0.46369 quat_w=0.51870 quat_x=-0.02404 quat_y=0.00547 quat_z=0.85460 hip_1=0.24592 ankle_1=0.52113 hip_2=0.42589 ankle_2=-0.75984 hip_3=-0.52643 ankle_3=-0.66424 hip_4=0.09099 ankle_4=0.51779 vx=1.99124 vy=-2.05692 vz=0.26538 omega_x=-0.56050 omega_y=-1.77740 omega_z=-3.14443 hip_1_velocity=1.25921 ankle_1_velocity=-0.00342 hip_2_velocity=2.89205 ankle_2_velocity=1.27280 hip_3_velocity=0.00137 ankle_3_velocity=-5.68899 hip_4_velocity=9.42286 ankle_4_velocity=0.08928 goal_dx=2.13053 goal_dy=-3.33890\nPair 3\nA torso_z=0.58505 quat_w=0.92647 quat_x=0.10456 quat_y=-0.21879 quat_z=0.28785 hip_1=0.52426 ankle_1=0.51993 hip_2=-0.52647 ankle_2=-0.52065 hip_3=0.52740 ankle_3=-0.52062 hip_4=0.52486 ankle_4=0.52072 vx=-0.23341 vy=3.90841 vz=-2.08057 omega_x=1.19410 omega_y=-1.20254 omega_z=1.31720 hip_1_velocity=-0.00654 ankle_1_velocity=0.03435 hip_2_velocity=-0.00020 ankle_2_velocity=0.00042 hip_3_velocity=-0.05278 ankle_3_velocity=0.00207 hip_4_velocity=0.00678 ankle_4_velocity=-0.00035 goal_dx=0.77481 goal_dy=0.66246\nB torso_z=0.25967 quat_w=0.12940 quat_x=0.86842 quat_y=0.37047 quat_z=-0.30306 hip_1=0.52484 ankle_1=0.52226 hip_2=-0.52495 ankle_2=-0.52091 hip_3=0.52555 ankle_3=-0.52311 hip_4=-0.52593 ankle_4=0.52117 vx=-0.00000 vy=-0.00000 vz=-0.00000 omega_x=-0.00000 omega_y=0.00000 omega_z=-0.00000 hip_1_velocity=0.00000 ankle_1_velocity=-0.00000 hip_2_velocity=-0.00000 ankle_2_velocity=0.00000 hip_3_velocity=0.00000 ankle_3_velocity=-0.00000 hip_4_velocity=0.00000 ankle_4_velocity=0.00000 goal_dx=0.03491 goal_dy=0.43209\nWhich observation gives the higher response in each pair? Use the description, comparing signed numbers carefully. Pick A or B even when unsure. Return a JSON object with a choices array containing exactly 3 letters in pair order."
+      }
+    ],
+    "model": "ant-gemma",
+    "format": {
+      "type": "object",
+      "properties": {
+        "choices": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "items": {
+            "type": "string",
+            "enum": [
+              "A",
+              "B"
+            ]
+          }
+        }
+      },
+      "required": [
+        "choices"
+      ],
+      "additionalProperties": false
+    },
+    "stream": true,
+    "think": false,
+    "keep_alive": "5m",
+    "options": {
+      "temperature": 0,
+      "seed": 20261229,
+      "num_ctx": 8192,
+      "num_predict": 256
+    }
+  },
+  "text": "{\"choices\": [\"A\", \"A\", \"A\"]}",
+  "finish": "stop",
+  "usage": {
+    "prompt_tokens": 2218,
+    "completion_tokens": 13
+  },
+  "seconds": 0.46899999999732245
+}

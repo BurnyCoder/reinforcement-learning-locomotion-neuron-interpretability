@@ -12,11 +12,15 @@ The controllers have already learned from rewards. We keep their weights fixed. 
 
 [Inspect the random rotations](https://burnycoder.github.io/reinforcement-learning-locomotion-neuron-interpretability/#fit-summary) to see how individual draws differ. Prediction tells us what a neuron responds to. The steering trials test how changing that response affects movement.
 
+**The choice of comparison matters.** A rotation mixes existing neurons. Short trees did better on the originals. In a separate first-layer test we made new features from random combinations of the sensors and adjusted how often they turned on. These random features were easier for the trees to predict than the learned ones. An unrestricted linear fit scored equally well on the original neurons and rotations. See the [alternative rules](reports/summary.md#secondary-rule-comparisons), [limitations](reports/reviews/12-sensitivity.md) and [layer-by-layer explorer](https://burnycoder.github.io/reinforcement-learning-locomotion-neuron-interpretability/#sensitivity).
+
+![First-layer tree prediction improves over rotations and falls short of frequency-matched random rectified features](docs/feature-controls.svg)
+
 The [progress ledger](reports/progress.md) separates saved descriptions, tests and controls. Its completion counts and hardware measurements are regenerated from experiment records. The [local monitor](http://127.0.0.1:18436/) shows live progress during inference.
 
 The [Ant discovery lock](https://github.com/BurnyCoder/reinforcement-learning-locomotion-neuron-interpretability/tree/ant-lock-v1) passed [a clean replay](results/ant-sb3/audit/lock.json) before the held-out trials. The [reproduction guide](docs/protocol.md#reader-verification) also covers a separate check of how grouping questions affects the local language evaluator.
 
-The [source inventory](reports/controller-sources.md) gives the measured layer sizes, training metadata and original publishers’ evaluation returns for the later agents. These source results are separate from our replays.
+The [source inventory](reports/controller-sources.md) gives the measured layer sizes, training metadata and original publishers’ evaluation returns for the later agents. These source results are separate from our replays. The [transfer setup](docs/transfer.md) reproduces the simulator checks and explains how we test each controller against the saved library version.
 
 The [transfer design](reports/transfer-protocol.md) tests fixed goals and forward movement with pairs of actual observations. For example, a mountain car can return to almost the same position while travelling in the opposite direction. We can transfer a response between those visits and test the resulting push.
 

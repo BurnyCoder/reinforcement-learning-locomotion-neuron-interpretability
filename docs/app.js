@@ -499,6 +499,52 @@ function showFits(result) {
   slider.oninput();
 }
 
+// Display the secondary comparisons together so a different rule family cannot
+// silently broaden the conclusion of the original depth-three test.
+function showSensitivity(record) {
+  show("sensitivity", Boolean(record?.audit?.verified));
+  if (!record?.audit?.verified) return;
+  const rows = record.audit.layer_intervals;
+  const labels = {depth2:"Depth 2", depth3:"Depth 3", depth4:"Depth 4", no_goal:"Hide goal from tree",
+    body_frame:"Body coordinates", symbolic:"Short formula", linear:"Linear fit", discovery_mean:"Mean response"};
+  const all = Object.values(rows).flatMap(r => [r.overall,...r.layers]).flat();
+  const lo = Math.floor(Math.min(0,...all)*100)/100, hi = Math.ceil(Math.max(.01,...all)*100)/100;
+  const x = value => 14 + (value-lo)*272/(hi-lo);
+  const menu=$("sensitivity-layer"), grid=$("alternative-grid");
+  menu.replaceChildren();
+  node(menu,"option","All layers").value="overall";
+  rows.depth3.layers.forEach((_,i)=>{ node(menu,"option","Layer "+i).value=String(i); });
+  put("sensitivity-detail","Each row compares a rule with the same rule fitted to random rotations. We use " +
+    record.rotations + " rotations per layer here. The linear rule can use every input, so it should give the same total error under rotation.");
+  const signed5 = v => Math.abs(v)<.000005 ? "0.00000" : (v>0?"+":"") + v.toFixed(5);
+  const random=record.first_layer_random_relu;
+  put("random-feature-test","Separate first-layer test · Depth-three trees scored " + random.native.toFixed(5) +
+    " for learned neurons and " + random.random.toFixed(5) + " for random rectified features matched on activation frequency. " +
+    "Gap " + signed5(random.delta) + " [" + random.ci.map(signed5).join(", ") +
+    "]. This changes the input weights. The rotation test keeps the same layer’s information.");
+  menu.onchange=()=>{
+    grid.replaceChildren();
+    for (const [key,label] of Object.entries(labels)) {
+      const row=rows[key];
+      const [m,a,b]=menu.value==="overall"?row.overall:row.layers[Number(menu.value)];
+      const box=node(grid,"div");
+      node(box,"strong",label);
+      const text=signed5(m)+" ["+signed5(a)+", "+signed5(b)+"]";
+      const graph=svg(box,"svg",{viewBox:"0 0 300 44",role:"img","aria-label":label+" "+text});
+      svg(graph,"path",{d:"M14 13H286",stroke:"#b1c9c4"});
+      svg(graph,"path",{d:"M"+x(0)+" 2v22",stroke:"#597373","stroke-width":1.5});
+      const colour=m<-.000005?"#b64d1a":Math.abs(m)<.000005?"#52636f":"#007464";
+      svg(graph,"path",{d:"M"+x(a)+" 13H"+x(b),stroke:colour,"stroke-width":4});
+      svg(graph,"circle",{cx:x(m),cy:13,r:5,fill:colour});
+      for (const [pos,v,anchor] of [[14,lo,"start"],[286,hi,"end"]]) {
+        svg(graph,"text",{x:pos,y:39,"font-size":12,fill:"#38565b","text-anchor":anchor},v.toFixed(2));
+      }
+      node(box,"output",text).id="alternative-"+key;
+    }
+  };
+  menu.onchange();
+}
+
 function renderEvidence(data) {
   const {rules:r, language:l, steering:s} = data;
   for (const id of ["rules", "language", "steering"]) $(id).replaceChildren();
@@ -636,6 +682,7 @@ function render(data) {
   setupInventory(data.inventory);
   setupArrivals(data);
   showFits(data.rules);
+  showSensitivity(data.secondary);
   renderEvidence(data);
   renderResponse(data.response_curves);
 }

@@ -39,6 +39,18 @@ def main():
         else:
             assert page.locator("#fit-summary").count() == 1
             assert not page.locator("#fit-summary").is_visible()
+        if "secondary" in data:
+            results = data["secondary"]["audit"]["layer_intervals"]
+            for index in ("0", "1", "2", "3", "overall"):
+                page.select_option("#sensitivity-layer", index)
+                for key, row in results.items():
+                    score = row["overall"] if index == "overall" else row["layers"][int(index)]
+                    actual = page.locator(f"#alternative-{key}").inner_text()
+                    assert all(f"{v:+.5f}" in actual or abs(v) < 0.000005 for v in score)
+            for width in (1360, 390):
+                page.set_viewport_size({"width": width, "height": 920})
+                assert page.evaluate("document.documentElement.scrollWidth") == width
+                page.locator("#sensitivity").screenshot(path=f"artifacts/sensitivity-{width}.png")
         if data.get("test", {}).get("audit"):
             for phase in ("test", "pilot", "test"):
                 page.select_option("#arrival-split", phase)
