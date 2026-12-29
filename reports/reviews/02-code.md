@@ -1,5 +1,7 @@
 # Pre-run code review
 
+**Follow-up after corrections.** The simulator, split, bootstrap, steering and secondary tests passed, including a new corrupt-sample check and a numerical reconstruction of the saved linear error. The language tests passed separately on synthetic calls. The implementation now checks digests on resume, rejects post-freeze discovery rewrites and tests action preservation after basis inversion during fitting. The pilot null is an exact no-op and cannot validate the coverage of the lower bootstrap tail. The cyclic wrong-goal interval is approximate because a goal can supply another row's control. Keep these limitations in mind when reading [the pilot](../summary.md).
+
 This static review follows the [frozen protocol](../preregistration.md) through the Ant entry point, simulator, analysis, language prompts, reporting and tests. It records findings at first inspection. No policy, language model, simulator or tests were run for this review. A subsequent fix needs its own verification.
 
 ## What matches the design

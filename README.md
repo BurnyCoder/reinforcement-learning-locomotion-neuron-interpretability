@@ -10,6 +10,8 @@ The controllers have already learned from rewards. We keep their weights fixed. 
 
 ## Reproduce the Ant pilot
 
+The [first pilot](reports/summary.md) is complete. Ant usually found the real destination and rarely found it after the goal was shuffled. The [paired replay](results/ant/steering/pilot/summary.json) recovered the expected next action after swapping the entire hidden layer. Initial movement did not consistently follow the donor, so no neuron has earned a steering label. [Raw trips](results/ant/pilot/trips/) include the missed target and the start already inside the goal.
+
 Install [uv](https://docs.astral.sh/uv/), clone the repository and run the following from the root. The first pilot downloads the pinned Farama checkpoint and validates its digest. No training or hosted language service is required.
 
 ```powershell

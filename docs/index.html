@@ -4,6 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#102f35">
+  <link rel="icon" href="data:,">
   <title>Ant · Neuron Atlas</title>
   <meta name="description" content="Follow an Ant controller from observations through hidden neurons to motor commands, then examine what changes when a neuron is edited.">
   <link rel="stylesheet" href="./style.css">
@@ -47,6 +48,44 @@
       <strong id="status-title"></strong>
       <progress id="progress" aria-label="Current stage"></progress>
       <span class="mono" id="counts"></span>
+    </section>
+    <!-- These nodes receive text in memory from the loopback server only. -->
+    <section class="card" id="monitor" aria-label="Local run monitor" hidden>
+      <div class="row">
+        <h3>Local run monitor</h3>
+        <span class="mono" id="sample-time"></span>
+        <button id="freeze" type="button">Pause monitor</button>
+      </div>
+      <div id="resources"></div>
+      <p class="monitor-caption">Whole computer · CPU, memory and GPU samples include other applications.</p>
+      <p id="monitor-warning" role="status"></p>
+      <details id="exchange" hidden open>
+        <summary>Latest model exchange <span class="mono" id="exchange-time"></span></summary>
+        <div class="grid">
+          <div>
+            <span class="eyebrow">Prompt</span>
+            <pre tabindex="0" aria-label="Prompt" id="request"></pre>
+          </div>
+          <div>
+            <span class="eyebrow">Output</span>
+            <pre tabindex="0" aria-label="Model output" id="answer"></pre>
+          </div>
+        </div>
+      </details>
+      <details id="journals">
+        <summary>Run and model loading logs</summary>
+        <div class="grid">
+          <div>
+            <span class="eyebrow">Latest run events</span>
+            <pre tabindex="0" aria-label="Latest run events" id="events"></pre>
+          </div>
+          <div>
+            <span class="eyebrow">Language server</span>
+            <pre tabindex="0" aria-label="Language server" id="loading"></pre>
+          </div>
+        </div>
+        <p>Recent entries only. The original files stay in the local logs folder.</p>
+      </details>
     </section>
 
     <!-- The initial diagram describes the published model only. -->
