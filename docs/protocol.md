@@ -51,6 +51,8 @@ uv run --frozen python scripts/audit_reader.py
 uv run python run.py freeze
 ```
 
+Commit and merge the complete discovery inputs and `results/ant-sb3/freeze.json` before collecting any held-out result. From the merged revision run `uv run --frozen python scripts/verify_snapshot.py`. This [check](../scripts/verify_snapshot.py) extracts only committed discovery inputs and code with [git archive](https://git-scm.com/docs/git-archive), checks every file digest and replays the original freeze verification in an isolated Python subprocess. It cannot generate a new manifest or read test outputs. The printed revision and manifest digest identify the verified snapshot. Keep the receipt with the run record.
+
 Archive the resulting manifest, fitted rules, prompts, model IDs and candidate list before opening the locked data. Keep the same source, weights and generated records across restarts. A manifest mismatch needs an explicit amendment. For a fresh replication use a new checkout.
 
 The [lock check](../src/locomotion/freeze.py) verifies the two sample digests, all language descriptions and their ordering, the reader used in calibration, and the code and prompt fingerprints. During initial locking it normalizes Windows line endings in the pinned JSON records to the repository's LF format. No numerical values change. Existing locks are only verified. See the [pre-test review](../reports/reviews/06-portability.md) for what the checks cover.
