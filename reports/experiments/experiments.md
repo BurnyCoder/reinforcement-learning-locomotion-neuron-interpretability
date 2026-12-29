@@ -2,3 +2,17 @@
 
 - [GoalReachAnt](ant/experiment.md) is the first controller. The [workload and comparison table](../runs.md) covers the whole proposed roster. A checkpoint is a saved set of network weights. A reset is one fresh starting condition, and does not add a training seed.
 - See the [automatic summary](../summary.md) and [lessons](learnings.md).
+
+<!-- run-record -->
+| Controller | Stage | Neurons | Qwen | Gemma | Tree gap | Language |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| [GoalReachAnt](ant/experiment.md) | Ant · held-out evaluation | 1,024 | 2,048 | 1,757 | +0.0599 | inconclusive |
+| MountainCar ARS | Awaiting pilot | 16 | 0 | 0 | — | — |
+| MountainCar PPO | Awaiting pilot | 128 | 0 | 0 | — | — |
+| PointMass | Awaiting pilot | 500 | 0 | 0 | — | — |
+| Swimmer | Awaiting pilot | 128 | 0 | 0 | — | — |
+| Hopper | Awaiting pilot | 512 | 0 | 0 | — | — |
+| BipedalWalker | Awaiting pilot | 128 | 0 | 0 | — | — |
+
+Qwen counts saved descriptions and Gemma counts completed question panels, including the rotated controls and failed attempts. The tree gap is test prediction skill for neurons minus skill for rotations. A dash means no estimate. An inconclusive language result can follow from reader calibration alone. Completing a test does not imply support for its hypothesis.
+<!-- end-run-record -->

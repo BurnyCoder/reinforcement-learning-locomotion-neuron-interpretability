@@ -39,9 +39,22 @@ def main():
             ["git", "checkout-index", "-a", "--prefix=" + target.as_posix() + "/"], check=True
         )
         subprocess.run([sys.executable, "-X", "utf8", "run.py", "report"], cwd=target, check=True)
-        for file in OUTPUTS:
+        # Refuse to overwrite notes that changed after this snapshot was staged.
+        notebooks = [Path("README.md"), Path("reports/runs.md")]
+        notebooks.extend(
+            p.relative_to(target)
+            for p in (target / "reports/experiments").rglob("*.md")
+            if "<!-- run-record -->" in p.read_text(encoding="utf-8")
+        )
+        for path in notebooks:
+            if path.exists() and path.read_bytes() != (target / path).read_bytes():
+                staged = subprocess.check_output(["git", "show", ":" + path.as_posix()])
+                if path.read_bytes().replace(b"\r\n", b"\n") != staged:
+                    raise ValueError(f"Unstaged notes in {path}, preserve them before rendering")
+        for file in (*OUTPUTS, *notebooks):
             if (target / file).exists():
                 temp = Path(file).with_suffix(".tmp")
+                temp.parent.mkdir(exist_ok=True, parents=True)
                 shutil.copyfile(target / file, temp)
                 temp.replace(file)
 
