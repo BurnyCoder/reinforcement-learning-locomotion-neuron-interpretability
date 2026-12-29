@@ -1,0 +1,50 @@
+{
+  "request": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "A jointed swimmer moves along the x axis in a plane. The front orientation and joint angles are in radians. Rates are their angular velocities. The planar velocity is (vx, vy). time_left is the remaining fraction of the episode. Compare named fields directly.\nfront_angle=0.09162 joint_1=0.14998 joint_2=-1.03125 vx=0.33909 vy=2.37394 front_rate=-2.55654 rate_1=3.49641 rate_2=1.36534 time_left=0.87100 response=2.59713\nfront_angle=-0.66322 joint_1=-0.39358 joint_2=1.61309 vx=-0.90790 vy=-1.83582 front_rate=2.21741 rate_1=-3.15234 rate_2=-1.56558 time_left=0.22700 response=-3.17877\nfront_angle=0.08470 joint_1=0.09488 joint_2=-1.01245 vx=0.35793 vy=2.37021 front_rate=-2.55233 rate_1=3.56661 rate_2=1.15297 time_left=0.93600 response=2.6055\nfront_angle=-2.21677 joint_1=1.74649 joint_2=0.58559 vx=0.06465 vy=-0.01806 front_rate=-0.03234 rate_1=-0.00000 rate_2=0.01179 time_left=0.00100 response=-0.117871\nfront_angle=0.09074 joint_1=0.09051 joint_2=-1.01430 vx=0.34504 vy=2.37272 front_rate=-2.55243 rate_1=3.57344 rate_2=1.13925 time_left=0.93600 response=2.59732\nfront_angle=-0.62967 joint_1=-0.45262 joint_2=1.58830 vx=-0.76534 vy=-1.79641 front_rate=2.11113 rate_1=-2.90212 rate_2=-1.73981 time_left=0.22700 response=-3.16962\nfront_angle=0.23898 joint_1=-1.08362 joint_2=0.19411 vx=0.75825 vy=-1.23304 front_rate=1.77828 rate_1=-0.44920 rate_2=-4.27604 time_left=0.29100 response=-0.117864\nfront_angle=-2.21675 joint_1=1.74649 joint_2=0.58560 vx=0.06464 vy=-0.01806 front_rate=-0.03234 rate_1=-0.00000 rate_2=0.01179 time_left=0.00100 response=-0.117874\nfront_angle=0.10960 joint_1=-0.00367 joint_2=-1.05664 vx=0.34181 vy=2.34420 front_rate=-2.52931 rate_1=3.64303 rate_2=0.91838 time_left=0.93600 response=2.59726\nfront_angle=-2.21047 joint_1=1.74649 joint_2=0.58492 vx=0.06656 vy=-0.01803 front_rate=-0.03306 rate_1=-0.00000 rate_2=0.01229 time_left=0.00100 response=-0.117917\nfront_angle=-0.65562 joint_1=-0.43485 joint_2=1.60759 vx=-0.85917 vy=-1.82699 front_rate=2.17678 rate_1=-3.05913 rate_2=-1.65354 time_left=0.22700 response=-3.17381\nfront_angle=-0.66068 joint_1=-0.41159 joint_2=1.61417 vx=-0.89454 vy=-1.83358 front_rate=2.20605 rate_1=-3.12967 rate_2=-1.59035 time_left=0.22700 response=-3.17672\nThe last column is one hidden response. Give a short physical rule for when it is larger or smaller. Use the actual field names and signs. Give exceptions and a prediction for a new observation. State 'no discernible pattern' when appropriate. Avoid causal claims and references to row numbers. Use at most 60 words total. State uncertainty about weak patterns. Return a JSON object with three short strings named rule, exceptions and prediction."
+      }
+    ],
+    "model": "ant-qwen",
+    "format": {
+      "type": "object",
+      "properties": {
+        "rule": {
+          "type": "string",
+          "minLength": 1
+        },
+        "exceptions": {
+          "type": "string",
+          "minLength": 1
+        },
+        "prediction": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "rule",
+        "exceptions",
+        "prediction"
+      ],
+      "additionalProperties": false
+    },
+    "stream": true,
+    "think": false,
+    "keep_alive": "5m",
+    "options": {
+      "temperature": 0,
+      "seed": 20261229,
+      "num_ctx": 8192,
+      "num_predict": 256
+    }
+  },
+  "text": "{\n\"exceptions\": \"When front_angle is negative and joint_2 is positive, response is negative; otherwise it is positive.\",\n\"prediction\": \"For front_angle=0.10, joint_2=-1.0, response should be positive (~2.6).\",\n\"rule\": \"Response is positive if front_angle and joint_2 have opposite signs relative to a threshold, negative otherwise.\"\n}",
+  "finish": "stop",
+  "usage": {
+    "prompt_tokens": 1383,
+    "completion_tokens": 89
+  },
+  "seconds": 3.813000000001921
+}

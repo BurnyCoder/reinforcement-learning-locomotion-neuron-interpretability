@@ -1,0 +1,50 @@
+{
+  "request": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "A jointed swimmer moves along the x axis in a plane. The front orientation and joint angles are in radians. Rates are their angular velocities. The planar velocity is (vx, vy). time_left is the remaining fraction of the episode. Compare named fields directly.\nfront_angle=-2.04213 joint_1=1.74620 joint_2=0.57231 vx=0.15873 vy=0.01600 front_rate=0.01254 rate_1=0.00050 rate_2=-0.25924 time_left=0.09800 response=0.106035\nfront_angle=-0.77260 joint_1=0.71965 joint_2=-0.27905 vx=1.59135 vy=1.25757 front_rate=-2.39224 rate_1=2.16000 rate_2=2.79429 time_left=0.19400 response=1.43783\nfront_angle=-0.77187 joint_1=0.72264 joint_2=-0.26812 vx=1.58366 vy=1.25474 front_rate=-2.38765 rate_1=2.14439 rate_2=2.80787 time_left=0.19400 response=1.43341\nfront_angle=-0.76535 joint_1=-0.50563 joint_2=1.69265 vx=-1.36421 vy=-1.79361 front_rate=2.38904 rate_1=-3.65923 rate_2=-1.15254 time_left=0.16200 response=-1.35221\nfront_angle=-0.74290 joint_1=0.67864 joint_2=-0.30640 vx=1.57321 vy=1.30321 front_rate=-2.39820 rate_1=2.20402 rate_2=2.75924 time_left=0.19400 response=1.43052\nfront_angle=-1.94209 joint_1=1.74612 joint_2=0.57008 vx=0.17107 vy=0.01023 front_rate=-0.05846 rate_1=0.00004 rate_2=0.01247 time_left=0.16200 response=0.105888\nfront_angle=-1.93751 joint_1=1.74613 joint_2=0.56998 vx=0.17369 vy=0.01178 front_rate=-0.05762 rate_1=0.00004 rate_2=0.01348 time_left=0.16200 response=0.106084\nfront_angle=-0.77904 joint_1=-0.50148 joint_2=1.70104 vx=-1.41789 vy=-1.77899 front_rate=2.40525 rate_1=-3.72414 rate_2=-1.06913 time_left=0.16200 response=-1.36383\nfront_angle=-0.75863 joint_1=-0.51675 joint_2=1.68813 vx=-1.34118 vy=-1.79075 front_rate=2.37436 rate_1=-3.61923 rate_2=-1.19059 time_left=0.16200 response=-1.35144\nfront_angle=-1.98127 joint_1=1.74615 joint_2=0.60601 vx=0.11680 vy=0.00298 front_rate=-0.04496 rate_1=0.00001 rate_2=0.01580 time_left=0.13000 response=0.10602\nfront_angle=-0.76495 joint_1=-0.50620 joint_2=1.69230 vx=-1.36241 vy=-1.79375 front_rate=2.38826 rate_1=-3.65626 rate_2=-1.15568 time_left=0.16200 response=-1.35197\nfront_angle=-0.78925 joint_1=0.72890 joint_2=-0.27647 vx=1.61206 vy=1.24013 front_rate=-2.39779 rate_1=2.17459 rate_2=2.76837 time_left=0.19400 response=1.44109\nThe last column is one hidden response. Give a short physical rule for when it is larger or smaller. Use the actual field names and signs. Give exceptions and a prediction for a new observation. State 'no discernible pattern' when appropriate. Avoid causal claims and references to row numbers. Use at most 60 words total. State uncertainty about weak patterns. Return a JSON object with three short strings named rule, exceptions and prediction."
+      }
+    ],
+    "model": "ant-qwen",
+    "format": {
+      "type": "object",
+      "properties": {
+        "rule": {
+          "type": "string",
+          "minLength": 1
+        },
+        "exceptions": {
+          "type": "string",
+          "minLength": 1
+        },
+        "prediction": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "rule",
+        "exceptions",
+        "prediction"
+      ],
+      "additionalProperties": false
+    },
+    "stream": true,
+    "think": false,
+    "keep_alive": "5m",
+    "options": {
+      "temperature": 0,
+      "seed": 20261229,
+      "num_ctx": 8192,
+      "num_predict": 256
+    }
+  },
+  "text": "{\n\"exceptions\": \"High positive response occurs when front_angle is near -0.77 and joint_2 is negative; low response occurs when front_angle is near -1.94 and joint_2 is positive.\",\n\"prediction\": \"For front_angle near -0.77 with joint_2 negative, response will be large positive (~1.43). For front_angle near -1.94 with joint_2 positive, response will be small positive (~0.106).\",\n\"rule\": \"Response is large positive when front_angle is approx -0.77 and joint_2 is negative; small positive when front_angle is approx -1.94 and joint_2 is positive.\"\n}",
+  "finish": "stop",
+  "usage": {
+    "prompt_tokens": 1383,
+    "completion_tokens": 155
+  },
+  "seconds": 2.75
+}

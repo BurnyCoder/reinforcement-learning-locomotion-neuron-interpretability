@@ -1,0 +1,50 @@
+{
+  "request": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "A jointed swimmer moves along the x axis in a plane. The front orientation and joint angles are in radians. Rates are their angular velocities. The planar velocity is (vx, vy). time_left is the remaining fraction of the episode. Compare named fields directly.\nfront_angle=0.78752 joint_1=-1.08547 joint_2=-0.84741 vx=0.52439 vy=0.06075 front_rate=0.74510 rate_1=0.72917 rate_2=-3.74841 time_left=0.67800 response=-1.28772\nfront_angle=-1.71005 joint_1=1.17465 joint_2=1.32365 vx=-2.57129 vy=-0.48268 front_rate=2.55886 rate_1=-5.04671 rate_2=5.26035 time_left=0.16200 response=1.51105\nfront_angle=-1.69028 joint_1=1.74660 joint_2=0.76260 vx=0.33892 vy=0.05036 front_rate=-0.06795 rate_1=-0.01138 rate_2=-0.20198 time_left=0.51700 response=0.222538\nfront_angle=-1.65903 joint_1=1.74684 joint_2=0.73384 vx=0.36567 vy=0.05315 front_rate=-0.11876 rate_1=-0.00160 rate_2=-0.00405 time_left=0.51700 response=0.222898\nfront_angle=0.76589 joint_1=-1.08750 joint_2=-0.84495 vx=0.53063 vy=0.04308 front_rate=0.75955 rate_1=0.72362 rate_2=-3.78805 time_left=0.67800 response=-1.29074\nfront_angle=-1.70244 joint_1=1.17420 joint_2=1.30720 vx=-2.57373 vy=-0.50108 front_rate=2.56522 rate_1=-5.06522 rate_2=5.28466 time_left=0.16200 response=1.511\nfront_angle=-1.63882 joint_1=1.06469 joint_2=1.38093 vx=-2.96260 vy=-0.66997 front_rate=2.94788 rate_1=-5.66110 rate_2=5.34571 time_left=0.16200 response=1.51271\nfront_angle=-1.46843 joint_1=0.78596 joint_2=1.57102 vx=-3.42675 vy=-1.11400 front_rate=3.30586 rate_1=-6.34297 rate_2=5.44473 time_left=0.16200 response=1.51386\nfront_angle=-1.65096 joint_1=1.74677 joint_2=0.72632 vx=0.36288 vy=0.05825 front_rate=-0.11527 rate_1=-0.00315 rate_2=0.00290 time_left=0.51700 response=0.222448\nfront_angle=0.79275 joint_1=-1.08482 joint_2=-0.79857 vx=0.57177 vy=0.00960 front_rate=0.85440 rate_1=0.66510 rate_2=-3.99357 time_left=0.67800 response=-1.29466\nfront_angle=0.76945 joint_1=-1.08713 joint_2=-0.82664 vx=0.54139 vy=0.03892 front_rate=0.78934 rate_1=0.73435 rate_2=-3.93923 time_left=0.61300 response=-1.2792\nfront_angle=-1.71149 joint_1=1.74644 joint_2=0.75653 vx=0.33355 vy=0.04242 front_rate=-0.06569 rate_1=-0.01582 rate_2=-0.17968 time_left=0.51700 response=0.222987\nThe last column is one hidden response. Give a short physical rule for when it is larger or smaller. Use the actual field names and signs. Give exceptions and a prediction for a new observation. State 'no discernible pattern' when appropriate. Avoid causal claims and references to row numbers. Use at most 60 words total. State uncertainty about weak patterns. Return a JSON object with three short strings named rule, exceptions and prediction."
+      }
+    ],
+    "model": "ant-qwen",
+    "format": {
+      "type": "object",
+      "properties": {
+        "rule": {
+          "type": "string",
+          "minLength": 1
+        },
+        "exceptions": {
+          "type": "string",
+          "minLength": 1
+        },
+        "prediction": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "rule",
+        "exceptions",
+        "prediction"
+      ],
+      "additionalProperties": false
+    },
+    "stream": true,
+    "think": false,
+    "keep_alive": "5m",
+    "options": {
+      "temperature": 0,
+      "seed": 20261229,
+      "num_ctx": 8192,
+      "num_predict": 256
+    }
+  },
+  "text": "{\n\"exceptions\": \"High negative response occurs when front_angle is positive (~0.78) and joint angles are negative; positive response dominates when front_angle is negative (~-1.7) and joints are positive.\",\n\"prediction\": \"A new observation with front_angle=0.8 and negative joint angles will likely have a large negative response, while front_angle=-1.7 with positive joints yields a large positive response.\",\n\"rule\": \"Response is strongly negative when front_angle is positive and joint angles are negative; it is strongly positive when front_angle is negative and joint angles are positive.\"\n}",
+  "finish": "stop",
+  "usage": {
+    "prompt_tokens": 1381,
+    "completion_tokens": 128
+  },
+  "seconds": 4.23399999999674
+}

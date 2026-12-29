@@ -50,15 +50,15 @@ Verified stages include pilot, screen, replicate. See [results](experiments/poin
 
 The [plan](plan.md) has three stages for each controller, covering individual neurons, circuit analysis and reconstruction. Counting these equally gives 4 of 21 completed controller stages (19.0%). Circuit runs have yet to start. This coarse count assigns no partial credit to work underway.
 
-The remaining 1,536 Qwen targets and 1,536 Gemma panels would use about 1.60 hours of local inference at the latest sampled rates (1.43 and 2.31 seconds per target). Prompt sizes differ by controller. Calibration, startup, simulation, estimates, reviews and publication take additional time. No fixed waiting period is scheduled between stages.
+The remaining 1,280 Qwen targets and 1,536 Gemma panels would use about 1.73 hours of local inference at the latest sampled rates (2.09 and 2.31 seconds per target). Prompt sizes differ by controller. Calibration, startup, simulation, estimates, reviews and publication take additional time. No fixed waiting period is scheduled between stages.
 
 | Later policy | Stage | Rules | Qwen | Gemma | Matched starts |
 | --- | --- | ---: | ---: | ---: | ---: |
 | MountainCar ARS | Neuron study complete | 16/16 | 32/32 | 32/32 | 127/128 |
 | MountainCar PPO | Neuron study complete | 128/128 | 256/256 | 256/256 | 128/128 |
 | PointMass | Neuron study complete | 500/500 | 1000/1000 | 1000/1000 | 128/128 |
-| Swimmer | Rules fitted | 128/128 | 0/256 | 0/256 | — |
-| Hopper | Pilot complete | 0/512 | 0/1024 | 0/1024 | — |
+| Swimmer | Inputs frozen | 128/128 | 256/256 | 0/256 | — |
+| Hopper | Controls complete | 0/512 | 0/1024 | 0/1024 | — |
 | BipedalWalker | Awaiting pilot | 0/128 | 0/256 | 0/256 | — |
 
 Rules count native neurons. Language counts include a second panel with rotated responses and constant placeholders. Matches refer to held-out interventions. A dash means the measurement is unavailable. See the [run matrix](runs.md) for phase order.
@@ -75,6 +75,7 @@ The Windows samples below isolate the dedicated model runner’s busiest GPU eng
 | PointMass | write | 2026-12-29T20:54:39 | 77.8 | 69.0% | 39.5% | 6.8% | 6.5% |
 | PointMass | judge | 2026-12-29T21:54:15 | 78.0 | 3.6% | 18.4% | 1.0% | 10.7% |
 | PointMass | judge | 2026-12-29T21:55:57 | 78.8 | 26.4% | 21.8% | 6.2% | 11.7% |
+| Swimmer | write | 2026-12-29T23:01:56 | 77.9 | 52.8% | 39.6% | 6.4% | 6.1% |
 
 Whole-computer means by transfer phase include other programs and concurrent runs. Worker means cover the stage process and its descendants. They exclude the separate inference server. Worker CPU samples require unchanged process membership. Working sets can include shared pages. A short phase can lack any eligible interval.
 
@@ -128,7 +129,11 @@ Whole-computer means by transfer phase include other programs and concurrent run
 | Swimmer | validation | 31 | 55.1% | 87.7% | 71.8% | 61.4% | 5.83% | 0.85% |
 | Swimmer | fit | 6 | 54.4% | 88.0% | 72.7% | 61.6% | 9.63% | 0.65% |
 | Swimmer | steer-discovery | 4 | 69.7% | 89.3% | 79.8% | 61.4% | 22.61% | 2.79% |
+| Swimmer | llm-write | 202 | 44.9% | 76.5% | 58.6% | 58.3% | 0.19% | 0.93% |
+| Swimmer | llm-calibrate | 5 | 41.3% | 78.1% | 43.8% | 59.6% | 1.73% | 0.73% |
+| Swimmer | freeze | 5 | 46.5% | 80.8% | 21.0% | 53.6% | 5.66% | 0.62% |
 | Hopper | pilot | 35 | 47.3% | 79.7% | 89.8% | 70.9% | 5.65% | 1.07% |
+| Hopper | controls | 5 | 52.4% | 78.4% | 67.0% | 70.6% | 4.82% | 0.61% |
 
 ## Ant snapshot from the archived records
 
@@ -146,7 +151,7 @@ Whole-computer means by transfer phase include other programs and concurrent run
 | Paired steering test | 128 | 128 | Both directions per reset, with matched controls |
 | Sensitivity analysis | 1 | 1 | Alternative rules, inputs and random features |
 
-100.0% of Ant writer requests and 68.5% of projected study writer requests are archived.
+100.0% of Ant writer requests and 73.7% of projected study writer requests are archived.
 
 Latest resource sample at 2026-12-29T18:38:46.004568+00:00. Values below are sample means for the whole computer, including unrelated applications. Missing GPU samples are excluded.
 
@@ -248,6 +253,10 @@ With one pair, Gemma chose A on 54.7% of exact, 54.7% of reversed and 27.3% of u
 
 All checkpoints are pretrained. No hosted inference or GPU rental charges were incurred. Electricity is unmetered. The [run matrix](runs.md) lists the remaining models and circuits. See the [local monitor](http://127.0.0.1:18436/) for live progress.
 <!-- end-measured-progress -->
+
+2026-12-29 23:17:14 UTC · Swimmer’s [Qwen inventory](../results/transfer/swimmer/language/frozen.json) and [observation choices](../results/rule-fields/swimmer/freeze.json) are locked. Gemma [failed calibration](../results/transfer/swimmer/language/calibrate/calibration.json). The language test will remain inconclusive. The [physical readout audit](reviews/28-transfer-motion.md) now checks the short motor response and the resulting motion separately for completed transfer policies.
+
+2026-12-29 23:16:16 UTC · [Hopper controls](../results/transfer/hopper/controls/summary.json) completed. The trained controller moved faster than both controls and stayed upright, while every control trial ended in a fall. The [state audit](../results/transfer/hopper/audit/controls.json) includes the terminal observations. Next come discovery and validation. Swimmer has a complete local writer inventory and is being checked separately.
 
 2026-12-29 23:10:55 UTC · [Hopper](experiments/hopper/experiment.md) passed its intact replay and [offline check](../results/transfer/hopper/audit/pilot.json) before the paired controls. The Swimmer writer is continuing on the same local checkpoints from a verified SSD copy after timeouts loading the original files. The [video guide](../README.md#how-to-watch-the-ant-clips) now links directly to the recorded trial and the [interactive clocks](reviews/26-video-captions.md#replaying-the-filmed-outcomes) distinguish arrivals from timeouts.
 

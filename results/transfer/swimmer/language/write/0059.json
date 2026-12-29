@@ -1,0 +1,50 @@
+{
+  "request": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "A jointed swimmer moves along the x axis in a plane. The front orientation and joint angles are in radians. Rates are their angular velocities. The planar velocity is (vx, vy). time_left is the remaining fraction of the episode. Compare named fields directly.\nfront_angle=0.09723 joint_1=-1.14393 joint_2=0.46986 vx=0.61852 vy=-1.52301 front_rate=1.91146 rate_1=-0.64324 rate_2=-4.26457 time_left=0.22700 response=-1.83665\nfront_angle=-1.70244 joint_1=1.17420 joint_2=1.30720 vx=-2.57373 vy=-0.50108 front_rate=2.56522 rate_1=-5.06522 rate_2=5.28466 time_left=0.16200 response=1.79155\nfront_angle=-1.71005 joint_1=1.17465 joint_2=1.32365 vx=-2.57129 vy=-0.48268 front_rate=2.55886 rate_1=-5.04671 rate_2=5.26035 time_left=0.16200 response=1.78155\nfront_angle=0.09764 joint_1=-1.14345 joint_2=0.46913 vx=0.61918 vy=-1.52173 front_rate=1.91057 rate_1=-0.64192 rate_2=-4.26505 time_left=0.22700 response=-1.83668\nfront_angle=-1.72679 joint_1=1.74658 joint_2=0.78778 vx=0.34983 vy=0.03962 front_rate=-0.09765 rate_1=-0.00965 rate_2=-0.09268 time_left=0.45200 response=0.0487132\nfront_angle=-1.63882 joint_1=1.06469 joint_2=1.38093 vx=-2.96260 vy=-0.66997 front_rate=2.94788 rate_1=-5.66110 rate_2=5.34571 time_left=0.16200 response=1.82064\nfront_angle=0.10189 joint_1=-1.13548 joint_2=0.46124 vx=0.62609 vy=-1.50736 front_rate=1.90063 rate_1=-0.62947 rate_2=-4.26782 time_left=0.22700 response=-1.83601\nfront_angle=0.09887 joint_1=-1.14132 joint_2=0.46758 vx=0.62120 vy=-1.51827 front_rate=1.90825 rate_1=-0.63940 rate_2=-4.26530 time_left=0.22700 response=-1.83664\nfront_angle=-1.17796 joint_1=0.21989 joint_2=1.74726 vx=-1.98955 vy=-1.42278 front_rate=2.61958 rate_1=-4.37686 rate_2=-0.01807 time_left=0.16200 response=0.0480509\nfront_angle=-1.68249 joint_1=1.74630 joint_2=0.73495 vx=0.34150 vy=0.04683 front_rate=-0.08792 rate_1=-0.01785 rate_2=-0.06136 time_left=0.51700 response=0.0483948\nfront_angle=-1.46843 joint_1=0.78596 joint_2=1.57102 vx=-3.42675 vy=-1.11400 front_rate=3.30586 rate_1=-6.34297 rate_2=5.44473 time_left=0.16200 response=1.84871\nfront_angle=0.13855 joint_1=0.12546 joint_2=-1.05573 vx=0.23296 vy=2.39646 front_rate=-2.56116 rate_1=3.56069 rate_2=1.26062 time_left=0.87100 response=0.0469554\nThe last column is one hidden response. Give a short physical rule for when it is larger or smaller. Use the actual field names and signs. Give exceptions and a prediction for a new observation. State 'no discernible pattern' when appropriate. Avoid causal claims and references to row numbers. Use at most 60 words total. State uncertainty about weak patterns. Return a JSON object with three short strings named rule, exceptions and prediction."
+      }
+    ],
+    "model": "ant-qwen",
+    "format": {
+      "type": "object",
+      "properties": {
+        "rule": {
+          "type": "string",
+          "minLength": 1
+        },
+        "exceptions": {
+          "type": "string",
+          "minLength": 1
+        },
+        "prediction": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "rule",
+        "exceptions",
+        "prediction"
+      ],
+      "additionalProperties": false
+    },
+    "stream": true,
+    "think": false,
+    "keep_alive": "5m",
+    "options": {
+      "temperature": 0,
+      "seed": 20261229,
+      "num_ctx": 8192,
+      "num_predict": 256
+    }
+  },
+  "text": "{\n\"exceptions\": \"High positive response occurs when front_angle is negative and joint_2 exceeds 1.3 rad; low response appears when joint_1 is near zero or front_angle is positive.\",\n\"prediction\": \"For a new observation with front_angle=0.1 and joint_2=0.5, response will likely be low (near 0.05) similar to previous positive front_angle cases.\",\n\"rule\": \"Response is large positive when front_angle is negative and joint_2 > 1.3; it is large negative when front_angle is positive and joint_2 < 0.5; otherwise it is near zero.\"\n}",
+  "finish": "stop",
+  "usage": {
+    "prompt_tokens": 1388,
+    "completion_tokens": 141
+  },
+  "seconds": 2.547000000005937
+}

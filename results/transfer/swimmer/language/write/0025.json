@@ -1,0 +1,50 @@
+{
+  "request": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "A jointed swimmer moves along the x axis in a plane. The front orientation and joint angles are in radians. Rates are their angular velocities. The planar velocity is (vx, vy). time_left is the remaining fraction of the episode. Compare named fields directly.\nfront_angle=-0.97752 joint_1=0.75927 joint_2=-0.17955 vx=1.81572 vy=1.05044 front_rate=-2.47107 rate_1=2.47817 rate_2=2.19322 time_left=0.13000 response=2.18557\nfront_angle=-1.63882 joint_1=1.06469 joint_2=1.38093 vx=-2.96260 vy=-0.66997 front_rate=2.94788 rate_1=-5.66110 rate_2=5.34571 time_left=0.16200 response=-2.13575\nfront_angle=0.65955 joint_1=-1.09339 joint_2=-0.70432 vx=0.65341 vy=-0.15909 front_rate=1.00614 rate_1=0.54237 rate_2=-4.17566 time_left=0.42000 response=0.1416\nfront_angle=0.75370 joint_1=-1.04483 joint_2=-0.93965 vx=0.43641 vy=0.13942 front_rate=0.41777 rate_1=0.74341 rate_2=-2.46763 time_left=0.48400 response=0.141978\nfront_angle=-1.71005 joint_1=1.17465 joint_2=1.32365 vx=-2.57129 vy=-0.48268 front_rate=2.55886 rate_1=-5.04671 rate_2=5.26035 time_left=0.16200 response=-1.93612\nfront_angle=-0.97252 joint_1=0.77108 joint_2=-0.14849 vx=1.78847 vy=1.04635 front_rate=-2.45496 rate_1=2.42053 rate_2=2.24885 time_left=0.13000 response=2.18801\nfront_angle=-1.70244 joint_1=1.17420 joint_2=1.30720 vx=-2.57373 vy=-0.50108 front_rate=2.56522 rate_1=-5.06522 rate_2=5.28466 time_left=0.16200 response=-1.95092\nfront_angle=-0.18019 joint_1=-1.37877 joint_2=1.07803 vx=0.02197 vy=-1.91593 front_rate=2.06497 rate_1=-1.29990 rate_2=-3.54968 time_left=0.06500 response=2.31228\nfront_angle=0.77293 joint_1=-1.03391 joint_2=-0.95245 vx=0.38676 vy=0.21394 front_rate=0.30464 rate_1=0.86283 rate_2=-2.39372 time_left=0.48400 response=0.142051\nfront_angle=-1.46843 joint_1=0.78596 joint_2=1.57102 vx=-3.42675 vy=-1.11400 front_rate=3.30586 rate_1=-6.34297 rate_2=5.44473 time_left=0.16200 response=-2.07286\nfront_angle=0.80382 joint_1=-1.05282 joint_2=-0.96904 vx=0.35599 vy=0.25978 front_rate=0.24409 rate_1=0.94369 rate_2=-2.39475 time_left=0.54900 response=0.142112\nfront_angle=-0.97469 joint_1=0.75543 joint_2=-0.17831 vx=1.81339 vy=1.05586 front_rate=-2.47163 rate_1=2.48243 rate_2=2.18734 time_left=0.13000 response=2.18891\nThe last column is one hidden response. Give a short physical rule for when it is larger or smaller. Use the actual field names and signs. Give exceptions and a prediction for a new observation. State 'no discernible pattern' when appropriate. Avoid causal claims and references to row numbers. Use at most 60 words total. State uncertainty about weak patterns. Return a JSON object with three short strings named rule, exceptions and prediction."
+      }
+    ],
+    "model": "ant-qwen",
+    "format": {
+      "type": "object",
+      "properties": {
+        "rule": {
+          "type": "string",
+          "minLength": 1
+        },
+        "exceptions": {
+          "type": "string",
+          "minLength": 1
+        },
+        "prediction": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "rule",
+        "exceptions",
+        "prediction"
+      ],
+      "additionalProperties": false
+    },
+    "stream": true,
+    "think": false,
+    "keep_alive": "5m",
+    "options": {
+      "temperature": 0,
+      "seed": 20261229,
+      "num_ctx": 8192,
+      "num_predict": 256
+    }
+  },
+  "text": "{\n\"exceptions\": \"When front_rate is negative, response is positive; when front_rate is positive, response is negative. Joint_2 magnitude correlates with response magnitude.\",\n\"prediction\": \"For a new observation with front_rate negative and time_left near 0.13, response will be positive and large.\",\n\"rule\": \"Response is larger when front_rate is negative and smaller when front_rate is positive. Magnitude increases with |joint_2|.\"\n}",
+  "finish": "stop",
+  "usage": {
+    "prompt_tokens": 1382,
+    "completion_tokens": 100
+  },
+  "seconds": 4.186999999998079
+}

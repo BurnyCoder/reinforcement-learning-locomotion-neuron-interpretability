@@ -1,0 +1,50 @@
+{
+  "request": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "A jointed swimmer moves along the x axis in a plane. The front orientation and joint angles are in radians. Rates are their angular velocities. The planar velocity is (vx, vy). time_left is the remaining fraction of the episode. Compare named fields directly.\nfront_angle=0.62683 joint_1=-1.06597 joint_2=-0.82399 vx=0.45790 vy=0.20903 front_rate=0.52497 rate_1=1.19138 rate_2=-4.24737 time_left=0.35500 response=0.484327\nfront_angle=0.78140 joint_1=-0.90615 joint_2=-1.09424 vx=-0.08908 vy=0.87849 front_rate=-1.05104 rate_1=1.96725 rate_2=-0.31946 time_left=0.61300 response=0.483516\nfront_angle=-0.35251 joint_1=0.14138 joint_2=-0.83851 vx=1.22087 vy=1.61365 front_rate=-2.25876 rate_1=2.52016 rate_2=2.30933 time_left=0.13000 response=0.982061\nfront_angle=-1.67532 joint_1=1.74627 joint_2=0.78213 vx=0.33880 vy=0.05061 front_rate=-0.07502 rate_1=-0.02096 rate_2=-0.17793 time_left=0.51700 response=0.484239\nfront_angle=-0.98699 joint_1=0.67636 joint_2=1.73789 vx=-1.77359 vy=-1.93780 front_rate=2.69373 rate_1=-4.85941 rate_2=2.40350 time_left=0.77400 response=-1.35357\nfront_angle=-1.01863 joint_1=0.65362 joint_2=1.74758 vx=-1.74912 vy=-1.80633 front_rate=2.58963 rate_1=-4.67296 rate_2=2.10967 time_left=0.77400 response=-1.35352\nfront_angle=-0.35073 joint_1=0.18341 joint_2=-0.79630 vx=1.20050 vy=1.63801 front_rate=-2.27203 rate_1=2.48645 rate_2=2.37916 time_left=0.13000 response=0.981998\nfront_angle=0.73705 joint_1=-1.00917 joint_2=-1.02608 vx=0.25835 vy=0.39539 front_rate=-0.12679 rate_1=1.16629 rate_2=-1.60955 time_left=0.48400 response=0.48297\nfront_angle=-0.35549 joint_1=0.15726 joint_2=-0.82413 vx=1.22053 vy=1.62055 front_rate=-2.26619 rate_1=2.51194 rate_2=2.33375 time_left=0.13000 response=0.982069\nfront_angle=-1.00822 joint_1=0.67528 joint_2=1.73931 vx=-1.83824 vy=-1.91673 front_rate=2.71186 rate_1=-4.90165 rate_2=2.47922 time_left=0.77400 response=-1.35354\nfront_angle=-1.00594 joint_1=0.66315 joint_2=1.74639 vx=-1.70716 vy=-1.81921 front_rate=2.57881 rate_1=-4.64608 rate_2=2.08347 time_left=0.77400 response=-1.35353\nfront_angle=-0.35788 joint_1=0.16395 joint_2=-0.81830 vx=1.22275 vy=1.62310 front_rate=-2.27060 rate_1=2.50993 rate_2=2.34435 time_left=0.13000 response=0.982077\nThe last column is one hidden response. Give a short physical rule for when it is larger or smaller. Use the actual field names and signs. Give exceptions and a prediction for a new observation. State 'no discernible pattern' when appropriate. Avoid causal claims and references to row numbers. Use at most 60 words total. State uncertainty about weak patterns. Return a JSON object with three short strings named rule, exceptions and prediction."
+      }
+    ],
+    "model": "ant-qwen",
+    "format": {
+      "type": "object",
+      "properties": {
+        "rule": {
+          "type": "string",
+          "minLength": 1
+        },
+        "exceptions": {
+          "type": "string",
+          "minLength": 1
+        },
+        "prediction": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "rule",
+        "exceptions",
+        "prediction"
+      ],
+      "additionalProperties": false
+    },
+    "stream": true,
+    "think": false,
+    "keep_alive": "5m",
+    "options": {
+      "temperature": 0,
+      "seed": 20261229,
+      "num_ctx": 8192,
+      "num_predict": 256
+    }
+  },
+  "text": "{\n\"exceptions\": \"High negative response occurs when front_angle is negative and joint_2 is positive, suggesting a specific joint configuration triggers a large negative output.\",\n\"prediction\": \"For a new observation with front_angle near -0.35 and joint_2 near -0.8, response should be high (~0.98). If front_angle is negative and joint_2 positive, response will be large negative.\",\n\"rule\": \"Response is high (~0.98) when front_angle is small negative and joint_2 is negative. It drops to ~0.48 when front_angle is positive. It becomes large negative when front_angle is negative and joint_2 is positive.\"\n}",
+  "finish": "stop",
+  "usage": {
+    "prompt_tokens": 1387,
+    "completion_tokens": 149
+  },
+  "seconds": 2.562999999994645
+}

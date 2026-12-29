@@ -1,5 +1,5 @@
 <!-- run-record -->
-# Hopper · Pilot complete
+# Hopper · Controls complete
 
 [Checkpoint](https://huggingface.co/sb3/ppo-Hopper-v3/tree/b29cb577cb3a22dd876300081851d47806b24cfa) · [Raw records](../../../results/transfer/hopper/) · [Protocol and design choices](../../transfer-protocol.md) · [Resource use](../../progress.md) · [Interpretation](learnings.md)
 
@@ -10,8 +10,12 @@ The Stable Baselines3 1.5.1a8 reference comparison covered 32,000 decisions, 16,
 | Phase or arm | Starts | Speed | Steps | Return | Falls | Cap |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | pilot | 32 | 1.4098 | 1000.0 | 2409.29 | 0 | 32 |
+| zero | 32 | -0.0425 | 145.7 | 139.84 | 32 | 0 |
+| random | 32 | -0.2057 | 21.5 | 17.23 | 32 | 0 |
 
-The offline trajectory audit covered 32,000 commands across the following phases (pilot). It checked arrivals, stops, speed, return totals and the sampling indices from the archives.
+Zero and uniform random actions use the intact pilot's reset seeds. Contrasts use forward speed. The original minus control estimates with paired 95% intervals are +1.4523 (+1.436 to +1.4666) for zero and +1.6155 (+1.5481 to +1.6846) for random.
+
+The offline trajectory audit covered 37,349 commands across the following phases (pilot, controls). It checked arrivals, stops, speed, return totals and the sampling indices from the archives.
 
 In the intact pilot, 4.56% of motor values were exactly at a command limit. The maximum discrepancy from computing the output constraint in double precision was 0.
 <!-- end-run-record -->

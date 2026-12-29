@@ -1,0 +1,50 @@
+{
+  "request": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "A jointed swimmer moves along the x axis in a plane. The front orientation and joint angles are in radians. Rates are their angular velocities. The planar velocity is (vx, vy). time_left is the remaining fraction of the episode. Compare named fields directly.\nfront_angle=-1.92654 joint_1=1.74613 joint_2=0.57578 vx=0.17308 vy=0.01378 front_rate=-0.05747 rate_1=0.00000 rate_2=0.03005 time_left=0.16200 response=0.549123\nfront_angle=-0.02758 joint_1=-0.22056 joint_2=-1.10695 vx=0.71626 vy=1.57977 front_rate=-1.91403 rate_1=2.63556 rate_2=1.33855 time_left=0.13000 response=0.95974\nfront_angle=-1.95818 joint_1=1.74611 joint_2=0.56743 vx=0.16860 vy=0.00783 front_rate=-0.05698 rate_1=0.00007 rate_2=-0.00636 time_left=0.16200 response=0.549069\nfront_angle=-1.95267 joint_1=1.74612 joint_2=0.56913 vx=0.16931 vy=0.00899 front_rate=-0.05714 rate_1=0.00005 rate_2=0.00242 time_left=0.16200 response=0.549198\nfront_angle=-1.09771 joint_1=0.66047 joint_2=1.74486 vx=-2.12062 vy=-1.80752 front_rate=2.79220 rate_1=-5.09067 rate_2=2.79478 time_left=0.77400 response=-1.31564\nfront_angle=-0.12519 joint_1=-0.11587 joint_2=-1.04391 vx=0.86967 vy=1.54175 front_rate=-1.96332 rate_1=2.49009 rate_2=1.76249 time_left=0.13000 response=0.959741\nfront_angle=-1.10634 joint_1=0.65310 joint_2=1.74515 vx=-2.15470 vy=-1.79577 front_rate=2.80301 rate_1=-5.11655 rate_2=2.82303 time_left=0.77400 response=-1.31564\nfront_angle=-2.12311 joint_1=1.74646 joint_2=0.63737 vx=0.04714 vy=-0.00711 front_rate=-0.02256 rate_1=0.00004 rate_2=0.00552 time_left=0.00100 response=0.549271\nfront_angle=-0.10226 joint_1=-0.15844 joint_2=-1.07380 vx=0.83465 vy=1.51472 front_rate=-1.91836 rate_1=2.49224 rate_2=1.65488 time_left=0.13000 response=0.959741\nfront_angle=-1.05559 joint_1=0.66399 joint_2=1.74507 vx=-1.99179 vy=-1.86468 front_rate=2.75663 rate_1=-5.00639 rate_2=2.63156 time_left=0.77400 response=-1.31564\nfront_angle=-1.10283 joint_1=0.65493 joint_2=1.74413 vx=-2.14232 vy=-1.80093 front_rate=2.79930 rate_1=-5.10770 rate_2=2.81234 time_left=0.77400 response=-1.31564\nfront_angle=-0.35251 joint_1=0.14138 joint_2=-0.83851 vx=1.22087 vy=1.61365 front_rate=-2.25876 rate_1=2.52016 rate_2=2.30933 time_left=0.13000 response=0.95974\nThe last column is one hidden response. Give a short physical rule for when it is larger or smaller. Use the actual field names and signs. Give exceptions and a prediction for a new observation. State 'no discernible pattern' when appropriate. Avoid causal claims and references to row numbers. Use at most 60 words total. State uncertainty about weak patterns. Return a JSON object with three short strings named rule, exceptions and prediction."
+      }
+    ],
+    "model": "ant-qwen",
+    "format": {
+      "type": "object",
+      "properties": {
+        "rule": {
+          "type": "string",
+          "minLength": 1
+        },
+        "exceptions": {
+          "type": "string",
+          "minLength": 1
+        },
+        "prediction": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "rule",
+        "exceptions",
+        "prediction"
+      ],
+      "additionalProperties": false
+    },
+    "stream": true,
+    "think": false,
+    "keep_alive": "5m",
+    "options": {
+      "temperature": 0,
+      "seed": 20261229,
+      "num_ctx": 8192,
+      "num_predict": 256
+    }
+  },
+  "text": "{\n\"exceptions\": \"High negative response occurs when front_angle is near -1.1 and joint_2 exceeds 1.7, while positive responses appear at low front_angle magnitudes with joint_2 below 1.0.\",\n\"prediction\": \"A new observation with front_angle near -1.1 and joint_2 above 1.7 will likely yield a large negative response.\",\n\"rule\": \"Response is large negative when front_angle is approx -1.1 and joint_2 > 1.7; otherwise it is near 0.55 or 0.96.\"\n}",
+  "finish": "stop",
+  "usage": {
+    "prompt_tokens": 1386,
+    "completion_tokens": 130
+  },
+  "seconds": 3.9530000000013388
+}

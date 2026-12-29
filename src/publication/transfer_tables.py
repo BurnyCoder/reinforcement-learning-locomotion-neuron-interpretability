@@ -1,5 +1,6 @@
 """Display per-policy evidence using one table source for the paper and reports."""
 
+from . import motion_readout
 from .transfer import TRIALS
 
 
@@ -243,6 +244,26 @@ def _interventions(r, row, detail):
             "Later outcomes refer to the suffix after the matched state. "
             "A held replacement continues until the task ends. Other changes last one decision."
         )
+        r.text(
+            "The next table shows the change from the original motion after five decisions or at an earlier stop. "
+            "Mean x speed uses the elapsed part of that window. Other rows describe the last pose. "
+            "Each column gives a signed paired mean and a pointwise 95% interval. "
+            "Opposite changes can cancel across the two directions of a swap. "
+            + motion_readout.NOTES[row["key"].split("-")[0]]
+        )
+        r.table(
+            ["Early change", "Donor swap", "Random direction"],
+            motion_readout.rows(row["key"], data, interval),
+        )
+        if forward:
+            r.text(
+                "For the full remaining trip, paired changes in mean x speed from the original were "
+                + ", ".join(
+                    f"{k.replace('_', ' ')} {interval(arms[k]['speed']['minus_original'])}"
+                    for k in ("swap", "held_zero", "held_mean")
+                )
+                + "."
+            )
         if row["key"] == "pointmass":
             r.table(
                 ["Arm", "Occupancy", "Closest", "Crossed"],
@@ -275,7 +296,7 @@ def _interventions(r, row, detail):
             )
             + (
                 ". A short trip can also reflect an early fall."
-                if forward or row["key"] == "walker"
+                if row["key"] in ("hopper", "walker")
                 else "."
             )
             + " The fraction with any activation "

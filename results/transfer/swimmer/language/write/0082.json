@@ -1,0 +1,50 @@
+{
+  "request": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "A jointed swimmer moves along the x axis in a plane. The front orientation and joint angles are in radians. Rates are their angular velocities. The planar velocity is (vx, vy). time_left is the remaining fraction of the episode. Compare named fields directly.\nfront_angle=0.36684 joint_1=-1.08959 joint_2=-0.05355 vx=0.83043 vy=-1.09102 front_rate=1.77835 rate_1=-0.50674 rate_2=-4.09194 time_left=0.35500 response=0.549632\nfront_angle=-0.85095 joint_1=0.65216 joint_2=-0.32737 vx=1.72924 vy=1.18110 front_rate=-2.44252 rate_1=2.37599 rate_2=2.51335 time_left=0.13000 response=-1.26067\nfront_angle=0.37120 joint_1=-1.08727 joint_2=-0.06017 vx=0.83239 vy=-1.08247 front_rate=1.77398 rate_1=-0.50316 rate_2=-4.08809 time_left=0.35500 response=0.538375\nfront_angle=-1.25029 joint_1=0.36101 joint_2=1.75217 vx=-1.65434 vy=-1.12221 front_rate=2.17680 rate_1=-3.70035 rate_2=-0.20869 time_left=0.16200 response=0.969024\nfront_angle=0.36802 joint_1=-1.09347 joint_2=-0.07433 vx=0.82519 vy=-1.07513 front_rate=1.76455 rate_1=-0.48629 rate_2=-4.09061 time_left=0.35500 response=0.525279\nfront_angle=-1.17796 joint_1=0.21989 joint_2=1.74726 vx=-1.98955 vy=-1.42278 front_rate=2.61958 rate_1=-4.37686 rate_2=-0.01807 time_left=0.16200 response=0.969024\nfront_angle=-1.36454 joint_1=0.52616 joint_2=1.76556 vx=-1.27850 vy=-0.82825 front_rate=1.74529 rate_1=-2.98921 rate_2=-0.62666 time_left=0.16200 response=0.969024\nfront_angle=-1.65712 joint_1=1.74690 joint_2=0.72580 vx=0.47054 vy=-0.00655 front_rate=-0.33902 rate_1=0.00340 rate_2=0.70831 time_left=0.51700 response=0.563832\nfront_angle=-0.96790 joint_1=0.86316 joint_2=-0.15648 vx=1.76052 vy=1.02156 front_rate=-2.42419 rate_1=2.24423 rate_2=2.50119 time_left=0.19400 response=-1.26067\nfront_angle=-0.91104 joint_1=0.70285 joint_2=-0.27678 vx=1.77654 vy=1.11059 front_rate=-2.45282 rate_1=2.39929 rate_2=2.42607 time_left=0.13000 response=-1.26067\nfront_angle=-1.40782 joint_1=0.58149 joint_2=1.75884 vx=-1.39723 vy=-0.80658 front_rate=1.84953 rate_1=-3.17224 rate_2=-0.40191 time_left=0.16200 response=0.969024\nfront_angle=-0.85359 joint_1=0.65482 joint_2=-0.32600 vx=1.73157 vy=1.17777 front_rate=-2.44285 rate_1=2.37595 rate_2=2.51194 time_left=0.13000 response=-1.26067\nThe last column is one hidden response. Give a short physical rule for when it is larger or smaller. Use the actual field names and signs. Give exceptions and a prediction for a new observation. State 'no discernible pattern' when appropriate. Avoid causal claims and references to row numbers. Use at most 60 words total. State uncertainty about weak patterns. Return a JSON object with three short strings named rule, exceptions and prediction."
+      }
+    ],
+    "model": "ant-qwen",
+    "format": {
+      "type": "object",
+      "properties": {
+        "rule": {
+          "type": "string",
+          "minLength": 1
+        },
+        "exceptions": {
+          "type": "string",
+          "minLength": 1
+        },
+        "prediction": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "rule",
+        "exceptions",
+        "prediction"
+      ],
+      "additionalProperties": false
+    },
+    "stream": true,
+    "think": false,
+    "keep_alive": "5m",
+    "options": {
+      "temperature": 0,
+      "seed": 20261229,
+      "num_ctx": 8192,
+      "num_predict": 256
+    }
+  },
+  "text": "{\n\"exceptions\": \"When front_rate is negative, response is negative; when positive, response is positive. Exceptions occur when joint_2 exceeds 1.75 rad, where response remains positive despite negative front_rate.\",\n\"prediction\": \"For a new observation with front_rate positive and joint_2 near 1.75, response will likely be positive (~0.97). If front_rate is negative, response will be negative (~-1.26).\",\n\"rule\": \"Response is positive when front_rate is positive and joint_2 > 1.75, or when front_rate is negative and joint_2 < 0.3. Response is negative when front_rate is negative and joint_2 is between 0 and 0.3.\"\n}",
+  "finish": "stop",
+  "usage": {
+    "prompt_tokens": 1388,
+    "completion_tokens": 165
+  },
+  "seconds": 7.014999999999418
+}

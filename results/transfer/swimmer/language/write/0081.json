@@ -1,0 +1,50 @@
+{
+  "request": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "A jointed swimmer moves along the x axis in a plane. The front orientation and joint angles are in radians. Rates are their angular velocities. The planar velocity is (vx, vy). time_left is the remaining fraction of the episode. Compare named fields directly.\nfront_angle=-1.00041 joint_1=0.74514 joint_2=1.73852 vx=-1.66332 vy=-1.83995 front_rate=2.56847 rate_1=-4.63918 rate_2=2.36252 time_left=0.90300 response=1.63364\nfront_angle=-2.04734 joint_1=1.74606 joint_2=0.62419 vx=0.16587 vy=0.02859 front_rate=0.05687 rate_1=0.00079 rate_2=-0.43655 time_left=0.09800 response=-1.10212\nfront_angle=0.75958 joint_1=-1.02040 joint_2=-0.99642 vx=0.27669 vy=0.37540 front_rate=0.03147 rate_1=1.17449 rate_2=-2.27268 time_left=0.48400 response=-0.427686\nfront_angle=0.57517 joint_1=-0.67544 joint_2=-1.15783 vx=-0.31473 vy=1.77188 front_rate=-2.03001 rate_1=3.42649 rate_2=-0.65932 time_left=0.74200 response=-0.427245\nfront_angle=0.57522 joint_1=-0.60929 joint_2=-1.10273 vx=-0.39061 vy=1.90245 front_rate=-2.15406 rate_1=3.59518 rate_2=-0.69975 time_left=0.80700 response=-0.427823\nfront_angle=-1.05892 joint_1=0.72980 joint_2=1.73493 vx=-1.87821 vy=-1.81773 front_rate=2.67619 rate_1=-4.84507 rate_2=2.58138 time_left=0.90300 response=1.63309\nfront_angle=-2.05585 joint_1=1.74589 joint_2=0.68670 vx=0.18204 vy=0.03460 front_rate=0.09336 rate_1=0.00256 rate_2=-0.60843 time_left=0.09800 response=-1.10294\nfront_angle=-1.75592 joint_1=1.74666 joint_2=0.76962 vx=0.57058 vy=-0.13502 front_rate=-0.63026 rate_1=-0.00139 rate_2=1.67297 time_left=0.38800 response=-0.427195\nfront_angle=-1.05470 joint_1=0.72599 joint_2=1.73485 vx=-1.86753 vy=-1.82150 front_rate=2.67164 rate_1=-4.83668 rate_2=2.55775 time_left=0.90300 response=1.63322\nfront_angle=-0.99118 joint_1=0.75112 joint_2=1.72478 vx=-1.67078 vy=-1.87974 front_rate=2.60602 rate_1=-4.70086 rate_2=2.45321 time_left=0.83900 response=1.6318\nfront_angle=-2.07374 joint_1=1.74600 joint_2=0.64282 vx=0.15244 vy=0.02550 front_rate=0.05921 rate_1=0.00074 rate_2=-0.46842 time_left=0.09800 response=-1.10225\nfront_angle=-2.11974 joint_1=1.75715 joint_2=0.68826 vx=-0.00198 vy=0.13984 front_rate=0.38981 rate_1=-0.19911 rate_2=-0.95983 time_left=0.09800 response=-1.10602\nThe last column is one hidden response. Give a short physical rule for when it is larger or smaller. Use the actual field names and signs. Give exceptions and a prediction for a new observation. State 'no discernible pattern' when appropriate. Avoid causal claims and references to row numbers. Use at most 60 words total. State uncertainty about weak patterns. Return a JSON object with three short strings named rule, exceptions and prediction."
+      }
+    ],
+    "model": "ant-qwen",
+    "format": {
+      "type": "object",
+      "properties": {
+        "rule": {
+          "type": "string",
+          "minLength": 1
+        },
+        "exceptions": {
+          "type": "string",
+          "minLength": 1
+        },
+        "prediction": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "rule",
+        "exceptions",
+        "prediction"
+      ],
+      "additionalProperties": false
+    },
+    "stream": true,
+    "think": false,
+    "keep_alive": "5m",
+    "options": {
+      "temperature": 0,
+      "seed": 20261229,
+      "num_ctx": 8192,
+      "num_predict": 256
+    }
+  },
+  "text": "{\n\"exceptions\": \"High response occurs when front_angle is negative and joint_2 is large (~1.7), while low response appears near front_angle=-2.0 or joint_1~1.75.\",\n\"prediction\": \"A new observation with front_angle=-1.0 and joint_2=1.73 will likely have a high positive response.\",\n\"rule\": \"Response increases when front_angle is negative and joint_2 is large; it decreases when front_angle approaches -2.0 or joint_1 is near 1.75.\"\n}",
+  "finish": "stop",
+  "usage": {
+    "prompt_tokens": 1383,
+    "completion_tokens": 123
+  },
+  "seconds": 4.9689999999973224
+}

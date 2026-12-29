@@ -1,0 +1,50 @@
+{
+  "request": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "A jointed swimmer moves along the x axis in a plane. The front orientation and joint angles are in radians. Rates are their angular velocities. The planar velocity is (vx, vy). time_left is the remaining fraction of the episode. Compare named fields directly.\nfront_angle=-0.96615 joint_1=0.79431 joint_2=1.75832 vx=-0.98669 vy=-1.33411 front_rate=1.89433 rate_1=-3.32416 rate_2=0.65854 time_left=0.96800 response=2.41612\nfront_angle=0.71848 joint_1=-0.83442 joint_2=-1.14983 vx=-0.24350 vy=1.21360 front_rate=-1.42409 rate_1=2.60682 rate_2=-0.75238 time_left=0.54900 response=-2.02851\nfront_angle=0.13925 joint_1=-0.49997 joint_2=-1.17577 vx=0.44745 vy=1.79269 front_rate=-2.02915 rate_1=3.25201 rate_2=0.03342 time_left=0.13000 response=-2.16773\nfront_angle=-0.92129 joint_1=0.75788 joint_2=1.76145 vx=-0.76627 vy=-1.21149 front_rate=1.69641 rate_1=-2.94778 rate_2=0.10514 time_left=0.96800 response=2.37337\nfront_angle=0.14797 joint_1=-0.52142 joint_2=-1.17321 vx=0.43660 vy=1.78523 front_rate=-2.02225 rate_1=3.25413 rate_2=-0.01652 time_left=0.13000 response=-2.16593\nfront_angle=-2.03031 joint_1=1.74624 joint_2=0.56179 vx=0.15964 vy=0.01284 front_rate=-0.00062 rate_1=0.00047 rate_2=-0.20791 time_left=0.09800 response=0.197599\nfront_angle=0.09016 joint_1=-0.42268 joint_2=-1.14183 vx=0.54263 vy=1.76689 front_rate=-2.04557 rate_1=3.11349 rate_2=0.52615 time_left=0.13000 response=-2.0966\nfront_angle=-2.03808 joint_1=1.74627 joint_2=0.55160 vx=0.16149 vy=0.01020 front_rate=-0.00675 rate_1=0.00045 rate_2=-0.17221 time_left=0.09800 response=0.198\nfront_angle=-0.94884 joint_1=0.68899 joint_2=1.75780 vx=-0.90420 vy=-1.32540 front_rate=1.85137 rate_1=-3.24411 rate_2=0.22844 time_left=0.90300 response=2.37395\nfront_angle=-2.08869 joint_1=1.74649 joint_2=0.53531 vx=0.12536 vy=-0.01860 front_rate=-0.05717 rate_1=-0.00000 rate_2=0.02838 time_left=0.06500 response=0.197744\nfront_angle=-1.05113 joint_1=0.80096 joint_2=1.75308 vx=-1.28649 vy=-1.40151 front_rate=2.10241 rate_1=-3.71935 rate_2=1.17791 time_left=0.96800 response=2.35402\nfront_angle=-2.04429 joint_1=1.74625 joint_2=0.55536 vx=0.15853 vy=0.01007 front_rate=-0.00322 rate_1=0.00046 rate_2=-0.19407 time_left=0.09800 response=0.198015\nThe last column is one hidden response. Give a short physical rule for when it is larger or smaller. Use the actual field names and signs. Give exceptions and a prediction for a new observation. State 'no discernible pattern' when appropriate. Avoid causal claims and references to row numbers. Use at most 60 words total. State uncertainty about weak patterns. Return a JSON object with three short strings named rule, exceptions and prediction."
+      }
+    ],
+    "model": "ant-qwen",
+    "format": {
+      "type": "object",
+      "properties": {
+        "rule": {
+          "type": "string",
+          "minLength": 1
+        },
+        "exceptions": {
+          "type": "string",
+          "minLength": 1
+        },
+        "prediction": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "rule",
+        "exceptions",
+        "prediction"
+      ],
+      "additionalProperties": false
+    },
+    "stream": true,
+    "think": false,
+    "keep_alive": "5m",
+    "options": {
+      "temperature": 0,
+      "seed": 20261229,
+      "num_ctx": 8192,
+      "num_predict": 256
+    }
+  },
+  "text": "{\n\"exceptions\": \"High time_left (~0.97) consistently yields large positive response (~2.4), while low time_left (~0.1) yields large negative response (~-2.1).\",\n\"prediction\": \"For a new observation with time_left=0.95 and front_angle near -1.0, the response will likely be positive and large.\",\n\"rule\": \"Response is large positive when time_left is high and front_angle is negative; it is large negative when time_left is low and front_angle is positive.\"\n}",
+  "finish": "stop",
+  "usage": {
+    "prompt_tokens": 1380,
+    "completion_tokens": 119
+  },
+  "seconds": 2.9069999999992433
+}

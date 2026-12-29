@@ -13,3 +13,7 @@
 ## Earlier policies
 
 The [Ant estimates](../../results/rule-fields/ant-sb3/summary.json) show a small positive difference over shuffled field lists. Its native versus rotated interval includes zero. Both [ARS](../../results/rule-fields/car-ars/summary.json) and [PPO](../../results/rule-fields/car-ppo/summary.json) hill-climbing policies show larger positive selection gains in both bases. The native versus rotated difference remains unresolved in each. For [PointMass](../../results/rule-fields/pointmass/summary.json), the rotated selection gain exceeds the native gain. Using all the fields uniformly beats the assigned names in both bases there. A small gain over reassignment need not justify choosing the restricted predictor. These checks are retrospective.
+
+## Swimmer before test
+
+The [frozen field inventory](../../results/rule-fields/swimmer/freeze.json) records the lists and discovery signs after the [writer](../../results/transfer/swimmer/language/frozen.json) completed. The calibration failure limits what the original language test can show. It has no role in the [separate test of variable choices](../field-protocol.md). The latter uses observed names and signs fitted outside the test. Even a positive result cannot show that Qwen predicted the correct direction.

@@ -1,0 +1,50 @@
+{
+  "request": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "A jointed swimmer moves along the x axis in a plane. The front orientation and joint angles are in radians. Rates are their angular velocities. The planar velocity is (vx, vy). time_left is the remaining fraction of the episode. Compare named fields directly.\nfront_angle=0.09016 joint_1=-0.42268 joint_2=-1.14183 vx=0.54263 vy=1.76689 front_rate=-2.04557 rate_1=3.11349 rate_2=0.52615 time_left=0.13000 response=-1.75228\nfront_angle=0.65267 joint_1=-0.68036 joint_2=-1.14007 vx=-0.46872 vy=1.78336 front_rate=-2.07233 rate_1=3.49861 rate_2=-0.72218 time_left=0.61300 response=-1.73162\nfront_angle=-1.01677 joint_1=0.59241 joint_2=1.74495 vx=-0.80325 vy=-1.13157 front_rate=1.70386 rate_1=-2.80889 rate_2=-0.72461 time_left=0.96800 response=0.0976979\nfront_angle=-1.62022 joint_1=1.75241 joint_2=0.41828 vx=1.70746 vy=0.23867 front_rate=-2.12727 rate_1=2.31483 rate_2=0.28560 time_left=0.45200 response=1.9246\nfront_angle=0.08893 joint_1=-1.06834 joint_2=0.50245 vx=0.59000 vy=-1.62698 front_rate=2.02568 rate_1=-0.92212 rate_2=-4.07248 time_left=0.29100 response=0.0981503\nfront_angle=0.08867 joint_1=-1.06826 joint_2=0.50267 vx=0.58960 vy=-1.62742 front_rate=2.02594 rate_1=-0.92267 rate_2=-4.07216 time_left=0.29100 response=0.0978343\nfront_angle=0.68644 joint_1=-1.05427 joint_2=-0.88596 vx=0.43382 vy=0.18713 front_rate=0.48638 rate_1=1.01110 rate_2=-3.56973 time_left=0.42000 response=0.0979089\nfront_angle=-1.68286 joint_1=1.75828 joint_2=0.44335 vx=1.68138 vy=0.16134 front_rate=-2.07802 rate_1=2.30286 rate_2=0.18392 time_left=0.38800 response=1.91065\nfront_angle=0.13925 joint_1=-0.49997 joint_2=-1.17577 vx=0.44745 vy=1.79269 front_rate=-2.02915 rate_1=3.25201 rate_2=0.03342 time_left=0.13000 response=-1.81639\nfront_angle=0.14797 joint_1=-0.52142 joint_2=-1.17321 vx=0.43660 vy=1.78523 front_rate=-2.02225 rate_1=3.25413 rate_2=-0.01652 time_left=0.13000 response=-1.83819\nfront_angle=-1.61413 joint_1=1.75791 joint_2=0.45340 vx=1.20478 vy=0.12083 front_rate=-1.39834 rate_1=1.16209 rate_2=1.10315 time_left=0.45200 response=1.93429\nfront_angle=-1.67151 joint_1=1.74721 joint_2=0.44805 vx=1.70233 vy=0.17381 front_rate=-2.11045 rate_1=2.33066 rate_2=0.20659 time_left=0.38800 response=1.89974\nThe last column is one hidden response. Give a short physical rule for when it is larger or smaller. Use the actual field names and signs. Give exceptions and a prediction for a new observation. State 'no discernible pattern' when appropriate. Avoid causal claims and references to row numbers. Use at most 60 words total. State uncertainty about weak patterns. Return a JSON object with three short strings named rule, exceptions and prediction."
+      }
+    ],
+    "model": "ant-qwen",
+    "format": {
+      "type": "object",
+      "properties": {
+        "rule": {
+          "type": "string",
+          "minLength": 1
+        },
+        "exceptions": {
+          "type": "string",
+          "minLength": 1
+        },
+        "prediction": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "rule",
+        "exceptions",
+        "prediction"
+      ],
+      "additionalProperties": false
+    },
+    "stream": true,
+    "think": false,
+    "keep_alive": "5m",
+    "options": {
+      "temperature": 0,
+      "seed": 20261229,
+      "num_ctx": 8192,
+      "num_predict": 256
+    }
+  },
+  "text": "{\n\"exceptions\": \"High positive response occurs when front_angle is negative and joint_2 is positive, while negative response appears when front_angle is positive and joint_2 is negative.\",\n\"prediction\": \"A new observation with front_angle near zero and joint_2 positive should yield a small positive response.\",\n\"rule\": \"Response increases when front_angle is negative and joint_2 is positive, or when front_angle is positive and joint_2 is negative; it decreases otherwise.\"\n}",
+  "finish": "stop",
+  "usage": {
+    "prompt_tokens": 1387,
+    "completion_tokens": 103
+  },
+  "seconds": 2.0159999999959837
+}

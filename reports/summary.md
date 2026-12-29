@@ -647,6 +647,15 @@ Layer 0, unit 8 was selected in discovery. Mean projected command change was +0.
 
 Motor MAE is the mean absolute change per bounded command component. Later outcomes refer to the suffix after the matched state. A held replacement continues until the task ends. Other changes last one decision.
 
+The next table shows the change from the original motion after five decisions or at an earlier stop. Mean x speed uses the elapsed part of that window. Other rows describe the last pose. Each column gives a signed paired mean and a pointwise 95% interval. Opposite changes can cancel across the two directions of a swap. Time is in decisions. Road height follows the rendering equation at the car’s horizontal position.
+
+| Early change | Donor swap | Random direction |
+| --- | ---: | ---: |
+| Mean x speed | +1.8124e-05 (+9.8604e-06 to +2.6759e-05) | -3.9569e-06 (-1.4491e-05 to +6.4045e-06) |
+| Position | +9.0619e-05 (+4.9302e-05 to +0.00013379) | -1.9785e-05 (-7.2457e-05 to +3.2023e-05) |
+| Velocity | +1.8037e-05 (+9.2112e-06 to +2.7244e-05) | -4.2003e-06 (-1.4853e-05 to +6.2935e-06) |
+| Road height | -0.00049812 (-0.00058312 to -0.00041893) | -3.1362e-05 (-7.0518e-05 to +6.415e-06) |
+
 Changes in remaining decisions relative to the original, with paired 95% intervals, were swap +2.315 (+0.2874 to +4.8346), held zero +41.307 (+34.374 to +48.217), held mean +45.185 (+39.141 to +51.292). The fraction with any activation outside that layer’s discovery ranges was 0.00% for a swap and 99.95% for a matched random perturbation.
 
 Exploratory direction check on 127 opposite passes. After seeing Qwen’s examples and before opening the test we manually selected unqualified velocity rules. The selection covered 9 of 32 targets. The table gives the predicted side, fraction correct with half credit for ties, uncorrected 95% reset intervals and the tree’s ordering accuracy for native targets. Mixed targets use the writer’s original rotated panel. The IDs are from the complete writer list. This checks only one ordering in selected statements.
@@ -745,6 +754,15 @@ Layer 0, unit 11 was selected in discovery. Mean projected command change was +0
 
 Motor MAE is the mean absolute change per bounded command component. Later outcomes refer to the suffix after the matched state. A held replacement continues until the task ends. Other changes last one decision.
 
+The next table shows the change from the original motion after five decisions or at an earlier stop. Mean x speed uses the elapsed part of that window. Other rows describe the last pose. Each column gives a signed paired mean and a pointwise 95% interval. Opposite changes can cancel across the two directions of a swap. Time is in decisions. Road height follows the rendering equation at the car’s horizontal position.
+
+| Early change | Donor swap | Random direction |
+| --- | ---: | ---: |
+| Mean x speed | +2.8148e-06 (+9.6634e-07 to +4.7402e-06) | -3.5313e-07 (-3.391e-06 to +2.6737e-06) |
+| Position | +1.4074e-05 (+4.8317e-06 to +2.3701e-05) | -1.7656e-06 (-1.6955e-05 to +1.3369e-05) |
+| Velocity | +2.2999e-06 (+1.4309e-07 to +4.495e-06) | -3.8135e-07 (-3.3889e-06 to +2.6157e-06) |
+| Road height | -0.00027736 (-0.00032199 to -0.00023434) | -4.3588e-06 (-1.6505e-05 to +7.3788e-06) |
+
 Changes in remaining decisions relative to the original, with paired 95% intervals, were swap +0.85156 (-0.10938 to +2.3867), held zero +26.215 (+20.758 to +31.781), held mean +25.738 (+20.379 to +31.219). The fraction with any activation outside that layer’s discovery ranges was 0.39% for a swap and 60.99% for a matched random perturbation.
 
 Layer 1, unit 19 was selected in discovery. Mean projected command change was +0.065314 (+0.060167 to +0.070699). Its advantage over same-layer peers was +0.042719 (+0.039212 to +0.046371), and over equal-length random directions +0.066886 (+0.06146 to +0.0726). The rule's sign accuracy gain over shuffling was +0.55254 (+0.55035 to +0.55477). Intervals are pointwise paired 95% intervals.
@@ -761,6 +779,15 @@ Layer 1, unit 19 was selected in discovery. Mean projected command change was +0
 | held zero | 0.0322 | 0.0402 | 166.2344 | 1.0000 | 0.0000 |
 
 Motor MAE is the mean absolute change per bounded command component. Later outcomes refer to the suffix after the matched state. A held replacement continues until the task ends. Other changes last one decision.
+
+The next table shows the change from the original motion after five decisions or at an earlier stop. Mean x speed uses the elapsed part of that window. Other rows describe the last pose. Each column gives a signed paired mean and a pointwise 95% interval. Opposite changes can cancel across the two directions of a swap. Time is in decisions. Road height follows the rendering equation at the car’s horizontal position.
+
+| Early change | Donor swap | Random direction |
+| --- | ---: | ---: |
+| Mean x speed | +3.0151e-07 (-3.3459e-07 to +1.0784e-06) | -1.5093e-06 (-3.6475e-06 to +6.7478e-07) |
+| Position | +1.5076e-06 (-1.673e-06 to +5.3921e-06) | -7.5463e-06 (-1.8238e-05 to +3.3739e-06) |
+| Velocity | -1.8485e-08 (-8.9671e-07 to +9.5047e-07) | -1.4734e-06 (-3.6036e-06 to +6.9681e-07) |
+| Road height | -0.00019768 (-0.00023221 to -0.00016537) | +7.6076e-06 (-1.3225e-06 to +1.6676e-05) |
 
 Changes in remaining decisions relative to the original, with paired 95% intervals, were swap -0.046875 (-0.11719 to +0.019531), held zero +16.219 (+11.504 to +21.145), held mean +16.082 (+11.348 to +21.039). The fraction with any activation outside that layer’s discovery ranges was 1.56% for a swap and 67.48% for a matched random perturbation.
 
@@ -927,6 +954,14 @@ Layer 0, unit 7 was selected in discovery. Mean projected command change was +0.
 
 Motor MAE is the mean absolute change per bounded command component. Later outcomes refer to the suffix after the matched state. A held replacement continues until the task ends. Other changes last one decision.
 
+The next table shows the change from the original motion after five decisions or at an earlier stop. Mean x speed uses the elapsed part of that window. Other rows describe the last pose. Each column gives a signed paired mean and a pointwise 95% interval. Opposite changes can cancel across the two directions of a swap. Positive radial speed means moving away from the target. At its exact center the radial term is set to zero.
+
+| Early change | Donor swap | Random direction |
+| --- | ---: | ---: |
+| Mean x speed | -6.0282e-06 (-1.2861e-05 to +4.9893e-07) | -2.8458e-06 (-1.6003e-05 to +9.9009e-06) |
+| Target distance | -7.0912e-06 (-1.1834e-05 to -2.7156e-06) | +2.581e-08 (-9.3201e-07 to +9.8224e-07) |
+| Outward speed | -6.8547e-06 (-3.9274e-05 to +2.4223e-05) | -3.9753e-06 (-1.4271e-05 to +5.6311e-06) |
+
 | Arm | Occupancy | Closest | Crossed |
 | --- | ---: | ---: | ---: |
 | original | 100.00% | 0.006072 | 4.69% |
@@ -957,6 +992,14 @@ Layer 1, unit 132 was selected in discovery. Mean projected command change was +
 
 Motor MAE is the mean absolute change per bounded command component. Later outcomes refer to the suffix after the matched state. A held replacement continues until the task ends. Other changes last one decision.
 
+The next table shows the change from the original motion after five decisions or at an earlier stop. Mean x speed uses the elapsed part of that window. Other rows describe the last pose. Each column gives a signed paired mean and a pointwise 95% interval. Opposite changes can cancel across the two directions of a swap. Positive radial speed means moving away from the target. At its exact center the radial term is set to zero.
+
+| Early change | Donor swap | Random direction |
+| --- | ---: | ---: |
+| Mean x speed | +3.2627e-07 (-3.5173e-06 to +3.2408e-06) | -8.1588e-06 (-2.507e-05 to +9.1785e-06) |
+| Target distance | -5.9655e-06 (-9.5074e-06 to -2.7742e-06) | -2.4469e-07 (-1.886e-06 to +1.4801e-06) |
+| Outward speed | -6.3101e-05 (-9.9557e-05 to -3.1495e-05) | -6.4245e-07 (-1.5084e-05 to +1.4103e-05) |
+
 | Arm | Occupancy | Closest | Crossed |
 | --- | ---: | ---: | ---: |
 | original | 100.00% | 0.006072 | 4.69% |
@@ -972,7 +1015,7 @@ The simulator runs to a fixed horizon. The remaining step count is therefore fix
 
 Changes in remaining decisions relative to the original, with paired 95% intervals, were swap +0 (+0 to +0), held zero +0 (+0 to +0), held mean +0 (+0 to +0). The fraction with any activation outside that layer’s discovery ranges was 0.00% for a swap and 100.00% for a matched random perturbation.
 
-[Swimmer](https://huggingface.co/sb3/ppo-Swimmer-v3/tree/33f1057630e96cd29243427647653bf2179864f4) · Rules fitted
+[Swimmer](https://huggingface.co/sb3/ppo-Swimmer-v3/tree/33f1057630e96cd29243427647653bf2179864f4) · Inputs frozen
 
 ## Swimmer
 
@@ -996,7 +1039,11 @@ In the intact pilot, 48.33% of motor values were exactly at a command limit. The
 
 Discovery yielded 128 varying and 0 constant responses. All retain individual records.
 
-[Hopper](https://huggingface.co/sb3/ppo-Hopper-v3/tree/b29cb577cb3a22dd876300081851d47806b24cfa) · Pilot complete
+Qwen provided 256 descriptions with all required fields in 256 requests, including the control panel. 114 exceeded the word limit. No entry is filtered on length.
+
+Gemma failed calibration. Accuracy was 63.3% for a known rule, 57.0% for its reversal and 62.5% without a description.
+
+[Hopper](https://huggingface.co/sb3/ppo-Hopper-v3/tree/b29cb577cb3a22dd876300081851d47806b24cfa) · Controls complete
 
 ## Hopper
 
@@ -1007,8 +1054,12 @@ The Stable Baselines3 1.5.1a8 reference comparison covered 32,000 decisions, 16,
 | Phase or arm | Starts | Speed | Steps | Return | Falls | Cap |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | pilot | 32 | 1.4098 | 1000.0 | 2409.29 | 0 | 32 |
+| zero | 32 | -0.0425 | 145.7 | 139.84 | 32 | 0 |
+| random | 32 | -0.2057 | 21.5 | 17.23 | 32 | 0 |
 
-The offline trajectory audit covered 32,000 commands across the following phases (pilot). It checked arrivals, stops, speed, return totals and the sampling indices from the archives.
+Zero and uniform random actions use the intact pilot's reset seeds. Contrasts use forward speed. The original minus control estimates with paired 95% intervals are +1.4523 (+1.436 to +1.4666) for zero and +1.6155 (+1.5481 to +1.6846) for random.
+
+The offline trajectory audit covered 37,349 commands across the following phases (pilot, controls). It checked arrivals, stops, speed, return totals and the sampling indices from the archives.
 
 In the intact pilot, 4.56% of motor values were exactly at a command limit. The maximum discrepancy from computing the output constraint in double precision was 0.
 

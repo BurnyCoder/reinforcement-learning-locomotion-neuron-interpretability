@@ -67,6 +67,15 @@ Layer 0, unit 8 was selected in discovery. Mean projected command change was +0.
 
 Motor MAE is the mean absolute change per bounded command component. Later outcomes refer to the suffix after the matched state. A held replacement continues until the task ends. Other changes last one decision.
 
+The next table shows the change from the original motion after five decisions or at an earlier stop. Mean x speed uses the elapsed part of that window. Other rows describe the last pose. Each column gives a signed paired mean and a pointwise 95% interval. Opposite changes can cancel across the two directions of a swap. Time is in decisions. Road height follows the rendering equation at the car’s horizontal position.
+
+| Early change | Donor swap | Random direction |
+| --- | ---: | ---: |
+| Mean x speed | +1.8124e-05 (+9.8604e-06 to +2.6759e-05) | -3.9569e-06 (-1.4491e-05 to +6.4045e-06) |
+| Position | +9.0619e-05 (+4.9302e-05 to +0.00013379) | -1.9785e-05 (-7.2457e-05 to +3.2023e-05) |
+| Velocity | +1.8037e-05 (+9.2112e-06 to +2.7244e-05) | -4.2003e-06 (-1.4853e-05 to +6.2935e-06) |
+| Road height | -0.00049812 (-0.00058312 to -0.00041893) | -3.1362e-05 (-7.0518e-05 to +6.415e-06) |
+
 Changes in remaining decisions relative to the original, with paired 95% intervals, were swap +2.315 (+0.2874 to +4.8346), held zero +41.307 (+34.374 to +48.217), held mean +45.185 (+39.141 to +51.292). The fraction with any activation outside that layer’s discovery ranges was 0.00% for a swap and 99.95% for a matched random perturbation.
 
 Exploratory direction check on 127 opposite passes. After seeing Qwen’s examples and before opening the test we manually selected unqualified velocity rules. The selection covered 9 of 32 targets. The table gives the predicted side, fraction correct with half credit for ties, uncorrected 95% reset intervals and the tree’s ordering accuracy for native targets. Mixed targets use the writer’s original rotated panel. The IDs are from the complete writer list. This checks only one ordering in selected statements.
