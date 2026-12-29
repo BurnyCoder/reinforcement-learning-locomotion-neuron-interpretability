@@ -42,7 +42,7 @@ The [transfer design](reports/transfer-protocol.md) tests fixed goals and forwar
 
 **The first language check failed.** In [calibration](results/ant-sb3/audit/calibration.json), Gemma 4 performed near chance when given even a correct rule. Reversing the rule rarely changed its choices. With no description, it always returned the same alternating sequence. The [registered language result](reports/preregistration.md#h2--do-words-predict-activity) must therefore remain inconclusive. This leaves the accuracy of Qwen’s descriptions unresolved. The numerical and intervention tests use their own evidence.
 
-Asking [one question per prompt](reports/experiments/ant/reader-diagnostic.md) made the reader more responsive to the rule. Its [overall accuracy](results/ant-single/audit/calibration.json) still fell short. The [paired breakdown](reports/progress.md) shows where this change helped and where it hurt.
+Asking [one question per prompt](reports/experiments/ant/reader-diagnostic.md) made the reader more responsive to the rule. Its [overall accuracy](results/ant-single/audit/calibration.json) still fell short. The [paired breakdown](reports/progress.md) shows where this change helped and where it hurt. The [held-out display protocol](reports/experiments/ant/reader-display.md) preserves the order of the original questions, including ties and failed answers.
 
 [Download GoalReachAnt from Hugging Face](https://huggingface.co/BurnyCoder/GoalReachAnt) for the original Stable-Baselines3 archive, a deterministic SafeTensors export and a runnable example. [Source and verification](docs/reference.md#model-mirror) explain how these relate to the training wrapper.
 
@@ -148,7 +148,7 @@ The [implementation review](reports/reviews/02-code.md) records issues found bef
 - [x] Publish the protocol and implement the first Ant experiment.
 - [x] Verify the corrected actor against Farama, test perturbations and run the local Qwen engineering pilot.
 - [x] Recompute discovery and validation after the [numerical correction](reports/amendment-01.md).
-- [ ] Finish Qwen descriptions and calibrate the independent local Gemma reader.
+- [x] Finish Qwen descriptions and test the independent local Gemma reader on known rules. Calibration failed.
 - [x] Freeze Ant discovery and verify the complete matched goal-use test.
 - [ ] Complete the locked neuron comparisons and sensitivity tests.
 - [ ] Evaluate the six remaining controllers individually.
