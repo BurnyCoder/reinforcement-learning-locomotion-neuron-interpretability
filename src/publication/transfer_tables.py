@@ -66,6 +66,23 @@ def _trials(r, row):
             + row["failed"]
             + ". Interpret this result as an implementation or behavior check only."
         )
+    checks = [v["audit"] for v in row["trials"].values() if v.get("audit")]
+    if checks:
+        count = sum(c["decisions"] for c in checks)
+        stages = ", ".join(c["stage"] for c in checks)
+        note = (
+            f"The offline trajectory audit covered {count:,} commands across the following phases "
+            f"({stages}). It recomputed first arrivals, stops, speed, rewards and the sampling indices from the archives."
+        )
+        if key.startswith("car-"):
+            note += " An independent calculation also reproduced each recorded position, velocity, target crossing and effort cost."
+        r.text(note)
+        if pilot := row["trials"]["pilot"].get("audit"):
+            r.text(
+                f"In the intact pilot, {pilot['exact_limit_fraction']:.2%} of motor values were exactly at a command limit. "
+                "The maximum discrepancy from computing the output constraint in double precision "
+                f"was {pilot['bounded_max_error']:.3g}."
+            )
 
 
 def _math(r, row, detail):

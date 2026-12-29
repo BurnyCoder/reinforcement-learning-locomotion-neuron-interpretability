@@ -13,14 +13,14 @@ def car():
     x, v, u = 0.445, 0.01, 0.5
     v1 = v + 0.0015 * u - 0.0025 * math.cos(3 * x)
     end = np.array([x + v1, v1], np.float32)
-    return dict(
-        state=np.array([[x, v], end]),
-        action=np.array([[u]], np.float32),
-        obs=np.array([[x, v]], np.float32),
-        final_obs=end,
-        reward=np.array([100.0 - 0.025]),
-        arrived=np.array([False, True]),
-    )
+    return {
+        "state": np.array([[x, v], end]),
+        "action": np.array([[u]], np.float32),
+        "obs": np.array([[x, v]], np.float32),
+        "final_obs": end,
+        "reward": np.array([100.0 - 0.025]),
+        "arrived": np.array([False, True]),
+    }
 
 
 def test_car_state_flag_and_effort():
@@ -44,26 +44,26 @@ def test_reference_and_saturation_are_separate():
 
 def test_point_entry_at_reset_counts_in_arrival_but_not_occupancy():
     state = np.array([[0.001, 0, 0, 0], [0.03, 0, 0, 0], [0.01, 0, 0, 0]])
-    trial = dict(
-        state=state,
-        dt=0.02,
-        cap=2,
-        action=np.zeros((2, 2)),
-        reward=np.array([0.0, 1.0]),
-        arrived=np.array([True, False, True]),
-        fell=np.zeros(3, bool),
-    )
-    row = dict(
-        steps=2,
-        arrived=True,
-        first=0,
-        cap=True,
-        fell=False,
-        speed=0.225,
-        in_target=0.5,
-        closest=0.001,
-        crossed=False,
-    )
+    trial = {
+        "state": state,
+        "dt": 0.02,
+        "cap": 2,
+        "action": np.zeros((2, 2)),
+        "reward": np.array([0.0, 1.0]),
+        "arrived": np.array([True, False, True]),
+        "fell": np.zeros(3, bool),
+    }
+    row = {
+        "steps": 2,
+        "arrived": True,
+        "first": 0,
+        "cap": True,
+        "fell": False,
+        "speed": 0.225,
+        "in_target": 0.5,
+        "closest": 0.001,
+        "crossed": False,
+    }
     row["return"] = 1.0
     audit_outcome("pointmass", trial, row)
     for name, invalid in (
