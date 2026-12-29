@@ -1,0 +1,83 @@
+# Planned runs and implementation sequence
+
+See the [current progress ledger](progress.md). This is the prospective run matrix. All forecast counts are derived from layer widths and design constants, subject to runtime verification.
+
+## Run order
+
+| Order and actor | Hidden layer widths | Task | Main intervention question |
+| --- | --- | --- | --- |
+| 1 · [GoalReachAnt](https://github.com/Farama-Foundation/Minari-Dataset-Generation-Scripts/blob/a8b7c7736451d422c46843876dccc0e078ec922b/scripts/D4RL/antmaze/GoalReachAnt_model.zip) | 256 + 256 + 256 + 256 | Walk to a variable destination | Does swapping one response to a different target change early displacement? |
+| 2 · [MountainCarContinuous, ARS](https://huggingface.co/sb3/ars-MountainCarContinuous-v0) | 16 | Reach a fixed hilltop | Does a neuron influence push direction and the momentum gained on descent? |
+| 3 · [MountainCarContinuous, PPO](https://huggingface.co/sb3/ppo-MountainCarContinuous-v0) | 64 + 64 | Same task, deeper network | Which second-layer neurons carry that effect? |
+| 4 · [PointMass, DDPG](https://huggingface.co/qgallouedec/ddpg-PointMassDMC-v0) | 300 + 200 | Reach a fixed point in two dimensions | Does a change affect braking near the target? |
+| 5 · [Swimmer, PPO](https://huggingface.co/sb3/ppo-Swimmer-v3) | 64 + 64 | Swim forward | Does changing a unit alter the relative timing of the two joints? |
+| 6 · [Hopper, PPO](https://huggingface.co/sb3/ppo-Hopper-v3) | 256 + 256 | Hop forward | Does the intervention affect take-off, landing or balance? |
+| 7 · [BipedalWalker, PPO](https://huggingface.co/sb3/ppo-BipedalWalker-v3) | 64 + 64 | Reach a fixed finish line | Does a change alter foot placement, falls or completion? |
+
+ARS stands for Augmented Random Search, which adjusts weights using returns. PPO stands for Proximal Policy Optimization. DDPG stands for Deep Deterministic Policy Gradient. Ant uses Soft Actor-Critic. These identify how the published networks were trained. All subsequent study runs use fixed weights.
+
+**Coverage.** Check actual hidden sizes, activation functions, training origin, available licenses, simulator versions and wrapper order against archived files. Retain the original networks as the reference. Reproduce preprocessing with saved observation statistics and time features. Never substitute a current simulator version silently. If native replay fails, record the mismatch and test an isolated compatible environment before replacing a checkpoint.
+
+**Ant first.** Complete all neuron tests for Ant, including controls and an initial results review, before moving to MountainCar. Within each later network qualify the policy first, collect original behavior, then run matched interventions and controls. Keep the primary analysis exclusive to Ant. Other agents test transfer and are reported separately.
+
+## Milestones and checks
+
+### 1 · Freeze the research design
+
+Before model inference, confirm the prior-art search against papers, source code and model cards. Document standard methods, novelty, known limitations, the exact policy roster, splits, seed streams, interventions, metrics, thresholds, failure rules and run budgets. Label choices made after seeing outcomes. Archive the plan, reviews and preregistration with a detailed README on GitHub before results exist.
+
+Use the [NeurIPS checklist](https://neurips.cc/public/guides/PaperChecklist) to check reporting. Keep a separate review of possible leakage, misleading controls, multiple testing and publication claims. Distinguish the published source checkpoints from project results.
+
+### 2 · Build replay and instrumentation
+
+Use a local uv environment and a small wrapper that calls independent simulator adapters, activation recording, intervention replay, scoring and report generation. Pin compatible dependencies per simulator where needed. Write tests before each component. Publish the code and tests before the first model run, with an initially empty results dashboard and the planned paper and data documentation.
+
+**Data flow.** The simulator provides observations and a restorable state. The frozen actor produces layer values and a motor command. The simulator applies the command. An immutable episode record joins these by checkpoint, reset, branch and decision. The explanation code reads discovery records. The scoring code joins frozen predictions to separate test records. Reports and visualizations read only those scored records.
+
+**Verification.** Test input order, action scaling, exact replay, no-op hooks, full-layer donor swaps, inverse rotations, seed separation, first-hit logging and recovery after a forced interruption. Prove that rerendering reports triggers no model calls. Publish the project materials to GitHub and Hugging Face before the first long evaluation. Use one collection of project artifacts and links to original weights where redistribution rights are unclear.
+
+### 3 · Pilot Ant and the local language models
+
+Run the 32 engineering starts. Replay unmodified Ant first. Check deterministic equivalence, first arrival and goal sensitivity. Prioritize local Qwen 3.5 for the first language pilot and all explanation generation. Save its complete outputs before loading local Gemma 4 for the separate blinded test. Use synthetic signals and Ant observations for calibration. Freeze model digests, prompt format and batch size before the locked test.
+
+Keep a dashboard of completed and remaining starts, neurons, control arms and language requests. Track elapsed time, memory, GPU use, CPU use, valid response rate and failure causes. Stream full prompts, replies, software versions and timestamps to local logs. Keep hidden test outcomes inaccessible during explanation selection.
+
+### 4 · Finish individual neuron studies
+
+Run discovery, validation, the locked comparison and paired steering tests for Ant. Save all units, successful or otherwise. Recompute summary scores directly from raw records, review discrepancies and publish that checkpoint’s results before beginning the next one.
+
+Transfer the same explanation limits, paired design and evaluation categories to the remaining actors. Adapt the intervention to a feature the agent actually sees. Use a distinct held-out test for each network. If paired states lack support, report insufficient coverage and keep deliberate out-of-distribution probes separate.
+
+- **MountainCar.** Pair visits to similar [positions at different velocities](https://gymnasium.farama.org/environments/classic_control/mountain_car_continuous/). Test force, later height and hilltop success. Check the [one-layer computation](https://github.com/Stable-Baselines-Team/stable-baselines3-contrib/blob/v1.5.0/sb3_contrib/ars/policies.py#L20-L47) exactly. Log both raw and bounded output. Treat the second network as a comparison across architectures and training methods.
+
+- **PointMass.** Match distances while varying radial velocity. Measure braking, overshoot, time inside the [target region](https://github.com/google-deepmind/dm_control/blob/main/dm_control/suite/point_mass.py#L100-L115) and first entry. The destination is fixed.
+
+- **Swimmer and Hopper.** Match similar body positions with different joint speeds or contact phases. Preserve [Swimmer’s time feature](https://huggingface.co/sb3/ppo-Swimmer-v3). Report [propulsion](https://gymnasium.farama.org/environments/mujoco/swimmer/), [height and forward speed](https://gymnasium.farama.org/environments/mujoco/hopper/), and failures. Avoid inferring navigation from forward speed.
+
+- **BipedalWalker.** Pair comparable gait states with different foot contact. Record motor commands, contact timing, falls and [finish-line crossings](https://github.com/openai/gym/blob/v0.21.0/gym/envs/box2d/bipedal_walker.py#L414-L457). Prefer deterministic replay of the full action prefix if the physics engine cannot restore all contact state. Reject any unmatched replay.
+
+### 5 · Reconstruct and challenge the circuits
+
+After all neuron studies, begin with the 16-unit MountainCar. Test circuits in the deeper MountainCar and progressively more complex systems. Return to Ant for the broadest reconstruction. Compare intervention fidelity and behavior in normal and perturbed settings. Keep all failed replacements and all comparison curves.
+
+Repeat the mathematical analysis with several random rotation banks and analysis seeds. For independent policy checks, consider the [second tiny MountainCar](https://huggingface.co/qgallouedec/ars-MountainCarContinuous-v0-522674030) only after the core roster, verifying distinct weights and documenting differences in training. It is an optional additional checkpoint, outside all counts here. No new training seeds are implied.
+
+## Workload and recovery
+
+**Estimated from layer widths.** There are 1,024 Ant neurons and 2,436 in the seven networks combined. The primary numerical comparison uses 32 rotations. The language study uses one fixed full rotation per layer to control runtime. That gives 2,048 Ant targets and 4,872 targets overall, counting original and control coordinates.
+
+**Local inference.** With one full set of rotated controls, Ant needs 2,048 Qwen 3.5 explanations. Eight test pairs per batch would require 8,192 Gemma 4 evaluation calls for Ant. The seven policies together would need 4,872 Qwen calls and 19,488 Gemma calls before extra controls, sparse panels or retries. Run one model at a time using [llama.cpp in text mode](https://github.com/ggml-org/llama.cpp/blob/master/tools/server/README.md#general) without the separate image or audio projector. Measure peak memory and check the longest prompts. If necessary, reduce batch size without truncating observations, then use partial CPU execution. Retain every neuron and both model families.
+
+**Illustrative time only.** At a blended 2 seconds per call the nominal core language pass would take 13.5 hours. At 10 seconds it would take 67.7 hours. These are arithmetic scenarios, not measurements. Update estimates using the pilot’s input and output lengths, tokens per second, failures and measured simulator throughput. Local execution incurs no hosted API charge. Electricity is unpriced.
+
+**Simulation.** The five-step Ant screen alone uses up to 1,310,720 simulator decisions before adding random changes, discovery, validation, original trajectories or longer trials. Reuse shared original runs and matched peer results. Batch neural computations on the GPU when faster, and keep simulator workers within available CPU and memory. Never claim a speedup without measuring it.
+
+**Resume safely.** Store completed units and branches by run ID, checkpoint digest, input hash, prompt, model version, seed and requested intervention. Write atomically. Retry transient errors without silently duplicating or dropping failed records. Check resource use and progress during long runs. Pause and re-estimate if the measured schedule conflicts with the time budget. Preserve the full coverage requirement.
+
+## Research release and independent review
+
+Maintain the run matrix, progress, raw results, experiment history and lessons. Regenerate tables, confidence intervals, example replays and diagrams from those results with one command. Use the same frozen source across the README, docs, paper, interactive GitHub Pages explorer and Hugging Face cards. Publish the preregistration, code and checkpoint-specific findings at the required milestones.
+
+Use the requested author details and disclosure in the paper. Keep source links and original licensing terms. Mark uncertainty, missing tests and negative results. Verify the public release against the archived outputs, including animations, mobile layouts, videos, figures and accessible text. Never publish credentials or unrelated local data.
+
+**Done when** every eligible checkpoint and neuron is accounted for, every missing or failed test is visible, each causal claim has matched control evidence, the simplest and larger reconstructions have been attempted, and an independent reviewer can reproduce the headline comparisons from the archived data. A negative result satisfies the research goal when the test was valid.

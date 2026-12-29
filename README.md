@@ -1,5 +1,52 @@
 # Which neurons steer a walking agent?
 
-We study frozen neural controllers trained by reinforcement learning. We start with [Farama's GoalReachAnt](https://github.com/Farama-Foundation/Minari-Dataset-Generation-Scripts/blob/a8b7c7736451d422c46843876dccc0e078ec922b/scripts/D4RL/antmaze/GoalReachAnt_model.zip) and ask whether individual neurons predict and change movement toward a destination.
+Imagine a four-legged robot that must walk to a target. If a neuron lights up when the target is to its left, what does that tell us? It may help the robot steer, or it may just respond when a particular leg is bent.
 
-This repository begins with a prospective protocol. No results have been collected.
+We test these possibilities in [Farama's GoalReachAnt](https://github.com/Farama-Foundation/Minari-Dataset-Generation-Scripts/blob/a8b7c7736451d422c46843876dccc0e078ec922b/scripts/D4RL/antmaze/GoalReachAnt_model.zip). We hold the body still, change the target, and then copy a single neuron's response from the alternative goal for one decision. We measure the motor command, the subsequent path and whether the robot reaches the original goal.
+
+The controllers have already learned from rewards. We keep their weights fixed. Across the [planned agents](reports/runs.md) we ask how much of a learned movement strategy can be described, predicted, changed and eventually reconstructed.
+
+**Stage** · Prospective study. No data have been collected yet. Read the [preregistration](reports/preregistration.md), [design review](reports/reviews/01-design.md), [progress ledger](reports/progress.md) and [Hugging Face collection](https://huggingface.co/collections/BurnyCoder/locomotion-neuron-interpretability-6b33b844d785d4a0848371bf).
+
+## What would count as evidence?
+
+| Test | Comparison | Evidence against the proposed explanation |
+| --- | --- | --- |
+| H1 · Physical rules, primary | Predict hidden activity using short decision trees for neurons and random mixtures of the same layer | Mixtures predict equally well or better |
+| H2 · Descriptions | Local Qwen 3.5 writes descriptions. Gemma 4 uses them to predict which observation produces a stronger response. | Shuffling descriptions makes little difference or calibration fails |
+| H3 · Steering | A one-decision swap versus no change, other neurons and perturbations of equal magnitude | Only the commanded force changes or random changes do as much |
+| H4 · Reconstruction | Replace neurons and connected groups with simple rules | The rules cannot reproduce task performance or responses to interventions |
+
+## What the controller sees
+
+```mermaid
+flowchart LR
+  state["Body pose and velocity"] --> actor["Frozen actor"]
+  goal["Goal offset in world coordinates"] --> actor
+  actor --> h["Four hidden layers of 256 neurons"]
+  h --> a["Eight motor commands"]
+  a --> body["MuJoCo physics"]
+  body --> state
+  body --> goal
+  h --> rules["Predict each neuron on new trips"]
+  alt["Other goal, same pose"] -. "One value, one step" .-> h
+```
+
+The [training code](https://github.com/Farama-Foundation/Minari-Dataset-Generation-Scripts/blob/a8b7c7736451d422c46843876dccc0e078ec922b/scripts/D4RL/antmaze/train_ant.py#L27-L54) gives the architecture and reward settings. The [environment](https://github.com/Farama-Foundation/Minari-Dataset-Generation-Scripts/blob/a8b7c7736451d422c46843876dccc0e078ec922b/scripts/D4RL/antmaze/reach_goal_ant.py#L85-L154) replaces a reached destination immediately. We record first arrival against the original goal within the training radius of 0.20. No external path planner chooses waypoints.
+
+## Run order
+
+| Order | Published policies | Task |
+| --- | --- | --- |
+| First | GoalReachAnt | Vary the destination from the same starting state |
+| Next | MountainCar with reward-based search, then PPO | Build momentum to reach a hilltop |
+| Then | PointMass, Swimmer and Hopper | Reach a fixed point, swim forward and hop forward |
+| Last | BipedalWalker | Walk to a finish line |
+
+The [run matrix](reports/runs.md) links the weights and gives the layers, interventions, budgets and recovery checks. Begin circuit reconstruction after the neuron studies, starting with the smallest MountainCar controller. Results from one trained controller cannot measure variation across training seeds.
+
+## Prior work and replication
+
+The [Goodfire study](https://www.goodfire.com/research/neurons-as-an-interpretable-basis) and [companion essay](https://already-clean.goodfire.com/) motivate studying the network's own neurons. [Network Dissection](https://openaccess.thecvf.com/content_cvpr_2017/papers/Bau_Network_Dissection_Quantifying_CVPR_2017_paper.pdf#page=5) motivates rotations. [Wang et al.](https://proceedings.mlr.press/v229/wang23c/wang23c.pdf#page=18) and [Rush et al.](https://www.frontiersin.org/journals/robotics-and-ai/articles/10.3389/frobt.2024.1324404/full) provide precedents for interpretable rules and interventions in locomotion.
+
+Read the [literature review](reports/literature-review.md), [current methods](reports/state-of-the-art-review.md), [standardized methods](reports/standardized-methods-review.md) and [project plan](reports/plan.md). This revision records the design before implementation. Installation and reproduction instructions will accompany the executable study.
