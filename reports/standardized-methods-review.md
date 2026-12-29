@@ -1,5 +1,7 @@
 # Methods and validity checks
 
+The [sustained intervention](ant-clamp-protocol.md) measures signed displacement in the frame of the initial goal vector, and unwrapped torso yaw separately. [MuJoCo state](https://mujoco.readthedocs.io/en/2.3.7/APIreference/APItypes.html#mjstate) includes solver history in addition to the observable pose. Branches restore all integration state. The offline renderer only needs pose and velocity to compute the geometry. [Bootstrap resampling](https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.bootstrap.html) preserves complete starts, avoiding false replication from multiple frames or random directions in a single trip.
+
 The study adapts established techniques to [Farama’s GoalReachAnt](https://github.com/Farama-Foundation/Minari-Dataset-Generation-Scripts/tree/a8b7c7736451d422c46843876dccc0e078ec922b/scripts/D4RL/antmaze). H1 is the primary comparison. H2–H4 ask separate questions about language, intervention and reconstruction. The sampling budgets, matching rules and acceptance margins are study choices. The sources below motivate methods and explain their limitations.
 
 ## What is the experimental unit?

@@ -1,0 +1,9 @@
+# Review before sustained Ant interventions
+
+**Main risk.** A search across an entire actor can find apparent effects by chance. [The protocol](../ant-clamp-protocol.md) freezes the screen, independent starts, simultaneous lower bounds, fall criterion and film selection before collecting these outcomes. This remains a secondary investigation, motivated by a request for visible manipulations and the [weak five-decision sensitivity](13-steering.md).
+
+**Physical interpretation.** Heading can change without velocity changing direction. An Ant can slide sideways, turn, lose its footing or slow down at the same time. Measure all three axes for each selected unit. Maintain a visible torso orientation mark, map movement in a common frame and track health. A sign reversal during recovery is possible. Separate the end of the hold from the final outcome. The common heading sector is deliberately narrow. Report the full-circle run separately.
+
+**Control limitations.** A held intervention injects a different amount of change as feedback evolves. Matched random directions take their size from the treated trajectory and are a comparison with an externally supplied perturbation. They can produce negative post-ReLU coordinates. The corresponding unit controls receive their own scalar levels. Neither control establishes biological specificity. Reject altered sham trajectories, unmatched lengths, leaking pre-selection data or a panel that pairs different starts.
+
+**Interpretive boundary.** A reliable behavioral response supports a claim about a simulation intervention on one trained controller. The search cannot assign an exclusive semantic label or establish that a natural response is necessary. A film selected by proximity to the typical effect will not show all failures. Always provide the full distribution and individual run identifiers.

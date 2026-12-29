@@ -1,5 +1,7 @@
 # Which existing methods can answer the Ant question?
 
+The closest precedent for sustained control is [Policy Dissection](https://github.com/metadriverse/policydissect). Its [frequency matching](https://proceedings.neurips.cc/paper_files/paper/2022/file/3a02da3fdfd592d9a5273101c3546611-Paper-Conference.pdf#page=5) is a screening method for selecting internal units. [Steering vision-language-action models](https://vla-mech-interp.github.io/) uses a different representation space and model family. The [new follow-up](ant-clamp-protocol.md) uses the computationally feasible alternative of intervening on every scalar, then replicating the most consistent effects against controls on unseen poses. The contribution sought here is evidence about this checkpoint, with synchronized controls and a predeclared selection procedure.
+
 The proposed contribution is a linked evaluation on **one frozen, goal-conditioned controller**. Each record will connect the same hidden neuron’s response on unseen trips, its written explanation, an intervention at a known physical state and, later, a candidate replacement. The [literature review](literature-review.md) identifies earlier work on each part. This comparison makes no claim to priority or a performance ranking.
 
 ## Transfer considerations added during the Ant run

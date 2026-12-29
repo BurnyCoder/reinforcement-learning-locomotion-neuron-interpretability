@@ -1,5 +1,7 @@
 # What can a single neuron tell us about locomotion?
 
+**Follow-up on visible motion.** [Li et al., 2022](https://proceedings.neurips.cc/paper_files/paper/2022/file/3a02da3fdfd592d9a5273101c3546611-Paper-Conference.pdf) used neural and physical time series to identify units and overwrite activations in control policies. Some of their behaviors involve groups of units. [Rush et al., 2024](https://www.frontiersin.org/journals/robotics-and-ai/articles/10.3389/frobt.2024.1324404/full) sustained ablation during a simulated quadruped’s response to perturbation. Their recurrent policy differs from the feedforward goal-reaching Ant. Our [single-unit experiment](ant-clamp-protocol.md) separates immediate interventions, movement through several strides, and eventual recovery from the edited state.
+
 A four-legged agent can move toward a target while many of its neurons follow the rhythm of its gait. A neuron that responds more on leftward trips might simply respond to the stance of a particular leg. The study asks whether a short physical rule predicts that response on new trips, then whether changing the response shifts the animal toward the alternative goal.
 
 This is a focused review for the experimental design. The findings below belong to the cited authors. The [comparison of existing approaches](state-of-the-art-review.md) and [methods review](standardized-methods-review.md) explain the proposed tests and their limits.
