@@ -249,6 +249,8 @@ With one pair, Gemma chose A on 54.7% of exact, 54.7% of reversed and 27.3% of u
 All checkpoints are pretrained. No hosted inference or GPU rental charges were incurred. Electricity is unmetered. The [run matrix](runs.md) lists the remaining models and circuits. See the [local monitor](http://127.0.0.1:18436/) for live progress.
 <!-- end-measured-progress -->
 
+2026-12-29 23:16:16 UTC · [Hopper controls](../results/transfer/hopper/controls/summary.json) completed. The trained controller moved faster than both controls and stayed upright, while every control trial ended in a fall. The [state audit](../results/transfer/hopper/audit/controls.json) includes the terminal observations. Next come discovery and validation. Swimmer has a complete local writer inventory and is being checked separately.
+
 2026-12-29 23:10:55 UTC · [Hopper](experiments/hopper/experiment.md) passed its intact replay and [offline check](../results/transfer/hopper/audit/pilot.json) before the paired controls. The Swimmer writer is continuing on the same local checkpoints from a verified SSD copy after timeouts loading the original files. The [video guide](../README.md#how-to-watch-the-ant-clips) now links directly to the recorded trial and the [interactive clocks](reviews/26-video-captions.md#replaying-the-filmed-outcomes) distinguish arrivals from timeouts.
 
 2026-12-29 22:52:06 UTC · The [field comparison](experiments/rule-fields/experiment.md) covers the earlier checkpoints retrospectively. Both MountainCar policies show predictive variable choices in both bases. In PointMass, using every field equally worked better than the named fields alone. The prospective Swimmer comparison still awaits its independent pairs.

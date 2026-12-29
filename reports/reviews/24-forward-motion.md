@@ -25,3 +25,7 @@ All episodes lasted to the cap, with similar mean forward speeds in the [discove
 ## Hopper pilot
 
 The [untouched policy](../../results/transfer/hopper/pilot/summary.json) completed every pilot episode without a fall. It agreed exactly with the saved actor on normalized observations, activations, raw actions and bounded commands. The [state checks](../../results/transfer/hopper/audit/pilot.json) recovered the task rewards and stop conditions. The [archived evaluation](../controller-sources.md) gives similar returns. This agreement on healthy trajectories cannot test the living bonus on a terminal fall. The paired controls will supply a separate check if they fall. Swimmer language inference used a different process and separate files throughout.
+
+## Paired Hopper controls
+
+Both [control policies](../../results/transfer/hopper/controls/summary.json) fell on every reset. The original controller survived to the cap and had higher mean forward speed in both paired comparisons. The [state audit](../../results/transfer/hopper/audit/controls.json) now covers terminal falls including the final reward. Speed is averaged over each arm’s own lifetime. Different lifetimes and the living bonus mean that subtracting total returns would mix forward movement and survival. These are engineering checks on one trained controller. They cannot isolate the contribution of any one hidden response.
