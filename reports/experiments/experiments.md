@@ -7,7 +7,7 @@
 | Controller | Stage | Neurons | Qwen | Gemma | Tree gap | Language |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | [GoalReachAnt](ant/experiment.md) | Neuron study complete | 1,024 | 2,048 | 2,048 | +0.0599 | inconclusive |
-| [MountainCar ARS](car-ars/experiment.md) | Pilot complete | 16 | 0 | 0 | — | — |
+| [MountainCar ARS](car-ars/experiment.md) | Controls complete | 16 | 0 | 0 | — | — |
 | MountainCar PPO | Awaiting pilot | 128 | 0 | 0 | — | — |
 | PointMass | Awaiting pilot | 500 | 0 | 0 | — | — |
 | Swimmer | Awaiting pilot | 128 | 0 | 0 | — | — |
