@@ -5,7 +5,7 @@ import math
 import numpy as np
 import pytest
 
-from publication.transfer_audit import audit_car, audit_outcome, action_error
+from publication.transfer_audit import action_error, audit_car, audit_outcome
 
 
 def car():
