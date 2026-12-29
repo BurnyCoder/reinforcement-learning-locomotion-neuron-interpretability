@@ -17,10 +17,12 @@ Named counts targets with a literal field. Assigned is the mean accuracy using e
 | Car PPO rotated | 128/128 | 74.82% | 72.90% | 71.70% | +1.92 (+1.36 to +2.47) |
 | PointMass native | 163/500 | 50.80% | 50.52% | 52.27% | +0.28 (+0.12 to +0.43) |
 | PointMass rotated | 197/500 | 51.67% | 50.81% | 52.65% | +0.86 (+0.56 to +1.15) |
+| Swimmer native | 128/128 | 65.58% | 66.02% | 67.02% | −0.44 (−0.89 to +0.01) |
+| Swimmer rotated | 122/128 | 65.76% | 65.33% | 65.70% | +0.43 (−0.11 to +0.99) |
 
-The designated Swimmer comparison is pending.
+On Swimmer, prediction accuracy was 65.58% with the observations named for each neuron and 66.02% with shuffled lists. The difference was −0.44 percentage points (95% interval −0.89 to +0.01). The point estimate goes against the prediction. The interval includes zero.
 
-Native minus rotated gains in percentage points follow. Ant +0.27 (−0.07 to +0.61). Car ARS +0.16 (−1.67 to +2.08). Car PPO +0.42 (−0.10 to +0.96). PointMass −0.58 (−0.81 to −0.34).
+Native minus rotated gains in percentage points follow. Ant +0.27 (−0.07 to +0.61). Car ARS +0.16 (−1.67 to +2.08). Car PPO +0.42 (−0.10 to +0.96). PointMass −0.58 (−0.81 to −0.34). Swimmer −0.87 (−1.53 to −0.17).
 
 Retrospective checks cover Ant, Car ARS, Car PPO, PointMass. Only the Swimmer native comparison has a designated decision. The other estimates are descriptive. All calibration failures still apply.
 

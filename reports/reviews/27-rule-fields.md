@@ -17,3 +17,7 @@ The [Ant estimates](../../results/rule-fields/ant-sb3/summary.json) show a small
 ## Swimmer before test
 
 The [frozen field inventory](../../results/rule-fields/swimmer/freeze.json) records the lists and discovery signs after the [writer](../../results/transfer/swimmer/language/frozen.json) completed. The calibration failure limits what the original language test can show. It has no role in the [separate test of variable choices](../field-protocol.md). The latter uses observed names and signs fitted outside the test. Even a positive result cannot show that Qwen predicted the correct direction.
+
+## Swimmer result
+
+The [designated comparison](../../results/rule-fields/swimmer/summary.json) failed. Using the names in each native rule scored slightly below reassignment. The point estimate contradicts the prediction but the interval includes zero. A uniform choice across all fields had higher observed accuracy than the assigned lists. The descriptive native minus rotated gain is negative, with an interval below zero. This says little about the truth of the written instructions because it uses fitted signs. Keep the [failed reader calibration](../../results/transfer/swimmer/language/calibrate/calibration.json) separate.
