@@ -12,4 +12,5 @@
 - [MountainCar PPO](car-ppo/learnings.md)
 - [PointMass](pointmass/learnings.md)
 - [Swimmer](swimmer/learnings.md)
+- [Hopper](hopper/learnings.md)
 <!-- end-run-record -->
