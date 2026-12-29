@@ -11,7 +11,19 @@ from locomotion import dashboard
 from publication.monitor import live
 
 original = dashboard.monitor
-MOVIES = ("ant-sideways", "ant-rotation", "ant-delay", "car-ars")
+MOVIES = (
+    "ant-sideways",
+    "ant-rotation",
+    "ant-delay",
+    "car-ars",
+    "ant-left",
+    "ant-foot",
+    "ant-crouch",
+    "ant-lean",
+    "ant-spring",
+    "ant-hip",
+    "ant-inversion",
+)
 
 
 class Player(dashboard.Dashboard):

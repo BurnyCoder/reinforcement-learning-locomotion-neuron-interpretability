@@ -24,6 +24,7 @@
         Ant <span>/</span> Neuron Atlas
       </a>
       <nav aria-label="Research">
+        <a id="post-nav" href="#posture" hidden>New Ant videos</a>
         <a id="film-nav" href="#films" hidden>Steering videos</a>
         <a id="inventory-nav" href="#inventory" hidden>Neurons</a>
         <a href="#evidence">Evidence</a>
@@ -94,6 +95,53 @@
         </div>
         <p>Recent entries only. The original files stay in the local logs folder.</p>
       </details>
+    </section>
+
+    <section id="posture" aria-label="Ant posture and limb videos" hidden>
+      <div class="section-title">
+        <h2>Which movements change?</h2>
+        <span class="mono">Ant · new starts · half speed</span>
+      </div>
+      <p>None of these neurons appears in the first three films. Watch the original in teal, the first matched
+        random change in purple and a held neuron in orange. The trace shows each movement as it happens.
+        Each example is the start nearest the median change.</p>
+      <div id="post-options" role="group" aria-label="Choose a movement"></div>
+      <p id="post-brief" aria-live="polite"></p>
+      <video id="post-video" aria-describedby="post-brief" controls muted loop playsinline preload="metadata"></video>
+      <div class="row film-tools">
+        <button type="button" id="post-start">Hold begins</button>
+        <button type="button" id="post-release">Pause at release</button>
+        <a id="post-unit" href="#inventory">Inspect the neuron</a>
+        <a id="post-mp4">Full video ↗</a>
+        <a id="post-path">Recorded poses ↗</a>
+      </div>
+      <article class="card">
+        <div class="row">
+          <h3 id="post-title"></h3>
+          <a href="https://github.com/BurnyCoder/reinforcement-learning-locomotion-neuron-interpretability/blob/main/reports/experiments/ant-posture/experiment.md">All measures and tests ↗</a>
+        </div>
+        <div id="post-cards"></div>
+        <div class="row film-select">
+          <label>Comparison
+            <select id="post-control">
+              <option value="0">Original policy</option>
+              <option value="1">Matched neurons</option>
+              <option value="2">Matched directions</option>
+              <option value="3">Full circle vs original</option>
+            </select>
+          </label>
+          <label>Start <select id="post-id"></select></label>
+          <a id="post-record">Recorded trial ↗</a>
+        </div>
+        <div id="post-plot"></div>
+        <p id="post-point" aria-live="polite" class="mono"></p>
+        <p id="post-assessment"></p>
+        <p>Each dot is a paired start. Select a dot to inspect a trial. The dashed line is the practical cutoff,
+          or zero for control comparisons. The full-circle sample is exploratory.
+          The controls match activation statistics or the size of the change, with no guarantee that the
+          edited pattern occurs naturally.</p>
+        <a href="#films">Watch the original shift, turn and slowdown ↓</a>
+      </article>
     </section>
 
     <section id="films" aria-label="Sustained single neuron trials" hidden>

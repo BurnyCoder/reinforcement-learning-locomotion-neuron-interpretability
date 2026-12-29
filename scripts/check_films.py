@@ -57,6 +57,59 @@ def main(url):
             page.locator("#film-neuron").click()
             assert page.locator("#record-id").inner_text() == f"L{c['layer']} · U{c['unit']}"
             print(clip["name"], "loaded, seeked, played, selected unit", clip["index"])
+        if (p := ledger.get("posture")) and p.get("movies"):
+            buttons = page.locator("#post-options button")
+            assert buttons.count() == len(p["movies"]) == 7
+            player = page.locator("#post-video")
+            for j, (clip, row) in enumerate(zip(p["movies"], p["replicate"]["outcomes"], strict=True)):
+                buttons.nth(j).click()
+                page.wait_for_function(
+                    "name=>{const el=document.querySelector('#post-video');return el.readyState>=1 && el.currentSrc.endsWith(name)}",
+                    arg=clip["name"] + ".mp4",
+                    timeout=25000,
+                )
+                assert abs(player.evaluate("v=>v.duration") - clip["seconds"]) < 0.002
+                assert player.evaluate("v=>v.videoWidth") == clip["size"][0]
+                assert clip["path"] in page.locator("#post-path").get_attribute("href")
+                assert clip["name"] + ".mp4" in page.locator("#post-mp4").get_attribute("href")
+                assert ("artificial" in page.locator("#post-brief").inner_text()) == row["candidate"][
+                    "above"
+                ]
+                for k, frame in (("start", 4), ("release", clip["still"])):
+                    page.locator("#post-" + k).click()
+                    page.wait_for_function(
+                        "t=>{const v=document.querySelector('#post-video');return v.readyState>=2 && !v.seeking && Math.abs(v.currentTime-t)<.01}",
+                        arg=frame * 2 / clip["fps"],
+                    )
+                player.evaluate("v=>v.play()")
+                page.wait_for_function(
+                    "t=>document.querySelector('#post-video').currentTime>t",
+                    arg=clip["still"] * 2 / clip["fps"] + 0.05,
+                )
+                player.evaluate("v=>v.pause()")
+                for k in ("3", "2", "1", "0"):
+                    page.select_option("#post-control", k)
+                    phase = "bearings" if k == "3" else "replicate"
+                    n = p[phase]["n"]
+                    assert page.locator("#post-plot circle[data-reset]").count() == n
+                    page.select_option("#post-id", str(n - 1))
+                    assert f"{phase}/{n - 1:03d}.npz" in page.locator("#post-record").get_attribute(
+                        "href"
+                    )
+                    assert f"Start {n - 1} " in page.locator("#post-point").inner_text()
+                page.select_option("#post-id", str(clip["start"]))
+                for width in (1360, 390):
+                    page.set_viewport_size({"width": width, "height": 920})
+                    assert page.evaluate("document.documentElement.scrollWidth") == width
+                    if j in (0, 1, 5):
+                        page.locator("#posture").screenshot(path=f"artifacts/posture-{j}-{width}.png")
+                page.locator("#post-unit").click()
+                c = row["candidate"]
+                assert page.locator("#record-id").inner_text() == f"L{c['layer']} · U{c['unit']}"
+                print(
+                    clip["name"],
+                    "verified playback, timing, controls, start selector, unit and mobile width",
+                )
         if clip := ledger.get("car_hold", {}).get("clip"):
             car = ledger["car_hold"]["controls"]
             player = page.locator("#car-video")
