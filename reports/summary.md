@@ -545,7 +545,7 @@ Exploratory direction check on 127 opposite passes. After seeing Qwen’s exampl
 
 The signed gap subtracts the standardized response on the other pass from the one on the predicted side. The ordering test is descriptive. These statements represent a selected subset of the explanations. Neither a positive nor a negative result settles the blind reading question.
 
-[MountainCar PPO](https://huggingface.co/sb3/ppo-MountainCarContinuous-v0/tree/2111a66bf69db028cd2db582aa004d58a735effd) · Controls complete
+[MountainCar PPO](https://huggingface.co/sb3/ppo-MountainCarContinuous-v0/tree/2111a66bf69db028cd2db582aa004d58a735effd) · Rules fitted
 
 ## MountainCar PPO
 
@@ -558,14 +558,18 @@ The Stable Baselines3 1.5.1a6 reference comparison covered 10,297 decisions, 1,3
 | pilot | 32 | 32/32 | 321.8 | 93.88 | 0 | 0 |
 | zero | 32 | 0/32 | 999.0 | 0.00 | 0 | 32 |
 | random | 32 | 0/32 | 999.0 | -33.17 | 0 | 32 |
+| discovery | 256 | 256/256 | 302.8 | 93.93 | 0 | 0 |
+| validation | 128 | 128/128 | 297.3 | 94.13 | 0 | 0 |
 
 Zero and uniform random actions use the intact pilot's reset seeds. Contrasts use arrival fractions. The original minus control estimates with paired 95% intervals are +1 (+1 to +1) for zero and +1 (+1 to +1) for random.
 
 Supplementary marginal 95% Clopper–Pearson intervals for arrival on independent resets are actor 89.11% to 100.00%, zero 0.00% to 10.89%, random 0.00% to 10.89%. These quantify each rate separately. Identical paired outcomes can give an empirical bootstrap interval of zero width even with uncertain future success.
 
-The offline trajectory audit covered 74,233 commands across the following phases (pilot, controls). It recomputed first arrivals, stops, speed, rewards and the sampling indices from the archives. An independent calculation also reproduced each recorded position, velocity, target crossing and effort cost.
+The offline trajectory audit covered 189,804 commands across the following phases (pilot, controls, discovery, validation). It recomputed first arrivals, stops, speed, rewards and the sampling indices from the archives. An independent calculation also reproduced each recorded position, velocity, target crossing and effort cost.
 
 In the intact pilot, 3.01% of motor values were exactly at a command limit. The maximum discrepancy from computing the output constraint in double precision was 0.
+
+Discovery yielded 128 varying and 0 constant responses. All retain individual records.
 
 [PointMass](https://huggingface.co/qgallouedec/ddpg-PointMassDMC-v0/tree/6e0c4d931208fa66bff14ae1a24aaab30092df7e) · Awaiting pilot
 
@@ -574,6 +578,10 @@ In the intact pilot, 3.01% of motor values were exactly at a command limit. The 
 [Hopper](https://huggingface.co/sb3/ppo-Hopper-v3/tree/b29cb577cb3a22dd876300081851d47806b24cfa) · Awaiting pilot
 
 [BipedalWalker](https://huggingface.co/sb3/ppo-BipedalWalker-v3/tree/6f273ce3c816ae9331520c2eb2590e486f2bf7a3) · Awaiting pilot
+
+## Sustained MountainCar comparisons
+
+The ARS controller already showed slower arrivals when unit 8 was kept at zero. Replaying both directions on 127 matched starts reproduced the original and suppressed runs at all previously recorded checkpoints. Independent dynamics checks covered 69,142 commands. The mean delay was 41.31 decisions. The median over individual recipients was 12.0. The large difference between these summaries indicates that the effect varied substantially.
 
 [Natural trips](../results/ant-sb3/test/) · [All measured units](../docs/data.json) · [Frozen inputs](../results/ant-sb3/freeze.json)
 
