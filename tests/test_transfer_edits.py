@@ -11,6 +11,7 @@ from transfer.tasks import Step
 
 class Sim:
     key = "car-ars"
+    width = 2
     cap = 15
     dt = 1
     motors = 1
