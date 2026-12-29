@@ -21,11 +21,13 @@ The first four percentages cover the entire machine. The last two isolate the si
 
 ### Additional Ant videos
 
-Completed stages include pilot. See the [posture tests](experiments/ant-posture/experiment.md) and [criteria](ant-posture-protocol.md).
+Completed stages include pilot, screen. See the [posture tests](experiments/ant-posture/experiment.md) and [criteria](ant-posture-protocol.md).
 
 | Stage | CPU | RAM | GPU | VRAM | Simulation CPU | Simulation RAM |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | pilot | 69.53% | 71.65% | 47.25% | 66.83% | — | 0.81% |
+| screen | 84.64% | 77.09% | 72.31% | 64.30% | 34.00% | 5.13% |
+| freeze | 84.65% | 76.76% | 84.00% | 66.83% | 5.50% | 0.21% |
 
 Device totals include concurrent local language work. The Ant simulator and deterministic actor use CPU.
 
@@ -219,6 +221,8 @@ With one pair, Gemma chose A on 54.7% of exact, 54.7% of reversed and 27.3% of u
 
 All checkpoints are pretrained. No hosted inference or GPU rental charges were incurred. Electricity is unmetered. The [run matrix](runs.md) lists the remaining models and circuits. See the [local monitor](http://127.0.0.1:18436/) for live progress.
 <!-- end-measured-progress -->
+
+2026-12-29 21:16:34 UTC · Completed and independently reproduced the Ant posture screen. The frozen selection includes natural-range settings and intentionally high interventions. Replication will compare them with intact, sham, pulse, halfway, peer and matched-direction controls on fresh starts. The full-circle assessment follows separately.
 
 2026-12-29 21:04:04 UTC · The Ant identity pilot passed in every hidden layer. Independent world-space endpoints and the analytical calculation agreed to floating-point precision. Next is the full screen for additional videos. The PointMass writer continues locally. Its current snapshot covers part of the planned explanations and includes a separate process measurement.
 
