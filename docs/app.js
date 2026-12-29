@@ -966,6 +966,11 @@ function showTransfer(data) {
       const box=node(trials,"div");
       node(box,"b",name);
       node(box,"span",forward?"Mean speed "+number(v.speed.mean):number(v.arrived)+" / "+number(v.starts)+" reached");
+      if (r.key==="pointmass") {
+        node(box,"span","Median first entry "+number(v.first_median,1));
+        node(box,"span","Time inside "+percent(v.in_target.mean));
+        node(box,"span","Mean closest distance "+number(v.closest.mean,5));
+      }
       node(box,"span","Mean return "+number(v.return.mean,2));
       node(box,"span","Mean decisions "+number(v.steps.mean,1));
     }

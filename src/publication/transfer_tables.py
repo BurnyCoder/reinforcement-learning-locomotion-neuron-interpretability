@@ -11,10 +11,24 @@ def interval(estimate):
     return f"{value:+.5g} ({lo:+.5g} to {hi:+.5g})"
 
 
+def point_row(label, metrics):
+    """The median excludes non-arrivals. Every trip contributes to the other columns."""
+    first = metrics["first_median"]
+    return [
+        label,
+        f"{metrics['arrived']}/{metrics['starts']}",
+        f"{first:.1f}" if first is not None else "—",
+        f"{metrics['in_target']['mean']:.1%}",
+        f"{metrics['closest']['mean']:.5f}",
+        f"{metrics['crossed']['mean']:.1%}",
+    ]
+
+
 def _trials(r, row):
     key = row["key"]
     forward = key in ("swimmer", "hopper")
     rows = []
+    point = []
     for phase in TRIALS:
         if phase not in row["trials"]:
             continue
@@ -22,6 +36,8 @@ def _trials(r, row):
         for arm, a in record["metrics"].items():
             if phase == "controls" and arm == "actor":
                 continue
+            if key == "pointmass":
+                point.append(point_row(phase if arm == "actor" else arm, a))
             summary = f"{a['speed']['mean']:.4f}" if forward else f"{a['arrived']}/{a['starts']}"
             rows.append(
                 [
@@ -48,6 +64,15 @@ def _trials(r, row):
         ],
         rows,
     )
+    if point:
+        r.table(["Phase or arm", "Arrivals", "First entry", "Occupancy", "Closest", "Crossed"], point)
+        r.text(
+            "First entry is the median decision among trips that reached the target, including "
+            "entries at reset. Occupancy averages each trip's fraction of post-command states "
+            "inside the target. Closest averages minimum distance to the center, including reset. "
+            "Crossed is the fraction entering the opposite half-plane relative to the starting radius. "
+            "A lateral detour can cross that plane without ever entering the target."
+        )
     if "controls" in row["trials"]:
         a = row["trials"]["controls"]["contrast"]
         r.text(
@@ -218,13 +243,42 @@ def _interventions(r, row, detail):
             "Later outcomes refer to the suffix after the matched state. "
             "A held replacement continues until the task ends. Other changes last one decision."
         )
+        if row["key"] == "pointmass":
+            r.table(
+                ["Arm", "Occupancy", "Closest", "Crossed"],
+                [
+                    [
+                        k.replace("_", " "),
+                        f"{a['in_target']['mean']:.2%}",
+                        f"{a['closest']['mean']:.6f}",
+                        f"{a['crossed']['mean']:.2%}",
+                    ]
+                    for k, a in arms.items()
+                ],
+            )
+            r.text(
+                "The simulator runs to a fixed horizon. The remaining step count is therefore "
+                "fixed by the chosen visit. Here occupancy, closest distance and crossing use only "
+                "post-edit states. Crossing uses the radius at the visit. Paired occupancy changes "
+                "relative to the original, in fractions of the remaining trip, were "
+                + ", ".join(
+                    f"{k.replace('_', ' ')} {interval(arms[k]['in_target']['minus_original'])}"
+                    for k in ("swap", "held_zero", "held_mean")
+                )
+                + "."
+            )
         r.text(
             "Changes in remaining decisions relative to the original, with paired 95% intervals, were "
             + ", ".join(
                 f"{k.replace('_', ' ')} {interval(arms[k]['steps']['minus_original'])}"
                 for k in ("swap", "held_zero", "held_mean")
             )
-            + ". A short trip can also reflect an early fall. The fraction with any activation "
+            + (
+                ". A short trip can also reflect an early fall."
+                if forward or row["key"] == "walker"
+                else "."
+            )
+            + " The fraction with any activation "
             "outside that layer’s discovery ranges was "
             f"{data['swap_outside']['mean']:.2%} for a swap and {data['random_outside']['mean']:.2%} "
             "for a matched random perturbation."
