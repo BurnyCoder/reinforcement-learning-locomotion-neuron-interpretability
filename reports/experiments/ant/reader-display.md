@@ -11,3 +11,13 @@ Let readers compare the printed inputs, target value, reader answer and absent-d
 ## Limits
 
 Positions have different observation pairs. A recurring choice sequence can reflect pair content, output position, example order or the prompt format. We cannot separate these explanations without manipulating order or content. We will not use this plot to select targets, alter the prompt, choose an alternative reader or remove any failed observations. The [reader audit](../../../src/publication/blind.py) must verify every answer and label before the public view appears.
+
+## What if the answers barely depend on the target?
+
+Additional exploratory diagnostic specified during inference, after calibration, before the held-out summaries. Quantify how much reader behavior alone constrains the magnitude of the assigned-minus-shuffled accuracy contrast. This is a deterministic calculation on the choices, with no new hypothesis test. Use exactly the existing assignment permutations.
+
+Encode A as $+1$, B as $-1$ and invalid as $0$ in the prediction $p$. Use the same signs for the true comparison $t$ with zero for a tie. The [scoring rule](../../../src/locomotion/language.py) is $(|p| + t p)/2$. The average of $|p|$ is invariant under every within-layer permutation of targets. For each basis, write $m$ for the average shuffled signed prediction for each target and pair. Thus the gain $g$ and a bound that does not use any truth labels satisfy
+
+$$g = \tfrac12\operatorname{mean}[t(p-m)], \qquad |g| \leq \tfrac12\operatorname{mean}|p-m|.$$
+
+The inequality follows from the triangle inequality and $|t|\leq 1$. For example, identical prediction rows within each layer force a zero contrast for every possible answer key. With binary predictions this bound equals the mean fraction of answer flips under the shuffles. The bound is specific to the observed reader outputs. It says nothing about accuracy attainable by another reader, or what caused any repeated answers. The [implementation](../../../src/publication/reader_display.py) also checks the signed expression against the registered gain.

@@ -729,7 +729,9 @@ function showReader(h2, items) {
       " when each tie counts as half.");
     put("reader-patterns","Across all pairs, "+percent(audit.same_as_absent)+
       " of targets in this panel gave exactly the sequence seen without a description. "+
-      "Each position has a different observation pair, so the sequence alone cannot explain why.");
+      "Each position has a different observation pair, so the sequence alone cannot explain why."+
+      (p.limits?" With these choices, the gain over shuffling could be at most "+
+        number(100*p.limits[basis.value].bound,3)+" percentage points, even with the most favorable possible answer key.":""));
     for (const [k,id] of ["reader-a","reader-b"].entries()) put(id,(k?"B":"A")+" · trip "+p.starts[j][k]);
     const table=$("reader-fields");
     table.replaceChildren();

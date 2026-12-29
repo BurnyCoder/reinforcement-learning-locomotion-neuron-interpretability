@@ -6,7 +6,7 @@
 <!-- run-record -->
 | Controller | Stage | Neurons | Qwen | Gemma | Tree gap | Language |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| [GoalReachAnt](ant/experiment.md) | Ant · held-out evaluation | 1,024 | 2,048 | 1,837 | +0.0599 | inconclusive |
+| [GoalReachAnt](ant/experiment.md) | Ant · held-out evaluation | 1,024 | 2,048 | 1,943 | +0.0599 | inconclusive |
 | MountainCar ARS | Awaiting pilot | 16 | 0 | 0 | — | — |
 | MountainCar PPO | Awaiting pilot | 128 | 0 | 0 | — | — |
 | PointMass | Awaiting pilot | 500 | 0 | 0 | — | — |
