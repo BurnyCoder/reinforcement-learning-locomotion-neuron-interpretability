@@ -4,6 +4,12 @@ A four-legged agent can move toward a target while many of its neurons follow th
 
 This is a focused review for the experimental design. The findings below belong to the cited authors. The [comparison of existing approaches](state-of-the-art-review.md) and [methods review](standardized-methods-review.md) explain the proposed tests and their limits.
 
+## Extension to fixed goals and forward movement
+
+This section was added after Ant data collection began and before transfer policy evaluation. [Jiang et al., sections 3 and 4](https://arxiv.org/pdf/2502.00684) fitted logical expressions to thresholded neuron responses using value-guided partitions of the observed state. In their LunarLander example, editing an input changed both a named response and the selected action. This motivates reading combinations of physical measurements. An input change can affect several internal routes. To measure a particular unit's influence, we also hold the recipient's inputs fixed while transferring that unit alone. The outcome of interest may be a change in a continuous force with no change in arrival.
+
+[Bastani, Pu and Solar-Lezama](https://people.csail.mit.edu/asolar/papers/BastaniPS18.pdf) extracted policies using an expert value function and repeated data collection by the learner. Their verification arguments depend on the task dynamics and on the extracted controller. A direct regression fit to saved actions lacks those guarantees. Our [planned reconstruction](preregistration.md#h4--can-a-smaller-circuit-reproduce-the-behavior) separately measures error on shared observations, performance under the replacement's own state distribution and responses to intervention. We do not give the substitutes access to an expert critic.
+
 ## What counts as an explanation?
 
 [Cammarata’s Goodfire essay](https://already-clean.goodfire.com/) proposes studying a network’s own neurons and the signals they pass to one another. It treats apparently unrelated examples as a reason to look for a common computation. That working hypothesis suggests looking for rules that unify several poses or movement phases, while leaving room for multiple functions or unexplained activity.

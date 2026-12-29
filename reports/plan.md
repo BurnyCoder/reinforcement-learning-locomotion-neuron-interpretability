@@ -6,6 +6,8 @@ Can a simple rule predict when a neuron responds, and does changing that neuron 
 
 ## In scope
 
+The [transfer protocol](transfer-protocol.md) adds the paired observation rules, simulator checks and reset budgets for the later agents. It was specified during the Ant run, before transfer inference. The initial [Ant protocol](preregistration.md) stays unchanged.
+
 - Start with Ant. Then study MountainCar, PointMass, Swimmer, Hopper and BipedalWalker in order of movement complexity. Together they cover variable destinations, fixed finishes and forward travel.
 
 - Study neurons in the network that chooses the agent’s actions. Draw on [Goodfire’s neuron study](https://www.goodfire.com/research/neurons-as-an-interpretable-basis) and [companion essay](https://already-clean.goodfire.com/).

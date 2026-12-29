@@ -2,6 +2,12 @@
 
 The proposed contribution is a linked evaluation on **one frozen, goal-conditioned controller**. Each record will connect the same hidden neuron’s response on unseen trips, its written explanation, an intervention at a known physical state and, later, a candidate replacement. The [literature review](literature-review.md) identifies earlier work on each part. This comparison makes no claim to priority or a performance ranking.
 
+## Transfer considerations added during the Ant run
+
+The [source inventory](controller-sources.md) lets us compare two hill-climbing agents on the same task. The [ARS policy](https://github.com/Stable-Baselines-Team/stable-baselines3-contrib/blob/v1.5.0/sb3_contrib/ars/policies.py) has a single hidden layer and a bounded action head. This permits an exact additive accounting of the pre-squash command. The [PPO policy](https://github.com/DLR-RM/stable-baselines3/blob/0fadc94df3d658dbfac1b727d5b7febf336e4a36/stable_baselines3/common/policies.py) adds another layer and clips the deterministic action. Architecture, optimizer and training exposure all differ between these checkpoints. Changes between them cannot isolate the cause.
+
+[Logical neuron descriptions](https://arxiv.org/pdf/2502.00684) and [control policy distillation](https://arxiv.org/html/2403.14328v1) answer complementary questions about meaning and replacement. Predicting a hidden coordinate, moving an actuator by changing that coordinate, and preserving behavior under simplification each require their own test. The [transfer protocol](transfer-protocol.md) specifies how we will adapt these questions when the policy has no explicit goal field.
+
 ## Choosing the reference controller
 
 The search covered research papers, simulator code, public model and dataset repositories, Kaggle listings and maintainer discussions. The inclusion criterion for the main study was an accessible neural controller trained with reinforcement learning that can receive different destinations from the same pose. A trajectory archive alone cannot supply fresh responses to new goals or interventions.
