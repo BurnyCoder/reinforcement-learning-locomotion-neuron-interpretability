@@ -114,9 +114,11 @@ def learnings(row, detail):
     ref = trial["pilot"]["metrics"]["actor"]["reference"]
     lines = [
         f"# {row['name']} · findings and limits",
-        "The [intact pilot](experiment.md) checks numerical agreement on the observations the policy actually visited. "
-        f"The policy reference check {'passed' if ref['pass'] else 'failed'}. "
-        "The two implementations share the archived preprocessing inputs. Both can therefore agree despite a mistake in those inputs.",
+        (
+            "The [intact pilot](experiment.md) checks numerical agreement on the observations the policy actually visited. "
+            f"The policy reference check {'passed' if ref['pass'] else 'failed'}. "
+            "The two implementations share the archived preprocessing inputs. Both can therefore agree despite a mistake in those inputs."
+        ),
     ]
     if "controls" in trial:
         ctrl = trial["controls"]["contrast"]
