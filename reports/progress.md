@@ -15,15 +15,15 @@ Rules cover 1,024 of the 2,436 planned neurons (42.0%). 0 of 7 policies have com
 | Qwen discovery replies | 2,048 | 2,048 | Native responses and first rotation, including constants |
 | Gemma calibration | 1 | 1 | Synthetic comparisons on validation poses |
 | Held-out rule comparison | 128 | 128 | Rotation fits across layers |
-| Blinded Gemma panels | 728 | 2,048 | One panel per target, including failures |
-| Paired steering test | 86 | 128 | Both directions per reset, with matched controls |
+| Blinded Gemma panels | 1,172 | 2,048 | One panel per target, including failures |
+| Paired steering test | 128 | 128 | Both directions per reset, with matched controls |
 | Sensitivity analysis | 1 | 1 | Alternative rules, inputs and random features |
 
 100.0% of Ant writer requests and 42.0% of projected study writer requests are archived. Later policies still require archive qualification.
 
-The last 32 complete Gemma targets took 137 requests, averaging 3.52 seconds per target. The remaining 1,320 targets would need about 1.29 hours at this rate. Extra sparse and reversed controls vary by target. This estimate excludes interruptions.
+The last 32 complete Gemma targets took 128 requests, averaging 3.25 seconds per target. The remaining 876 targets would need about 0.79 hours at this rate. Extra sparse and reversed controls vary by target. This estimate excludes interruptions.
 
-Latest resource sample at 2026-12-29T17:24:34.022893+00:00. Values below are sample means for the whole computer, including unrelated applications. Missing GPU samples are excluded.
+Latest resource sample at 2026-12-29T17:52:00.376980+00:00. Values below are sample means for the whole computer, including unrelated applications. Missing GPU samples are excluded.
 
 | Phase | Samples | CPU | RAM | GPU | VRAM |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -31,11 +31,11 @@ Latest resource sample at 2026-12-29T17:24:34.022893+00:00. Values below are sam
 | write | 544 | 62.7% | 76.5% | 77.1% | 70.0% |
 | llm-calibrate | 27 | 50.3% | 82.6% | 24.4% | 44.5% |
 | test | 56 | 39.2% | 77.8% | 21.4% | 40.4% |
-| llm-judge | 253 | 53.6% | 76.2% | 60.2% | 48.4% |
+| llm-judge | 414 | 47.6% | 75.4% | 61.3% | 48.5% |
 | score | 108 | 60.0% | 76.8% | 57.7% | 48.0% |
-| steer-test | 251 | 53.0% | 76.3% | 59.6% | 48.5% |
+| steer-test | 409 | 47.4% | 75.5% | 58.8% | 48.6% |
 | secondary | 87 | 61.1% | 77.2% | 67.0% | 49.1% |
-| Most recent samples | 6 | 35.4% | 75.5% | 63.0% | 49.4% |
+| Most recent samples | 6 | 30.0% | 72.2% | 68.3% | 48.9% |
 
 The following [short Windows measurements](../results/ant-sb3/usage/) isolate local inference. GPU shows the runner's busiest engine. VRAM is the runner's dedicated allocation. CPU and RAM include the model runner, local serving process and study worker. CPU uses total logical capacity. The sum of working sets can count shared pages more than once. These samples do not cover the full run.
 
@@ -88,7 +88,7 @@ The input audit reconstructed 2,048 writer prompts from 7,470 sampled discovery 
 
 The longest validation pose repeated across an eight-pair text stress check with the longest audited description used 5,764 tokenizer IDs. The local request budget was 8,192 tokens including up to 256 output tokens. This estimate excludes chat formatting and uses the separately released tokenizer.
 
-Across 1,331 samples, mean CPU utilization was 57.7% and mean RAM use was 76.6%. Peak sampled RAM was 30.81 GiB. Mean GPU utilization was 64.6% and mean video memory use was 56.7%. Peak sampled video memory was 6.47 GiB. These readings include other applications and cover only the logged intervals.
+Across 1,650 samples, mean CPU utilization was 54.0% and mean RAM use was 76.2%. Peak sampled RAM was 30.81 GiB. Mean GPU utilization was 63.7% and mean video memory use was 55.1%. Peak sampled video memory was 6.47 GiB. These readings include other applications and cover only the logged intervals.
 
 Local Gemma 4 calibration failed, leaving the language evidence inconclusive. On 128 synthetic pairs, accuracy was 49.2% for the exact rule, 50.8% for its reversal and 53.1% without a description. Valid predictions numbered 384.
 
@@ -102,6 +102,8 @@ With one pair, Gemma chose A on 54.7% of exact, 54.7% of reversed and 27.3% of u
 
 All checkpoints are pretrained. No hosted inference or GPU rental charges were incurred. Electricity is unmetered. The [run matrix](runs.md) lists the remaining models and circuits. See the [local monitor](http://127.0.0.1:18436/) for live progress.
 <!-- end-measured-progress -->
+
+2026-12-29 · [H3 complete](summary.md#h3--paired-intervention-test). Several candidates passed the sign prediction comparison. None passed all steering criteria. The held destination produced a clear shift at the later horizon, with weak sensitivity at the registered endpoint. [Reconstruction and limitations](reviews/13-steering.md) cover both controls and the paired intervals. The remaining Ant run is Gemma’s blinded reading. The six other policies have tested simulators and a [transfer pipeline](../docs/transfer.md) awaiting their intact pilots. The next step is offline verification once every reader panel is available. The workload estimate above refers only to the outstanding Ant reading time.
 
 2026-12-29 · [Sensitivity analysis complete](summary.md#secondary-rule-comparisons). Short trees and formulas favored native neurons over rotations. Linear fits tied. In the first layer, untrained rectified features were easier to predict than the learned ones. The [verification](reviews/12-sensitivity.md) separates these comparisons. The steering and language runs continue. During these runs we also checked the [transfer simulators](../docs/transfer.md) using fixed commands. Reusing the Box2D world broke the initial replay test. A fresh world on each replay fixed it. Transfer policies are still awaiting their own pilot tests.
 

@@ -1,5 +1,7 @@
 # One controller, two destinations
 
+**Held-out interventions.** The [steering results](../../summary.md#h3--paired-intervention-test) cover both directions and the matched controls. Several fitted rules predicted a change in response. None of the preselected neurons passed the movement criteria. The [sustained goal control](recovery.md) showed a clear shift by the recovery measurement. The [review](../../reviews/13-steering.md) addresses selection, replay, statistical checks and limitations.
+
 **Sensitivity.** The [other prediction rules](../../summary.md#secondary-rule-comparisons) isolate changes in rule complexity and input representation. The first-layer result also changes sign across control families. The [independent review](../../reviews/12-sensitivity.md) discusses what can be inferred from these differences. The [validation table](../../summary.md#validation-of-short-formulas) includes the full path of rule sizes. [Formula records](../../../results/ant-sb3/secondary/) retain the full-precision coefficients separately from the formatted text.
 
 **Neuron predictions.** The [registered numerical comparison](../../summary.md#h1--individual-neurons-versus-rotations) favored the original coordinates overall. [All rotation losses](../../../results/ant-sb3/rules/errors/) and the [per-start matrix](../../../results/ant-sb3/rules/comparison.npz) are available. See the [independent calculation and post-hoc check](../../reviews/11-neuron-prediction.md) for what the result can and cannot tell us.

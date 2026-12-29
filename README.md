@@ -12,6 +12,12 @@ The controllers have already learned from rewards. We keep their weights fixed. 
 
 [Inspect the random rotations](https://burnycoder.github.io/reinforcement-learning-locomotion-neuron-interpretability/#fit-summary) to see how individual draws differ. Prediction tells us what a neuron responds to. The steering trials test how changing that response affects movement.
 
+**No candidate passed the steering test.** Several rules predicted which target would make a neuron more active. Copying that activity changed the motor commands. The ant's path did not reliably shift toward the other target more than it did under the matched controls. [Compare the swaps](https://burnycoder.github.io/reinforcement-learning-locomotion-neuron-interpretability/#causal) with random changes of the same size, from the same pose.
+
+![Candidate displacement compared with the original path, matched peers and random directions](docs/steering-effects.svg)
+
+**Timing mattered.** Even when we kept showing the other destination, the ant took time to turn. The early measurement was uncertain. By the later check, the new destination clearly changed its path. Every single-neuron swap still had an interval spanning zero. The [registered result and later checks](reports/summary.md#h3--paired-intervention-test) leave open whether the controller combines many neurons or uses them repeatedly. See the [independent review](reports/reviews/13-steering.md).
+
 **The choice of comparison matters.** A rotation mixes existing neurons. Short trees did better on the originals. In a separate first-layer test we made new features from random combinations of the sensors and adjusted how often they turned on. These random features were easier for the trees to predict than the learned ones. An unrestricted linear fit scored equally well on the original neurons and rotations. See the [alternative rules](reports/summary.md#secondary-rule-comparisons), [limitations](reports/reviews/12-sensitivity.md) and [layer-by-layer explorer](https://burnycoder.github.io/reinforcement-learning-locomotion-neuron-interpretability/#sensitivity).
 
 ![First-layer tree prediction improves over rotations and falls short of frequency-matched random rectified features](docs/feature-controls.svg)
@@ -68,7 +74,9 @@ The [longer follow-up](reports/experiments/ant/recovery.md) checks whether an ed
 
 The [corrected pilot](reports/summary.md) is complete. Ant usually found the real destination and rarely found it after the goal was shuffled. The [paired replay](results/ant-sb3/steering/pilot/summary.json) recovered the expected next action after swapping the entire hidden layer. Initial movement did not consistently follow the donor, so no neuron has earned a steering label. [Raw trips](results/ant-sb3/pilot/trips/) include the missed target and the start already inside the goal.
 
-The [neuron explorer](https://burnycoder.github.io/reinforcement-learning-locomotion-neuron-interpretability/#inventory) combines fitted rules, discovery swaps and local language descriptions as they become available. A positive shift means the edited ant moved farther along the direction from the original target to the alternative than the original ant did. Selection uses the same discovery trips. The independent steering test will compare the selected neurons with matched peers and random changes of the same size.
+The [neuron explorer](https://burnycoder.github.io/reinforcement-learning-locomotion-neuron-interpretability/#inventory) combines fitted rules, discovery swaps, held-out effects and local language descriptions. A positive shift means the edited ant moved farther along the direction from the original target to the alternative than the original ant did. Selection used discovery only. The [held-out test](results/ant-sb3/steering/test/summary.json) used new starts and the frozen peer groups.
+
+![The two positive controls at the original endpoint on new paired starts](docs/goal-response-test.png)
 
 ![A corrected fitted rule, the unverified local Qwen explanation and an exploratory displacement](docs/qwen.png)
 

@@ -23,7 +23,7 @@ The downloaded SafeTensors actor was compared separately on the corrected pilot.
 
 [Reference runs and numerical correction](../docs/reference.md)
 
-Paired pilot replays across 2 starts. No-change and whole-layer action checks passed. Tested 16 single-unit swaps per direction. Mean signed displacement after five decisions was -0.01182 for the layer pulse and -0.04930 for the sustained goal change. Positive values indicate movement toward the donor relative to the unchanged path.
+Paired test replays across 128 starts. No-change and whole-layer action checks passed. Tested 1024 single-unit swaps per direction. Mean signed displacement after five decisions was +0.00702 for the layer pulse and -0.01280 for the sustained goal change. Positive values indicate movement toward the donor relative to the unchanged path.
 
 Discovery produced 925 varying responses and 99 constant responses. The paired discovery screen covers 1024 neurons. Valid Qwen discovery descriptions available at this snapshot: 1024 of 1024. Pilot replies are excluded. Discovery effects are exploratory.
 
@@ -45,7 +45,7 @@ The input audit reconstructed 2,048 writer prompts from 7,470 sampled discovery 
 
 The longest validation pose repeated across an eight-pair text stress check with the longest audited description used 5,764 tokenizer IDs. The local request budget was 8,192 tokens including up to 256 output tokens. This estimate excludes chat formatting and uses the separately released tokenizer.
 
-Across 1,331 samples, mean CPU utilization was 57.7% and mean RAM use was 76.6%. Peak sampled RAM was 30.81 GiB. Mean GPU utilization was 64.6% and mean video memory use was 56.7%. Peak sampled video memory was 6.47 GiB. These readings include other applications and cover only the logged intervals.
+Across 1,650 samples, mean CPU utilization was 54.0% and mean RAM use was 76.2%. Peak sampled RAM was 30.81 GiB. Mean GPU utilization was 63.7% and mean video memory use was 55.1%. Peak sampled video memory was 6.47 GiB. These readings include other applications and cover only the logged intervals.
 
 Local Gemma 4 calibration failed, leaving the language evidence inconclusive. On 128 synthetic pairs, accuracy was 49.2% for the exact rule, 50.8% for its reversal and 53.1% without a description. Valid predictions numbered 384.
 
@@ -109,6 +109,164 @@ An exploratory check after seeing the layer results omitted one held-out start a
 
 Zero-based start 70 accounted for the largest share in every layer. Of 925 native units with a defined score, 99 were worse than predicting their discovery means. Equal weighting of trips does not constrain the size of a standardized response within each trip.
 
+## H3 · Paired intervention test
+
+Of 4 preselected candidates, 0 met all steering criteria. Positive signed shifts point toward the donor. A zero lower limit fails the positive-effect test.
+
+Sustained donor goal gave a mean shift of -0.012801 (95% interval -0.026697 to +0.001358) after five decisions.
+
+One-action layer swap gave a mean shift of +0.007016 (95% interval -0.000085 to +0.014521) after five decisions.
+
+At least one early positive control lacked a positive lower bound. This short horizon can miss a later turn. An inconclusive steering result cannot exclude later control.
+
+![Each group shows the candidate swap relative to the original path, then minus the peer and matched random directional effects. The lines show unadjusted intervals. The tables give the simultaneous one-sided lower bounds for decisions.](../docs/steering-effects.svg)
+
+The offline check recovered the frozen candidates, peer groups and shuffled rules, then reproduced all 16 contrasts and their lower limits with 10,000 paired draws. The maximum absolute discrepancy between a random edit's realized length and the intended neuron change was 9.54e-07 activation units.
+
+Layer 0, neuron 99 predicted the response-change sign with 50.0% accuracy versus 50.2% shuffled. Joint inactivity occurred on 0 starts. Steering criteria unmet.
+
+| Contrast | Mean | Low 95% | High 95% | Adjusted low | Nonzero |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Sign gain | -0.002422 | -0.004141 | -0.000742 | -0.004883 | 113 |
+| Shift | -0.000420 | -0.001312 | +0.000401 | -0.001745 | 128 |
+| Over peers | +0.000264 | -0.000571 | +0.001121 | -0.000949 | 128 |
+| Over random | -0.000282 | -0.001149 | +0.000499 | -0.001570 | 128 |
+
+Layer 1, neuron 216 predicted the response-change sign with 78.5% accuracy versus 51.2% shuffled. Joint inactivity occurred on 42 starts. Steering criteria unmet.
+
+| Contrast | Mean | Low 95% | High 95% | Adjusted low | Nonzero |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Sign gain | +0.273125 | +0.230469 | +0.314337 | +0.213486 | 86 |
+| Shift | -0.000290 | -0.001801 | +0.001157 | -0.002423 | 86 |
+| Over peers | -0.000719 | -0.002180 | +0.000654 | -0.002782 | 128 |
+| Over random | +0.000019 | -0.001144 | +0.001174 | -0.001624 | 86 |
+
+Layer 2, neuron 243 predicted the response-change sign with 72.3% accuracy versus 49.6% shuffled. Joint inactivity occurred on 55 starts. Steering criteria unmet.
+
+| Contrast | Mean | Low 95% | High 95% | Adjusted low | Nonzero |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Sign gain | +0.226289 | +0.182616 | +0.270001 | +0.166523 | 73 |
+| Shift | +0.000202 | -0.001293 | +0.001671 | -0.001853 | 73 |
+| Over peers | +0.000167 | -0.001016 | +0.001313 | -0.001502 | 128 |
+| Over random | -0.000121 | -0.001349 | +0.001132 | -0.001793 | 73 |
+
+Layer 3, neuron 34 predicted the response-change sign with 71.9% accuracy versus 50.3% shuffled. Joint inactivity occurred on 52 starts. Steering criteria unmet.
+
+| Contrast | Mean | Low 95% | High 95% | Adjusted low | Nonzero |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Sign gain | +0.215859 | +0.170391 | +0.259141 | +0.154453 | 68 |
+| Shift | +0.000215 | -0.001480 | +0.002369 | -0.002094 | 76 |
+| Over peers | +0.000402 | -0.001227 | +0.002442 | -0.001742 | 128 |
+| Over random | +0.000618 | -0.001258 | +0.002579 | -0.001892 | 76 |
+
+Sign gain is an accuracy difference. The remaining contrasts use simulator distances. The adjusted lower bound uses the 0.05/16 bootstrap quantile for the four planned contrasts in each layer. Both directions remain paired within each reset. Recovery and sustained ablations are separate descriptive tests.
+
+By decision 25, keeping the alternative goal visible gave a signed shift of +3.4322 (pointwise paired 95% interval +3.2999 to +3.5593). This descriptive recovery check leaves the five-decision criterion unchanged.
+
+The following tables show mean absolute command changes per motor before and after the output nonlinearity. Shift is projected displacement at decision 25. Speed is horizontal speed and angle measures the relative torso rotation in degrees at that decision or earlier arrival. Steps include misses at the cap. Hit uses the destination shown throughout the run. Flag means at least one unhealthy state. The new goal row reverses the assigned destinations and is a replay check. The intervals for the additional outcomes describe the observed starts without a multiplicity correction.
+
+## Recovery for layer 0, neuron 99
+
+| Arm | Raw | Motor | Shift | Speed | Angle | Steps | Hit | Flag |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Original | 0.0000 | 0.0000 | +0.0000 | 3.09 | 0.00 | 65.0 | 98.4% | 3.9% |
+| New goal | 1.3818 | 0.6030 | +3.4322 | 3.09 | 51.04 | 65.0 | 98.4% | 3.9% |
+| Swap | 0.0220 | 0.0080 | -0.0195 | 3.09 | 25.30 | 60.4 | 98.8% | 5.1% |
+| Mean pulse | 0.0266 | 0.0102 | +0.0146 | 3.07 | 26.36 | 60.4 | 98.8% | 4.7% |
+| Zero pulse | 0.0599 | 0.0231 | +0.0036 | 3.05 | 29.71 | 76.1 | 97.3% | 6.6% |
+| Hold mean | 0.0266 | 0.0102 | +0.0090 | 3.01 | 30.28 | 72.5 | 97.7% | 5.1% |
+| Hold zero | 0.0599 | 0.0231 | -0.0183 | 3.14 | 32.05 | 76.3 | 97.3% | 6.2% |
+| Random | 0.0303 | 0.0103 | -0.0112 | 3.05 | 26.08 | 65.0 | 98.4% | 5.0% |
+
+At decision 25 the pointwise paired 95% interval for the swap's signed shift was -0.0606 to +0.0213.
+
+Random perturbations made a coordinate negative in 100.0% of trials and left a discovery range in 100.0%. Arrival differences below are in percentage points with pointwise paired 95% intervals.
+
+| Edit | vs original | Low | High | vs peers | Low | High |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Swap | +0.39 | -1.17 | +1.95 | +0.83 | -0.54 | +1.90 |
+| Mean pulse | +0.39 | -1.56 | +2.34 | +0.63 | -1.07 | +2.20 |
+| Zero pulse | -1.17 | -3.52 | +1.17 | -0.68 | -2.69 | +1.07 |
+| Hold mean | -0.78 | -3.12 | +1.56 | +4.10 | +2.05 | +5.91 |
+| Hold zero | -1.17 | -3.91 | +1.17 | +0.20 | -2.10 | +2.20 |
+
+## Recovery for layer 1, neuron 216
+
+| Arm | Raw | Motor | Shift | Speed | Angle | Steps | Hit | Flag |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Original | 0.0000 | 0.0000 | +0.0000 | 3.09 | 0.00 | 65.0 | 98.4% | 3.9% |
+| New goal | 1.3818 | 0.6030 | +3.4322 | 3.09 | 51.04 | 65.0 | 98.4% | 3.9% |
+| Swap | 0.1655 | 0.0652 | +0.0335 | 3.10 | 21.81 | 60.2 | 98.8% | 4.3% |
+| Mean pulse | 0.1166 | 0.0500 | +0.0216 | 3.03 | 29.35 | 57.6 | 99.2% | 5.5% |
+| Zero pulse | 0.1056 | 0.0503 | +0.0332 | 3.07 | 15.43 | 53.0 | 99.6% | 2.7% |
+| Hold mean | 0.1166 | 0.0500 | +0.0923 | 2.99 | 33.06 | 77.0 | 97.3% | 3.9% |
+| Hold zero | 0.1056 | 0.0503 | +0.0303 | 2.99 | 13.75 | 61.3 | 98.8% | 2.3% |
+| Random | 0.1273 | 0.0450 | -0.0049 | 3.09 | 20.49 | 62.7 | 98.5% | 4.3% |
+
+At decision 25 the pointwise paired 95% interval for the swap's signed shift was -0.0121 to +0.0803.
+
+Random perturbations made a coordinate negative in 67.2% of trials and left a discovery range in 67.2%. Arrival differences below are in percentage points with pointwise paired 95% intervals.
+
+| Edit | vs original | Low | High | vs peers | Low | High |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Swap | +0.39 | -1.56 | +2.34 | +0.49 | -1.27 | +2.10 |
+| Mean pulse | +0.78 | -1.17 | +2.73 | +1.07 | -0.24 | +2.25 |
+| Zero pulse | +1.17 | -0.39 | +3.12 | +1.37 | +0.10 | +2.69 |
+| Hold mean | -1.17 | -3.91 | +1.17 | -1.07 | -3.32 | +0.83 |
+| Hold zero | +0.39 | -1.56 | +2.34 | +1.22 | -0.39 | +2.73 |
+
+## Recovery for layer 2, neuron 243
+
+| Arm | Raw | Motor | Shift | Speed | Angle | Steps | Hit | Flag |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Original | 0.0000 | 0.0000 | +0.0000 | 3.09 | 0.00 | 65.0 | 98.4% | 3.9% |
+| New goal | 1.3818 | 0.6030 | +3.4322 | 3.09 | 51.04 | 65.0 | 98.4% | 3.9% |
+| Swap | 0.1286 | 0.0457 | -0.0123 | 3.10 | 17.96 | 80.4 | 96.9% | 5.1% |
+| Mean pulse | 0.0838 | 0.0274 | -0.0104 | 3.06 | 30.72 | 75.9 | 97.3% | 4.3% |
+| Zero pulse | 0.0505 | 0.0192 | -0.0055 | 3.12 | 11.11 | 73.1 | 97.7% | 5.9% |
+| Hold mean | 0.0838 | 0.0274 | +0.0541 | 3.03 | 33.92 | 53.6 | 99.6% | 5.1% |
+| Hold zero | 0.0505 | 0.0192 | -0.0077 | 3.13 | 11.96 | 80.3 | 96.9% | 6.6% |
+| Random | 0.1930 | 0.0606 | +0.0010 | 3.06 | 17.64 | 75.7 | 97.3% | 4.6% |
+
+At decision 25 the pointwise paired 95% interval for the swap's signed shift was -0.0508 to +0.0266.
+
+Random perturbations made a coordinate negative in 57.0% of trials and left a discovery range in 57.4%. Arrival differences below are in percentage points with pointwise paired 95% intervals.
+
+| Edit | vs original | Low | High | vs peers | Low | High |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Swap | -1.56 | -3.12 | -0.39 | -0.98 | -2.88 | +0.63 |
+| Mean pulse | -1.17 | -3.52 | +1.17 | -0.83 | -2.88 | +0.98 |
+| Zero pulse | -0.78 | -1.95 | +0.00 | -0.54 | -1.90 | +0.59 |
+| Hold mean | +1.17 | -0.39 | +3.12 | +1.07 | -0.10 | +2.05 |
+| Hold zero | -1.56 | -3.12 | -0.39 | -1.17 | -2.93 | +0.24 |
+
+## Recovery for layer 3, neuron 34
+
+| Arm | Raw | Motor | Shift | Speed | Angle | Steps | Hit | Flag |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Original | 0.0000 | 0.0000 | +0.0000 | 3.09 | 0.00 | 65.0 | 98.4% | 3.9% |
+| New goal | 1.3818 | 0.6030 | +3.4322 | 3.09 | 51.04 | 65.0 | 98.4% | 3.9% |
+| Swap | 0.1261 | 0.0416 | +0.0006 | 3.03 | 19.62 | 77.0 | 97.3% | 6.2% |
+| Mean pulse | 0.0920 | 0.0257 | -0.0152 | 3.14 | 27.60 | 55.7 | 99.2% | 5.5% |
+| Zero pulse | 0.0803 | 0.0266 | +0.0072 | 3.02 | 12.46 | 73.1 | 97.7% | 4.3% |
+| Hold mean | 0.0920 | 0.0257 | +0.0262 | 3.05 | 31.13 | 68.3 | 98.0% | 5.5% |
+| Hold zero | 0.0803 | 0.0266 | +0.0562 | 2.96 | 30.55 | 76.2 | 97.3% | 6.2% |
+| Random | 0.3388 | 0.1159 | -0.0017 | 3.05 | 18.68 | 75.0 | 97.4% | 4.7% |
+
+At decision 25 the pointwise paired 95% interval for the swap's signed shift was -0.0457 to +0.0475.
+
+Random perturbations made a coordinate negative in 59.4% of trials and left a discovery range in 59.4%. Arrival differences below are in percentage points with pointwise paired 95% intervals.
+
+| Edit | vs original | Low | High | vs peers | Low | High |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Swap | -1.17 | -2.73 | +0.00 | -0.83 | -2.69 | +0.78 |
+| Mean pulse | +0.78 | -0.78 | +2.34 | +0.88 | -0.15 | +1.66 |
+| Zero pulse | -0.78 | -1.95 | +0.00 | -0.54 | -2.20 | +0.88 |
+| Hold mean | -0.39 | -2.73 | +1.95 | +0.00 | -2.00 | +1.76 |
+| Hold zero | -1.17 | -3.91 | +1.17 | -0.05 | -2.29 | +1.95 |
+
+The following arrival differences from the original excluded zero in their pointwise intervals, layer 2 neuron 243 (swap, -1.56 percentage points) and layer 2 neuron 243 (hold zero, -1.56 percentage points). These comparisons were selected after inspecting all intervals. They cannot establish a selective steering mechanism or a familywise difference in success.
+
 ## Secondary rule comparisons
 
 Each predictor is fitted separately. Removing the goal hides the two offsets from the tree only. The policy still sees them. The body-frame tree uses torso-relative velocity and goal direction. Short formulas use at most two terms. Each comparison uses the first rotation banks from the primary analysis. These are descriptive checks.
@@ -146,5 +304,9 @@ Accept the smallest expression within 0.01 discovery variances of the lowest val
 ![Goal response over five decisions, discovery](../docs/goal-response-discovery.png)
 
 Discovery control diagnostic across 32 paired starts. After five decisions the sustained goal change minus the one-action pulse was -0.021141 simulator units (pointwise paired 95% interval -0.036823 to -0.004269). The discovery endpoint was known when this time course was added. The original five-decision test and candidate set are unchanged.
+
+![Goal response over five decisions, test](../docs/goal-response-test.png)
+
+Steering test control diagnostic across 128 paired starts. After five decisions the sustained goal change minus the one-action pulse was -0.019817 simulator units (pointwise paired 95% interval -0.030134 to -0.009308). The discovery endpoint was known when this time course was added. The original five-decision test and candidate set are unchanged.
 
 [Design and interpretation](preregistration.md)

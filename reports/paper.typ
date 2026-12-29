@@ -155,6 +155,7 @@ Screen every unit. On 32 discovery starts select at most one positive candidate 
 #counter(figure.where(kind: image)).update(if arrivals != none { 3 } else { 2 })
 #include "findings.typ"
 
+#set par(leading: 0.47em, spacing: 0.61em)
 = H4 · Can a simpler circuit reproduce the behavior?
 
 After the neuron studies, begin with a small MountainCar controller. Compare contributions computed directly from the weights with simpler descriptions. Test paths in deeper networks by changing one sender and then restoring a proposed receiver. Compare with random connections matched by layer and weight magnitude. Continue through the remaining agents and return to Ant.
@@ -171,7 +172,9 @@ Withholding goal offsets from the predictor reduced average skill. The native ad
 
 The language reader failed on known comparisons independently of the mathematical rules. Even clear prose and valid response formats provide no substitute for that check.
 
-A genuine donor value can occur in an unusual combination with other activations. #link("https://arxiv.org/abs/2311.17030")[Makelov et al.] show why a successful swap alone can misidentify a mechanism. We will flag negative post-ReLU control values and distinguish a change in the bounded motor command from a directional effect on motion. A failed short pulse leaves open the possibility of slower or distributed control.
+For several candidates, a fixed tree predicted which destination produced the larger response. Swapping the response changed the bounded motor command. No candidate reliably shifted displacement in the predicted direction relative to both controls. Even a sustained change in destination had an uncertain effect at the registered early horizon. At the recovery horizon the sustained change produced a clear shift, while the pointwise intervals for each individual swap still included zero. This leaves slower or distributed control possible.
+
+A genuine donor value can occur in an unusual combination with other activations. #link("https://arxiv.org/abs/2311.17030")[Makelov et al.] show why a successful swap alone can misidentify a mechanism. The random perturbations often produced negative values after rectification. They test sensitivity to disruption. Comparisons with matched neurons preserve the range of an individual donor response but do not guarantee a natural joint state.
 
 The primary claim concerns one frozen Ant. Additional tests on MountainCar, PointMass, Swimmer, Hopper and BipedalWalker probe transfer. These agents differ in sensors, bodies, training procedures and rewards. Comparing them cannot isolate the cause of a difference in interpretability.
 
