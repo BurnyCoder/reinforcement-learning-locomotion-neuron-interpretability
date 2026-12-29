@@ -44,7 +44,7 @@ Watch the orange legs spread as the torso settles close to the floor. Its mean h
 
 [![L1 U229 · Lower torso. Original, matched random change and held neuron on the same Ant start.](docs/ant-crouch.gif)](https://burnycoder.github.io/reinforcement-learning-locomotion-neuron-interpretability/ant-crouch.mp4)
 
-[MP4](https://burnycoder.github.io/reinforcement-learning-locomotion-neuron-interpretability/ant-crouch.mp4) · [Recorded start 024](results/ant-posture/replicate/024.npz)
+[MP4](https://burnycoder.github.io/reinforcement-learning-locomotion-neuron-interpretability/ant-crouch.mp4) · [Inspect this trial](https://burnycoder.github.io/reinforcement-learning-locomotion-neuron-interpretability/?clip=ant-crouch#posture) · [Recorded start 024](results/ant-posture/replicate/024.npz)
 
 #### L2 U104 · Hip 1 rotated toward negative angles
 
@@ -56,7 +56,7 @@ Follow the ring at the base of the leg in the overhead view. The orange hip swin
 
 [![L2 U104 · Hip 1 rotated toward negative angles. Original, matched random change and held neuron on the same Ant start.](docs/ant-hip.gif)](https://burnycoder.github.io/reinforcement-learning-locomotion-neuron-interpretability/ant-hip.mp4)
 
-[MP4](https://burnycoder.github.io/reinforcement-learning-locomotion-neuron-interpretability/ant-hip.mp4) · [Recorded start 040](results/ant-posture/replicate/040.npz)
+[MP4](https://burnycoder.github.io/reinforcement-learning-locomotion-neuron-interpretability/ant-hip.mp4) · [Inspect this trial](https://burnycoder.github.io/reinforcement-learning-locomotion-neuron-interpretability/?clip=ant-hip#posture) · [Recorded start 040](results/ant-posture/replicate/040.npz)
 
 ### Effects that persisted with a caveat
 
@@ -70,7 +70,7 @@ Watch the orange dot on the map. Its legs move and its body turns, but the dot b
 
 [![L1 U3 · Less forward progress. Original, matched random change and held neuron on the same Ant start.](docs/ant-delay.gif)](https://burnycoder.github.io/reinforcement-learning-locomotion-neuron-interpretability/ant-delay.mp4)
 
-[MP4](https://burnycoder.github.io/reinforcement-learning-locomotion-neuron-interpretability/ant-delay.mp4) · [Recorded start 071](results/ant-hold/replicate/071.npz)
+[MP4](https://burnycoder.github.io/reinforcement-learning-locomotion-neuron-interpretability/ant-delay.mp4) · [Inspect this trial](https://burnycoder.github.io/reinforcement-learning-locomotion-neuron-interpretability/?clip=ant-delay#films) · [Recorded start 071](results/ant-hold/replicate/071.npz)
 
 #### L2 U250 · Torso tilt
 
@@ -82,7 +82,7 @@ Follow the gold arrow fixed to the torso. It tilts upward on the orange body and
 
 [![L2 U250 · Torso tilt. Original, matched random change and held neuron on the same Ant start.](docs/ant-lean.gif)](https://burnycoder.github.io/reinforcement-learning-locomotion-neuron-interpretability/ant-lean.mp4)
 
-[MP4](https://burnycoder.github.io/reinforcement-learning-locomotion-neuron-interpretability/ant-lean.mp4) · [Recorded start 107](results/ant-posture/replicate/107.npz)
+[MP4](https://burnycoder.github.io/reinforcement-learning-locomotion-neuron-interpretability/ant-lean.mp4) · [Inspect this trial](https://burnycoder.github.io/reinforcement-learning-locomotion-neuron-interpretability/?clip=ant-lean#posture) · [Recorded start 107](results/ant-posture/replicate/107.npz)
 
 ### PointMass · Controlled test at one fixed target
 
@@ -114,7 +114,7 @@ Use the graph below the robots. Up on this graph means left of the original dire
 
 [![L2 U41 · Leftward shift. Original, matched random change and held neuron on the same Ant start.](docs/ant-left.gif)](https://burnycoder.github.io/reinforcement-learning-locomotion-neuron-interpretability/ant-left.mp4)
 
-[MP4](https://burnycoder.github.io/reinforcement-learning-locomotion-neuron-interpretability/ant-left.mp4) · [Recorded start 017](results/ant-posture/replicate/017.npz)
+[MP4](https://burnycoder.github.io/reinforcement-learning-locomotion-neuron-interpretability/ant-left.mp4) · [Inspect this trial](https://burnycoder.github.io/reinforcement-learning-locomotion-neuron-interpretability/?clip=ant-left#posture) · [Recorded start 017](results/ant-posture/replicate/017.npz)
 
 #### L3 U34 · Counterclockwise turn
 
@@ -126,7 +126,7 @@ Watch the gold arrows, then compare the paths below. From the start of the hold,
 
 [![L3 U34 · Counterclockwise turn. Original, matched random change and held neuron on the same Ant start.](docs/ant-rotation.gif)](https://burnycoder.github.io/reinforcement-learning-locomotion-neuron-interpretability/ant-rotation.mp4)
 
-[MP4](https://burnycoder.github.io/reinforcement-learning-locomotion-neuron-interpretability/ant-rotation.mp4) · [Recorded start 014](results/ant-hold/replicate/014.npz)
+[MP4](https://burnycoder.github.io/reinforcement-learning-locomotion-neuron-interpretability/ant-rotation.mp4) · [Inspect this trial](https://burnycoder.github.io/reinforcement-learning-locomotion-neuron-interpretability/?clip=ant-rotation#films) · [Recorded start 014](results/ant-hold/replicate/014.npz)
 
 #### L0 U217 · Rightward shift
 
@@ -138,7 +138,7 @@ Imagine facing the gold circle to the right of the map. Your right is now **down
 
 [![L0 U217 · Rightward shift. Original, matched random change and held neuron on the same Ant start.](docs/ant-sideways.gif)](https://burnycoder.github.io/reinforcement-learning-locomotion-neuron-interpretability/ant-sideways.mp4)
 
-[MP4](https://burnycoder.github.io/reinforcement-learning-locomotion-neuron-interpretability/ant-sideways.mp4) · [Recorded start 035](results/ant-hold/replicate/035.npz)
+[MP4](https://burnycoder.github.io/reinforcement-learning-locomotion-neuron-interpretability/ant-sideways.mp4) · [Inspect this trial](https://burnycoder.github.io/reinforcement-learning-locomotion-neuron-interpretability/?clip=ant-sideways#films) · [Recorded start 035](results/ant-hold/replicate/035.npz)
 
 #### L1 U165 · Foot 1 lift
 
@@ -150,7 +150,7 @@ The ring tracks the tip of the same leg even when the torso hides it. That foot 
 
 [![L1 U165 · Foot 1 lift. Original, matched random change and held neuron on the same Ant start.](docs/ant-foot.gif)](https://burnycoder.github.io/reinforcement-learning-locomotion-neuron-interpretability/ant-foot.mp4)
 
-[MP4](https://burnycoder.github.io/reinforcement-learning-locomotion-neuron-interpretability/ant-foot.mp4) · [Recorded start 061](results/ant-posture/replicate/061.npz)
+[MP4](https://burnycoder.github.io/reinforcement-learning-locomotion-neuron-interpretability/ant-foot.mp4) · [Inspect this trial](https://burnycoder.github.io/reinforcement-learning-locomotion-neuron-interpretability/?clip=ant-foot#posture) · [Recorded start 061](results/ant-posture/replicate/061.npz)
 
 ### Exploratory evidence from MountainCar
 
@@ -180,7 +180,7 @@ Watch the peaks inside the shaded band. The trace tracks the **lowest** part of 
 
 [![L2 U182 · Peak clearance. Original, matched random change and held neuron on the same Ant start.](docs/ant-spring.gif)](https://burnycoder.github.io/reinforcement-learning-locomotion-neuron-interpretability/ant-spring.mp4)
 
-[MP4](https://burnycoder.github.io/reinforcement-learning-locomotion-neuron-interpretability/ant-spring.mp4) · [Recorded start 015](results/ant-posture/replicate/015.npz)
+[MP4](https://burnycoder.github.io/reinforcement-learning-locomotion-neuron-interpretability/ant-spring.mp4) · [Inspect this trial](https://burnycoder.github.io/reinforcement-learning-locomotion-neuron-interpretability/?clip=ant-spring#posture) · [Recorded start 015](results/ant-posture/replicate/015.npz)
 
 #### L0 U21 · Time inverted
 
@@ -192,7 +192,7 @@ The bodies rock as the legs move. A line would jump from zero to one if the tors
 
 [![L0 U21 · Time inverted. Original, matched random change and held neuron on the same Ant start.](docs/ant-inversion.gif)](https://burnycoder.github.io/reinforcement-learning-locomotion-neuron-interpretability/ant-inversion.mp4)
 
-[MP4](https://burnycoder.github.io/reinforcement-learning-locomotion-neuron-interpretability/ant-inversion.mp4) · [Recorded start 000](results/ant-posture/replicate/000.npz)
+[MP4](https://burnycoder.github.io/reinforcement-learning-locomotion-neuron-interpretability/ant-inversion.mp4) · [Inspect this trial](https://burnycoder.github.io/reinforcement-learning-locomotion-neuron-interpretability/?clip=ant-inversion#posture) · [Recorded start 000](results/ant-posture/replicate/000.npz)
 
 ### Ant evidence by neuron
 

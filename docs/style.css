@@ -106,6 +106,19 @@ section { margin: clamp(26px, 3.5vw, 44px) 0 }
 :is(#car-plot, #point-plot) .picked, :is(#car-plot, #point-plot) circle:hover { stroke:#102f35; fill:#ffbd55; fill-opacity:1; stroke-width:2.2; r:6px }
 #car-point { font:600 .94rem/1.5 var(--mono) }
 .film-tools { margin:.75rem 0; justify-content:flex-start; gap:.68rem 1.5rem }
+.trial-clocks { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:.55rem; margin:1.1rem 0 }
+.trial-clocks p { grid-column:1/-1; color:var(--muted); font-size:.94rem }
+.trial-clocks button { border-top:4px solid var(--teal); display:flex; flex-wrap:wrap; align-items:baseline; gap:.18rem .7rem; padding:.55rem .8rem; text-align:left }
+.trial-clocks button:nth-of-type(2) { border-top-color:#66569b }
+.trial-clocks button:nth-of-type(3) { border-top-color:#c25e28 }
+.trial-clocks span { color:var(--muted); font-size:.9rem }
+.trial-clocks b { margin-left:auto; font:600 1rem/1.5 var(--mono) }
+@media(max-width:720px) {
+  .trial-clocks { grid-template-columns:1fr; gap:.4rem }
+  .trial-clocks button { border-top-width:1px; border-left:4px solid var(--teal); padding:.4rem .55rem }
+  .trial-clocks button:nth-of-type(2) { border-color:#acbfbb; border-left-color:#66569b }
+  .trial-clocks button:nth-of-type(3) { border-color:#acbfbb; border-left-color:#c25e28 }
+}
 #films .card { margin-top:1.15rem }
 #film-bands > div { background:#ebf4ed; padding:1rem; border-radius: 12px }
 #film-bands > div + div { background:#f0effa }

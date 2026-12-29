@@ -103,7 +103,7 @@
         <h2>Which movements change?</h2>
         <span class="mono">Ant · new starts · half speed</span>
       </div>
-      <p>None of these neurons appears in the first three films. Watch the original in teal, the first matched
+      <p>These neurons differ from the ones in the <a href="#films">path and turning study</a>. Watch the original in teal, the first matched
         random change in purple and a held neuron in orange. The trace shows each movement as it happens.
         Each example is the start nearest the median change.</p>
       <div id="post-options" role="group" aria-label="Choose a movement"></div>
@@ -116,6 +116,7 @@
         <a id="post-mp4">Full video ↗</a>
         <a id="post-path">Recorded poses ↗</a>
       </div>
+      <div id="post-clocks" class="trial-clocks" role="group" aria-label="End of each filmed posture trial"></div>
       <article class="card">
         <div class="row">
           <h3 id="post-title"></h3>
@@ -157,11 +158,13 @@
       <div id="film-options" role="group" aria-label="Choose an intervention"></div>
       <video id="film-video" aria-describedby="film-example" controls muted loop playsinline preload="metadata"></video>
       <div class="row film-tools">
+        <button type="button" id="film-start">Hold begins</button>
         <button type="button" id="film-release">Pause at release</button>
         <a href="#inventory" id="film-neuron">Inspect this neuron</a>
         <a id="film-mp4">Full video ↗</a>
         <a id="film-raw">Raw poses ↗</a>
       </div>
+      <div id="film-clocks" class="trial-clocks" role="group" aria-label="End of each filmed path trial"></div>
       <p id="film-example" aria-live="polite"></p>
       <article class="card">
         <div class="row">

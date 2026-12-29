@@ -83,3 +83,16 @@ def test_point_movie_has_a_fixed_target_and_does_not_displace_broad_evidence():
     assert row["clip"]["path"] in text
     assert text.index("ant-lean.gif") < text.index("point-directions.gif") < text.index("ant-left.gif")
     assert "fixed target" in text.lower()
+
+
+def test_each_example_opens_its_own_study_and_recording():
+    """The evidence order interleaves studies. A row number cannot identify a recording."""
+    old, new = records()
+    text = gallery(old, new)
+    for row in ordered(old, new):
+        clip = row["clip"]
+        (line,) = [line for line in text.splitlines() if clip["path"] in line]
+        assert f"?clip={clip['name']}#{row['source']})" in line
+        assert f"Recorded start {clip['start']:03d}" in line
+        assert f"{clip['name']}.mp4" in line
+    assert text.count("?clip=") == len(old["movies"]) + len(new["movies"])
