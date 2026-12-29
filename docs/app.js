@@ -1046,6 +1046,112 @@ function renderStatus(s) {
 
 // The labels reflect signed differences fixed in the prospective intervention study.
 // Keep the two angle ranges separate and give both panels the same vertical scale.
+// The registered family has a fixed order. Video labels come from the frozen physical channel.
+function showPosture(h) {
+  const active = Boolean(h?.movies?.length && h.replicate && h.bearings);
+  for (const id of ["posture","post-nav"]) show(id,active);
+  if (!active) return;
+  const opts=$("post-options"), player=$("post-video"), compare=$("post-control"), start=$("post-id");
+  const raw="https://github.com/BurnyCoder/reinforcement-learning-locomotion-neuron-interpretability/blob/main/results/ant-posture/";
+  opts.replaceChildren();
+  const notes={
+    left:"The initial goal lies to the right in each view. Positive travel is to the left of the initial goal bearing.",
+    foot:"The ring tracks the distal tip, including when it passes behind the body. The statistic uses its mean height above the floor.",
+    crouch:"The curve follows torso height. A positive effect means that the body rode lower during the hold.",
+    lean:"The curve measures the angle of a body axis above the horizontal. Positive effects follow the direction chosen on the screen.",
+    spring:"The statistic uses the peak height of the lowest surface of the entire robot. It can change briefly within a stride.",
+    hip:"The ring tracks the hip even if hidden. The curve shows the joint angle. The comparison follows the sign chosen in the screen.",
+    inversion:"A value of one means that the torso’s up axis points downward. This test measures time inverted. A small difference does not establish a reliable flip."
+  };
+  function choose(j) {
+    const row=h.replicate.outcomes[j], c=row.candidate, clip=h.movies[j], key=c.name;
+    const tag="L"+c.layer+" U"+c.unit;
+    const scale=key==="inversion" ? 100 : 1;
+    const angle=["lean","hip"].includes(key);
+    const suffix=angle?"°":key==="inversion"?" pp":" units";
+    const format=v=>signed(v*scale,angle?1:3)+suffix;
+    [...opts.children].forEach((btn,k)=>btn.setAttribute("aria-pressed",j===k));
+    player.pause();
+    player.poster="./"+clip.name+".png";
+    player.src="./"+clip.name+".mp4";
+    player.setAttribute("aria-label",tag+" · "+clip.title+" · original, control and held neuron");
+    const high=c.above?"Twice the observed maximum. This value is artificial. ":c.below?
+      "Below the measured range. ":"Within the observed scalar range. ";
+    put("post-brief",tag+" held at "+number(c.value,3)+". "+high+notes[key]+
+      " Start "+String(clip.start).padStart(3,"0")+" changed by "+format(clip.effect)+".");
+    $("post-mp4").href=player.src;
+    $("post-path").href=raw+"replicate/"+String(clip.start).padStart(3,"0")+".npz";
+    put("post-unit","Inspect "+tag+" →");
+    $("post-unit").onclick=()=>{app.layer=c.layer; selectUnit(c.unit);};
+    $("post-start").onclick=()=>{player.pause();player.currentTime=4*2/clip.fps;};
+    $("post-release").onclick=()=>{player.pause();player.currentTime=clip.still*2/clip.fps;};
+    put("post-title",clip.title+" · "+(row.passed?"Met the criteria":"Did not meet the criteria"));
+    function refresh() {
+      const k=Number(compare.value), phase=k===3?"bearings":"replicate";
+      const chosen=h[phase], test=chosen.outcomes[j].tests[k%3], scores=chosen.values.map(v=>v[j][k%3]);
+      const cards=$("post-cards");
+      cards.replaceChildren();
+      function band(name,value,description) {
+        const card=node(cards,"div");
+        node(card,"b",name);
+        node(card,"strong",value);
+        node(card,"p",description);
+      }
+      band("Mean change",format(test.mean),"95% interval "+test.ci.map(format).join(" to "));
+      band("Positive direction",percent(test.positive),chosen.n+" paired starts · "+(k===3?"full circle":"goal within ±15° of +x"));
+      const sample=chosen.outcomes[j];
+      band("Stayed upright and healthy",percent(sample.stable),percent(sample.arms.full.arrival)+" arrived within the window");
+      const lo=Math.min(0,...scores,test.threshold), hi=Math.max(0,...scores,test.threshold);
+      const pad=Math.max((hi-lo)*.085,.0005);
+      const x=i=>84+665*i/(scores.length-1);
+      const y=v=>234-202*(v-lo+pad)/(hi-lo+2*pad);
+      const plot=chart("post-plot",780,285,"All starts · "+clip.title+" · "+compare.selectedOptions[0].textContent);
+      for (const v of [hi,0,lo].filter((v,i,a)=>a.indexOf(v)===i)) {
+        line(plot,84,y(v),750,y(v),v===0?"#49656b":"#d4dfdc",1.3);
+        if (v===0 || Math.abs(y(v)-y(0))>18)
+          svg(plot,"text",{x:76,y:y(v)+5,"text-anchor":"end"},number(v*scale,2));
+      }
+      svg(plot,"line",{x1:84,x2:750,y1:y(test.threshold),y2:y(test.threshold),stroke:"#ac4c17","stroke-width":2,"stroke-dasharray":"7 4"});
+      svg(plot,"text",{x:84,y:19},"Change · "+(angle?"degrees":key==="inversion"?"percentage points":"distance units"));
+      svg(plot,"text",{x:412,y:274,"text-anchor":"middle"},"Start");
+      for (const i of [0,Math.floor(scores.length/2),scores.length-1]) svg(plot,"text",{x:x(i),y:256,"text-anchor":"middle"},i);
+      function select(i) {
+        start.value=i;
+        for (const point of plot.querySelectorAll("circle")) point.classList.toggle("picked",+point.dataset.reset===i);
+        put("post-point","Start "+i+"  ·  "+format(scores[i])+(k!==3 && i===clip.start?"  ·  Movie example":""));
+        $("post-record").href=raw+phase+"/"+String(i).padStart(3,"0")+".npz";
+      }
+      scores.forEach((value,i)=>{
+        const dot=svg(plot,"circle",{cx:x(i),cy:y(value),r:4.6,fill:k===3?"#63539b":"#007464","data-reset":i});
+        svg(dot,"title",{},"Start "+i+" · "+format(value));
+        dot.onclick=()=>select(i);
+      });
+      start.replaceChildren(...scores.map((_,i)=>new Option(String(i).padStart(3,"0"),i)));
+      start.onchange=()=>select(+start.value);
+      select(k===3?0:clip.start);
+      put("post-assessment",k===3?"These additional starts test whether the same signed effect survives changes in goal direction.":
+        "Simultaneous lower bound "+format(test.lower)+" against the selected comparator. It "+
+        (test.passed?"exceeded":"did not exceed")+" the cutoff of "+format(test.threshold)+
+        ". A positive finding requires all three bounds and, except for inversion, at least 90% stability.");
+    }
+    compare.value=0;
+    compare.onchange=refresh;
+    refresh();
+  }
+  h.movies.forEach((clip,i)=>{
+    const row=h.replicate.outcomes[i],c=row.candidate;
+    const btn=node(opts,"button"); btn.type="button";
+    node(btn,"span","L"+c.layer+" U"+c.unit+" / "+(row.passed?"passed":"failed"));
+    node(btn,"strong",clip.title);
+    const info=node(btn,"span",c.above?"2× max · artificial":c.below?"below minimum":c.level);
+    if(c.above || c.below)info.className="artificial";
+    btn.onclick=()=>choose(i);
+  });
+  const first=h.replicate.outcomes.findIndex(r=>r.passed && r.name!=="left" && !r.candidate.above);
+  choose(Math.max(0,first));
+  if (location.hash==="#posture") $("posture").scrollIntoView();
+}
+
 function plotTrials(h, j, clip, suffix) {
   const values = Object.values(h.effects).flat().map(x => x[j + 1]);
   const tick = v => number(v,1);
@@ -1252,6 +1358,7 @@ function render(data) {
   showReader(data.language,data.inventory);
   renderResponse(data.response_curves);
   showTransfer(data);
+  showPosture(data.ledger?.posture);
   showFilms(data.ledger?.holds);
   showCarMovie(data.ledger?.car_hold);
 }
