@@ -155,6 +155,13 @@ class Walker(Task):
         self.finish = (TERRAIN_LENGTH - TERRAIN_GRASS) * TERRAIN_STEP
 
     def reset(self, seed):
+        # Reusing a b2World changed replay despite the same seed and an equal initial pose.
+        # https://box2d.org/posts/2024/08/determinism/
+        if self.env.hull is not None:
+            self.env.world.contactListener = None
+            self.env.world.contactListener_bug_workaround = None
+            self.env.close()
+            self.env = type(self.env)()
         self.t = 0
         self.prefix = []
         self.seed = seed
