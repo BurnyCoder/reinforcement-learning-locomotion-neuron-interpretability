@@ -40,3 +40,7 @@ For Ant, the useful comparison starts from the same body state under two possibl
 ## Ant posture and leg motion
 
 [Li et al.](https://proceedings.neurips.cc/paper_files/paper/2022/file/3a02da3fdfd592d9a5273101c3546611-Paper-Conference.pdf) intervene on selected controller outputs. The [QDAC examples](https://adaptive-intelligent-robotics.github.io/QDAC/) characterize Ant policies by foot contact. Our [follow-up](ant-posture-protocol.md) intervenes on one fixed actor and measures the resulting pose and trajectory, including failures. It does not optimize the controller for those behaviors.
+
+## What can be learned when a reader fails calibration?
+
+[Oikarinen et al.](https://proceedings.mlr.press/v267/oikarinen25a.html) report that some explanation metrics are insensitive to changing labels. [Goodfire](https://www.goodfire.com/research/neurons-as-an-interpretable-basis) evaluates whether a description lets a judge predict responses. Our [narrower diagnostic](field-protocol.md) keeps the named variables alone and fits a direction on discovery. It tests a different claim and leaves the original reader results intact.

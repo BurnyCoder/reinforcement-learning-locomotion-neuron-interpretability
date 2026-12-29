@@ -65,3 +65,7 @@ Measure action error on shared observations and task performance under the repla
 ## Checking kinematic measurements
 
 [legged_gym](https://github.com/leggedrobotics/legged_gym/blob/master/legged_gym/envs/base/legged_robot.py#L755-L815) uses projected gravity, body height and foot airborne time. The [new Ant analysis](ant-posture-protocol.md) observes vertical axis components, torso height and distances above the floor under [Ant's own XML](https://github.com/Farama-Foundation/Gymnasium/blob/v0.29.1/gymnasium/envs/mujoco/assets/ant.xml). Verify analytical geometry against [MuJoCo forward kinematics](https://mujoco.readthedocs.io/en/2.3.7/APIreference/APIfunctions.html#mj-forward). Use the distal end for one leg and all collision geometry for whole-body clearance.
+
+## Exact comparison for observation names
+
+For [field selection](field-protocol.md) the statistic is linear in a rule’s weights on observation names. Its expected value under uniform reassignment is computable by replacing each weight vector with the mean in its layer and basis. Test this identity by enumerating a small block. Resample whole pairs as in the [original reader](../src/locomotion/language.py). This reassignment control leaves observations intact. As with other [correlated-feature analyses](https://scikit-learn.org/stable/auto_examples/inspection/plot_permutation_importance_multicollinear.html), predictive information alone cannot establish that the policy relies uniquely on a field.
