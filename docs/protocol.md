@@ -54,6 +54,15 @@ Archive the resulting manifest, fitted rules, prompts, model IDs and candidate l
 
 The [lock check](../src/locomotion/freeze.py) verifies the two sample digests, all language descriptions and their ordering, the reader used in calibration, and the code and prompt fingerprints. During initial locking it normalizes Windows line endings in the pinned JSON records to the repository's LF format. No numerical values change. Existing locks are only verified. See the [pre-test review](../reports/reviews/06-portability.md) for what the checks cover.
 
+Validate the writer inputs offline with `uv run --frozen python scripts/audit_discovery.py`. Use `--limit 640` to reproduce the first independent prompt audit. To estimate reader text length, download the [pinned Gemma tokenizer](https://huggingface.co/google/gemma-4-E2B-it/blob/4adf15748de9e1a0097b6274cee9c15836c41c37/tokenizer.json) and run the following optional check.
+
+```powershell
+hf download google/gemma-4-E2B-it tokenizer.json --revision 4adf15748de9e1a0097b6274cee9c15836c41c37 --local-dir artifacts/gemma-tokenizer
+uv run --frozen --with tokenizers==0.22.2 python scripts/audit_discovery.py --tokenizer artifacts/gemma-tokenizer/tokenizer.json
+```
+
+The [audit](../src/publication/audit.py) recomputes discovery coordinates, example rows, ordered prompts and the raw activation bands. Its length probe uses the longest validation observation and the longest audited answer in a reversed-description prompt. The probe excludes the chat template, and the [GGUF tokenizer](https://github.com/ggml-org/llama.cpp/blob/master/conversion/gemma.py) can differ. The serving logs remain the reference for actual context use.
+
 ```powershell
 uv run python run.py test
 uv run python run.py score
