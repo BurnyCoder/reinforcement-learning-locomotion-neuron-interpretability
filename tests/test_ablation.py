@@ -80,9 +80,13 @@ def test_aggregate_and_print_check_all_extended_arms():
     from publication.heldout import Results
 
     data, target = fixture()
+    data["d25"][:, 1] = [1.0, 3.0]
+    data["d25"][:, 2] = [0.0, 0.5]
     row = summarize_start(data, target)
     target["recovery"] = {k: {"hit": v["hit"]} for k, v in row.items()}
     target["extended"] = aggregate([row, row], target)
+    assert target["extended"]["goal"]["shift25"] == [2.0] * 3
+    assert target["extended"]["swap"]["shift25"] == [0.25] * 3
     assert target["extended"]["swap"]["versus_peers"] == [-1 / 16] * 3
     summary = Results()
     describe(summary, target)
