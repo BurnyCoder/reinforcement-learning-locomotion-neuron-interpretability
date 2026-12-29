@@ -249,6 +249,41 @@ def inventory(root, status, score, edits, lang):
     return rows
 
 
+def pilot_example(folder, fitted):
+    """Trace the first pilot at its actual sample times. Only test starts supply scores."""
+    import numpy as np
+
+    from locomotion.freeze import fingerprint
+
+    from .heldout import tree_response
+
+    path = folder / "pilot/sample.npz"
+    pilot = read(path.with_name("summary.json"))
+    if fingerprint(path) != pilot["sample_digest"]:
+        raise ValueError("Changed pilot display sample")
+    widths = pilot["widths"]
+    with np.load(path) as a:
+        rows = np.flatnonzero(a["start"] == 0)
+        obs = a["obs"][rows]
+        hidden = np.column_stack([a[f"h{i}"][rows] for i in range(len(widths))])
+        result = {
+            "frame": a["frame"][rows].tolist(),
+            "obs": obs.tolist(),
+            "hidden": hidden.tolist(),
+            "action": a["action"][rows].tolist(),
+            "fields": pilot["fields"],
+        }
+    if fitted:
+        preds = []
+        for i in range(len(widths)):
+            layer = read(folder / f"rules/layer-{i}.json")
+            for j, tree in enumerate(layer["rules"]):
+                y = tree_response(tree, obs) if tree else np.zeros(len(obs))
+                preds.append(y * layer["std"][j] + layer["mean"][j])
+        result["pred"] = np.column_stack(preds).tolist()
+    return result
+
+
 def attach(root, data):
     """Prepare browser evidence without adding control rows to the neuron count."""
     output = []
@@ -260,6 +295,8 @@ def attach(root, data):
         details = {"key": row["key"], "units": inventory(folder, row, score, edits, language)}
         if row["rules_scored"]:
             details.update(primary=score["primary"], secondary=score["secondary"])
+        if "pilot" in row["trials"]:
+            details["example"] = pilot_example(folder, bool(row["inventory"]))
         if row["language_scored"]:
             details["language"] = language
         if edits.get("complete"):
