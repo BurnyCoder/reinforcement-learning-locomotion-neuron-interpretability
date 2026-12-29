@@ -1,5 +1,5 @@
 <!-- run-record -->
-# Swimmer · Pilot complete
+# Swimmer · Controls complete
 
 [Checkpoint](https://huggingface.co/sb3/ppo-Swimmer-v3/tree/33f1057630e96cd29243427647653bf2179864f4) · [Raw records](../../../results/transfer/swimmer/) · [Protocol and design choices](../../transfer-protocol.md) · [Resource use](../../progress.md) · [Interpretation](learnings.md)
 
@@ -10,8 +10,12 @@ The Stable Baselines3 1.5.1a8 reference comparison covered 32,000 decisions, 4,0
 | Phase or arm | Starts | Speed | Steps | Return | Falls | Cap |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | pilot | 32 | 0.2698 | 1000.0 | 269.64 | 0 | 32 |
+| zero | 32 | -0.0022 | 1000.0 | -2.22 | 0 | 32 |
+| random | 32 | -0.0027 | 1000.0 | -2.81 | 0 | 32 |
 
-The offline trajectory audit covered 32,000 commands across the following phases (pilot). It checked arrivals, stops, speed, return totals and the sampling indices from the archives.
+Zero and uniform random actions use the intact pilot's reset seeds. Contrasts use forward speed. The original minus control estimates with paired 95% intervals are +0.272 (+0.26585 to +0.27785) for zero and +0.27252 (+0.26783 to +0.27709) for random.
+
+The offline trajectory audit covered 96,000 commands across the following phases (pilot, controls). It checked arrivals, stops, speed, return totals and the sampling indices from the archives.
 
 In the intact pilot, 48.33% of motor values were exactly at a command limit. The maximum discrepancy from computing the output constraint in double precision was 0.
 <!-- end-run-record -->

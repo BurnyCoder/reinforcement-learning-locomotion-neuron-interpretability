@@ -1,0 +1,1498 @@
+{
+  "key": "swimmer",
+  "stage": "controls",
+  "complete": true,
+  "pass": true,
+  "summary": {
+    "actor": {
+      "starts": 32,
+      "decisions": 32000,
+      "first_median": null,
+      "arrived": 0,
+      "fell": 0,
+      "cap": 32,
+      "steps": {
+        "mean": 1000.0,
+        "sd": 0.0
+      },
+      "return": {
+        "mean": 269.64034014057387,
+        "sd": 6.106537492153321
+      },
+      "speed": {
+        "mean": 0.2697788718914247,
+        "sd": 0.006110826756148728
+      },
+      "reference": {
+        "decisions": 32000,
+        "motors": 64000,
+        "hidden_values": 4096000,
+        "max_scaled_error": 0.0,
+        "max_hidden_error": 0.0,
+        "max_raw_error": 0.0,
+        "max_action_error": 0.0,
+        "tolerance": 1e-06,
+        "pass": true
+      }
+    },
+    "zero": {
+      "starts": 32,
+      "decisions": 32000,
+      "first_median": null,
+      "arrived": 0,
+      "fell": 0,
+      "cap": 32,
+      "steps": {
+        "mean": 1000.0,
+        "sd": 0.0
+      },
+      "return": {
+        "mean": -2.220964639061551,
+        "sd": 18.84104545921578
+      },
+      "speed": {
+        "mean": -0.002220964639061551,
+        "sd": 0.01884104545921578
+      }
+    },
+    "random": {
+      "starts": 32,
+      "decisions": 32000,
+      "first_median": null,
+      "arrived": 0,
+      "fell": 0,
+      "cap": 32,
+      "steps": {
+        "mean": 1000.0,
+        "sd": 0.0
+      },
+      "return": {
+        "mean": -2.809989585374708,
+        "sd": 13.347123996214782
+      },
+      "speed": {
+        "mean": -0.0027431666128357275,
+        "sd": 0.013346985444152226
+      }
+    }
+  },
+  "rows": {
+    "actor": [
+      {
+        "seed": 3461169299,
+        "steps": 1000,
+        "return": 275.10853650831064,
+        "arrived": false,
+        "first": null,
+        "fell": false,
+        "cap": true,
+        "speed": 0.27525035693946,
+        "reference": {
+          "decisions": 1000,
+          "motors": 2000,
+          "hidden_values": 128000,
+          "max_scaled_error": 0.0,
+          "max_hidden_error": 0.0,
+          "max_raw_error": 0.0,
+          "max_action_error": 0.0,
+          "tolerance": 1e-06,
+          "pass": true
+        }
+      },
+      {
+        "seed": 2789313315,
+        "steps": 1000,
+        "return": 263.44216213620507,
+        "arrived": false,
+        "first": null,
+        "fell": false,
+        "cap": true,
+        "speed": 0.2635755019619723,
+        "reference": {
+          "decisions": 1000,
+          "motors": 2000,
+          "hidden_values": 128000,
+          "max_scaled_error": 0.0,
+          "max_hidden_error": 0.0,
+          "max_raw_error": 0.0,
+          "max_action_error": 0.0,
+          "tolerance": 1e-06,
+          "pass": true
+        }
+      },
+      {
+        "seed": 1399017023,
+        "steps": 1000,
+        "return": 274.2547123129069,
+        "arrived": false,
+        "first": null,
+        "fell": false,
+        "cap": true,
+        "speed": 0.2743969428273039,
+        "reference": {
+          "decisions": 1000,
+          "motors": 2000,
+          "hidden_values": 128000,
+          "max_scaled_error": 0.0,
+          "max_hidden_error": 0.0,
+          "max_raw_error": 0.0,
+          "max_action_error": 0.0,
+          "tolerance": 1e-06,
+          "pass": true
+        }
+      },
+      {
+        "seed": 29204094,
+        "steps": 1000,
+        "return": 261.1610774657844,
+        "arrived": false,
+        "first": null,
+        "fell": false,
+        "cap": true,
+        "speed": 0.26129476416585573,
+        "reference": {
+          "decisions": 1000,
+          "motors": 2000,
+          "hidden_values": 128000,
+          "max_scaled_error": 0.0,
+          "max_hidden_error": 0.0,
+          "max_raw_error": 0.0,
+          "max_action_error": 0.0,
+          "tolerance": 1e-06,
+          "pass": true
+        }
+      },
+      {
+        "seed": 2152853197,
+        "steps": 1000,
+        "return": 273.4039013877032,
+        "arrived": false,
+        "first": null,
+        "fell": false,
+        "cap": true,
+        "speed": 0.2735463303819572,
+        "reference": {
+          "decisions": 1000,
+          "motors": 2000,
+          "hidden_values": 128000,
+          "max_scaled_error": 0.0,
+          "max_hidden_error": 0.0,
+          "max_raw_error": 0.0,
+          "max_action_error": 0.0,
+          "tolerance": 1e-06,
+          "pass": true
+        }
+      },
+      {
+        "seed": 148796706,
+        "steps": 1000,
+        "return": 272.8474782774953,
+        "arrived": false,
+        "first": null,
+        "fell": false,
+        "cap": true,
+        "speed": 0.2729895766775575,
+        "reference": {
+          "decisions": 1000,
+          "motors": 2000,
+          "hidden_values": 128000,
+          "max_scaled_error": 0.0,
+          "max_hidden_error": 0.0,
+          "max_raw_error": 0.0,
+          "max_action_error": 0.0,
+          "tolerance": 1e-06,
+          "pass": true
+        }
+      },
+      {
+        "seed": 3727865801,
+        "steps": 1000,
+        "return": 276.7869707101393,
+        "arrived": false,
+        "first": null,
+        "fell": false,
+        "cap": true,
+        "speed": 0.2769285127940092,
+        "reference": {
+          "decisions": 1000,
+          "motors": 2000,
+          "hidden_values": 128000,
+          "max_scaled_error": 0.0,
+          "max_hidden_error": 0.0,
+          "max_raw_error": 0.0,
+          "max_action_error": 0.0,
+          "tolerance": 1e-06,
+          "pass": true
+        }
+      },
+      {
+        "seed": 2350686186,
+        "steps": 1000,
+        "return": 262.0708579150208,
+        "arrived": false,
+        "first": null,
+        "fell": false,
+        "cap": true,
+        "speed": 0.2622043140534175,
+        "reference": {
+          "decisions": 1000,
+          "motors": 2000,
+          "hidden_values": 128000,
+          "max_scaled_error": 0.0,
+          "max_hidden_error": 0.0,
+          "max_raw_error": 0.0,
+          "max_action_error": 0.0,
+          "tolerance": 1e-06,
+          "pass": true
+        }
+      },
+      {
+        "seed": 1936938612,
+        "steps": 1000,
+        "return": 263.2679315177529,
+        "arrived": false,
+        "first": null,
+        "fell": false,
+        "cap": true,
+        "speed": 0.2634017350023149,
+        "reference": {
+          "decisions": 1000,
+          "motors": 2000,
+          "hidden_values": 128000,
+          "max_scaled_error": 0.0,
+          "max_hidden_error": 0.0,
+          "max_raw_error": 0.0,
+          "max_action_error": 0.0,
+          "tolerance": 1e-06,
+          "pass": true
+        }
+      },
+      {
+        "seed": 241285391,
+        "steps": 1000,
+        "return": 276.25189554409627,
+        "arrived": false,
+        "first": null,
+        "fell": false,
+        "cap": true,
+        "speed": 0.2763933335270106,
+        "reference": {
+          "decisions": 1000,
+          "motors": 2000,
+          "hidden_values": 128000,
+          "max_scaled_error": 0.0,
+          "max_hidden_error": 0.0,
+          "max_raw_error": 0.0,
+          "max_action_error": 0.0,
+          "tolerance": 1e-06,
+          "pass": true
+        }
+      },
+      {
+        "seed": 3900510878,
+        "steps": 1000,
+        "return": 262.07559779658607,
+        "arrived": false,
+        "first": null,
+        "fell": false,
+        "cap": true,
+        "speed": 0.26220901414018705,
+        "reference": {
+          "decisions": 1000,
+          "motors": 2000,
+          "hidden_values": 128000,
+          "max_scaled_error": 0.0,
+          "max_hidden_error": 0.0,
+          "max_raw_error": 0.0,
+          "max_action_error": 0.0,
+          "tolerance": 1e-06,
+          "pass": true
+        }
+      },
+      {
+        "seed": 3627392537,
+        "steps": 1000,
+        "return": 273.5352274034199,
+        "arrived": false,
+        "first": null,
+        "fell": false,
+        "cap": true,
+        "speed": 0.27367758171979084,
+        "reference": {
+          "decisions": 1000,
+          "motors": 2000,
+          "hidden_values": 128000,
+          "max_scaled_error": 0.0,
+          "max_hidden_error": 0.0,
+          "max_raw_error": 0.0,
+          "max_action_error": 0.0,
+          "tolerance": 1e-06,
+          "pass": true
+        }
+      },
+      {
+        "seed": 2080954277,
+        "steps": 1000,
+        "return": 274.98498659756626,
+        "arrived": false,
+        "first": null,
+        "fell": false,
+        "cap": true,
+        "speed": 0.27512741527967177,
+        "reference": {
+          "decisions": 1000,
+          "motors": 2000,
+          "hidden_values": 128000,
+          "max_scaled_error": 0.0,
+          "max_hidden_error": 0.0,
+          "max_raw_error": 0.0,
+          "max_action_error": 0.0,
+          "tolerance": 1e-06,
+          "pass": true
+        }
+      },
+      {
+        "seed": 696525673,
+        "steps": 1000,
+        "return": 276.07507749062177,
+        "arrived": false,
+        "first": null,
+        "fell": false,
+        "cap": true,
+        "speed": 0.2762165887313097,
+        "reference": {
+          "decisions": 1000,
+          "motors": 2000,
+          "hidden_values": 128000,
+          "max_scaled_error": 0.0,
+          "max_hidden_error": 0.0,
+          "max_raw_error": 0.0,
+          "max_action_error": 0.0,
+          "tolerance": 1e-06,
+          "pass": true
+        }
+      },
+      {
+        "seed": 959429835,
+        "steps": 1000,
+        "return": 264.55574713766674,
+        "arrived": false,
+        "first": null,
+        "fell": false,
+        "cap": true,
+        "speed": 0.2646885589805263,
+        "reference": {
+          "decisions": 1000,
+          "motors": 2000,
+          "hidden_values": 128000,
+          "max_scaled_error": 0.0,
+          "max_hidden_error": 0.0,
+          "max_raw_error": 0.0,
+          "max_action_error": 0.0,
+          "tolerance": 1e-06,
+          "pass": true
+        }
+      },
+      {
+        "seed": 2126626886,
+        "steps": 1000,
+        "return": 273.9286357386592,
+        "arrived": false,
+        "first": null,
+        "fell": false,
+        "cap": true,
+        "speed": 0.27407111018712105,
+        "reference": {
+          "decisions": 1000,
+          "motors": 2000,
+          "hidden_values": 128000,
+          "max_scaled_error": 0.0,
+          "max_hidden_error": 0.0,
+          "max_raw_error": 0.0,
+          "max_action_error": 0.0,
+          "tolerance": 1e-06,
+          "pass": true
+        }
+      },
+      {
+        "seed": 910950076,
+        "steps": 1000,
+        "return": 275.05755993190587,
+        "arrived": false,
+        "first": null,
+        "fell": false,
+        "cap": true,
+        "speed": 0.2751999850118803,
+        "reference": {
+          "decisions": 1000,
+          "motors": 2000,
+          "hidden_values": 128000,
+          "max_scaled_error": 0.0,
+          "max_hidden_error": 0.0,
+          "max_raw_error": 0.0,
+          "max_action_error": 0.0,
+          "tolerance": 1e-06,
+          "pass": true
+        }
+      },
+      {
+        "seed": 2569407847,
+        "steps": 1000,
+        "return": 261.56706687335827,
+        "arrived": false,
+        "first": null,
+        "fell": false,
+        "cap": true,
+        "speed": 0.26170022578991475,
+        "reference": {
+          "decisions": 1000,
+          "motors": 2000,
+          "hidden_values": 128000,
+          "max_scaled_error": 0.0,
+          "max_hidden_error": 0.0,
+          "max_raw_error": 0.0,
+          "max_action_error": 0.0,
+          "tolerance": 1e-06,
+          "pass": true
+        }
+      },
+      {
+        "seed": 3381028292,
+        "steps": 1000,
+        "return": 261.2069303991453,
+        "arrived": false,
+        "first": null,
+        "fell": false,
+        "cap": true,
+        "speed": 0.2613396668922158,
+        "reference": {
+          "decisions": 1000,
+          "motors": 2000,
+          "hidden_values": 128000,
+          "max_scaled_error": 0.0,
+          "max_hidden_error": 0.0,
+          "max_raw_error": 0.0,
+          "max_action_error": 0.0,
+          "tolerance": 1e-06,
+          "pass": true
+        }
+      },
+      {
+        "seed": 2647510,
+        "steps": 1000,
+        "return": 274.5142462826958,
+        "arrived": false,
+        "first": null,
+        "fell": false,
+        "cap": true,
+        "speed": 0.2746562868253727,
+        "reference": {
+          "decisions": 1000,
+          "motors": 2000,
+          "hidden_values": 128000,
+          "max_scaled_error": 0.0,
+          "max_hidden_error": 0.0,
+          "max_raw_error": 0.0,
+          "max_action_error": 0.0,
+          "tolerance": 1e-06,
+          "pass": true
+        }
+      },
+      {
+        "seed": 2874132115,
+        "steps": 1000,
+        "return": 275.6305303899692,
+        "arrived": false,
+        "first": null,
+        "fell": false,
+        "cap": true,
+        "speed": 0.2757720044013848,
+        "reference": {
+          "decisions": 1000,
+          "motors": 2000,
+          "hidden_values": 128000,
+          "max_scaled_error": 0.0,
+          "max_hidden_error": 0.0,
+          "max_raw_error": 0.0,
+          "max_action_error": 0.0,
+          "tolerance": 1e-06,
+          "pass": true
+        }
+      },
+      {
+        "seed": 2367603950,
+        "steps": 1000,
+        "return": 273.2442800279873,
+        "arrived": false,
+        "first": null,
+        "fell": false,
+        "cap": true,
+        "speed": 0.27338652923150236,
+        "reference": {
+          "decisions": 1000,
+          "motors": 2000,
+          "hidden_values": 128000,
+          "max_scaled_error": 0.0,
+          "max_hidden_error": 0.0,
+          "max_raw_error": 0.0,
+          "max_action_error": 0.0,
+          "tolerance": 1e-06,
+          "pass": true
+        }
+      },
+      {
+        "seed": 613037319,
+        "steps": 1000,
+        "return": 274.1448857812079,
+        "arrived": false,
+        "first": null,
+        "fell": false,
+        "cap": true,
+        "speed": 0.27428719983050104,
+        "reference": {
+          "decisions": 1000,
+          "motors": 2000,
+          "hidden_values": 128000,
+          "max_scaled_error": 0.0,
+          "max_hidden_error": 0.0,
+          "max_raw_error": 0.0,
+          "max_action_error": 0.0,
+          "tolerance": 1e-06,
+          "pass": true
+        }
+      },
+      {
+        "seed": 1110541493,
+        "steps": 1000,
+        "return": 272.92386031149977,
+        "arrived": false,
+        "first": null,
+        "fell": false,
+        "cap": true,
+        "speed": 0.27306647500420755,
+        "reference": {
+          "decisions": 1000,
+          "motors": 2000,
+          "hidden_values": 128000,
+          "max_scaled_error": 0.0,
+          "max_hidden_error": 0.0,
+          "max_raw_error": 0.0,
+          "max_action_error": 0.0,
+          "tolerance": 1e-06,
+          "pass": true
+        }
+      },
+      {
+        "seed": 516988115,
+        "steps": 1000,
+        "return": 273.2469204690277,
+        "arrived": false,
+        "first": null,
+        "fell": false,
+        "cap": true,
+        "speed": 0.27338938883865815,
+        "reference": {
+          "decisions": 1000,
+          "motors": 2000,
+          "hidden_values": 128000,
+          "max_scaled_error": 0.0,
+          "max_hidden_error": 0.0,
+          "max_raw_error": 0.0,
+          "max_action_error": 0.0,
+          "tolerance": 1e-06,
+          "pass": true
+        }
+      },
+      {
+        "seed": 608556869,
+        "steps": 1000,
+        "return": 262.5483910040696,
+        "arrived": false,
+        "first": null,
+        "fell": false,
+        "cap": true,
+        "speed": 0.26268138598378454,
+        "reference": {
+          "decisions": 1000,
+          "motors": 2000,
+          "hidden_values": 128000,
+          "max_scaled_error": 0.0,
+          "max_hidden_error": 0.0,
+          "max_raw_error": 0.0,
+          "max_action_error": 0.0,
+          "tolerance": 1e-06,
+          "pass": true
+        }
+      },
+      {
+        "seed": 1020126891,
+        "steps": 1000,
+        "return": 262.5808355796116,
+        "arrived": false,
+        "first": null,
+        "fell": false,
+        "cap": true,
+        "speed": 0.2627144573693663,
+        "reference": {
+          "decisions": 1000,
+          "motors": 2000,
+          "hidden_values": 128000,
+          "max_scaled_error": 0.0,
+          "max_hidden_error": 0.0,
+          "max_raw_error": 0.0,
+          "max_action_error": 0.0,
+          "tolerance": 1e-06,
+          "pass": true
+        }
+      },
+      {
+        "seed": 1543029537,
+        "steps": 1000,
+        "return": 263.3150294632166,
+        "arrived": false,
+        "first": null,
+        "fell": false,
+        "cap": true,
+        "speed": 0.2634478561630673,
+        "reference": {
+          "decisions": 1000,
+          "motors": 2000,
+          "hidden_values": 128000,
+          "max_scaled_error": 0.0,
+          "max_hidden_error": 0.0,
+          "max_raw_error": 0.0,
+          "max_action_error": 0.0,
+          "tolerance": 1e-06,
+          "pass": true
+        }
+      },
+      {
+        "seed": 2100624696,
+        "steps": 1000,
+        "return": 276.1605752727577,
+        "arrived": false,
+        "first": null,
+        "fell": false,
+        "cap": true,
+        "speed": 0.27630222202041554,
+        "reference": {
+          "decisions": 1000,
+          "motors": 2000,
+          "hidden_values": 128000,
+          "max_scaled_error": 0.0,
+          "max_hidden_error": 0.0,
+          "max_raw_error": 0.0,
+          "max_action_error": 0.0,
+          "tolerance": 1e-06,
+          "pass": true
+        }
+      },
+      {
+        "seed": 2271372244,
+        "steps": 1000,
+        "return": 273.9379457432856,
+        "arrived": false,
+        "first": null,
+        "fell": false,
+        "cap": true,
+        "speed": 0.274080630270907,
+        "reference": {
+          "decisions": 1000,
+          "motors": 2000,
+          "hidden_values": 128000,
+          "max_scaled_error": 0.0,
+          "max_hidden_error": 0.0,
+          "max_raw_error": 0.0,
+          "max_action_error": 0.0,
+          "tolerance": 1e-06,
+          "pass": true
+        }
+      },
+      {
+        "seed": 2969278487,
+        "steps": 1000,
+        "return": 261.8945419754208,
+        "arrived": false,
+        "first": null,
+        "fell": false,
+        "cap": true,
+        "speed": 0.26202772628092463,
+        "reference": {
+          "decisions": 1000,
+          "motors": 2000,
+          "hidden_values": 128000,
+          "max_scaled_error": 0.0,
+          "max_hidden_error": 0.0,
+          "max_raw_error": 0.0,
+          "max_action_error": 0.0,
+          "tolerance": 1e-06,
+          "pass": true
+        }
+      },
+      {
+        "seed": 41250315,
+        "steps": 1000,
+        "return": 262.76648905326965,
+        "arrived": false,
+        "first": null,
+        "fell": false,
+        "cap": true,
+        "speed": 0.26290022324202267,
+        "reference": {
+          "decisions": 1000,
+          "motors": 2000,
+          "hidden_values": 128000,
+          "max_scaled_error": 0.0,
+          "max_hidden_error": 0.0,
+          "max_raw_error": 0.0,
+          "max_action_error": 0.0,
+          "tolerance": 1e-06,
+          "pass": true
+        }
+      }
+    ],
+    "zero": [
+      {
+        "seed": 3461169299,
+        "steps": 1000,
+        "return": 6.9415192742528715,
+        "arrived": false,
+        "first": null,
+        "fell": false,
+        "cap": true,
+        "speed": 0.006941519274252872
+      },
+      {
+        "seed": 2789313315,
+        "steps": 1000,
+        "return": 21.88696640264298,
+        "arrived": false,
+        "first": null,
+        "fell": false,
+        "cap": true,
+        "speed": 0.02188696640264298
+      },
+      {
+        "seed": 1399017023,
+        "steps": 1000,
+        "return": 17.616122454519033,
+        "arrived": false,
+        "first": null,
+        "fell": false,
+        "cap": true,
+        "speed": 0.01761612245451903
+      },
+      {
+        "seed": 29204094,
+        "steps": 1000,
+        "return": -27.18436166721837,
+        "arrived": false,
+        "first": null,
+        "fell": false,
+        "cap": true,
+        "speed": -0.02718436166721837
+      },
+      {
+        "seed": 2152853197,
+        "steps": 1000,
+        "return": -14.29442956016277,
+        "arrived": false,
+        "first": null,
+        "fell": false,
+        "cap": true,
+        "speed": -0.01429442956016277
+      },
+      {
+        "seed": 148796706,
+        "steps": 1000,
+        "return": -19.794421077180246,
+        "arrived": false,
+        "first": null,
+        "fell": false,
+        "cap": true,
+        "speed": -0.019794421077180244
+      },
+      {
+        "seed": 3727865801,
+        "steps": 1000,
+        "return": 18.188195102016945,
+        "arrived": false,
+        "first": null,
+        "fell": false,
+        "cap": true,
+        "speed": 0.018188195102016944
+      },
+      {
+        "seed": 2350686186,
+        "steps": 1000,
+        "return": -15.514286181371052,
+        "arrived": false,
+        "first": null,
+        "fell": false,
+        "cap": true,
+        "speed": -0.015514286181371054
+      },
+      {
+        "seed": 1936938612,
+        "steps": 1000,
+        "return": 24.653509378135876,
+        "arrived": false,
+        "first": null,
+        "fell": false,
+        "cap": true,
+        "speed": 0.024653509378135877
+      },
+      {
+        "seed": 241285391,
+        "steps": 1000,
+        "return": 13.897789763504313,
+        "arrived": false,
+        "first": null,
+        "fell": false,
+        "cap": true,
+        "speed": 0.013897789763504314
+      },
+      {
+        "seed": 3900510878,
+        "steps": 1000,
+        "return": -12.324950869912634,
+        "arrived": false,
+        "first": null,
+        "fell": false,
+        "cap": true,
+        "speed": -0.012324950869912633
+      },
+      {
+        "seed": 3627392537,
+        "steps": 1000,
+        "return": -14.581643819903128,
+        "arrived": false,
+        "first": null,
+        "fell": false,
+        "cap": true,
+        "speed": -0.014581643819903128
+      },
+      {
+        "seed": 2080954277,
+        "steps": 1000,
+        "return": 25.94102831248074,
+        "arrived": false,
+        "first": null,
+        "fell": false,
+        "cap": true,
+        "speed": 0.02594102831248074
+      },
+      {
+        "seed": 696525673,
+        "steps": 1000,
+        "return": 22.225075984749235,
+        "arrived": false,
+        "first": null,
+        "fell": false,
+        "cap": true,
+        "speed": 0.022225075984749237
+      },
+      {
+        "seed": 959429835,
+        "steps": 1000,
+        "return": 24.541840879591916,
+        "arrived": false,
+        "first": null,
+        "fell": false,
+        "cap": true,
+        "speed": 0.024541840879591915
+      },
+      {
+        "seed": 2126626886,
+        "steps": 1000,
+        "return": -6.912073883985881,
+        "arrived": false,
+        "first": null,
+        "fell": false,
+        "cap": true,
+        "speed": -0.0069120738839858805
+      },
+      {
+        "seed": 910950076,
+        "steps": 1000,
+        "return": 21.979475336841475,
+        "arrived": false,
+        "first": null,
+        "fell": false,
+        "cap": true,
+        "speed": 0.021979475336841477
+      },
+      {
+        "seed": 2569407847,
+        "steps": 1000,
+        "return": -27.73522869194396,
+        "arrived": false,
+        "first": null,
+        "fell": false,
+        "cap": true,
+        "speed": -0.027735228691943958
+      },
+      {
+        "seed": 3381028292,
+        "steps": 1000,
+        "return": -26.199234703218565,
+        "arrived": false,
+        "first": null,
+        "fell": false,
+        "cap": true,
+        "speed": -0.02619923470321856
+      },
+      {
+        "seed": 2647510,
+        "steps": 1000,
+        "return": -10.435024373764989,
+        "arrived": false,
+        "first": null,
+        "fell": false,
+        "cap": true,
+        "speed": -0.010435024373764989
+      },
+      {
+        "seed": 2874132115,
+        "steps": 1000,
+        "return": -1.3012048496879036,
+        "arrived": false,
+        "first": null,
+        "fell": false,
+        "cap": true,
+        "speed": -0.0013012048496879036
+      },
+      {
+        "seed": 2367603950,
+        "steps": 1000,
+        "return": -20.666812572559493,
+        "arrived": false,
+        "first": null,
+        "fell": false,
+        "cap": true,
+        "speed": -0.02066681257255949
+      },
+      {
+        "seed": 613037319,
+        "steps": 1000,
+        "return": -19.5000940536954,
+        "arrived": false,
+        "first": null,
+        "fell": false,
+        "cap": true,
+        "speed": -0.019500094053695398
+      },
+      {
+        "seed": 1110541493,
+        "steps": 1000,
+        "return": -19.723436480715343,
+        "arrived": false,
+        "first": null,
+        "fell": false,
+        "cap": true,
+        "speed": -0.019723436480715346
+      },
+      {
+        "seed": 516988115,
+        "steps": 1000,
+        "return": -12.615631717435043,
+        "arrived": false,
+        "first": null,
+        "fell": false,
+        "cap": true,
+        "speed": -0.012615631717435044
+      },
+      {
+        "seed": 608556869,
+        "steps": 1000,
+        "return": -15.978126230207938,
+        "arrived": false,
+        "first": null,
+        "fell": false,
+        "cap": true,
+        "speed": -0.015978126230207938
+      },
+      {
+        "seed": 1020126891,
+        "steps": 1000,
+        "return": -19.49731798800225,
+        "arrived": false,
+        "first": null,
+        "fell": false,
+        "cap": true,
+        "speed": -0.019497317988002253
+      },
+      {
+        "seed": 1543029537,
+        "steps": 1000,
+        "return": -0.26651157665536807,
+        "arrived": false,
+        "first": null,
+        "fell": false,
+        "cap": true,
+        "speed": -0.0002665115766553681
+      },
+      {
+        "seed": 2100624696,
+        "steps": 1000,
+        "return": 24.791934642099548,
+        "arrived": false,
+        "first": null,
+        "fell": false,
+        "cap": true,
+        "speed": 0.02479193464209955
+      },
+      {
+        "seed": 2271372244,
+        "steps": 1000,
+        "return": 5.697494794204321,
+        "arrived": false,
+        "first": null,
+        "fell": false,
+        "cap": true,
+        "speed": 0.00569749479420432
+      },
+      {
+        "seed": 2969278487,
+        "steps": 1000,
+        "return": -25.302232813302396,
+        "arrived": false,
+        "first": null,
+        "fell": false,
+        "cap": true,
+        "speed": -0.025302232813302395
+      },
+      {
+        "seed": 41250315,
+        "steps": 1000,
+        "return": 10.395202335913837,
+        "arrived": false,
+        "first": null,
+        "fell": false,
+        "cap": true,
+        "speed": 0.01039520233591384
+      }
+    ],
+    "random": [
+      {
+        "seed": 3461169299,
+        "steps": 1000,
+        "return": 0.8758119831054807,
+        "arrived": false,
+        "first": null,
+        "fell": false,
+        "cap": true,
+        "speed": 0.000941379118960017
+      },
+      {
+        "seed": 2789313315,
+        "steps": 1000,
+        "return": 8.93641800778717,
+        "arrived": false,
+        "first": null,
+        "fell": false,
+        "cap": true,
+        "speed": 0.00900337254988844
+      },
+      {
+        "seed": 1399017023,
+        "steps": 1000,
+        "return": -6.156755823592228,
+        "arrived": false,
+        "first": null,
+        "fell": false,
+        "cap": true,
+        "speed": -0.00609121511052112
+      },
+      {
+        "seed": 29204094,
+        "steps": 1000,
+        "return": -29.3852825574484,
+        "arrived": false,
+        "first": null,
+        "fell": false,
+        "cap": true,
+        "speed": -0.02931765713835603
+      },
+      {
+        "seed": 2152853197,
+        "steps": 1000,
+        "return": -2.9185632035219005,
+        "arrived": false,
+        "first": null,
+        "fell": false,
+        "cap": true,
+        "speed": -0.002852279491478377
+      },
+      {
+        "seed": 148796706,
+        "steps": 1000,
+        "return": -15.862207801336925,
+        "arrived": false,
+        "first": null,
+        "fell": false,
+        "cap": true,
+        "speed": -0.015793520766137114
+      },
+      {
+        "seed": 3727865801,
+        "steps": 1000,
+        "return": 5.99842493948317,
+        "arrived": false,
+        "first": null,
+        "fell": false,
+        "cap": true,
+        "speed": 0.006064281574278087
+      },
+      {
+        "seed": 2350686186,
+        "steps": 1000,
+        "return": 24.633149972002574,
+        "arrived": false,
+        "first": null,
+        "fell": false,
+        "cap": true,
+        "speed": 0.024700117614628814
+      },
+      {
+        "seed": 1936938612,
+        "steps": 1000,
+        "return": -1.3434377061925193,
+        "arrived": false,
+        "first": null,
+        "fell": false,
+        "cap": true,
+        "speed": -0.0012775743486846216
+      },
+      {
+        "seed": 241285391,
+        "steps": 1000,
+        "return": 4.647571516915274,
+        "arrived": false,
+        "first": null,
+        "fell": false,
+        "cap": true,
+        "speed": 0.004714853511351656
+      },
+      {
+        "seed": 3900510878,
+        "steps": 1000,
+        "return": 0.7245026653266899,
+        "arrived": false,
+        "first": null,
+        "fell": false,
+        "cap": true,
+        "speed": 0.0007920686368243932
+      },
+      {
+        "seed": 3627392537,
+        "steps": 1000,
+        "return": 8.38836892791357,
+        "arrived": false,
+        "first": null,
+        "fell": false,
+        "cap": true,
+        "speed": 0.008457148008742732
+      },
+      {
+        "seed": 2080954277,
+        "steps": 1000,
+        "return": -5.789471718646219,
+        "arrived": false,
+        "first": null,
+        "fell": false,
+        "cap": true,
+        "speed": -0.00572290366882694
+      },
+      {
+        "seed": 696525673,
+        "steps": 1000,
+        "return": 15.940844895783309,
+        "arrived": false,
+        "first": null,
+        "fell": false,
+        "cap": true,
+        "speed": 0.016007768828609086
+      },
+      {
+        "seed": 959429835,
+        "steps": 1000,
+        "return": 6.27773120757048,
+        "arrived": false,
+        "first": null,
+        "fell": false,
+        "cap": true,
+        "speed": 0.006345779829480874
+      },
+      {
+        "seed": 2126626886,
+        "steps": 1000,
+        "return": 18.746889765173506,
+        "arrived": false,
+        "first": null,
+        "fell": false,
+        "cap": true,
+        "speed": 0.018814756893500297
+      },
+      {
+        "seed": 910950076,
+        "steps": 1000,
+        "return": -0.869881957245151,
+        "arrived": false,
+        "first": null,
+        "fell": false,
+        "cap": true,
+        "speed": -0.0008048242539477043
+      },
+      {
+        "seed": 2569407847,
+        "steps": 1000,
+        "return": 1.0009959057528888,
+        "arrived": false,
+        "first": null,
+        "fell": false,
+        "cap": true,
+        "speed": 0.001068633201440198
+      },
+      {
+        "seed": 3381028292,
+        "steps": 1000,
+        "return": -14.180406332655242,
+        "arrived": false,
+        "first": null,
+        "fell": false,
+        "cap": true,
+        "speed": -0.014112485381044582
+      },
+      {
+        "seed": 2647510,
+        "steps": 1000,
+        "return": -1.7205388932566983,
+        "arrived": false,
+        "first": null,
+        "fell": false,
+        "cap": true,
+        "speed": -0.0016535217882110147
+      },
+      {
+        "seed": 2874132115,
+        "steps": 1000,
+        "return": -18.50635489270244,
+        "arrived": false,
+        "first": null,
+        "fell": false,
+        "cap": true,
+        "speed": -0.018440160076790526
+      },
+      {
+        "seed": 2367603950,
+        "steps": 1000,
+        "return": -25.040393075220525,
+        "arrived": false,
+        "first": null,
+        "fell": false,
+        "cap": true,
+        "speed": -0.024972609723075252
+      },
+      {
+        "seed": 613037319,
+        "steps": 1000,
+        "return": -19.026116587939427,
+        "arrived": false,
+        "first": null,
+        "fell": false,
+        "cap": true,
+        "speed": -0.01895898610403051
+      },
+      {
+        "seed": 1110541493,
+        "steps": 1000,
+        "return": 22.80260842414866,
+        "arrived": false,
+        "first": null,
+        "fell": false,
+        "cap": true,
+        "speed": 0.02286839000365474
+      },
+      {
+        "seed": 516988115,
+        "steps": 1000,
+        "return": -12.27095112132908,
+        "arrived": false,
+        "first": null,
+        "fell": false,
+        "cap": true,
+        "speed": -0.012202568425428106
+      },
+      {
+        "seed": 608556869,
+        "steps": 1000,
+        "return": -19.868603671669817,
+        "arrived": false,
+        "first": null,
+        "fell": false,
+        "cap": true,
+        "speed": -0.019801327043673322
+      },
+      {
+        "seed": 1020126891,
+        "steps": 1000,
+        "return": -12.813120395510365,
+        "arrived": false,
+        "first": null,
+        "fell": false,
+        "cap": true,
+        "speed": -0.01274650309030954
+      },
+      {
+        "seed": 1543029537,
+        "steps": 1000,
+        "return": -10.428309496919175,
+        "arrived": false,
+        "first": null,
+        "fell": false,
+        "cap": true,
+        "speed": -0.010361922585294479
+      },
+      {
+        "seed": 2100624696,
+        "steps": 1000,
+        "return": -1.805225252462245,
+        "arrived": false,
+        "first": null,
+        "fell": false,
+        "cap": true,
+        "speed": -0.0017393121186046793
+      },
+      {
+        "seed": 2271372244,
+        "steps": 1000,
+        "return": -0.8595025877384721,
+        "arrived": false,
+        "first": null,
+        "fell": false,
+        "cap": true,
+        "speed": -0.0007950862675239981
+      },
+      {
+        "seed": 2969278487,
+        "steps": 1000,
+        "return": -14.705922870423018,
+        "arrived": false,
+        "first": null,
+        "fell": false,
+        "cap": true,
+        "speed": -0.01463993799651058
+      },
+      {
+        "seed": 41250315,
+        "steps": 1000,
+        "return": 4.658061002856414,
+        "arrived": false,
+        "first": null,
+        "fell": false,
+        "cap": true,
+        "speed": 0.004724513996345896
+      }
+    ]
+  },
+  "files": {
+    "zero/0000.npz": "b779a0130af6d37719d89bdb7de2db1def47db4363335afa282c982ea309b24b",
+    "zero/0001.npz": "16e55f077965f78969b3086ca964bfdcbe71d09731dbacb73f4829ea1e20af42",
+    "zero/0002.npz": "129e96b2d5eb22d9bde9ce5a7d3e41f2eae067c45b861442e9d05dd824cce728",
+    "zero/0003.npz": "e6bbcaef5c54dc5f43686c8b2083e06c529e90af9de98491dfe612a9c9af06a9",
+    "zero/0004.npz": "3b9a1d057e0b15ff01230ba52bb9bdfddf53d034aa7c51111c3345f19108968b",
+    "zero/0005.npz": "3527a8c8fbd932ac73ca45333f5c8616ab082ee616f726419b35fbb44cfdf033",
+    "zero/0006.npz": "a07d57f83c4e19600c1089df5acb4c129c59c0744dbc6dc40e6ba7c601fe1138",
+    "zero/0007.npz": "0418265d398650f219a50ea1febe2f73abb7fdf45c5117e1c7b8cfa71ec696b0",
+    "zero/0008.npz": "de8c9aa21b9a99d3357c48c59751f02c8f872be9f9761abdded512b0620b3d81",
+    "zero/0009.npz": "8d80e25cde816b7009c0245175ba861994797237803701c2e12e5f41962c3248",
+    "zero/0010.npz": "284dc182cb22ed289f9d08b11dfd23534ff6cd6db45c8ed040f0555d7aaeb8b1",
+    "zero/0011.npz": "f01551adc73a04b619d02867acd42e9cb9581355e5286b5aa88b4c44c7d7dc34",
+    "zero/0012.npz": "f9ae858c58703084857e77ec56e19b1dfbd0634e787b571f69e8e1f7f30bb74a",
+    "zero/0013.npz": "74472074943262f1a879ffb535c0c9eca134327609f916faf5350c58fdeb25b1",
+    "zero/0014.npz": "223f28d5dbec59d69bafe671b21ff7ec51c12d680fccac4ce7206069505f8b5e",
+    "zero/0015.npz": "9a1a1a8e36fe7f716c05451ef903e8de0a62c05f2dc1165e6d2a905e4bd83f7e",
+    "zero/0016.npz": "8ce03d0dd90eaa6fa48134c097e2fb72b1486496e6e9fd1bcc84036b4d13bbaa",
+    "zero/0017.npz": "eca7d4460b2bd0da3c0b887490f08b53c9b4669f5ffd227deea49af9c7764fd8",
+    "zero/0018.npz": "fdab3110ce33a0dcbc5b9aaf6aff0d93da00513aaf88fb6e9e8f6e71eaaf89a5",
+    "zero/0019.npz": "ee91a35e918fb45dad9c2bb31a6cc2ae9adb62ccac6c1b216423134e2eeec860",
+    "zero/0020.npz": "b6fe1453407de8e907431c183aa6454eac14c165fe1f78f35e81cae55da7ff44",
+    "zero/0021.npz": "851140451cc01c27b4f5a086ec2b1bfdff049934884db784d52ba48f430f93a6",
+    "zero/0022.npz": "823406a13007516301129bf33d12b0c72bdbfdfb6bee3e857361fc6989d44ebb",
+    "zero/0023.npz": "817e0bb80e07ac7097c94903ee71603613dab8ccf2689790dcc12bdf28d276d5",
+    "zero/0024.npz": "db055ad05bdbe4cc6e541ee478c79e32abb817dfbdb2aa4514f05e875cc9408a",
+    "zero/0025.npz": "a999b4e33de386069b846847f80a60506fedcc4c63eed4af96d788c3b9dee3e6",
+    "zero/0026.npz": "de25384cbc3dbb0bb43b91d773a55163da3581ad3d5d8490bf2a0d5631ff9bfc",
+    "zero/0027.npz": "36cdcdf54ab36f660567d673c2bdfc98fe1585d8ca992681e89c89b79f28bb6a",
+    "zero/0028.npz": "37c2d11e2a3c5f5996ea8df361e8158317ecdae3657789634e485ef08c2aaf3f",
+    "zero/0029.npz": "8ce9c89fecb5e31f503586d66c280dbc9437ff47c8bfad2cb629b97567676385",
+    "zero/0030.npz": "841bc84bbb6b0e2581a1e83d9da9a58e23fed7e3b507b4965787077ac87fcf12",
+    "zero/0031.npz": "942c3b3c84edc25fb5e28276276d6f1cd6558d961be1872e6c8a12d6fa4ec866",
+    "random/0000.npz": "c9d276a516838d36ad5413379d888152a2b4fea09c8014e5bab4c3a6326caaee",
+    "random/0001.npz": "898592b3a0863fc4c0dc74343e1f8dac014fab56aa4fb6b0b2a335a8d260885d",
+    "random/0002.npz": "13c570e08cc98d7f7d743fbeac6f0db65581ffb3132f669ae277b003dd9c0f4b",
+    "random/0003.npz": "ac7380b053ea008fbed7c8714f476ca881b78d07ac1bbd5b9548c06c7e008678",
+    "random/0004.npz": "b2be3ffd57290375d813b624b6386e4e6c3d9e04309e685624a0f97b84164d6b",
+    "random/0005.npz": "bf6592ee3297a23cb125d5c4cb20c9ce6e3923f08f37f6d12e59a0c5d441ebbd",
+    "random/0006.npz": "93b2c801768798a68422ae2989c14ae47f2040ee00fb301b21cd08e64083948c",
+    "random/0007.npz": "a2c8f8a045e1993d776961119f846aa9d39482a781473d381ec239b9515e6466",
+    "random/0008.npz": "e2c235e0f4b8211f24882578bfee091de1d407beab8b4482ea971d2d35f35068",
+    "random/0009.npz": "1b0ec95f860310b74507d4523e95fcf2da6210996e3f105f6fa9d57d955bf914",
+    "random/0010.npz": "56ffee6c42c2fc777d47e2e64e3417466e6607a79c5c6543f2204b89b176048f",
+    "random/0011.npz": "e7ff720768e24fd1476d2606c679729c3bc4ceb34606166d9dde51af0e6ecfde",
+    "random/0012.npz": "119733d1d220cb7a0c567122b3e843ce281fa0abcfd9f4965a9c57acaa275119",
+    "random/0013.npz": "cd782c3652329d405f7ffe72dc2e1e717913db9e1aad8a51095b0413d974910e",
+    "random/0014.npz": "2d76d9637326222aa1c1d8f5099414e56a302220aa7387f986025c9f7d71ceb0",
+    "random/0015.npz": "4897b416ed1deb88f15d9036141bf2bf70496201b85419b02f90dbf9d53a66de",
+    "random/0016.npz": "51109be710606ada0fc481fc1cc63f5b175bf9887f3a0e663bcf9ea2461f91da",
+    "random/0017.npz": "549724d934564015d4f7bcb3b1a2ca233ca73613d0dd83f4066d40f03f9b7f6b",
+    "random/0018.npz": "b2b03e5d9023a7565d168e2b95f2128db565b0625816540b64a7147ae90961f0",
+    "random/0019.npz": "75a0d65c7143c4fe8ba747fa893106030a901cfec6c5252bb5216c26a5ef0832",
+    "random/0020.npz": "728a22623f3dacf0135ed0fae6ca777b9f787c0e6a127a2b1081f4b984af56e6",
+    "random/0021.npz": "51c0cb453c1f796b11b6a6d86171cb2acf6ddae4ab384a73863d17e522f53db7",
+    "random/0022.npz": "f7bf92d10cf4166d903bd24bb26b3f57d65b6836988cb866488c98572bf4c946",
+    "random/0023.npz": "34c64614d37fcf7f0d7e0370a09a061247abf73c91eb764f9a0e4d09f2c6f65a",
+    "random/0024.npz": "83345ecc085d9833b0129f78687aca438bd8bb628fa746c62224e7c7c9de79ae",
+    "random/0025.npz": "b684652623414de52ff7ad14ab72e14ae19bf79488cfd6ef77b19f4df82a7bfc",
+    "random/0026.npz": "cdeeb861060fce8f2a47af0602d9c7dfa790babcab5afad9c8345055bf7b1872",
+    "random/0027.npz": "d9fcc2b3415d42ef94f2153e26f0003fb1fa61d462e15901b89f298ef0b8ddb0",
+    "random/0028.npz": "9e5d2358f8056616059d5d89ae4138a305fda62f2fc7ec5772b9b0b407ebc3ad",
+    "random/0029.npz": "3ee025531a31bfa209551cb3d06603a099a4da0bdd4bf928f4e0cdcbbf7558f9",
+    "random/0030.npz": "368242ee5809c62d644c7e973554d21eb64fbb60294953595034a2264010d683",
+    "random/0031.npz": "ee664692d2cb4615c9188c21b46f2b2499c41c345c4a19fac6c1e0401c4897dd"
+  },
+  "widths": [
+    64,
+    64
+  ],
+  "fields": [
+    "front_angle",
+    "joint_1",
+    "joint_2",
+    "vx",
+    "vy",
+    "front_rate",
+    "rate_1",
+    "rate_2",
+    "time_left"
+  ],
+  "contrast": {
+    "metric": "speed",
+    "zero": {
+      "delta": 0.2719998365304863,
+      "ci": [
+        0.2658544442129042,
+        0.2778519305022352
+      ]
+    },
+    "random": {
+      "delta": 0.2725220385042605,
+      "ci": [
+        0.26783296856763444,
+        0.2770869144716606
+      ]
+    },
+    "pass": true
+  }
+}
