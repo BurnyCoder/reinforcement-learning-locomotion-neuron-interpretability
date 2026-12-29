@@ -168,7 +168,19 @@ section { margin: clamp(26px, 3.5vw, 44px) 0 }
 .study p { font-size: .96rem; max-width: 54ch; overflow-wrap: anywhere }
 .study article > div:not(:empty) { padding: .8rem 1rem; margin-top: 1rem; background: #e1ece6; border-left: 3px solid var(--teal) }
 .study article > div p { margin-top: .3rem; color: var(--ink) }
-#paired { margin-top: 24px }
+#paired, #response { margin-top: 24px }
+#response h3 { margin-top: .8rem }
+#response .grid { align-items: center; margin: 1rem 0 }
+#response-plot svg, #response-decision { width: 100%; display: block }
+#response-decision { margin: .7rem 0 }
+#effects { background: var(--paper); border-radius: 8px; padding: 1rem }
+#effects output { display: block; font-size: clamp(.85rem, 1.5vw, 1rem); line-height: 1.55 }
+#effects b { display: block; margin-top: .65rem; font-size: .95rem }
+#effects b:first-child { margin-top: 0; color: var(--teal) }
+#effects b:nth-child(3) { color: #b94318 }
+#effects b:nth-child(-n+3)::before { content: ""; display: inline-block; vertical-align: middle;
+  width: 1.8rem; border-top: 3px solid currentColor; margin-right: .4rem }
+#effects b:nth-child(3)::before { border-top-style: dashed }
 footer { border-top: 1px solid #bbccc9; padding: 1.6rem 0 2.5rem }
 footer p { font-size: .88rem; max-width: 55ch }
 @media (max-width: 990px) {

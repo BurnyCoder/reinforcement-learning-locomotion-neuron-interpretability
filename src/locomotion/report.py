@@ -291,6 +291,16 @@ def render(base: Path):
             "[Natural trips](../results/ant-sb3/test/) · [All measured units](../docs/data.json) · "
             "[Frozen inputs](../results/ant-sb3/freeze.json)"
         )
+    if (root / "steering/discovery/summary.json").is_file():
+        from publication.responsiveness import describe, draw, read_curves
+
+        data["response_curves"] = read_curves(root)
+        for phase, values in data["response_curves"].items():
+            draw(base / "docs", phase, values)
+            path = f"../docs/goal-response-{phase}.png"
+            note = describe(phase, values)
+            md.extend([f"![Goal response over five decisions, {phase}]({path})", note])
+            typ.append(f'#figure(image("{path}", width: 100%), caption: [{note}])')
     _write(
         base / "docs/data.json",
         json.dumps(data, ensure_ascii=False, allow_nan=False, separators=(",", ":")),
@@ -303,9 +313,10 @@ def render(base: Path):
     src = reports / "paper.typ"
     if src.is_file():
         if shutil.which("typst"):
-            subprocess.run(["typst", "compile", str(src), str(src.with_suffix(".pdf"))], check=True)
+            subprocess.run(["typst", "compile", "--root", str(base.resolve()), str(src),
+                            str(src.with_suffix(".pdf"))], check=True)
         else:
             import typst
 
-            typst.compile(str(src), output=str(src.with_suffix(".pdf")))
+            typst.compile(str(src.resolve()), root=str(base.resolve()), output=str(src.with_suffix(".pdf")))
     print(stage)

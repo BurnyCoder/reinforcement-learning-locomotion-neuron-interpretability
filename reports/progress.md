@@ -12,32 +12,32 @@ Rules cover 1,024 of the 2,436 planned neurons (42.0%). 0 of 7 policies have com
 | Validation starts | 128 | 128 | 124 goals reached in saved original trials |
 | Test starts | 0 | 256 | Pending |
 | Paired discovery | 32 | 32 | Choose candidates from alternate goals |
-| Qwen discovery replies | 732 | 2,048 | Native responses and first rotation, including constants |
+| Qwen discovery replies | 1,070 | 2,048 | Native responses and first rotation, including constants |
 | Gemma calibration | 0 | 1 | Synthetic comparisons on validation poses |
 | Held-out rule comparison | 0 | 128 | Rotation fits across layers |
 | Blinded Gemma panels | 0 | 2,048 | One panel per target, including failures |
 | Paired steering test | 0 | 128 | Both directions per reset, with matched controls |
 | Sensitivity analysis | 0 | 1 | Alternative rules, inputs and random features |
 
-35.7% of Ant writer requests and 15.0% of projected study writer requests are archived. Later policies still require archive qualification.
+52.2% of Ant writer requests and 22.0% of projected study writer requests are archived. Later policies still require archive qualification.
 
-At the snapshot, the last 30 Qwen calls averaged 2.86 seconds. The remaining 1,316 calls would take about 1.05 hours at that rate, excluding interruptions.
+At the snapshot, the last 30 Qwen calls averaged 2.81 seconds. The remaining 978 calls would take about 0.76 hours at that rate, excluding interruptions.
 
-Latest resource sample at 2026-12-29T15:09:46.901114+00:00. Values below are sample means for the whole computer, including unrelated applications. Missing GPU samples are excluded.
+Latest resource sample at 2026-12-29T15:28:26.514396+00:00. Values below are sample means for the whole computer, including unrelated applications. Missing GPU samples are excluded.
 
 | Phase | Samples | CPU | RAM | GPU | VRAM |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | startup | 5 | 98.1% | 71.9% | 13.8% | 38.9% |
-| write | 184 | 52.8% | 71.6% | 76.7% | 67.4% |
-| Most recent samples | 6 | 51.9% | 65.5% | 83.5% | 74.3% |
+| write | 291 | 57.9% | 71.6% | 77.4% | 70.1% |
+| Most recent samples | 6 | 97.0% | 77.2% | 88.5% | 73.8% |
 
-Qwen 3.5 produced 732 of 2,048 discovery replies. 732 native and 0 control descriptions had all three required fields. Of these, 228 exceeded the requested 60 words by whitespace count. All responses are retained. Format checks do not measure prediction quality. Mean request time was 2.84 seconds, excluding loading and input preparation.
+Qwen 3.5 produced 1,070 of 2,048 discovery replies. 1,024 native and 46 control descriptions had all three required fields. Of these, 327 exceeded the requested 60 words by whitespace count. All responses are retained. Format checks do not measure prediction quality. Mean request time was 2.82 seconds, excluding loading and input preparation.
 
-The input audit reconstructed 640 writer prompts from 7,470 sampled discovery states. In 524 prompts, adjacent activity bands shared a boundary value. Tied examples can make a proposed response rule ambiguous. The audited prefix included 8 constant targets and 184 targets above their minimum on at most one tenth of the sampled frames. The original selection and tie handling were retained.
+The input audit reconstructed 1,024 writer prompts from 7,470 sampled discovery states. In 882 prompts, adjacent activity bands shared a boundary value. Tied examples can make a proposed response rule ambiguous. The audited prefix included 99 constant targets and 336 targets above their minimum on at most one tenth of the sampled frames. The original selection and tie handling were retained.
 
 The longest validation pose repeated across an eight-pair text stress check with the longest audited description used 5,764 tokenizer IDs. The local request budget was 8,192 tokens including up to 256 output tokens. This estimate excludes chat formatting and uses the separately released tokenizer.
 
-Across 189 samples, mean CPU utilization was 54.0% and mean RAM use was 71.6%. Peak sampled RAM was 30.81 GiB. Mean GPU utilization was 75.0% and mean video memory use was 66.7%. Peak sampled video memory was 6.11 GiB. These readings include other applications and cover only the logged intervals.
+Across 296 samples, mean CPU utilization was 58.6% and mean RAM use was 71.6%. Peak sampled RAM was 30.81 GiB. Mean GPU utilization was 76.3% and mean video memory use was 69.6%. Peak sampled video memory was 6.47 GiB. These readings include other applications and cover only the logged intervals.
 
 All checkpoints are pretrained. No hosted inference or GPU rental charges were incurred. Electricity is unmetered. The [run matrix](runs.md) lists the remaining models and circuits. See the [local monitor](http://127.0.0.1:18436/) for live progress.
 <!-- end-measured-progress -->

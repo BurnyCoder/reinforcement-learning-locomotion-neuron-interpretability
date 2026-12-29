@@ -285,6 +285,28 @@
           <p>After the neuron studies, substitute short rules for parts of the network. Test whether the smaller circuit preserves commands, successful trips and responses to intervention.</p>
         </article>
       </div>
+      <article class="card" id="response" hidden>
+        <div class="row">
+          <span class="eyebrow">Goal controls · exploratory</span>
+          <label>Paired starts <select id="response-split"></select></label>
+        </div>
+        <h3>How quickly does the ant respond to a new goal?</h3>
+        <p>Both branches start with the alternative goal’s command. The pulse copies one entire layer for one decision, then returns to the original goal. The other branch keeps the new target. Positive values mean the ant moved farther toward the alternative than it did on its original path.</p>
+        <div class="grid">
+          <div>
+            <div id="response-plot"></div>
+            <label class="row" for="response-decision">Decision after the change <output id="decision-number" for="response-decision"></output></label>
+            <input id="response-decision" type="range" min="0" max="5" step="1" value="5">
+          </div>
+          <div id="effects" aria-live="polite">
+            <b>One-action pulse</b><output id="effect-pulse"></output>
+            <b>Keep the new goal</b><output id="effect-held"></output>
+            <b>Keep the goal minus pulse</b><output id="effect-held_minus_pulse"></output>
+            <p>Mean projected displacement in simulator units and pointwise 95% intervals. Each bootstrap resamples paired starts, keeping both directions together.</p>
+          </div>
+        </div>
+        <p>We added this timeline after seeing the discovery endpoint. The registered steering comparison still uses decision five. A whole-layer effect alone cannot identify a steering neuron.</p>
+      </article>
       <article class="card track" id="paired" hidden>
         <div class="row"><h3>Paths from the same start</h3><span id="paired-id" class="tag"></span></div>
         <div class="row legends" id="paired-legend"></div>
