@@ -85,3 +85,9 @@ def test_process_windows_are_distinct_from_system_totals(tmp_path):
     usage = stats["process"][0]
     assert usage["cpu"] == 10 and usage["ram"] == 8
     assert usage["gpu"] == 75 and usage["vram"] == 37.5
+    data["samples"][0]["active"] = 105
+    save_json(tmp_path / "usage/write-interval.json", data)
+    stats = rollup(tmp_path)
+    assert stats["process"][0]["gpu"] is None
+    assert stats["process"][0]["invalid_gpu"] == 1
+    assert stats["process"][0]["vram"] == 37.5
