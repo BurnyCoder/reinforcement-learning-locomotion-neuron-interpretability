@@ -3,14 +3,14 @@
 import numpy as np
 import pytest
 
-from supplement.point_design import angle, plan, streams, intervention, unit_stats
+from supplement.point_design import angle, intervention, plan, streams, unit_stats
 from supplement.point_stats import test_pair as evaluate_pair
 
 
 def test_new_starts_avoid_every_reserved_split():
     seeds = streams()
     assert [len(seeds[k]) for k in ("pilot", "screen", "replicate")] == [2, 16, 128]
-    assert len(set(sum(seeds.values(), []))) == 146
+    assert len({seed for batch in seeds.values() for seed in batch}) == 146
 
 
 def test_difference_of_means_cannot_replace_the_paired_orientation():
