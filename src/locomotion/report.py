@@ -62,7 +62,10 @@ def _pilot_summary(data):
     lo,hi=data["ci"]
     effect=(f"Paired difference in arrival rate between the original and wrong-target conditions "
             f"{100*data['gain']:+.1f} percentage points (95% bootstrap interval "
-            f"{100*lo:+.1f} to {100*hi:+.1f}). Starts already at the target: {data['time_zero']}.")
+            f"{100*lo:+.1f} to {100*hi:+.1f}). Starts already at the target: {data['time_zero']}. "
+            "The interval is approximate because each goal is reused for another trial's control. "
+            f"Wall time {data['elapsed']:.1f} s. Maximum motor discrepancy on the reference reset "
+            f"{data['max_action_error']:.3g}.")
     headers=["Condition","Arrived","Mean steps","Progress"]
     table="| "+" | ".join(headers)+" |\n| --- | ---: | ---: | ---: |\n"
     md=table+"\n".join("| "+" | ".join(row)+" |" for row in rows)
@@ -95,6 +98,10 @@ def render(base:Path):
             steering["example"]=steering_example(directory)
             data["steering"]=steering
             checks=f"Paired {phase} replays across {steering['starts']} starts. No-change and whole-layer action checks passed."
+            checks+= (f" Tested {steering['units']} single-unit swaps per direction. "
+                      f"Mean signed displacement after five decisions was {steering['whole_layer_d5']:+.5f} "
+                      f"for the layer pulse and {steering['whole_goal_d5']:+.5f} for the sustained goal change. "
+                      "Positive values indicate movement toward the donor relative to the unchanged path.")
             md.append(checks)
             typ.append(checks)
             break
@@ -106,6 +113,9 @@ def render(base:Path):
         md.append(result)
         typ.append(result)
     data.update(stage=stage,updated=datetime.now(timezone.utc).isoformat())
+    if "example" in data and "steering" in data:
+        from .figures import render_figures
+        render_figures(base,data)
     _write(base/"docs/data.json",json.dumps(data,ensure_ascii=False,allow_nan=False,separators=(",",":")))
     _write(reports/"summary.md","\n\n".join(["# "+stage,*md,"[Design and interpretation](preregistration.md)"]))
     _write(reports/"findings.typ","\n\n".join(["*"+stage+"*",*typ]))

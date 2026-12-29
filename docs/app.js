@@ -3,7 +3,7 @@
 const $ = id => document.getElementById(id);
 const local = ["127.0.0.1", "localhost", "[::1]"].includes(location.hostname);
 const finite = Number.isFinite;
-const number = (v, n = 3) => finite(v) ? v.toLocaleString("en-US", {maximumFractionDigits:n}) : "—";
+const number = (v, n = 3) => finite(v) ? (v || 0).toLocaleString("en-US", {maximumFractionDigits:n}) : "—";
 const percent = v => finite(v) ? number(100 * v, 1) + "%" : "—";
 const signed = (v, n = 3) => (v > 0 ? "+" : "") + number(v, n);
 const show = (id, value) => { $(id).hidden = !value; };
@@ -326,21 +326,93 @@ function renderEvidence(data) {
   renderPair(s?.example);
 }
 
-function render(data) {
-  put("stage", data.stage);
-  const time = new Date(data.updated);
-  put("updated", Number.isFinite(+time) ? "Updated " + time.toLocaleString() : data.updated || "");
-  const s = data.status;
+function renderStatus(s) {
   show("status", local && s && finite(s.done) && s.planned > 0);
   if (!$("status").hidden) {
-    put("status-title", [s.split, labels[s.arm] || s.arm].filter(Boolean).join(" · "));
+    put("status-title", [s.split, s.phase, labels[s.arm] || s.arm].filter(Boolean).join(" · "));
     $("progress").max = s.planned;
     $("progress").value = s.done;
     put("counts", s.done + " / " + s.planned + (finite(s.elapsed) ? " · " + number(s.elapsed, 0) + " s elapsed" : ""));
   }
+}
+
+function render(data) {
+  put("stage", data.stage);
+  const time = new Date(data.updated);
+  put("updated", Number.isFinite(+time) ? "Updated " + time.toLocaleString() : data.updated || "");
+  if (!monitorStarted) renderStatus(data.status);
   setupExplorer(data.example, data.units);
   renderPilot(data.pilot);
   renderEvidence(data);
+}
+
+// Private data stays in text nodes. No HTML rendering, clipboard writes or browser storage.
+function logText(id, value, follow) {
+  const box = $(id);
+  if (box.textContent === value) return;
+  const atEnd = box.scrollHeight - box.clientHeight - box.scrollTop < 10;
+  box.textContent = value;
+  if (follow && atEnd) box.scrollTop = box.scrollHeight;
+}
+
+function renderMonitor(data) {
+  if (data.status) renderStatus(data.status);
+  put("sample-time", data.time ? "Sampled " + new Date(data.time).toLocaleTimeString() : "");
+  put("monitor-warning", data.warning || "");
+  const root = $("resources");
+  root.replaceChildren();
+  const memory = pair => pair.map(v => number(v, 1)).join(" / ") + " GiB";
+  function stat(label, value) {
+    const box = node(root, "div");
+    node(box, "span", label);
+    node(box, "strong", value);
+  }
+  if (finite(data.cpu)) stat("CPU utilization", number(data.cpu, 1) + "%");
+  if (pair(data.memory)) stat("System RAM in use", memory(data.memory));
+  if (!data.gpu?.length) stat("GPU telemetry", "Unavailable");
+  for (const gpu of data.gpu || []) {
+    stat(gpu.name, number(gpu.utilization, 1) + "%");
+    if (pair(gpu.memory)) stat("GPU memory in use", memory(gpu.memory));
+  }
+  const r = data.request;
+  show("exchange", Boolean(r));
+  if (r) {
+    put("exchange-time", new Date(r.time).toLocaleString() + " · " + r.state);
+    logText("request", r.prompt, false);
+    logText("answer", r.output || "Waiting for output…", true);
+  }
+  logText("events", data.log || "No study events recorded yet.", true);
+  logText("loading", data.server || "Waiting for a server log. Start llama-server with --log-file logs/llama-server.log to see loading progress here.", true);
+}
+
+let monitorStarted = false, frozen = false;
+async function pollMonitor() {
+  try {
+    if (frozen || document.hidden) return;
+    const response = await fetch("./monitor.json", {
+      headers:{"X-Ant-Monitor":"1"}, cache:"no-store", mode:"same-origin", redirect:"error"
+    });
+    if (!response.ok) throw new Error("Monitor unavailable");
+    const data = await response.json();
+    if (!frozen) renderMonitor(data);
+  } catch {
+    put("monitor-warning", "Local update failed. Displayed readings may be stale. Retrying.");
+  } finally {
+    setTimeout(pollMonitor, 2000);
+  }
+}
+
+function startMonitor() {
+  monitorStarted = true;
+  show("monitor", true);
+  $("freeze").onclick = () => {
+    frozen = !frozen;
+    put("freeze", frozen ? "Resume monitor" : "Pause monitor");
+  };
+  $("journals").ontoggle = () => {
+    if ($("journals").open) for (const id of ["events", "loading"]) $(id).scrollTop = $(id).scrollHeight;
+  };
+  pollMonitor();
 }
 
 // Poll only the local copy. Preserve the last good view across partial writes.
@@ -350,6 +422,8 @@ async function refresh() {
   try {
     const response = await fetch("./data.json", {cache:"no-store"});
     if (!response.ok) throw new Error("HTTP " + response.status);
+    if (!monitorStarted && location.hostname === "127.0.0.1" &&
+        response.headers.get("X-Ant-Monitor") === "1") startMonitor();
     const raw = await response.text();
     if (raw !== previous) {
       const data = JSON.parse(raw);

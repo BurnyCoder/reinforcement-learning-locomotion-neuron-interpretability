@@ -3,6 +3,7 @@
 import numpy as np
 
 from locomotion import secondary as sec
+from locomotion.freeze import fingerprint
 from locomotion.runtime import read, save_json, save_npz
 
 
@@ -64,7 +65,9 @@ def test_secondary_archive_and_replay(tmp_path, monkeypatch):
         x = rng.normal(size=(96, 29))
         y = np.column_stack((x[:, 0] ** 2, np.maximum(x[:, -1], 0), np.zeros(len(x))))[:, None, :]
         save_npz(tmp_path / split / "sample.npz", obs=x, h=y, start=np.repeat(np.arange(24), 4))
-        save_json(tmp_path / split / "summary.json", {"complete": True})
+        save_json(tmp_path / split / "summary.json", {
+            "complete": True, "sample_digest": fingerprint(tmp_path / split / "sample.npz"),
+        })
     result = sec.run(tmp_path, jobs=1)
     directory = tmp_path / "secondary"
     assert result["rotations"] == 2
