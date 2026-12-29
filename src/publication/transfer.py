@@ -42,7 +42,7 @@ def _phase(row):
         return "Neuron study complete"
     if row["judged"]:
         return "Reading" if row["judged"] < 2 * row["n"] else "Checking results"
-    if row["tested"]:
+    if "test" in row["trials"]:
         return "Held-out comparisons"
     if row["locked"]:
         return "Inputs frozen"
