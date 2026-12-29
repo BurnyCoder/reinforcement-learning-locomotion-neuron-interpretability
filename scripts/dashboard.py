@@ -23,6 +23,7 @@ MOVIES = (
     "ant-spring",
     "ant-hip",
     "ant-inversion",
+    "ant-highlights",
 )
 
 

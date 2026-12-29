@@ -1051,6 +1051,11 @@ function showPosture(h) {
   const active = Boolean(h?.movies?.length && h.replicate && h.bearings);
   for (const id of ["posture","post-nav"]) show(id,active);
   if (!active) return;
+  show("post-highlights", Boolean(h.highlights));
+  if (h.highlights) {
+    $("post-highlights").href = h.highlights.file;
+    $("post-highlights").textContent = `All ${h.highlights.chapters.length} passing edits · ${h.highlights.seconds.toFixed(1)} s ↗`;
+  }
   const opts=$("post-options"), player=$("post-video"), compare=$("post-control"), start=$("post-id");
   const raw="https://github.com/BurnyCoder/reinforcement-learning-locomotion-neuron-interpretability/blob/main/results/ant-posture/";
   opts.replaceChildren();

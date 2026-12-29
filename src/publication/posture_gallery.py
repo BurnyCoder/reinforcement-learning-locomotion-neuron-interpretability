@@ -11,7 +11,7 @@ CAPTION = {
     "crouch": "The trace follows the torso center. Positive change here means the body rode lower during the hold.",
     "lean": "The trace measures elevation of the indicated body axis, averaged over the hold. The gold arrow follows the torso.",
     "spring": "The peak is measured at the lowest surface of the entire robot. Higher foot clearance by itself would not show the body leaving the ground.",
-    "hip": "The ring follows the joint, including when hidden. The trace shows the actual angle. The change is positive in the direction selected before replication.",
+    "hip": "The ring tracks the joint, even when hidden. The trace shows its angle. A positive effect here means the angle became more negative. The torso also dropped.",
     "inversion": "The trace equals one only when the torso points its local up axis below horizontal. This is a test of loss of balance.",
 }
 
@@ -44,6 +44,15 @@ def gallery(data):
             "The decision also uses simultaneous lower bounds against both control groups and the applicable stability criterion."
         ),
     ]
+    if reel := data.get("highlights"):
+        lines.insert(
+            1,
+            f"**[Play all {len(reel['chapters'])} replicated edits in one video · "
+            f"{reel['seconds']:.1f} seconds]({SITE}{reel['file']})** · "
+            "[Chapter times and frame verification](results/ant-posture/highlights.json)\n\n"
+            "The video starts with the new results, then shows the earlier rightward shift, "
+            "torso rotation and slowdown. All the individual videos follow, including both failed tests.",
+        )
     table = [
         "| Movement | Neuron | Hold level | Narrow sector | Full circle | Decision |",
         "| --- | --- | ---: | ---: | ---: | --- |",
@@ -90,6 +99,11 @@ def illustrations(r, data):
     """Use the verified release frames and direct evidence links in the paper and report."""
     r.md.append("### Additional single-unit examples")
     r.typ.append("#pagebreak()\n== Additional single-unit examples")
+    if reel := data.get("highlights"):
+        url = SITE + reel["file"]
+        title = f"All {len(reel['chapters'])} passing interventions across both studies, in one chaptered movie"
+        r.md.append(f"[{title}]({url})")
+        r.typ.append(f'#link("{url}")[{title}]')
     for row, clip in zip(data["replicate"]["outcomes"], data["movies"], strict=True):
         c = row["candidate"]
         text = (

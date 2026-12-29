@@ -58,6 +58,21 @@ def main(url):
             assert page.locator("#record-id").inner_text() == f"L{c['layer']} · U{c['unit']}"
             print(clip["name"], "loaded, seeked, played, selected unit", clip["index"])
         if (p := ledger.get("posture")) and p.get("movies"):
+            if reel := p.get("highlights"):
+                anchor = page.locator("#post-highlights")
+                assert anchor.is_visible() and anchor.get_attribute("href") == reel["file"]
+                tab = browser.new_page()
+                tab.goto(anchor.evaluate("a=>a.href"), wait_until="commit")
+                tab.wait_for_function("() => document.querySelector('video')?.readyState >= 1")
+                movie = tab.locator("video")
+                assert abs(movie.evaluate("v=>v.duration") - reel["seconds"]) < 0.01
+                for ch in reel["chapters"]:
+                    movie.evaluate("(v,t)=>{ v.pause(); v.currentTime=t }", ch["start"] / 1000)
+                    tab.wait_for_function(
+                        "() => {let v=document.querySelector('video');return !v.seeking && v.readyState>=2}"
+                    )
+                tab.close()
+                print("Verified combined movie and all chapters", reel["seconds"])
             buttons = page.locator("#post-options button")
             assert buttons.count() == len(p["movies"]) == 7
             player = page.locator("#post-video")
