@@ -37,3 +37,7 @@ The [failed full-sample design](../../results/transfer/pointmass/validation/cali
 ## After calibration, before the test split
 
 The [revised validation log](../../results/transfer/pointmass/language/calibrate/calibration.json) preserves the signed tests and responses. Reconstructing the compared states at displayed precision gave distinct values and identical labels under each rule, balanced within each panel. Reversing the rule changed only a minority of the reader's choices. Accuracy under the correct rule improved over the two controls but still failed the calibration criterion. Preserve that failure for the language result. The [freeze](../../results/transfer/pointmass/freeze.json) binds the amendment and both model identities along with the choices and prompts.
+
+## Held-out checkpoint behavior
+
+The [independent test replay](../../results/transfer/pointmass/audit/test.json) rechecked the state observations, commanded range, goal criterion, simulator reward and full trajectory digests against the [test summary](../../results/transfer/pointmass/test/summary.json). Occupancy after first arrival matters here because episodes run to their time limit. A return to the center late in a trip can hide a substantial transient displacement. In the [separate direction experiment](22-point-holds.md), measure the shift at release and again after recovery.

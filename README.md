@@ -128,6 +128,18 @@ Across 127 matched starts, the average delay was **41.3 decisions** (paired 95% 
 [MP4](https://burnycoder.github.io/reinforcement-learning-locomotion-neuron-interpretability/car-ars.mp4) · [Explore every matched start](https://burnycoder.github.io/reinforcement-learning-locomotion-neuron-interpretability/#car-movie) · [Control comparisons](reports/experiments/car-hold/experiment.md) · [Reproduce the film](docs/transfer.md#sustained-mountaincar-comparison)
 <!-- end-car-film -->
 
+<!-- point-hold -->
+## Steering a point near a fixed target
+
+PointMass tries to stay at the center. We hold one neuron at a time and measure where the mass goes. Moving away can tell us how a motor command changes even when it costs reward.
+
+The [independent screen check](results/point-hold/audit/screen.json) recovered the frozen candidates L1 U142 and L1 U18.
+
+Replication is pending. The initial screen selected what to test.
+
+[Design](reports/point-hold-protocol.md) · [Results and controls](reports/experiments/point-hold/experiment.md) · [Review](reports/reviews/22-point-holds.md)
+<!-- end-point-hold -->
+
 **Short rules worked better on the original neurons.** On trips the rules had never seen, a small decision tree predicted a neuron's response better on average than it predicted a random mixture of responses from the same layer. The [primary result](reports/summary.md#h1--individual-neurons-versus-rotations) cleared the threshold we set before running the study. The advantage was largest near the inputs. In the final layer, even the original neurons were difficult to predict. The [independent review](reports/reviews/11-neuron-prediction.md) explains how one missed trip affected that score.
 
 ![Prediction skill of original neurons minus random rotations, with paired bootstrap intervals](docs/rule-effects.svg)
@@ -277,7 +289,7 @@ The [run matrix](reports/runs.md) links the weights and gives the layers, interv
 | [GoalReachAnt](reports/experiments/ant/experiment.md) | Neuron study complete | 1,024 | 2,048 | 2,048 | +0.0599 | inconclusive |
 | [MountainCar ARS](reports/experiments/car-ars/experiment.md) | Neuron study complete | 16 | 32 | 32 | +0.0628 | inconclusive |
 | [MountainCar PPO](reports/experiments/car-ppo/experiment.md) | Neuron study complete | 128 | 256 | 256 | -0.0079 | inconclusive |
-| [PointMass](reports/experiments/pointmass/experiment.md) | Inputs frozen | 500 | 1,000 | 0 | — | inconclusive |
+| [PointMass](reports/experiments/pointmass/experiment.md) | Held-out comparisons | 500 | 1,000 | 0 | — | inconclusive |
 | Swimmer | Awaiting pilot | 128 | 0 | 0 | — | — |
 | Hopper | Awaiting pilot | 512 | 0 | 0 | — | — |
 | BipedalWalker | Awaiting pilot | 128 | 0 | 0 | — | — |
