@@ -5,7 +5,7 @@ from xml.etree import ElementTree as ET
 import numpy as np
 import pytest
 
-from publication.reader_display import pack, pattern_chart, assignment_limits
+from publication.reader_display import assignment_limits, pack, pattern_chart
 
 
 def test_assignment_ceiling_handles_invalid_and_tied_decisions():

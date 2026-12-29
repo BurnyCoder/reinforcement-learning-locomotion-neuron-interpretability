@@ -11,6 +11,33 @@ import numpy as np
 from locomotion.runtime import read
 
 
+def assignment_limits(labels, choices, widths):
+    """Reconstruct the signed contrast and an upper bound independent of answers.
+
+    The valid fraction cancels across an entire permutation. See the derivation
+    in reports/experiments/ant/reader-display.md. Never use this for selection.
+    """
+    if labels.shape != choices.shape or len(choices) != 2 * sum(widths):
+        raise ValueError("Missing or repeated targets")
+    draws = np.random.default_rng([20261229, 2002, 5, 0])
+    means = np.zeros_like(choices, dtype=float)
+    start = 0
+    for width in [*widths, *widths]:
+        group = slice(start, start + width)
+        bank = np.stack([draws.permutation(width) for _ in range(100)])
+        means[group] = choices[group][bank].mean(0)
+        start += width
+    deltas = (choices - means) / 2
+    result = {}
+    for key, ids in zip(("native", "rotated"), np.split(np.arange(len(choices)), 2), strict=True):
+        bound = np.mean(abs(deltas[ids]))
+        gain = np.mean(labels[ids] * deltas[ids])
+        if abs(gain) > bound + 1e-12:
+            raise ValueError("Gain exceeds the maximum permitted by the reader outputs")
+        result[key] = {"gain": float(gain), "bound": float(bound)}
+    return result
+
+
 def pack(values, labels, choices, absent):
     """Match the two hidden values to their archived winner before serialization."""
     if values.ndim != 3 or values.shape[2] != 2 or not values.size or values.shape[0] % 2:
@@ -70,6 +97,10 @@ def display(root, records, inventory):
         np.array(read(folder / "absent.json")["choices"]),
     )
     np.testing.assert_array_equal(panel["accuracy"], [r["accuracy"] for r in records])
+    panel["limits"] = assignment_limits(labels, np.asarray(answers), [256] * 4)
+    estimates = read(folder.parent / "summary.json")
+    for key, value in panel["limits"].items():
+        np.testing.assert_allclose(value["gain"], estimates[key]["gain"], rtol=0, atol=1e-12)
     entries = read(folder.parent / "frozen.json")["entries"]
     for i, entry in enumerate(entries):
         if entry["target"] != i or (

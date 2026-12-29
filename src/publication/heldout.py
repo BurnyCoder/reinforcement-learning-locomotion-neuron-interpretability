@@ -413,6 +413,13 @@ def _text(r, h2):
             r.typ.append(
                 f'#figure(image("../docs/reader-patterns.svg", width: 100%), caption: [{caption}])'
             )
+            cap = h2["panel"]["limits"]
+            r.text(
+                "The realized choices alone bound the absolute gain over the same shuffles, for any answer key. "
+                f"The limits were {100 * cap['native']['bound']:.3f} percentage points for native targets "
+                f"and {100 * cap['rotated']['bound']:.3f} for the rotation panel. This exploratory calculation "
+                "describes how much predictions vary with the assignment. It cannot evaluate a different reader."
+            )
     for name, label in (
         ("native", "Neurons"),
         ("rotated", "Rotation panel"),
