@@ -53,6 +53,8 @@ The [calibration audit](../docs/protocol.md#reader-verification) reconstructs th
 
 ## How to inspect the evidence
 
+The [PointMass follow-up](point-hold-protocol.md) asks whether separate hidden responses can move the body in different physical directions near a single fixed target. Its dedicated starts and new control arms keep this question separate from the paired velocity swaps. The [design review](reviews/22-point-holds.md) describes the possible role of settling and of activation changes outside the observed range.
+
 The [sustained Ant movies](https://burnycoder.github.io/reinforcement-learning-locomotion-neuron-interpretability/#films) compare the original walk with a random direction and a single held response. The [supplementary protocol](ant-clamp-protocol.md) specifies how we selected these effects. They do not replace the earlier goal-swap test. The [additional MountainCar evaluation](car-hold-protocol.md) asks whether repeated suppression has a larger effect on arrival time than sustained controls. The [recorded climb and paired delays](https://burnycoder.github.io/reinforcement-learning-locomotion-neuron-interpretability/#car-movie) show how the chosen example compares with the others.
 
 The [interactive explorer](https://burnycoder.github.io/reinforcement-learning-locomotion-neuron-interpretability/#inventory) lets readers select any Ant neuron, inspect its rule and written explanation, then compare the original motion with a neuron swap and a random control from the same state for the preselected candidates. The [blind comparison view](experiments/ant/reader-display.md) links the questions to the graded answers after verification. Keep immediate action, movement and eventual success separate.

@@ -31,7 +31,7 @@ The remaining 2,536 Qwen targets and 2,536 Gemma panels would use about 2.18 hou
 | --- | --- | ---: | ---: | ---: | ---: |
 | MountainCar ARS | Neuron study complete | 16/16 | 32/32 | 32/32 | 127/128 |
 | MountainCar PPO | Neuron study complete | 128/128 | 256/256 | 256/256 | 128/128 |
-| PointMass | Pilot complete | 0/500 | 0/1000 | 0/1000 | — |
+| PointMass | Controls complete | 0/500 | 0/1000 | 0/1000 | — |
 | Swimmer | Awaiting pilot | 0/128 | 0/256 | 0/256 | — |
 | Hopper | Awaiting pilot | 0/512 | 0/1024 | 0/1024 | — |
 | BipedalWalker | Awaiting pilot | 0/128 | 0/256 | 0/256 | — |
@@ -81,6 +81,7 @@ Whole-computer means by transfer phase include other programs and concurrent run
 | MountainCar PPO | score | 4 | 56.0% | 70.1% | 48.5% | 45.1% | 17.06% | 0.75% |
 | MountainCar PPO | llm-score | 2 | 37.0% | 68.4% | 7.0% | 45.3% | 5.94% | 0.43% |
 | PointMass | pilot | 34 | 39.4% | 58.5% | 21.8% | 23.0% | 5.61% | 1.18% |
+| PointMass | controls | 10 | 29.1% | 58.1% | 18.8% | 22.8% | 5.89% | 0.83% |
 
 ## Ant snapshot from the archived records
 
@@ -200,6 +201,8 @@ With one pair, Gemma chose A on 54.7% of exact, 54.7% of reversed and 27.3% of u
 
 All checkpoints are pretrained. No hosted inference or GPU rental charges were incurred. Electricity is unmetered. The [run matrix](runs.md) lists the remaining models and circuits. See the [local monitor](http://127.0.0.1:18436/) for live progress.
 <!-- end-measured-progress -->
+
+2026-12-29 20:37:04 UTC · PointMass · [control checks](reviews/21-pointmass.md) passed for reference, static and uniform commands. All three arms have the same horizon. The discovery and validation splits come next. The existing intervention test will swap responses at matched radial states. A separate prospective follow-up will test sustained edits using different starts.
 
 2026-12-29 20:34:53 UTC · The [PointMass pilot](experiments/pointmass/experiment.md) reproduced every motor and hidden response of the reference implementation and reached the target from every pilot start. The next phase uses those same resets for zero and uniform actions, before any candidate selection or language inference.
 
