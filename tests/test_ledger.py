@@ -49,3 +49,17 @@ def test_ledger_keeps_last_lines_after_repeated_render(tmp_path):
     assert "partial" not in text and text.count("complete") == 1
     assert text.endswith("First milestone.\n")
     assert file.read_bytes().count(b"\r") == 0
+
+
+def test_reader_eta_counts_only_complete_panel_folders_and_keeps_extra_calls(tmp_path):
+    """Include the optional controls in measured time. Ignore an unfinished target."""
+    root = tmp_path / "language/judge"
+    for name in ("0000/00", "0000/08", "0000/wrong/00", "0001/00", "0001/sparse/00", "0002/00"):
+        save_json(root / (name + ".json"), {"seconds": 2})
+    for name in ("0000", "0001"):
+        save_json(root / name / "choices.json", {"target": int(name)})
+    result = rollup(tmp_path)
+    assert result["judged"] == 2
+    assert result["recent_judge"]["seconds_per_panel"] == 5
+    assert result["recent_judge"]["calls"] == 5
+    assert result["recent_judge"]["remaining_hours"] == pytest.approx((2048 - 2) * 5 / 3600)
