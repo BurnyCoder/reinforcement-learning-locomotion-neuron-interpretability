@@ -15,6 +15,7 @@ def test_environment_replay_in_isolation(index):
         pytest.skip("Optional transfer environment was not installed")
     run = subprocess.run(
         [sys.executable, "-I", str(Path(__file__)), str(index)],
+        check=False,
         text=True,
         capture_output=True,
         timeout=140,
@@ -26,9 +27,9 @@ def test_environment_replay_in_isolation(index):
 def exercise(index):
     """Output at every step must match, even for an edit restored twice in a row."""
     import numpy as np
-    from transfer.tasks import make
 
     from transfer.actor import KEYS
+    from transfer.tasks import make
 
     key = KEYS[index]
     env = make(key)
