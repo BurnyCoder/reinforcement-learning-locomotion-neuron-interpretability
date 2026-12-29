@@ -40,3 +40,46 @@ def test_limb_and_sign_are_taken_from_the_frozen_channel():
     assert label({"name": "lean", "feature": 7, "sign": 1}) != label(
         {"name": "lean", "feature": 7, "sign": -1}
     )
+
+
+def test_gallery_keeps_failed_outcomes_and_labels_excessive_dose():
+    from publication.posture_gallery import gallery
+    from posture.selection import NAMES
+
+    rows = []
+    clips = []
+    for j, key in enumerate(NAMES):
+        c = {
+            "name": key,
+            "layer": 1,
+            "unit": j,
+            "value": 1.5,
+            "above": j == 1,
+            "below": False,
+            "level": "twice maximum" if j == 1 else "maximum",
+            "feature": [0, 1, 5, 6, 8, 9, 13][j],
+            "sign": 1,
+        }
+        test = {"mean": 0.125, "ci": [0.01, 0.22], "passed": j != 6, "lower": 0.01, "threshold": 0}
+        rows.append(
+            {
+                "candidate": c,
+                "name": key,
+                "passed": j != 6,
+                "tests": [test] * 3,
+                "stable": 1.0,
+                "arms": {"full": {"arrival": 0.75}, "original": {"arrival": 1.0}},
+            }
+        )
+        clips.append({"title": key, "start": j, "name": "ant-" + key, "path": f"trials/{j}.npz"})
+    data = {
+        "replicate": {"n": 128, "outcomes": rows},
+        "bearings": {"n": 64, "outcomes": rows},
+        "movies": clips,
+    }
+    page = gallery(data)
+    for clip in clips:
+        assert page.count("docs/" + clip["name"] + ".gif") == 1
+        assert clip["name"] + ".mp4" in page and clip["path"] in page
+    assert "Did not pass" in page and "twice" in page.lower() and "above" in page.lower()
+    assert "<details" not in page
