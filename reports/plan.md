@@ -1,5 +1,7 @@
 # Neuron interpretability in locomotion agents, starting with Ant
 
+**Implementation update.** [Reference checks](../docs/reference.md) now precede discovery under [amendment 01](amendment-01.md). The corrected actor uses the source policy's PyTorch operations. Follow the [progress record](progress.md) and [generated results](summary.md) for what has actually been run.
+
 Can a simple rule predict when a neuron responds, and does changing that neuron steer the agent as predicted? Start with [GoalReachAnt](https://github.com/Farama-Foundation/Minari-Dataset-Generation-Scripts/blob/a8b7c7736451d422c46843876dccc0e078ec922b/scripts/D4RL/antmaze/GoalReachAnt_model.zip), a four-legged agent that receives the destination relative to its body position. Then test how well the method transfers to simpler agents.
 
 ## In scope

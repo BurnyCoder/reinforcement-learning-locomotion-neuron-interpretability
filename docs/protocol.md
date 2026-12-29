@@ -10,10 +10,12 @@ Run `uv run python run.py dashboard` in a separate terminal for local progress a
 
 ## Engineering pilot only
 
+The [source comparison](reference.md) tests the archived actor and simulator against Farama before exploration. [Amendment 01](../reports/amendment-01.md) explains why all new phases use `results/ant-sb3`. Use `uv run python scripts/audit_trips.py` to recheck original goals, reward sums and first-hit labels on the regenerated trips.
+
 ```powershell
 uv run python run.py pilot
 uv run python run.py steer-pilot
-uv run python run.py report
+uv run python run.py report --movie
 ```
 
 The first command runs all original trials before random and goal controls. It writes one compressed state and activation trace per original start and paired control records. Each file becomes visible only after a complete write. Resume with the same command. An optional `--limit 2` uses the first two starts only. The second command checks the one-step intervention on a small predefined subset, including full-layer and identity controls. These are engineering checks. Do not select neurons or thresholds from their apparent outcomes.

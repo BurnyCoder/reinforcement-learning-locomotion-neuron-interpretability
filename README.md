@@ -8,6 +8,10 @@ The controllers have already learned from rewards. We keep their weights fixed. 
 
 **We checked the controller against Farama.** The original NumPy implementation slightly changed some commands. We corrected it and retired those traces from the main study. The corrected actor reproduced every tested motor value and hidden response in Stable-Baselines3. Its motion and rewards matched Farama through arrival or timeout. See the [measured comparison](reports/summary.md), [rerun instructions](docs/reference.md), [original data](results/ant/) and [amendment](reports/amendment-01.md).
 
+![Recorded pilot trajectory in MuJoCo with the goal, path and distance](docs/ant.gif)
+
+The animation reconstructs the [first recorded trip](results/ant-sb3/pilot/trips/0000-actor.json) at half speed. The gold sphere marks the destination. The top view shows the arrival radius. The final pose precedes the last action, whose outcome is shown separately.
+
 **Study record** · [Live explorer](https://burnycoder.github.io/reinforcement-learning-locomotion-neuron-interpretability/) · [Generated findings](reports/summary.md) · [Paper](reports/paper.pdf) · [Preregistration](reports/preregistration.md) · [Design review](reports/reviews/01-design.md) · [Progress](reports/progress.md) · [Hugging Face collection](https://huggingface.co/collections/BurnyCoder/locomotion-neuron-interpretability-6b33b844d785d4a0848371bf)
 
 ![Ant pilot, first-hit comparison, controller and trace](docs/overview.png)
@@ -29,7 +33,7 @@ uv sync --frozen
 uv run --frozen pytest -q
 uv run --frozen python run.py pilot
 uv run --frozen python run.py steer-pilot
-uv run --frozen python run.py report
+uv run --frozen python run.py report --movie
 ```
 
 In another terminal, `uv run --frozen python run.py dashboard` serves the [local monitor](http://127.0.0.1:18436/). The [reproduction guide](docs/protocol.md) explains the separate Qwen 3.5 and Gemma 4 stages, split controls, validation and resumption. Use [the experiment index](reports/experiments/experiments.md) to follow the evidence. No example in the engineering pilot is part of the final statistical comparison.
