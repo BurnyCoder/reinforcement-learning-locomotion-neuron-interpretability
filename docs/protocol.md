@@ -52,6 +52,8 @@ uv run python run.py freeze
 
 Archive the resulting manifest, fitted rules, prompts, model IDs and candidate list before opening the locked data. Keep the same source, weights and generated records across restarts. A manifest mismatch needs an explicit amendment. For a fresh replication use a new checkout.
 
+The [lock check](../src/locomotion/freeze.py) verifies the two sample digests, all language descriptions and their ordering, the reader used in calibration, and the code and prompt fingerprints. During initial locking it normalizes Windows line endings in the pinned JSON records to the repository's LF format. No numerical values change. Existing locks are only verified. See the [pre-test review](../reports/reviews/06-portability.md) for what the checks cover.
+
 ```powershell
 uv run python run.py test
 uv run python run.py score
