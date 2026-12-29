@@ -18,7 +18,7 @@ from .runtime import ROOT, read
 WIDTH, HEIGHT = 724, 388
 
 
-def _trip(directory):
+def _trip(directory,miss=False):
     """Use the explorer's first eligible start, regardless of arrival or failure."""
     for path in sorted(directory.glob("[0-9][0-9][0-9][0-9].npz")):
         with np.load(path, allow_pickle=False) as rec:
@@ -32,6 +32,8 @@ def _trip(directory):
             raise ValueError("The goal offsets do not match the recorded positions")
         # A terminal XY pair locates the last result but cannot determine a final pose.
         distance = float(np.linalg.norm(final - goal))
+        if miss and distance <= GOAL_THRESHOLD:
+            continue
         if not np.isfinite(distance) or (np.linalg.norm(goal - xy, axis=1) <= GOAL_THRESHOLD).any():
             raise ValueError("Invalid first-arrival record")
         sidecar = path.with_name(path.stem + "-actor.json")
@@ -86,7 +88,7 @@ def _map(draw, xy, goal, index):
     draw.ellipse((x - 6, y - 6, x + 6, y + 6), fill=MINT, outline=INK, width=2)
 
 
-def _frame(rgb, start, xy, goal, final, index, dt):
+def _frame(rgb, start, xy, goal, final, index, dt, speed):
     """Label the current sample separately from the recorded episode outcome."""
     canvas = Image.new("RGB", (1024, 564), INK)
     canvas.paste(Image.fromarray(rgb), (20, 86))
@@ -98,7 +100,8 @@ def _frame(rgb, start, xy, goal, final, index, dt):
         draw.text((x, y), text, fill=color, anchor="rm" if right else "lm", font=_font(size, True))
 
     label(22, 27, f"GoalReachAnt   /   Pilot {start}", 14)
-    label(22, 61, "MuJoCo replay    ·    Half speed", 9, MINT)
+    rate="Half speed" if speed==0.5 else f"Sampled poses at {speed:g}× speed"
+    label(22, 61, f"MuJoCo replay    ·    {rate}", 9, MINT)
     label(1002, 27, f"Pre-action pose {index + 1} of {len(xy)}", 11, right=True)
     label(1002, 60, f"Simulation time   {index * dt:.2f} s", 9, MINT, True)
     label(769, 357, "TARGET   (X, Y)", 8, AMBER)
@@ -113,12 +116,13 @@ def _frame(rgb, start, xy, goal, final, index, dt):
     return canvas
 
 
-def render_movie(base: Path) -> Path | None:
-    """Produce docs/ant.gif if a multi-pose corrected pilot record exists."""
-    trip = _trip(base / ROOT / "pilot" / "trips")
+def render_movie(base: Path,miss=False) -> Path | None:
+    """Render the first nontrivial trip or the first miss in index order."""
+    trip = _trip(base / ROOT / "pilot" / "trips",miss)
     if trip is None:
         return None
     start, xy, obs, goal, final = trip
+    speed=5.0 if miss else 0.5
     # Keep both endpoints and use only actual pre-action records, even on a timeout.
     indices = np.linspace(0, len(xy) - 1, min(len(xy), 160)).round().astype(int)
     frames = []
@@ -141,11 +145,12 @@ def render_movie(base: Path) -> Path | None:
             data.qpos[:2], data.qpos[2:], data.qvel[:] = xy[i], obs[i, :13], obs[i, 13:27]
             mujoco.mj_forward(model, data)
             renderer.update_scene(data, camera=camera)
-            frames.append(_frame(renderer.render(), start, xy, goal, final, i, dt))
+            frames.append(_frame(renderer.render(), start, xy, goal, final, i, dt, speed))
         del renderer  # MuJoCo 2.3.7 releases its offscreen context on destruction.
     # https://pillow.readthedocs.io/en/stable/handbook/image-file-formats.html#gif
-    durations = np.rint(2000 * dt * np.diff(indices)).astype(int).tolist() + [1000]
-    output = base / "docs" / "ant.gif"
+    # Quantize cumulative time to GIF's 10 ms ticks so rounding does not accumulate.
+    durations = (10*np.diff(np.rint(indices*100*dt/speed))).astype(int).tolist() + [1000]
+    output = base / "docs" / ("miss.gif" if miss else "ant.gif")
     output.parent.mkdir(exist_ok=True, parents=True)
     pending = output.with_suffix(".gif.tmp")
     frames[0].save(pending, "GIF", save_all=True, append_images=frames[1:], duration=durations, loop=0)

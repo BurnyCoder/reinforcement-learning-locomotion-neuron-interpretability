@@ -1,5 +1,7 @@
 # Progress
 
+2026-12-29 · [Verified actor](../results/reference/), [fitted mathematical rules](../results/ant-sb3/rules/) and [steering discovery](../results/ant-sb3/steering/discovery/summary.json) complete. See the [regenerated report](summary.md) and [independent review](reviews/05-corrected.md). The language pass uses the corrected data, starting with Qwen. Gemma calibration, the locked comparison and the independent steering test remain pending. No new policy training or external inference is involved.
+
 2026-12-29 · Corrected [discovery](../results/ant-sb3/discovery/summary.json) and [validation](../results/ant-sb3/validation/summary.json) trajectories complete. Recomputed original first arrivals, offsets and reward sums with the [independent trip check](../scripts/audit_trips.py). The corrected controller is the only one used going forward. The remaining six controllers and locked Ant tests have not run. The [reference protocol](../docs/reference.md) and [paired pilot](summary.md) explain the checks.
 
 2026-12-29 · [Both reference comparisons](../results/reference/) passed. [Corrected pilot](../results/ant-sb3/pilot/summary.json) and [paired engineering replay](../results/ant-sb3/steering/pilot/summary.json) complete. The [generated summary](summary.md) compares the historical and corrected actors on every archived action. Only the corrected data qualify for further analysis. Rerun discovery, validation, fitting and Qwen before any test. Prior entries below describe the historical version.

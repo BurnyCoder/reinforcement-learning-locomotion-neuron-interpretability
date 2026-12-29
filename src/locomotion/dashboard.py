@@ -14,7 +14,7 @@ from .runtime import ROOT, log, read
 
 HOST = "127.0.0.1"
 PUBLIC = {"index.html": "text/html", "style.css": "text/css", "app.js": "text/javascript",
-          "data.json": "application/json", "ant.gif": "image/gif"}
+          "data.json": "application/json", "ant.gif": "image/gif", "miss.gif": "image/gif"}
 STAMP = re.compile(r"^(\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(?:\.\d+)?(?:Z|\+00:00)) ", re.MULTILINE)
 
 

@@ -50,6 +50,7 @@ def main():
         if args.movie:
             from locomotion.movie import render_movie
             print(render_movie(Path.cwd()))
+            print(render_movie(Path.cwd(),miss=True))
         return
     from dotenv import load_dotenv
 

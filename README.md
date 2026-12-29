@@ -12,6 +12,10 @@ The controllers have already learned from rewards. We keep their weights fixed. 
 
 The animation reconstructs the [first recorded trip](results/ant-sb3/pilot/trips/0000-actor.json) at half speed. The gold sphere marks the destination. The top view shows the arrival radius. The final pose precedes the last action, whose outcome is shown separately.
 
+![Recorded pilot timeout with the trajectory and goal shown at five times normal speed](docs/miss.gif)
+
+The [missed destination](results/ant-sb3/pilot/trips/0019-actor.json) is also a real trajectory. The controller registered an unhealthy state and never reached its goal before the cap. The same miss occurred in the [original Farama environment](results/reference/comparison-0.29.0.json) with the study's separate body and goal seeds. The different playback speeds are labeled.
+
 **Study record** · [Live explorer](https://burnycoder.github.io/reinforcement-learning-locomotion-neuron-interpretability/) · [Generated findings](reports/summary.md) · [Paper](reports/paper.pdf) · [Preregistration](reports/preregistration.md) · [Design review](reports/reviews/01-design.md) · [Progress](reports/progress.md) · [Hugging Face collection](https://huggingface.co/collections/BurnyCoder/locomotion-neuron-interpretability-6b33b844d785d4a0848371bf)
 
 ![Ant pilot, first-hit comparison, controller and trace](docs/overview.png)
@@ -87,7 +91,7 @@ The [implementation review](reports/reviews/02-code.md) records issues found bef
 
 - [x] Publish the protocol and implement the first Ant experiment.
 - [x] Verify the corrected actor against Farama, test perturbations and run the local Qwen engineering pilot.
-- [ ] Recompute discovery and validation after the [numerical correction](reports/amendment-01.md).
+- [x] Recompute discovery and validation after the [numerical correction](reports/amendment-01.md).
 - [ ] Finish Qwen descriptions and calibrate the independent local Gemma reader.
 - [ ] Run the locked Ant comparisons after freezing discovery.
 - [ ] Evaluate the six remaining controllers individually.

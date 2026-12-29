@@ -4,6 +4,8 @@ See the [current progress ledger](progress.md). This is the prospective run matr
 
 **Run record.** [Reference replays](../results/reference/), [corrected natural pilot](../results/ant-sb3/pilot/summary.json) and [paired pilot](../results/ant-sb3/steering/pilot/summary.json) are complete. [Generated estimates](summary.md) include timings and current coverage. The [previous discovery and local inference records](../results/ant/) were retired under [amendment 01](amendment-01.md). Nothing in this record constitutes a locked score. There is no hosted inference bill. Remaining agents have no study runs.
 
+The corrected [discovery](../results/ant-sb3/discovery/summary.json), [validation](../results/ant-sb3/validation/summary.json), [fitted rules](../results/ant-sb3/rules/) and [candidate screen](../results/ant-sb3/steering/discovery/summary.json) have finished. The [live monitor](http://127.0.0.1:18436/) shows current local language progress. The published figures are snapshots.
+
 ## Run order
 
 | Order and actor | Hidden layer widths | Task | Main intervention question |
