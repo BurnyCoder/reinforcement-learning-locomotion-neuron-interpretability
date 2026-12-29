@@ -64,6 +64,20 @@ def read_posture(root):
     for row in samples(root):
         groups[row["run"]].append(row)
     result["machine"] = {phase: machine(rows) for phase, rows in groups.items()}
+    for phase in ("screen", "replicate", "bearings"):
+        audit = root / "audit" / f"{phase}.json"
+        if audit.exists():
+            record = read(audit)
+            source = root / "freeze.json" if phase == "screen" else root / phase / "summary.json"
+            if not record["verified"] or record["source"] != fingerprint(source):
+                raise ValueError(f"Stale posture audit for {phase}")
+            result.setdefault("audit", {})[phase] = record
+    if (root / "movies.json").is_file():
+        from .posture_film import validate_clips
+
+        if "replicate" not in result.get("audit", {}):
+            raise ValueError("Check independent posture evidence before releasing movies")
+        result["movies"] = validate_clips(root, result["replicate"])
     return result
 
 
@@ -136,3 +150,121 @@ def summary(r, data):
             for c in s["chosen"]
         ],
     )
+    if not (test := data.get("replicate")):
+        return
+    rows = test["outcomes"]
+    n = test["n"]
+    passed = sum(row["passed"] for row in rows)
+    r.text(
+        f"Of {len(rows)} distinct additional neurons, {passed} cleared all their gates on {n} fresh paired starts "
+        f"with target directions within 15 degrees of +x. We recorded {test['arms']} arms per start. "
+        "Positive means change in the specified direction. The left shift, clearance, foot lift and change in "
+        "torso height use simulator units. Tilt and hip angle use degrees. Inversion is the fraction of decision "
+        "poses with the local up axis pointing below horizontal. It is an adverse change. Arrival includes recovery."
+    )
+    r.table(
+        ["Outcome", "Mean change", "95% low", "95% high", "Upright and healthy", "Arrived", "Passed"],
+        [
+            [
+                label(row["candidate"]),
+                f"{row['tests'][0]['mean']:+.3f}",
+                *[f"{v:+.3f}" for v in row["tests"][0]["ci"]],
+                f"{row['stable']:.1%}",
+                f"{row['arms']['full']['arrival']:.1%}",
+                "Yes" if row["passed"] else "No",
+            ]
+            for row in rows
+        ],
+    )
+    r.text(
+        "One-sided lower bounds use 10,000 paired whole-start draws and a tail of 0.05 divided by "
+        "21. The first must exceed the specified cutoff. The other two must exceed zero. "
+        "A positive result also requires the stability rule for all measures except inversion. "
+        "Separate 95% intervals are descriptive. All results concern one policy and one simulator."
+    )
+    r.table(
+        ["Outcome", "Cutoff", "vs original", "vs peers", "vs random", "Positive starts"],
+        [
+            [
+                label(row["candidate"]),
+                f"{row['tests'][0]['threshold']:.3f}",
+                *[f"{a['lower']:+.3f}" for a in row["tests"]],
+                f"{row['tests'][0]['positive']:.1%}",
+            ]
+            for row in rows
+        ],
+    )
+    r.typ.append("#pagebreak()\n== Intervention dose and other changes")
+    r.md.append("### Intervention dose and other changes")
+    r.text(
+        "The entries below are mean changes relative to the original. A pulse affects one decision. "
+        "The halfway intervention moves the current scalar halfway to its assigned value each time. "
+        "Peer and random entries average their eight draws within start. The random comparison "
+        "uses the signed change from the full edit in a fixed Gaussian direction."
+    )
+    r.table(
+        ["Outcome", "Identity", "Pulse", "Half", "Full", "Peer", "Random"],
+        [
+            [
+                label(row["candidate"]),
+                *[
+                    f"{row['arms'][k]['value'] - row['arms']['original']['value']:+.3f}"
+                    for k in ("sham", "pulse", "half", "full", "peer", "random")
+                ],
+            ]
+            for row in rows
+        ],
+    )
+    r.text(
+        "Mean change for each of the seven measures under each full intervention. "
+        "Read down a column. Measurement units differ, so magnitudes across columns are not comparable. "
+        "Multiple nonzero effects limit functional interpretation."
+    )
+    r.table(
+        ["Unit", "Left", "Foot", "Lower", "Lean", "Clear", "Hip", "Invert"],
+        [
+            [unit(row["candidate"]), *[f"{v:+.3f}" for v in changes]]
+            for changes, row in zip(test["mean_effects"], rows, strict=True)
+        ],
+    )
+    r.text(
+        "Support measures the mean fraction of edited steps where any coordinate in the selected "
+        "layer lies outside its discovery range. It can be high even for an intervention within "
+        "the selected scalar's range. Matching length cannot ensure typical neural activity."
+    )
+    r.table(
+        ["Outcome", "Identity", "Full", "Peer", "Random", "Matched dose RMS"],
+        [
+            [
+                label(row["candidate"]),
+                *[f"{row['arms'][k]['outside']:.1%}" for k in ("sham", "full", "peer", "random")],
+                f"{row['arms']['full']['rms']:.3f}",
+            ]
+            for row in rows
+        ],
+    )
+    if general := data.get("bearings"):
+        r.text(
+            f"Exploratory generalization to {general['n']} starts with bearings across the entire circle. "
+            "The goal distance and hold levels stay fixed. These checks use the original and the seven "
+            "full interventions. The screen and replication decision do not use these results."
+        )
+        r.table(
+            ["Outcome", "Mean change", "95% low", "95% high", "Upright and healthy", "Arrived"],
+            [
+                [
+                    label(row["candidate"]),
+                    f"{row['tests'][0]['mean']:+.3f}",
+                    *[f"{v:+.3f}" for v in row["tests"][0]["ci"]],
+                    f"{row['stable']:.1%}",
+                    f"{row['arms']['full']['arrival']:.1%}",
+                ]
+                for row in general["outcomes"]
+            ],
+        )
+    if verification := data.get("audit", {}).get("replicate"):
+        r.text(
+            f"Independent replay measured {verification['kinematic_samples']:,} positions, including any repeated endpoints, "
+            f"across {verification['arms']:,} arms. The maximum absolute difference in the physical summaries was "
+            f"{verification['max_motion_error']:.3g}. The audit recomputed the paired bounds directly from the resampled starts."
+        )
