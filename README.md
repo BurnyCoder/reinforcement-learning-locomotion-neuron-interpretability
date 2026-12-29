@@ -13,111 +13,92 @@ The target direction mattered. With targets all around Ant, the lower stance and
 **Holding a neuron's output for longer changed the way Ant moved.** With the goal unchanged, different edits shifted its path to the right, turned its torso counterclockwise and slowed its forward travel. [Each selected effect replicated](reports/experiments/ant-hold/experiment.md) on new starts against matched neurons and random changes of the same size. Turning and slowing often happened together. These tests used targets near a single direction. See the [design](reports/ant-clamp-protocol.md) and [independent checks](reports/reviews/18-ant-holds.md).
 
 <!-- posture-films -->
-## More Ant neurons in motion
+<a id="more-ant-neurons-in-motion"></a>
+<a id="watch-a-single-neuron-change-the-walk"></a>
 
-**[Play all 8 replicated edits in one video · 82.3 seconds](https://burnycoder.github.io/reinforcement-learning-locomotion-neuron-interpretability/ant-highlights.mp4)** · [Chapter times and frame verification](results/ant-posture/highlights.json)
+## Steering videos by strength of evidence
 
-The video starts with the new results, then shows the earlier rightward shift, torso rotation and slowdown. All the individual videos follow, including both failed tests.
+**[Play all 8 replicated Ant edits in order · 82.3 seconds](https://burnycoder.github.io/reinforcement-learning-locomotion-neuron-interpretability/ant-highlights.mp4?v=7f1ace3a)** · [Chapters and frame checks](results/ant-posture/highlights.json)
 
-**5 of 7 additional neurons met all their criteria** on 128 fresh starts near the original heading. The [interactive videos and plots](https://burnycoder.github.io/reinforcement-learning-locomotion-neuron-interpretability/#posture) also show 64 starts with targets around the full circle. Effects can overlap. A changed pose can make the task harder.
+**8 of 10 Ant edits passed** their planned tests against the original controller, matched neurons and random directions on 128 fresh starts per study. We put the most consistent results first, using 64 additional starts with goals around the full circle to check how far the effects transfer. This [post hoc ordering](docs/video-evidence.md) leaves the original tests unchanged.
 
-Every clip compares the **original** in teal, the **first matched random direction** in purple and **one held neuron** in orange. The line plot follows the real poses through the hold and recovery at half speed. The activation level is marked above when it is twice the observed maximum. Each film uses the start closest to the median signed change. Select any animation for its full-resolution MP4.
+**Teal** follows the original policy. **Purple** shows the first matched random direction. **Orange** holds one neuron fixed. Each Ant clip shows a start closest to the median effect at half speed. The hold lasts two simulated seconds. Select any animation for its full MP4. [Inspect limb and posture trials](https://burnycoder.github.io/reinforcement-learning-locomotion-neuron-interpretability/#posture) · [Inspect path and turning trials](https://burnycoder.github.io/reinforcement-learning-locomotion-neuron-interpretability/#films) · [Compare all estimates](#ant-evidence-by-neuron)
 
-The table gives paired means and 95% intervals. Positive values follow the tested direction. Angles use degrees, inverted time uses percentage points (pp), and the other measures use simulator distance units. The decision also uses simultaneous lower bounds against both control groups and the applicable stability criterion.
+### Strongest support across target directions
 
-| Movement | Neuron | Hold level | Narrow sector | Full circle | Decision |
-| --- | --- | ---: | ---: | ---: | --- |
-| Leftward shift | L2 U41 | 34.775 | +1.431 [+1.296, +1.569] | +0.025 [−0.306, +0.360] | Passed |
-| Foot 1 lift | L1 U165 | 24.617 above | +0.164 [+0.141, +0.187] | −0.004 [−0.048, +0.042] | Passed |
-| Lower torso | L1 U229 | 26.176 | +0.224 [+0.215, +0.233] | +0.192 [+0.171, +0.214] | Passed |
-| X axis up | L2 U250 | 24.203 above | +15.1° [+13.9°, +16.4°] | +5.9° [+3.3°, +8.3°] | Passed |
-| Peak clearance | L2 U182 | 8.329 | −0.004 [−0.029, +0.021] | −0.034 [−0.078, +0.010] | Did not pass |
-| Hip 1 negative | L2 U104 | 26.284 | +43.9° [+42.6°, +45.1°] | +39.7° [+37.0°, +42.5°] | Passed |
-| Time inverted | L0 U21 | 2.601 | −1.7 pp [−3.5 pp, −0.3 pp] | −1.0 pp [−3.0 pp, +0.0 pp] | Did not pass |
+#### L1 U229 · Lower torso
 
-### L2 U41 · Leftward shift
+**Passed.** The effect had the predicted sign on 100.0% of paired starts in the main test. The full-circle estimate was +0.192 [+0.171, +0.214]. The entire interval exceeds the original size requirement.
 
-**Passed.** The initial goal is to the right in every camera. Follow the leftward coordinate in the trace below. [MP4](https://burnycoder.github.io/reinforcement-learning-locomotion-neuron-interpretability/ant-left.mp4) · [Start 017](results/ant-posture/replicate/017.npz)
+The trace follows the torso center. Positive change here means the body rode lower during the hold. [MP4](https://burnycoder.github.io/reinforcement-learning-locomotion-neuron-interpretability/ant-crouch.mp4) · [Start 024](results/ant-posture/replicate/024.npz)
 
-[![L2 U41 · Leftward shift. Original, matched random change and held neuron with measured trajectories.](docs/ant-left.gif)](https://burnycoder.github.io/reinforcement-learning-locomotion-neuron-interpretability/ant-left.mp4)
+[![L1 U229 · Lower torso. Original, matched random change and held neuron on the same Ant start.](docs/ant-crouch.gif)](https://burnycoder.github.io/reinforcement-learning-locomotion-neuron-interpretability/ant-crouch.mp4)
 
-### L1 U165 · Foot 1 lift
+#### L2 U104 · Hip 1 rotated toward negative angles
 
-**Passed.** **Above the observed range at twice the maximum.** The ring marks the distal tip, including when it passes behind the body. Compare the height of that foot with the whole-body clearance test. [MP4](https://burnycoder.github.io/reinforcement-learning-locomotion-neuron-interpretability/ant-foot.mp4) · [Start 061](results/ant-posture/replicate/061.npz)
+**Passed.** The effect had the predicted sign on 100.0% of paired starts in the main test. The full-circle estimate was +39.7° [+37.0°, +42.5°]. The entire interval exceeds the original size requirement.
 
-[![L1 U165 · Foot 1 lift. Original, matched random change and held neuron with measured trajectories.](docs/ant-foot.gif)](https://burnycoder.github.io/reinforcement-learning-locomotion-neuron-interpretability/ant-foot.mp4)
+The ring tracks the joint, even when hidden. The trace shows its angle. A positive effect here means the angle became more negative. The torso also dropped. [MP4](https://burnycoder.github.io/reinforcement-learning-locomotion-neuron-interpretability/ant-hip.mp4) · [Start 040](results/ant-posture/replicate/040.npz)
 
-### L1 U229 · Lower torso
+[![L2 U104 · Hip 1 rotated toward negative angles. Original, matched random change and held neuron on the same Ant start.](docs/ant-hip.gif)](https://burnycoder.github.io/reinforcement-learning-locomotion-neuron-interpretability/ant-hip.mp4)
 
-**Passed.** The trace follows the torso center. Positive change here means the body rode lower during the hold. [MP4](https://burnycoder.github.io/reinforcement-learning-locomotion-neuron-interpretability/ant-crouch.mp4) · [Start 024](results/ant-posture/replicate/024.npz)
+### Effects that persisted with a caveat
 
-[![L1 U229 · Lower torso. Original, matched random change and held neuron with measured trajectories.](docs/ant-crouch.gif)](https://burnycoder.github.io/reinforcement-learning-locomotion-neuron-interpretability/ant-crouch.mp4)
+#### L1 U3 · Less forward progress
 
-### L2 U250 · X axis up
+**Passed.** The effect had the predicted sign on 99.2% of paired starts in the main test. The full-circle mean stayed positive at +3.838. Only 76.6% stayed healthy and upright there.
 
-**Passed.** **Above the observed range at twice the maximum.** The trace measures elevation of the indicated body axis, averaged over the hold. The gold arrow follows the torso. [MP4](https://burnycoder.github.io/reinforcement-learning-locomotion-neuron-interpretability/ant-lean.mp4) · [Start 107](results/ant-posture/replicate/107.npz)
+The edited Ant stays near its starting point, then catches up and reaches the goal in this example. [MP4](https://burnycoder.github.io/reinforcement-learning-locomotion-neuron-interpretability/ant-delay.mp4) · [Start 071](results/ant-hold/replicate/071.npz)
 
-[![L2 U250 · X axis up. Original, matched random change and held neuron with measured trajectories.](docs/ant-lean.gif)](https://burnycoder.github.io/reinforcement-learning-locomotion-neuron-interpretability/ant-lean.mp4)
+[![L1 U3 · Less forward progress. Original, matched random change and held neuron on the same Ant start.](docs/ant-delay.gif)](https://burnycoder.github.io/reinforcement-learning-locomotion-neuron-interpretability/ant-delay.mp4)
 
-### L2 U104 · Hip 1 negative
+#### L2 U250 · Torso tilt
 
-**Passed.** The ring tracks the joint, even when hidden. The trace shows its angle. A positive effect here means the angle became more negative. The torso also dropped. [MP4](https://burnycoder.github.io/reinforcement-learning-locomotion-neuron-interpretability/ant-hip.mp4) · [Start 040](results/ant-posture/replicate/040.npz)
+**Passed.** **Twice the observed maximum.** The effect had the predicted sign on 98.4% of paired starts in the main test. The full-circle mean stayed positive at +5.9°. Its lower bound fell short of the original size requirement.
 
-[![L2 U104 · Hip 1 negative. Original, matched random change and held neuron with measured trajectories.](docs/ant-hip.gif)](https://burnycoder.github.io/reinforcement-learning-locomotion-neuron-interpretability/ant-hip.mp4)
+The trace measures elevation of the indicated body axis, averaged over the hold. The gold arrow follows the torso. [MP4](https://burnycoder.github.io/reinforcement-learning-locomotion-neuron-interpretability/ant-lean.mp4) · [Start 107](results/ant-posture/replicate/107.npz)
 
-### L2 U182 · Peak clearance
+[![L2 U250 · Torso tilt. Original, matched random change and held neuron on the same Ant start.](docs/ant-lean.gif)](https://burnycoder.github.io/reinforcement-learning-locomotion-neuron-interpretability/ant-lean.mp4)
 
-**Did not pass.** The peak is measured at the lowest surface of the entire robot. Higher foot clearance by itself would not show the body leaving the ground. [MP4](https://burnycoder.github.io/reinforcement-learning-locomotion-neuron-interpretability/ant-spring.mp4) · [Start 015](results/ant-posture/replicate/015.npz)
+### Uncertain beyond the tested sector
 
-[![L2 U182 · Peak clearance. Original, matched random change and held neuron with measured trajectories.](docs/ant-spring.gif)](https://burnycoder.github.io/reinforcement-learning-locomotion-neuron-interpretability/ant-spring.mp4)
+#### L2 U41 · Leftward shift
 
-### L0 U21 · Time inverted
+**Passed.** The effect had the predicted sign on 96.9% of paired starts in the main test. The average across the full circle was uncertain.
 
-**Did not pass.** The trace equals one only when the torso points its local up axis below horizontal. This is a test of loss of balance. [MP4](https://burnycoder.github.io/reinforcement-learning-locomotion-neuron-interpretability/ant-inversion.mp4) · [Start 000](results/ant-posture/replicate/000.npz)
+The initial goal is to the right in every camera. Follow the leftward coordinate in the trace below. [MP4](https://burnycoder.github.io/reinforcement-learning-locomotion-neuron-interpretability/ant-left.mp4) · [Start 017](results/ant-posture/replicate/017.npz)
 
-[![L0 U21 · Time inverted. Original, matched random change and held neuron with measured trajectories.](docs/ant-inversion.gif)](https://burnycoder.github.io/reinforcement-learning-locomotion-neuron-interpretability/ant-inversion.mp4)
+[![L2 U41 · Leftward shift. Original, matched random change and held neuron on the same Ant start.](docs/ant-left.gif)](https://burnycoder.github.io/reinforcement-learning-locomotion-neuron-interpretability/ant-left.mp4)
 
-[Protocol](reports/ant-posture-protocol.md) · [Cross-effects and controls](reports/experiments/ant-posture/experiment.md) · [Audit](reports/reviews/23-ant-posture.md) · [Regenerate the films](docs/ant-posture.md)
-<!-- end-posture-films -->
+#### L3 U34 · Counterclockwise turn
 
-<!-- ant-films -->
-## Watch a single neuron change the walk
-
-Each replay starts with identical bodies and goals. **Teal** follows the original policy. **Purple** gets a random change of the same size in the same layer. **Orange** holds one neuron at its largest value seen in discovery for 2 simulated seconds. The gold arrow tracks the torso. The map shows where the Ant actually traveled. [Choose a clip and inspect each start](https://burnycoder.github.io/reinforcement-learning-locomotion-neuron-interpretability/#films).
-
-Each row compares the edited Ant with its unedited twin at release. The first column of estimates covers 128 fresh starts near the positive x axis. The second uses 64 new starts with goals around the full circle. Brackets show paired 95% intervals. The last column gives the fraction reaching the goal within the limited recovery window in the first test, compared with 93.8% for the original.
-
-| Neuron and outcome | Narrow sector | Full circle | Arrival with edit |
-| --- | ---: | ---: | ---: |
-| L0 U217 · Rightward shift | +0.96 units [+0.82, +1.09] | -0.02 units [-0.28, +0.23] | 95.3% |
-| L3 U34 · Counterclockwise turn | +55.54° [+45.75, +68.34] | +4.37° [-11.88, +22.98] | 89.1% |
-| L1 U3 · Reduced progress | +5.98 units [+5.78, +6.17] | +3.84 units [+3.38, +4.31] | 76.6% |
-
-**Only slowing remained clear on average across the full circle.** The sideways and turning effects depend on the tested setting. These edits also change other movements. Each film follows the start closest to the median effect, even when other starts failed. Select any animation for the full-resolution video.
-
-### L0 U217 · Rightward shift
-
-A rightward shift relative to the original goal direction appears downward on this map. Watch the orange path drop below the original. [MP4](https://burnycoder.github.io/reinforcement-learning-locomotion-neuron-interpretability/ant-sideways.mp4) · [Start 035](results/ant-hold/replicate/035.npz)
-
-[![L0 U217 · Rightward shift. Synchronized replay of the original, random control and single-neuron hold.](docs/ant-sideways.gif)](https://burnycoder.github.io/reinforcement-learning-locomotion-neuron-interpretability/ant-sideways.mp4)
-
-### L3 U34 · Counterclockwise turn
+**Passed.** The effect had the predicted sign on 94.5% of paired starts in the main test. The average across the full circle was uncertain.
 
 Compare the gold arrows at release. The body turns even as it makes less progress. [MP4](https://burnycoder.github.io/reinforcement-learning-locomotion-neuron-interpretability/ant-rotation.mp4) · [Start 014](results/ant-hold/replicate/014.npz)
 
-[![L3 U34 · Counterclockwise turn. Synchronized replay of the original, random control and single-neuron hold.](docs/ant-rotation.gif)](https://burnycoder.github.io/reinforcement-learning-locomotion-neuron-interpretability/ant-rotation.mp4)
+[![L3 U34 · Counterclockwise turn. Original, matched random change and held neuron on the same Ant start.](docs/ant-rotation.gif)](https://burnycoder.github.io/reinforcement-learning-locomotion-neuron-interpretability/ant-rotation.mp4)
 
-### L1 U3 · Reduced progress
+#### L0 U217 · Rightward shift
 
-The edited Ant stays near its starting point through the hold. After release it catches up and reaches the goal in this example. [MP4](https://burnycoder.github.io/reinforcement-learning-locomotion-neuron-interpretability/ant-delay.mp4) · [Start 071](results/ant-hold/replicate/071.npz)
+**Passed.** The effect had the predicted sign on 93.0% of paired starts in the main test. The average across the full circle was uncertain.
 
-[![L1 U3 · Reduced progress. Synchronized replay of the original, random control and single-neuron hold.](docs/ant-delay.gif)](https://burnycoder.github.io/reinforcement-learning-locomotion-neuron-interpretability/ant-delay.mp4)
+The original goal points right on the map. A rightward deviation appears downward. Follow the orange path below the original. [MP4](https://burnycoder.github.io/reinforcement-learning-locomotion-neuron-interpretability/ant-sideways.mp4) · [Start 035](results/ant-hold/replicate/035.npz)
 
-[How to reproduce the videos](docs/ant-holds.md#replay-the-films) · [All controls and uncertainty](reports/experiments/ant-hold/experiment.md) · [What the interventions establish](reports/reviews/18-ant-holds.md)
-<!-- end-ant-films -->
+[![L0 U217 · Rightward shift. Original, matched random change and held neuron on the same Ant start.](docs/ant-sideways.gif)](https://burnycoder.github.io/reinforcement-learning-locomotion-neuron-interpretability/ant-sideways.mp4)
 
-<!-- car-film -->
-### A car that needs longer to climb the hill
+#### L1 U165 · Foot 1 lift
+
+**Passed.** **Twice the observed maximum.** The effect had the predicted sign on 92.2% of paired starts in the main test. The average across the full circle was uncertain.
+
+The ring marks the distal tip, including when it passes behind the body. Compare the height of that foot with the whole-body clearance test. [MP4](https://burnycoder.github.io/reinforcement-learning-locomotion-neuron-interpretability/ant-foot.mp4) · [Start 061](results/ant-posture/replicate/061.npz)
+
+[![L1 U165 · Foot 1 lift. Original, matched random change and held neuron on the same Ant start.](docs/ant-foot.gif)](https://burnycoder.github.io/reinforcement-learning-locomotion-neuron-interpretability/ant-foot.mp4)
+
+### Exploratory evidence from MountainCar
+
+The delay was seen before adding the matched controls. This comparison carries less weight than a fresh, planned replication.
+
+#### A car that needs longer to climb the hill
 
 Holding MountainCar ARS neuron **8** at zero changed how the car built momentum. From the same saved state the original took **84** decisions to reach the flag, the first random direction took **82**, and the edited car took **96**. The 12-decision delay is closest to the median across individual visits.
 
@@ -126,7 +107,46 @@ Holding MountainCar ARS neuron **8** at zero changed how the car built momentum.
 Across 127 matched starts, the average delay was **41.3 decisions** (paired 95% interval 34.4 to 48.2). After averaging both visits, 84.3% of starts showed a delay. Suppression took 29.0 decisions longer than zeroing other units and 32.1 longer than changes of the same size in random directions. All arms reached the flag. These additional controls were designed after seeing the original delay.
 
 [MP4](https://burnycoder.github.io/reinforcement-learning-locomotion-neuron-interpretability/car-ars.mp4) · [Explore every matched start](https://burnycoder.github.io/reinforcement-learning-locomotion-neuron-interpretability/#car-movie) · [Control comparisons](reports/experiments/car-hold/experiment.md) · [Reproduce the film](docs/transfer.md#sustained-mountaincar-comparison)
-<!-- end-car-film -->
+
+### Movements that failed their tests
+
+#### L2 U182 · Peak clearance
+
+**Did not pass.** The interval includes zero. We did not establish the proposed increase.
+
+The peak is measured at the lowest surface of the entire robot. Higher foot clearance by itself would not show the body leaving the ground. [MP4](https://burnycoder.github.io/reinforcement-learning-locomotion-neuron-interpretability/ant-spring.mp4) · [Start 015](results/ant-posture/replicate/015.npz)
+
+[![L2 U182 · Peak clearance. Original, matched random change and held neuron on the same Ant start.](docs/ant-spring.gif)](https://burnycoder.github.io/reinforcement-learning-locomotion-neuron-interpretability/ant-spring.mp4)
+
+#### L0 U21 · Time inverted
+
+**Did not pass.** The estimated change was in the opposite direction.
+
+The trace equals one only when the torso points its local up axis below horizontal. This is a test of loss of balance. [MP4](https://burnycoder.github.io/reinforcement-learning-locomotion-neuron-interpretability/ant-inversion.mp4) · [Start 000](results/ant-posture/replicate/000.npz)
+
+[![L0 U21 · Time inverted. Original, matched random change and held neuron on the same Ant start.](docs/ant-inversion.gif)](https://burnycoder.github.io/reinforcement-learning-locomotion-neuron-interpretability/ant-inversion.mp4)
+
+### Ant evidence by neuron
+
+Paired means and descriptive 95% intervals follow the video order. Positive values indicate the proposed change. Angles use degrees, inverted time uses percentage points (pp), and other measures use simulator distance units. Arrivals cover the main test through recovery. Different movements often changed together.
+
+| Movement | Neuron | Hold level | Narrow sector | Full circle | Arrived with edit / original |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Lower torso | L1 U229 | 26.176 | +0.224 [+0.215, +0.233] | +0.192 [+0.171, +0.214] | 93.8% / 94.5% |
+| Hip 1 rotated toward negative angles | L2 U104 | 26.284 | +43.9° [+42.6°, +45.1°] | +39.7° [+37.0°, +42.5°] | 93.8% / 94.5% |
+| Less forward progress | L1 U3 | 25.517 | +5.984 [+5.776, +6.171] | +3.838 [+3.376, +4.312] | 76.6% / 93.8% |
+| Torso tilt | L2 U250 | 24.203 above | +15.1° [+13.9°, +16.4°] | +5.9° [+3.3°, +8.3°] | 93.8% / 94.5% |
+| Leftward shift | L2 U41 | 34.775 | +1.431 [+1.296, +1.569] | +0.025 [−0.306, +0.360] | 96.1% / 94.5% |
+| Counterclockwise turn | L3 U34 | 20.375 | +55.5° [+45.7°, +68.3°] | +4.4° [−11.9°, +23.0°] | 89.1% / 93.8% |
+| Rightward shift | L0 U217 | 5.530 | +0.958 [+0.820, +1.091] | −0.021 [−0.279, +0.226] | 95.3% / 93.8% |
+| Foot 1 lift | L1 U165 | 24.617 above | +0.164 [+0.141, +0.187] | −0.004 [−0.048, +0.042] | 79.7% / 94.5% |
+| Peak clearance | L2 U182 | 8.329 | −0.004 [−0.029, +0.021] | −0.034 [−0.078, +0.010] | 96.9% / 94.5% |
+| Time inverted | L0 U21 | 2.601 | −1.7 pp [−3.5 pp, −0.3 pp] | −1.0 pp [−3.0 pp, +0.0 pp] | 97.7% / 94.5% |
+
+**Path and turning** · [Design](reports/ant-clamp-protocol.md) · [Controls and uncertainty](reports/experiments/ant-hold/experiment.md) · [Audit](reports/reviews/18-ant-holds.md) · [Reproduce the videos](docs/ant-holds.md#replay-the-films)
+
+**Posture and limbs** · [Design](reports/ant-posture-protocol.md) · [Cross-effects and controls](reports/experiments/ant-posture/experiment.md) · [Audit](reports/reviews/23-ant-posture.md) · [Reproduce the videos](docs/ant-posture.md)
+<!-- end-posture-films -->
 
 <!-- point-hold -->
 ## Steering a point near a fixed target

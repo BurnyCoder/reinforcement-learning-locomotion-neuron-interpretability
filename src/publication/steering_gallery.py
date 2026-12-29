@@ -17,7 +17,7 @@ STABLE = 0.90
 TIERS = (
     "Strongest support across target directions",
     "Effects that persisted with a caveat",
-    "Effects specific to the tested sector",
+    "Uncertain beyond the tested sector",
     "Exploratory evidence from MountainCar",
     "Movements that failed their tests",
 )
@@ -121,7 +121,7 @@ def support(row):
             reason += " Its lower bound fell short of the original size requirement."
     else:
         reason = f"The full-circle estimate was {interval(broad, c)}. The entire interval exceeds the original size requirement."
-    return f"{primary['positive']:.1%} of paired starts in the main test moved in the predicted direction. {reason}"
+    return f"The effect had the predicted sign on {primary['positive']:.1%} of paired starts in the main test. {reason}"
 
 
 def gallery(holds, posture, car=None):
@@ -157,7 +157,8 @@ def gallery(holds, posture, car=None):
             ),
             (
                 "**Teal** follows the original policy. **Purple** shows the first matched random direction. **Orange** holds one neuron fixed. "
-                "Each Ant clip shows a start closest to the median effect at half speed. Select any animation for its full MP4. "
+                "Each Ant clip shows a start closest to the median effect at half speed. The hold lasts two simulated seconds. "
+                "Select any animation for its full MP4. "
                 f"[Inspect limb and posture trials]({SITE}#posture) · [Inspect path and turning trials]({SITE}#films) · "
                 "[Compare all estimates](#ant-evidence-by-neuron)"
             ),
