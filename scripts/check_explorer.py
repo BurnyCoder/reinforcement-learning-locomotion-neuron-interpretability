@@ -70,6 +70,29 @@ def main():
                 page.set_viewport_size({"width": width, "height": 920})
                 assert page.evaluate("document.documentElement.scrollWidth") == width
                 page.locator("#pilot").screenshot(path=f"artifacts/arrivals-{width}.png")
+        if data.get("steering", {}).get("paired_paths"):
+            result = data["steering"]
+            for i, candidate in enumerate(result["candidates"]):
+                page.select_option("#swap-unit", str(i))
+                assert ("criteria met" if candidate["supported"] else "criteria unmet") in page.locator(
+                    "#swap-outcome"
+                ).inner_text()
+                for d in (0, 1):
+                    page.select_option("#swap-side", str(d))
+                    example = result["paired_paths"][d]["candidates"][i]
+                    for arm in ("swap", "zero", "mean", "held_zero", "held_mean"):
+                        page.select_option("#swap-arm", arm)
+                        page.select_option("#swap-draw", "7")
+                        example_time = example[arm]["steps"]
+                        assert str(example_time) in page.locator("#swap-trip").inner_text()
+                        for t in (0, 5, 25):
+                            page.locator("#swap-frame").fill(str(t))
+                            assert page.locator("#swap-now").inner_text() == str(t)
+                            assert page.locator("#swap-map svg").count() == 1
+            for width in (1360, 390):
+                page.set_viewport_size({"width": width, "height": 920})
+                assert page.evaluate("document.documentElement.scrollWidth") == width
+                page.locator("#causal").screenshot(path=f"artifacts/causal-{width}.png")
         slider = page.locator("#response-decision")
         assert page.evaluate(
             "new Set([...document.querySelectorAll('[id]')].map(e=>e.id)).size === document.querySelectorAll('[id]').length"

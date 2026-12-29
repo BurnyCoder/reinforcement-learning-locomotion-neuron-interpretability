@@ -344,6 +344,46 @@
         </div>
         <p>We added this timeline after seeing the discovery endpoint. The registered steering comparison still uses decision five. A whole-layer effect alone cannot identify a steering neuron.</p>
       </article>
+      <article class="card" id="causal" hidden>
+        <div class="row"><span class="eyebrow">Held-out interventions · H3</span>
+          <label>Candidate <select id="swap-unit"></select></label>
+        </div>
+        <h3>Does one neuron shift the path toward the other goal?</h3>
+        <p id="swap-outcome"></p>
+        <div id="swap-contrasts"></div>
+        <p>Each row gives the candidate’s mean advantage and the lower bound after adjusting for all planned comparisons. All four bounds must be positive. The first is a difference in sign accuracy. The others measure displacement after five decisions. The policy must also follow goals reliably and move toward a sustained goal change.</p>
+        <h3>Follow the first paired start</h3>
+        <p>Choose which of the two targets stays visible to the ant. The other target supplies the neuron value. The dotted path uses a random edit of matched length, even when comparing with an ablation. This one start illustrates the experiment. Only the results above pool the independent starts.</p>
+        <div class="row" id="swap-choices">
+          <label>Target <select id="swap-side"><option value="0">First</option><option value="1">Second</option></select></label>
+          <label>Change <select id="swap-arm">
+            <option value="swap">Copy for one decision</option>
+            <option value="zero">Zero for one decision</option>
+            <option value="mean">Mean for one decision</option>
+            <option value="held_zero">Keep at zero</option>
+            <option value="held_mean">Keep at the mean</option>
+          </select></label>
+          <label>Random draw <select id="swap-draw"></select></label>
+        </div>
+        <div class="grid">
+          <div class="track" id="swap-trajectory">
+            <div class="row legends">
+              <span class="key">Original</span><span class="key edited">Edited</span>
+              <span class="key random">Random</span><span class="key goal">Target</span><span class="key donor">Other goal</span>
+            </div>
+            <div id="swap-map" class="map"></div>
+            <label class="row" for="swap-frame">Decision <output id="swap-now" for="swap-frame"></output></label>
+            <input id="swap-frame" type="range" min="0" step="1" value="5">
+          </div>
+          <div>
+            <p id="swap-activity"></p>
+            <div id="swap-trip"></div>
+            <p id="swap-details-all"></p>
+            <p>The map keeps the same scale while you move the slider. The faint line shows the complete original path. Paths stop on arrival or at the cap. The lower numbers compare the selected intervention across all starts.</p>
+          </div>
+        </div>
+        <p id="swap-wide"></p>
+      </article>
       <article class="card track" id="paired" hidden>
         <div class="row"><h3>Paths from the same start</h3><span id="paired-id" class="tag"></span></div>
         <div class="row legends" id="paired-legend"></div>
