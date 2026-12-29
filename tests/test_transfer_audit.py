@@ -48,8 +48,12 @@ def test_point_entry_at_reset_counts_in_arrival_but_not_occupancy():
         "state": state,
         "dt": 0.02,
         "cap": 2,
-        "action": np.zeros((2, 2)),
-        "reward": np.array([0.0, 1.0]),
+        "action": np.array([[0, 0], [1, 0]]),
+        "obs": state[:-1].astype(np.float32),
+        "final_obs": state[-1].astype(np.float32),
+        # One margin outside the target earns 0.1. Inside, one motor at full
+        # effort and one at rest reduce the reward by 0.1.
+        "reward": np.array([0.1, 0.9]),
         "arrived": np.array([True, False, True]),
         "fell": np.zeros(3, bool),
     }
@@ -66,6 +70,10 @@ def test_point_entry_at_reset_counts_in_arrival_but_not_occupancy():
     }
     row["return"] = 1.0
     audit_outcome("pointmass", trial, row)
+    with pytest.raises(AssertionError):
+        audit_outcome("pointmass", {**trial, "reward": trial["reward"][::-1]}, row)
+    with pytest.raises(AssertionError):
+        audit_outcome("pointmass", {**trial, "obs": trial["obs"][:, ::-1]}, row)
     for name, invalid in (
         ("arrived", False),
         ("first", 2),
