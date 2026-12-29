@@ -96,7 +96,7 @@ uv run --frozen python run.py steer-pilot
 uv run --frozen python run.py report --movie
 ```
 
-In another terminal, `uv run --frozen python run.py dashboard` serves the [local monitor](http://127.0.0.1:18436/). The [reproduction guide](docs/protocol.md) explains the separate Qwen 3.5 and Gemma 4 stages, split controls, validation and resumption. Use [the experiment index](reports/experiments/experiments.md) to follow the evidence. No example in the engineering pilot is part of the final statistical comparison.
+In another terminal, `uv run --frozen python scripts/dashboard.py` serves the [local monitor](http://127.0.0.1:18436/). The [reproduction guide](docs/protocol.md) explains the separate Qwen 3.5 and Gemma 4 stages, split controls, validation and resumption. Use [the experiment index](reports/experiments/experiments.md) to follow the evidence. No example in the engineering pilot is part of the final statistical comparison.
 
 ## What would count as evidence?
 

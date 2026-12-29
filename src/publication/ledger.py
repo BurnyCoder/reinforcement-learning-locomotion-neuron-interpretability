@@ -29,6 +29,11 @@ def machine(rows):
     if not rows:
         return None
     gpu = [row["gpu"][0] for row in rows if row["gpu"]]
+    worker = {}
+    for metric in ("cpu", "ram"):
+        observed = [r["worker"][metric] for r in rows if r.get("worker", {}).get(metric) is not None]
+        worker[metric] = mean(observed) if observed else None
+        worker[metric + "_n"] = len(observed)
 
     def occupancy(samples):
         """Use true capacity to avoid spurious percentage changes from rounding GiB."""
@@ -36,6 +41,7 @@ def machine(rows):
 
     return {
         "last": rows[-1]["time"],
+        "worker": worker,
         "samples": len(rows),
         "gpu_samples": len(gpu),
         "cpu": mean(r["cpu"] for r in rows),
@@ -440,11 +446,14 @@ def progress_table(stats):
                     "VRAM, CPU, RAM and whole-machine readings use separate counters."
                 )
     for timer in stats.get("timers", []):
-        gpu = f"{timer['gpu']:.1f}%" if timer["gpu"] is not None else "unavailable"
+        result = (
+            f"The Gemma process's busiest engine averaged {timer['gpu']:.1f}% over the interval."
+            if timer["gpu"] is not None
+            else f"GPU utilization is unavailable. Invalid engine counters numbered {timer['invalid']}."
+        )
         parts.append(
             f"A separate [Windows counter sample](../results/ant-sb3/timers/) lasted "
-            f"{timer['elapsed']:.1f} seconds. The Gemma process's busiest engine averaged "
-            f"{gpu} over the interval. This uses the cumulative running times at both ends, "
+            f"{timer['elapsed']:.1f} seconds. {result} This uses the cumulative running times at both ends, "
             "a different statistic from averaging one-second maxima. CPU uses total capacity. "
             "RAM is the working set at the end of the interval."
         )

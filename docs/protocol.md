@@ -6,7 +6,7 @@ Run the following from the repository root in order. The full primary protocol i
 
 Install [uv](https://docs.astral.sh/uv/getting-started/installation/). Use `uv sync --frozen` and `uv run --frozen pytest -q`. Optional settings belong in a local `.env` using [.env.example](../.env.example). The checkpoint is downloaded from [Farama's pinned source](https://github.com/Farama-Foundation/Minari-Dataset-Generation-Scripts/blob/a8b7c7736451d422c46843876dccc0e078ec922b/scripts/D4RL/antmaze/GoalReachAnt_model.zip) and both the archive and weight digests are checked before reading parameters.
 
-Run `uv run python run.py dashboard` in a separate terminal for local progress at http://127.0.0.1:18436/. Use `ANT_DASHBOARD_PORT` to choose another port. The dashboard reads status and the latest offline report. Prompts and outputs remain in timestamped local logs.
+Run `uv run --frozen python scripts/dashboard.py` in a separate terminal for local progress at http://127.0.0.1:18436/. Use `ANT_DASHBOARD_PORT` to choose another port. The dashboard reads status and the latest offline report. Prompts and outputs remain in timestamped local logs. The original `uv run python run.py dashboard` keeps the live counters on Ant. The [extended version](../scripts/dashboard.py) also tracks the latest transfer policy and shows finished simulator outcomes as they become available. Neither version exposes unfinished held-out accuracy.
 
 ## Engineering pilot only
 
