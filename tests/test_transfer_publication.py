@@ -10,6 +10,21 @@ from publication.ledger import progress_table, rollup
 from publication.transfer import agent, attach, response_rule, sections
 
 
+def test_target_entry_and_occupancy_have_distinct_denominators():
+    from publication.transfer_tables import point_row
+
+    metrics = {
+        "starts": 3,
+        "arrived": 2,
+        "first_median": 0.5,
+        "closest": {"mean": 0.01},
+        "in_target": {"mean": 0.23},
+        "crossed": {"mean": 2 / 3},
+    }
+    assert point_row("pilot", metrics) == ["pilot", "2/3", "0.5", "23.0%", "0.01000", "66.7%"]
+    assert point_row("zero", {**metrics, "first_median": None, "arrived": 0})[2] == "—"
+
+
 def test_source_only_reports_no_inference(tmp_path):
     root = tmp_path / "results"
     src = read(Path("results/sources/transfer.json"))
