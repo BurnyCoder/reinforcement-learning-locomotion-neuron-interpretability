@@ -167,8 +167,9 @@ section { margin: clamp(26px, 3.5vw, 44px) 0 }
 #success .bar:not(:first-child) b { background: #798e9a }
 .compare { gap: 7% }
 #arrival-detail { margin-top: 1rem }
-#arrival-step, #arrival-chart { width: 100%; display: block; margin: 1rem 0 }
-#arrival-tally { justify-content: space-between; gap: .75rem; flex-wrap: wrap }
+#arrival-step { width: 100%; display: block; margin: 1rem 0 }
+#arrival-tally { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(13rem, 100%), 1fr)); gap: 1rem }
+#arrival-tally svg { width: 100%; display: block }
 #arrival-tally output { display: block; color: var(--teal); font-weight: 700 }
 #pilot .section-title, #pilot .row { flex-wrap: wrap }
 .study { gap: 0; border-top: 2px solid var(--ink) }

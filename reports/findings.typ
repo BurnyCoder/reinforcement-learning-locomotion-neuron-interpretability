@@ -1,4 +1,4 @@
-*Ant discovery · exploratory*
+*Ant · held-out evaluation*
 
 Exploratory replay checks only. These starts are excluded from the final tests.
 
@@ -39,7 +39,7 @@ The input audit reconstructed 2,048 writer prompts from 7,470 sampled discovery 
 
 The longest validation pose repeated across an eight-pair text stress check with the longest audited description used 5,764 tokenizer IDs. The local request budget was 8,192 tokens including up to 256 output tokens. This estimate excludes chat formatting and uses the separately released tokenizer.
 
-Across 576 samples, mean CPU utilization was 62.5% and mean RAM use was 76.7%. Peak sampled RAM was 30.81 GiB. Mean GPU utilization was 74.0% and mean video memory use was 68.5%. Peak sampled video memory was 6.47 GiB. These readings include other applications and cover only the logged intervals.
+Across 632 samples, mean CPU utilization was 60.4% and mean RAM use was 76.8%. Peak sampled RAM was 30.81 GiB. Mean GPU utilization was 69.2% and mean video memory use was 66.0%. Peak sampled video memory was 6.47 GiB. These readings include other applications and cover only the logged intervals.
 
 Local Gemma 4 calibration failed, leaving the language evidence inconclusive. On 128 synthetic pairs, accuracy was 49.2% for the exact rule, 50.8% for its reversal and 53.1% without a description. Valid predictions numbered 384.
 
@@ -50,5 +50,16 @@ Keeping the example order fixed and reversing the exact rule left 122 of 128 ans
 In a separate exploratory check, the same reader received one pair per request. Exact accuracy was 68.8% (+19.5 percentage points relative to batching), reversed accuracy was 18.8% and accuracy without a rule was 39.84%. Reversing the rule changed 74 answers versus 6 with batching. The single-pair reader failed the same thresholds. This diagnostic leaves the original language result inconclusive.
 
 With one pair, Gemma chose A on 54.7% of exact, 54.7% of reversed and 27.3% of undescribed pairs. Invalid positions numbered 0 in this diagnostic. The same poses were used. Prompt length, answer length and the position of each comparison changed together.
+
+== Locked goal-reaching check
+
+#block[
+#set text(size: 8.5pt)
+#table(columns: (1.7fr, 1fr, 1fr, 1fr, 1fr, 1fr), [Condition], [Arrival], [Steps], [Progress], [Unhealthy], [Return], [Original], [99.6%], [51.3], [4.740], [4.3%], [874.0], [Zero], [2.7%], [972.7], [-0.013], [0.0%], [969.8], [Random], [7.4%], [930.2], [-0.745], [82.8%], [-473.1], [Wrong goal], [4.3%], [957.4], [-1.995], [3.5%], [-1760.1])
+]
+
+Across 256 starts the original policy gained +95.3 percentage points over the wrong goal (paired 95% interval +92.6 to +97.7). The competence check passed. 6 starts already met the arrival criterion. Steps include capped misses. Unhealthy means at least one unhealthy step. Goals are reused across conditions, so the paired interval is approximate. Continuing rewards can favor longer trips.
+
+#figure(image("../docs/first-hits.svg", width: 100%), caption: [Both policies arrived on 11 starts. Only the correctly instructed actor arrived on 244, only the shuffled actor on 0, and neither on 1. Curves retain misses in the denominator.])
 
 #figure(image("../docs/goal-response-discovery.png", width: 100%), caption: [Discovery control diagnostic across 32 paired starts. After five decisions the sustained goal change minus the one-action pulse was -0.021141 simulator units (pointwise paired 95% interval -0.036823 to -0.004269). The discovery endpoint was known when this time course was added. The original five-decision test and candidate set are unchanged.])

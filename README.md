@@ -12,6 +12,12 @@ The [Ant discovery lock](https://github.com/BurnyCoder/reinforcement-learning-lo
 
 The [source inventory](reports/controller-sources.md) gives the measured layer sizes, training metadata and original publishers’ evaluation returns for the later agents. These source results are separate from our replays.
 
+**Ant follows the requested destination.** In the [held-out comparison](reports/summary.md#locked-goal-reaching-check) the original controller reached almost every target. Giving it another goal from the same set sharply reduced arrivals at the scored target. Sending no motor commands earned a higher cumulative reward because unsuccessful episodes lasted longer and the environment rewards survival. The [trial review](reports/reviews/09-goal-use.md) explains the distinction.
+
+![Fraction reaching the scored goal by each decision on matched held-out starts](docs/first-hits.svg)
+
+[Scrub through the arrivals](https://burnycoder.github.io/reinforcement-learning-locomotion-neuron-interpretability/#pilot) to see how quickly successes accumulate. Each panel keeps all starts in the denominator, even after a timeout.
+
 **Explore the explanations.** The [neuron browser](https://burnycoder.github.io/reinforcement-learning-locomotion-neuron-interpretability/#inventory) pairs each native Ant unit’s mathematical rule with its local Qwen 3.5 description. The [frozen inventory](results/ant-sb3/language/frozen.json) also includes the comparison panel, and the [audit](results/ant-sb3/audit/writer-complete.json) verifies the discovery prompts. A readable description can still predict the wrong response. The separate Gemma 4 test measures that risk.
 
 **The first language check failed.** In [calibration](results/ant-sb3/audit/calibration.json), Gemma 4 performed near chance when given even a correct rule. Reversing the rule rarely changed its choices. With no description, it always returned the same alternating sequence. The [registered language result](reports/preregistration.md#h2--do-words-predict-activity) must therefore remain inconclusive. This leaves the accuracy of Qwen’s descriptions unresolved. The numerical and intervention tests use their own evidence.
@@ -121,6 +127,7 @@ The [implementation review](reports/reviews/02-code.md) records issues found bef
 - [x] Verify the corrected actor against Farama, test perturbations and run the local Qwen engineering pilot.
 - [x] Recompute discovery and validation after the [numerical correction](reports/amendment-01.md).
 - [ ] Finish Qwen descriptions and calibrate the independent local Gemma reader.
-- [ ] Run the locked Ant comparisons after freezing discovery.
+- [x] Freeze Ant discovery and verify the complete matched goal-use test.
+- [ ] Complete the locked neuron comparisons and sensitivity tests.
 - [ ] Evaluate the six remaining controllers individually.
 - [ ] Test interpretable circuit replacements, starting with MountainCar.

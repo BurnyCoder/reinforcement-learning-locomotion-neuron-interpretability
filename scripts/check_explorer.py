@@ -30,6 +30,8 @@ def main():
                 assert page.locator("#arrival-detail").is_visible() == (phase == "test")
             for step in (0, 1, 50, 1000):
                 page.locator("#arrival-step").fill(str(step))
+                assert page.locator("#arrival-tally svg").count() == 4
+                assert page.locator("#arrival-tally .cursor").count() == 4
                 for key, times in data["test"]["audit"]["steps"].items():
                     hits = sum(t <= step for t in times)
                     assert (

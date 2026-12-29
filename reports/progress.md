@@ -10,7 +10,7 @@ Rules cover 1,024 of the 2,436 planned neurons (42.0%). 0 of 7 policies have com
 | Pilot starts | 32 | 32 | 31 goals reached in saved original trials |
 | Discovery starts | 256 | 256 | 251 goals reached in saved original trials |
 | Validation starts | 128 | 128 | 124 goals reached in saved original trials |
-| Test starts | 0 | 256 | Pending |
+| Test starts | 256 | 256 | 255 goals reached in saved original trials |
 | Paired discovery | 32 | 32 | Choose candidates from alternate goals |
 | Qwen discovery replies | 2,048 | 2,048 | Native responses and first rotation, including constants |
 | Gemma calibration | 1 | 1 | Synthetic comparisons on validation poses |
@@ -23,14 +23,15 @@ Rules cover 1,024 of the 2,436 planned neurons (42.0%). 0 of 7 policies have com
 
 Median Gemma calibration time was 0.80 seconds per request. At that rate the 8,192 standard reader batches alone would need 1.83 hours. This excludes extra controls, loading and interruptions. Calibration prompts differ from the actual descriptions.
 
-Latest resource sample at 2026-12-29T16:19:25.592144+00:00. Values below are sample means for the whole computer, including unrelated applications. Missing GPU samples are excluded.
+Latest resource sample at 2026-12-29T16:36:47.793850+00:00. Values below are sample means for the whole computer, including unrelated applications. Missing GPU samples are excluded.
 
 | Phase | Samples | CPU | RAM | GPU | VRAM |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | startup | 5 | 98.1% | 71.9% | 13.8% | 38.9% |
 | write | 544 | 62.7% | 76.5% | 77.1% | 70.0% |
 | llm-calibrate | 27 | 50.3% | 82.6% | 24.4% | 44.5% |
-| Most recent samples | 6 | 59.8% | 86.5% | 39.7% | 51.5% |
+| test | 56 | 39.2% | 77.8% | 21.4% | 40.4% |
+| Most recent samples | 6 | 30.8% | 83.4% | 17.5% | 50.9% |
 
 The following [short Windows measurements](../results/ant-sb3/usage/) isolate local inference. GPU shows the runner's busiest engine. VRAM is the runner's dedicated allocation. CPU and RAM include the model runner, local serving process and study worker. CPU uses total logical capacity. The sum of working sets can count shared pages more than once. These samples do not cover the full run.
 
@@ -64,7 +65,7 @@ The input audit reconstructed 2,048 writer prompts from 7,470 sampled discovery 
 
 The longest validation pose repeated across an eight-pair text stress check with the longest audited description used 5,764 tokenizer IDs. The local request budget was 8,192 tokens including up to 256 output tokens. This estimate excludes chat formatting and uses the separately released tokenizer.
 
-Across 576 samples, mean CPU utilization was 62.5% and mean RAM use was 76.7%. Peak sampled RAM was 30.81 GiB. Mean GPU utilization was 74.0% and mean video memory use was 68.5%. Peak sampled video memory was 6.47 GiB. These readings include other applications and cover only the logged intervals.
+Across 632 samples, mean CPU utilization was 60.4% and mean RAM use was 76.8%. Peak sampled RAM was 30.81 GiB. Mean GPU utilization was 69.2% and mean video memory use was 66.0%. Peak sampled video memory was 6.47 GiB. These readings include other applications and cover only the logged intervals.
 
 Local Gemma 4 calibration failed, leaving the language evidence inconclusive. On 128 synthetic pairs, accuracy was 49.2% for the exact rule, 50.8% for its reversal and 53.1% without a description. Valid predictions numbered 384.
 
@@ -78,6 +79,8 @@ With one pair, Gemma chose A on 54.7% of exact, 54.7% of reversed and 27.3% of u
 
 All checkpoints are pretrained. No hosted inference or GPU rental charges were incurred. Electricity is unmetered. The [run matrix](runs.md) lists the remaining models and circuits. See the [local monitor](http://127.0.0.1:18436/) for live progress.
 <!-- end-measured-progress -->
+
+2026-12-29 · The [locked goal-use test](summary.md#locked-goal-reaching-check) passed. Every actor trajectory and the comparisons against the three control arms were checked. See the [failure case and interpretation](reviews/09-goal-use.md). The next evaluations compare tree predictions on the frozen neurons with random rotations and read the complete Gemma panel. The separate paired steering test and sensitivity studies use their own inputs.
 
 2026-12-29 · [Single-pair validation](experiments/ant/reader-diagnostic.md) finished during simulator evaluation. Reversal sensitivity improved, but the original accuracy and no-description thresholds were missed. The prespecified stopping rule for the exploratory diagnostic excludes an additional single-pair held-out panel. The registered eight-pair panel still proceeds.
 
