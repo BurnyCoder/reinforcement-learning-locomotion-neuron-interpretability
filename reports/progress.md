@@ -7,7 +7,7 @@ Rules cover 1,040 of the 2,436 planned neurons (42.7%). 2 of 7 policies have com
 
 ### Sustained Ant follow-up
 
-Completed stages include Pilot, Discovery, Replication. This is an additional study. See the [protocol](ant-clamp-protocol.md) and [results](experiments/ant-hold/experiment.md).
+Completed stages include Pilot, Discovery, Replication, Full circle. This is an additional study. See the [protocol](ant-clamp-protocol.md) and [results](experiments/ant-hold/experiment.md).
 
 | Phase | Samples | CPU | RAM | GPU | VRAM | Worker CPU | Worker RAM |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -15,6 +15,7 @@ Completed stages include Pilot, Discovery, Replication. This is an additional st
 | screen | 58 | 67.22% | 62.45% | 17.78% | 24.40% | 41.64% | 5.85% |
 | freeze | 1 | 18.80% | 53.70% | 18.00% | 21.42% | — | 0.08% |
 | replicate | 23 | 68.25% | 59.36% | 2.26% | 22.05% | 40.99% | 5.49% |
+| bearings | 4 | 38.02% | 56.60% | 2.00% | 22.49% | — | 2.15% |
 
 The first four percentages cover the entire machine. The last two isolate the simulation and descendants. Simulation uses CPU. Unrelated programs contribute to whole-machine GPU and memory. Short phases may lack a stable CPU sample.
 
@@ -178,6 +179,10 @@ With one pair, Gemma chose A on 54.7% of exact, 54.7% of reversed and 27.3% of u
 
 All checkpoints are pretrained. No hosted inference or GPU rental charges were incurred. Electricity is unmetered. The [run matrix](runs.md) lists the remaining models and circuits. See the [local monitor](http://127.0.0.1:18436/) for live progress.
 <!-- end-measured-progress -->
+
+2026-12-29 19:47:08 UTC · Ant movies and explanatory tables · [the gallery](https://burnycoder.github.io/reinforcement-learning-locomotion-neuron-interpretability/#films) uses the median rule with a synchronized original and random control. All clips passed local Chrome decoding, seek and inventory tests. [Yaw sensitivity](experiments/ant-hold/experiment.md#do-the-directions-persist-around-the-full-circle) preserves the sector finding. The next policy is MountainCar PPO.
+
+2026-12-29 19:34:49 UTC · Ant sustained interventions · [full-circle check](experiments/ant-hold/experiment.md) complete. Lost progress persisted. Average signed turning and lateral motion were uncertain. Synchronized videos use the frozen illustration rule and all measured poses.
 
 2026-12-29 19:32:27 UTC · Ant sustained interventions · [replication](experiments/ant-hold/experiment.md) passed for each selected effect. The [independent calculation](reviews/18-ant-holds.md) confirms the decisions. Turning also accompanies lost progress. Next check the held values with uniformly sampled target bearings.
 
