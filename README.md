@@ -6,7 +6,21 @@ We test these possibilities in [Farama's GoalReachAnt](https://github.com/Farama
 
 The controllers have already learned from rewards. We keep their weights fixed. Across the [planned agents](reports/runs.md) we ask how much of a learned movement strategy can be described, predicted, changed and eventually reconstructed.
 
-**Stage** · Prospective study. No data have been collected yet. Read the [preregistration](reports/preregistration.md), [design review](reports/reviews/01-design.md), [progress ledger](reports/progress.md) and [Hugging Face collection](https://huggingface.co/collections/BurnyCoder/locomotion-neuron-interpretability-6b33b844d785d4a0848371bf).
+**Study record** · [Live explorer](https://burnycoder.github.io/reinforcement-learning-locomotion-neuron-interpretability/) · [Generated findings](reports/summary.md) · [Paper](reports/paper.pdf) · [Preregistration](reports/preregistration.md) · [Design review](reports/reviews/01-design.md) · [Progress](reports/progress.md) · [Hugging Face collection](https://huggingface.co/collections/BurnyCoder/locomotion-neuron-interpretability-6b33b844d785d4a0848371bf)
+
+## Reproduce the Ant pilot
+
+Install [uv](https://docs.astral.sh/uv/), clone the repository and run the following from the root. The first pilot downloads the pinned Farama checkpoint and validates its digest. No training or hosted language service is required.
+
+```powershell
+uv sync --frozen
+uv run --frozen pytest -q
+uv run --frozen python run.py pilot
+uv run --frozen python run.py steer-pilot
+uv run --frozen python run.py report
+```
+
+In another terminal, `uv run --frozen python run.py dashboard` serves the [local monitor](http://127.0.0.1:8765/). The [reproduction guide](docs/protocol.md) explains the separate Qwen 3.5 and Gemma 4 stages, split controls, validation and resumption. Use [the experiment index](reports/experiments/experiments.md) to follow the evidence. No example in the engineering pilot is part of the final statistical comparison.
 
 ## What would count as evidence?
 
@@ -49,4 +63,12 @@ The [run matrix](reports/runs.md) links the weights and gives the layers, interv
 
 The [Goodfire study](https://www.goodfire.com/research/neurons-as-an-interpretable-basis) and [companion essay](https://already-clean.goodfire.com/) motivate studying the network's own neurons. [Network Dissection](https://openaccess.thecvf.com/content_cvpr_2017/papers/Bau_Network_Dissection_Quantifying_CVPR_2017_paper.pdf#page=5) motivates rotations. [Wang et al.](https://proceedings.mlr.press/v229/wang23c/wang23c.pdf#page=18) and [Rush et al.](https://www.frontiersin.org/journals/robotics-and-ai/articles/10.3389/frobt.2024.1324404/full) provide precedents for interpretable rules and interventions in locomotion.
 
-Read the [literature review](reports/literature-review.md), [current methods](reports/state-of-the-art-review.md), [standardized methods](reports/standardized-methods-review.md) and [project plan](reports/plan.md). This revision records the design before implementation. Installation and reproduction instructions will accompany the executable study.
+Read the [literature review](reports/literature-review.md), [current methods](reports/state-of-the-art-review.md), [standardized methods](reports/standardized-methods-review.md) and [project plan](reports/plan.md).
+
+## Research milestones
+
+- [x] Publish the protocol and implement the first Ant experiment.
+- [ ] Verify replay, check the matched perturbations and calibrate local language models.
+- [ ] Run the locked Ant comparisons after freezing discovery.
+- [ ] Evaluate the six remaining controllers individually.
+- [ ] Test interpretable circuit replacements, starting with MountainCar.

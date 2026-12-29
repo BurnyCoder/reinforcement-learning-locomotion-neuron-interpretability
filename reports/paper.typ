@@ -1,0 +1,170 @@
+// This manuscript describes the prospective protocol. Only findings.typ supplies outcomes.
+#let title = "Which neurons steer a walking agent?"
+#let author = "Libor “Burny” Burian"
+#let farama = "https://github.com/Farama-Foundation/Minari-Dataset-Generation-Scripts/blob/a8b7c7736451d422c46843876dccc0e078ec922b/scripts/D4RL/antmaze/"
+#let ink = rgb("#172c40")
+#let teal = rgb("#00655d")
+#let clay = rgb("#9d3e1a")
+#let pale = rgb("#e7f3f1")
+#let rule = rgb("#c4d2d7")
+#set document(title: title, author: author)
+#set page(
+  paper: "us-letter", margin: (x: 1.08in, top: 0.94in, bottom: 0.96in),
+  header: context if counter(page).get().first() > 1 {
+    text(size: 8pt, fill: teal, smallcaps[Hypercurious Lab]) + h(1fr) + text(size: 8pt, title)
+  },
+  footer: context [
+    #line(length: 100%, stroke: 0.45pt + rule)
+    #text(size: 8pt, fill: ink)[Locomotion and neural computation #h(1fr) 29 December 2026 #h(1fr) #counter(page).display("1")]
+  ],
+)
+#set text(size: 10.5pt, fill: ink, lang: "en")
+#set par(justify: true, leading: 0.56em, spacing: 0.76em)
+#set heading(numbering: "1.1")
+#show heading.where(level: 1): it => block(above: 13pt, below: 6pt)[
+  #text(size: 14pt, weight: "bold", fill: ink)[#counter(heading).display() #h(5pt) #it.body]
+]
+#show link: set text(fill: teal)
+#let caption(body) = block(above: 5pt, below: 9pt)[
+  #set text(size: 9pt)
+  #set par(justify: false, leading: 0.4em)
+  #body
+]
+#let node(name, detail, shade: pale) = block(width: 100%, inset: 6pt, fill: shade, radius: 3pt)[
+  #set par(justify: false, leading: 0.45em)
+  #align(center)[#text(size: 9pt, weight: "bold", name) \ #text(size: 8.5pt, detail)]
+]
+#let arrow = text(size: 13pt, fill: teal)[→]
+
+// Page one connects the physical question to the exact controller under study.
+#line(length: 100%, stroke: 1.9pt + ink)
+#align(center)[
+  #text(size: 22pt, weight: "bold", title) \
+  #v(3pt)
+  #text(size: 12pt, fill: teal)[A preregistered study of a goal-directed locomotion policy] \
+  #v(7pt)
+  #strong(author) #h(9pt) Hypercurious Lab \
+  #link("mailto:burian.lib@gmail.com")[#text("burian.lib@gmail.com")] #h(9pt) 29 December 2026
+]
+#line(length: 100%, stroke: 0.7pt + ink)
+#block(inset: (x: 18pt, y: 3pt))[
+  #align(center)[*Abstract*]
+  A neuron that becomes active as an animal walks left could reflect a bent leg, the location of a target, or a command that helps the animal steer. We propose tests that separate these explanations in GoalReachAnt, a simulated quadruped trained through reinforcement learning. The primary comparison asks whether short decision trees predict individual neurons more accurately than equally many random mixtures of their activity. A separate language model tests written descriptions on new observations. To assess causality, we vary the goal from an identical body state and transfer a single response between conditions. We measure the motor command, subsequent displacement and arrival separately. Finally, we test whether simpler rules preserve behavior under intervention. This paper defines the prospective design. The results section distinguishes completed measurements from pending tests.
+]
+
+= Motivation and related work
+
+The same pose can occur on trips toward different destinations. By changing the goal while holding the pose fixed, we can isolate how the policy responds to the new instruction. By changing just one internal value while keeping the original goal, we can ask which part of that response the agent uses.
+
+#link("https://www.goodfire.com/research/neurons-as-an-interpretable-basis")[Tigges et al.] tested neuron descriptions and replacements in language models. #link("https://proceedings.mlr.press/v229/wang23c/wang23c.pdf#page=18")[Wang et al.] fit shallow trees to hidden units in locomotion controllers. #link("https://doi.org/10.3389/frobt.2024.1324404")[Rush et al.] studied how neural ablations affect recovery in a quadruped. Our proposed contribution is to link prediction, intervention and later reconstruction for the same units, tracking what each line of evidence permits us to claim.
+
+= Frozen policy and task
+
+We use #link(farama + "GoalReachAnt_model.zip")[Farama’s released actor] on open ground. Its #link(farama + "train_ant.py")[training script] uses #link("https://proceedings.mlr.press/v80/haarnoja18b.html")[Soft Actor-Critic] with a reward for velocity toward the goal, adjusted for control and survival. We omit the separate maze planner and freeze the actor. A rectified linear unit (ReLU) replaces a negative input with zero. We study all 1,024 responses immediately after rectification.
+
+#grid(columns: (1fr, 17pt, 1fr, 17pt, 1fr, 17pt, 1fr), align: center + horizon,
+  node("Observation", "27 body values and 2 goal offsets"), arrow,
+  node("Frozen actor", "4 layers of 256 ReLU units"), arrow,
+  node("Motor command", "8 means bounded by tanh"), arrow,
+  node("MuJoCo", "Advance body and update offsets", shade: rgb("#eaf0f9")),
+)
+#caption[*Figure 1.* A decision in the closed loop. The next observation depends on the action just taken. The #link(farama + "reach_goal_ant.py#L110-L118")[goal offsets] point from the body to the target in world coordinates.]
+
+#pagebreak()
+= Sampling and independent evaluation
+
+Keep all frames, goal variants and edited replays of a starting state in the same split. Use separate random streams for body and goal after checking the original #link(farama + "reach_goal_ant.py#L85-L118")[reset implementation]. Draw the natural goal uniformly in angle and uniformly in radius up to 10 from the world origin. The steering experiment uses a separate paired geometry.
+
+#block[
+  #set text(size: 9.5pt)
+  #set par(justify: false)
+  #table(
+    columns: (1.1fr, 0.45fr, 2.5fr), inset: 4.5pt, stroke: 0.4pt + rule,
+    fill: (_, y) => if y == 0 { pale },
+    table.header([*Split*], [*Starts*], [*Permitted use*]),
+    [Pilot], [32], [Check replay, competence, memory and throughput.],
+    [Discovery], [256], [Fit rules, write descriptions and select candidates.],
+    [Validation], [128], [Select secondary settings and calibrate the reader.],
+    [Neuron test], [256], [Score the frozen rules and written explanations.],
+    [Steering test], [128], [Measure paired effects in both directions.],
+    [Circuit test], [256], [Evaluate replacements after circuit selection.],
+  )
+]
+#caption[*Table 1.* Planned independent Ant starts. Repeated frames, hidden units and alternative goals do not increase the number of independently trained controllers.]
+
+*First arrival.* The original environment may replace the target immediately on arrival. Retain the initial target and count the first distance at or below 0.20, following the #link(farama + "train_ant.py#L27-L35")[training setting]. Cap misses at 1,000 decisions. Keep time-zero hits and score their initial observation. Compare with zero actions, random legal actions and a policy following a shuffled target. Evidence of reliable goal use requires the lower paired 95% bound for the hit-rate gain over shuffled goals to exceed zero.
+
+= H1 · Are individual neurons easier to predict?
+
+For each layer, center and scale varying responses using discovery data to obtain $z$. Track constant responses separately. Compare the original basis with 32 independent #link("https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.ortho_group.html")[uniform orthogonal transformations] $Q$ per layer. Inverting each transformation before continuing through the network must preserve its action, following #link("https://openaccess.thecvf.com/content_cvpr_2017/papers/Bau_Network_Dissection_Quantifying_CVPR_2017_paper.pdf#page=5")[Bau et al.]
+
+Use the 29 current inputs $x$ to predict each coordinate of $Q z$ with a separate depth-three regression tree. Each leaf must contain at least 1% of discovery weight. Let $f_Q$ collect these predictions. Let $A$ average first over up to 32 evenly spaced observations per trip, then equally over trips. For layer $l$ and identity $I$, define
+
+$ S_l(Q) = 1 - frac(A[norm(Q z - f_Q(x))^2], A[norm(z)^2]), quad
+  Delta = frac(1,4) sum_(l=1)^4 (S_l(I) - frac(1,32) sum_(r=1)^32 S_l(Q_(l r))). $
+
+Orthogonality preserves the denominator. A shared tree could make split gains invariant to rotation, so each output chooses its own splits. Retain negative scores and flag undefined denominators. A signed permutation should preserve the pooled score.
+
+For the sole primary comparison, resample whole test starts and rotation draws separately in 10,000 paired replicates, recomputing ratios each time. This adapts #link("https://arxiv.org/abs/0712.1111")[Owen’s crossed resampling]. A 95% percentile interval entirely above zero supports a native advantage. An upper endpoint at or below zero contradicts it. Otherwise the result remains uncertain. Report whether the lower bound also exceeds 0.02. Intervals condition on the fitted rules and checkpoint.
+
+#pagebreak()
+= H2 · Can a reader use the written explanation?
+
+Local #link("https://huggingface.co/unsloth/Qwen3.5-4B-GGUF")[Qwen 3.5] receives four examples each of high, middle and low activity on discovery trips. It writes one description for each neuron and each matched direction from the first rotation. Freeze these descriptions before a separate local #link("https://huggingface.co/google/gemma-4-E2B-it-qat-q4_0-gguf")[Gemma 4] sees pairs of new observations. Its task is to predict the stronger response without seeing the weights, recorded values or correct answers.
+
+Use 32 common pairs across 64 distinct starts. Score ties as half credit and invalid predictions as failures. Estimate the gain over 100 reassignments of predictions within layer and target type. Resample complete pairs with all corresponding predictions. Report rare activations on a separate panel. This adapts #link("https://openai.com/index/language-models-can-explain-neurons-in-language-models/")[automated neuron explanations] to the physical setting.
+
+Check 128 balanced synthetic pairs using known rules, motivated by #link("https://proceedings.mlr.press/v267/oikarinen25a.html")[Oikarinen et al.] Require at least 80% accuracy with exact descriptions, a gain of at least ten percentage points over flawed descriptions, and 40–60% without a description. Failed calibration leaves the language test inconclusive.
+
+= H3 · Does one response influence steering?
+
+At starting position $p_0$, take a uniformly oriented horizontal unit vector $e$ and its perpendicular $n$. The two goals are $p_0 + 5 (e ± n) / sqrt(2)$. They are five units away and at right angles. The alternative goal supplies a donor response, while the original goal remains the destination of the edited run.
+
+#block(width: 100%, inset: 8pt, stroke: 0.5pt + rule, radius: 3pt)[
+  #grid(columns: (1fr, 16pt, 1.25fr, 16pt, 1fr), rows: auto, row-gutter: 3pt,
+    align: center + horizon,
+    node("Donor goal", "Same body state", shade: rgb("#fceee4")), arrow,
+    node("Read one neuron", "Save its response", shade: rgb("#fceee4")), [], [],
+    [], [], text(size: 9pt, fill: clay)[↓  Copy one value], [], [],
+    node("Original goal", "Restore the state"), arrow,
+    node("Edited decision", "Replace only this response"), arrow,
+    node("Edited position", "Resume original policy"),
+    node("Original goal", "Restore the state"), arrow,
+    node("Reference decision", "Keep all responses intact"), arrow,
+    node("Reference position", "Use original policy"),
+  )
+]
+#caption[*Figure 2.* Intervention design. Both lower branches keep the same target. Repeat with the roles reversed. The diagram depicts the planned manipulation without assuming which way the body moves.]
+
+Let $u$ point from the recipient goal to the donor goal with unit length. Score the signed shift $d_5 = (p_(5,"edited") - p_(5,"reference")) dot u$ after five decisions. Average the two directions within a start. Retain zero differences. Verify identical self-swaps and require a whole-layer swap to reproduce the donor action within $10^(-6)$. A sustained goal change tests responsiveness. A whole-layer pulse checks sensitivity at this short horizon.
+
+Screen every unit. On 32 discovery starts select at most one positive candidate per layer by mean shift. Freeze candidates and controls before testing. On new starts require an advantage over shuffled tree assignments in predicting the sign of the activation change. Also require positive displacement and gains over eight matched peers and eight random perturbations of equal length. For each contrast, use the lower 0.05/16 quantile of 10,000 paired bootstrap means. This approximate simultaneous procedure accounts for all four layers. Report the full map as exploratory. Record recovery at 25 decisions, falls and first arrival separately for candidates and matched controls.
+
+#pagebreak()
+= Results
+
+#include "findings.typ"
+
+= H4 · Can a simpler circuit reproduce the behavior?
+
+After the neuron studies, begin with a small MountainCar controller. Compare contributions computed directly from the weights with simpler descriptions. Test paths in deeper networks by changing one sender and then restoring a proposed receiver. Compare with random connections matched by layer and weight magnitude. Continue through the remaining agents and return to Ant.
+
+Fit constant, linear, tree and #link("https://arxiv.org/abs/2305.01582")[symbolic] rules. Limit symbolic expressions to 15 nodes using addition, subtraction, multiplication and absolute value. Replace single units, groups and layers. Record each retained weight and rule size. Compare against random replacements and direct prediction of the action under an equal complexity budget. Choose on validation data before opening the circuit test.
+
+On shared inputs, require an upper 95% bound below 5% of action range for normalized mean absolute error. On fresh trips, require a lower bound above −5 percentage points for the change in arrival rate. For forward travel require a positive original speed and a lower bound above zero for the new mean speed minus 95% of the original mean. These are study tolerances. An internal mechanism claim additionally requires preservation of the corresponding intervention effect, following #link("https://proceedings.neurips.cc/paper_files/paper/2021/file/4f5c422f4d49a5a807eda27434231040-Paper.pdf")[Geiger et al.]
+
+= Discussion and limitations
+
+Even a strong predictive advantage for the original coordinates could arise from rectification or from the geometry of the chosen inputs. We will compare random rectified features matched for activation frequency, vary rule complexity and withhold goal inputs. A language reader can also fail independently of the physical rule.
+
+A genuine donor value can occur in an unusual combination with other activations. #link("https://arxiv.org/abs/2311.17030")[Makelov et al.] show why a successful swap alone can misidentify a mechanism. We will flag negative post-ReLU control values and distinguish a change in the bounded motor command from a directional effect on motion. A failed short pulse leaves open the possibility of slower or distributed control.
+
+The primary claim concerns one frozen Ant. Additional tests on MountainCar, PointMass, Swimmer, Hopper and BipedalWalker probe transfer. These agents differ in sensors, bodies, training procedures and rewards. Comparing them cannot isolate the cause of a difference in interpretability.
+
+= Reproducibility and conclusion
+
+The preregistration specifies split membership, matching, decision thresholds and failure handling. The #link("https://huggingface.co/collections/BurnyCoder/locomotion-neuron-interpretability-6b33b844d785d4a0848371bf")[project collection] identifies release artifacts. Prediction, steering and reconstruction each answer a different question. A neuron may be easy to describe while changing it has little observable effect on reaching the destination.
+
+#block(above: 10pt, stroke: (top: 0.5pt + rule), inset: (top: 7pt))[
+  #text(size: 9pt)[*AI statement.* Codex wrote this codebase and paper. A human provided the exact specification that Codex executed. Human cleanup and rewriting are in progress.]
+]

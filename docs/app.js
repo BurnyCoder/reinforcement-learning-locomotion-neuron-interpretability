@@ -1,0 +1,371 @@
+// One published snapshot supplies every panel. Local runs can update it between trials.
+"use strict";
+const $ = id => document.getElementById(id);
+const local = ["127.0.0.1", "localhost", "[::1]"].includes(location.hostname);
+const finite = Number.isFinite;
+const number = (v, n = 3) => finite(v) ? v.toLocaleString("en-US", {maximumFractionDigits:n}) : "—";
+const percent = v => finite(v) ? number(100 * v, 1) + "%" : "—";
+const signed = (v, n = 3) => (v > 0 ? "+" : "") + number(v, n);
+const show = (id, value) => { $(id).hidden = !value; };
+const put = (id, value) => { $(id).textContent = value; };
+const pair = xy => Array.isArray(xy) && xy.length === 2 && xy.every(finite);
+const pathOK = points => Array.isArray(points) && points.length && points.every(pair);
+const app = {layer:0, unit:0, frame:0, signal:27, timer:null, example:null, units:null};
+const labels = {actor:"Original policy", zero:"Zero commands", random:"Random commands", shuffled:"Shuffled goal"};
+
+// Keep file contents in text nodes and attributes with fixed names.
+function node(parent, tag, content) {
+  const child = document.createElement(tag);
+  if (content !== undefined) child.textContent = content;
+  parent.append(child);
+  return child;
+}
+
+function svg(parent, name, attrs, content) {
+  const child = document.createElementNS("http://www.w3.org/2000/svg", name);
+  for (const [key, value] of Object.entries(attrs)) child.setAttribute(key, value);
+  if (content !== undefined) child.textContent = content;
+  parent.append(child);
+  return child;
+}
+
+function chart(id, w, h, title) {
+  const div = $(id);
+  div.replaceChildren();
+  // A fixed viewBox preserves the same x and y scale when the map resizes.
+  // https://developer.mozilla.org/en-US/docs/Web/SVG/Reference/Attribute/viewBox
+  const root = svg(div, "svg", {viewBox:"0 0 " + w + " " + h, role:"img", "aria-label":title});
+  svg(root, "title", {}, title);
+  return root;
+}
+
+function line(root, x1, y1, x2, y2, stroke, width = 1) {
+  return svg(root, "line", {x1, y1, x2, y2, stroke, "stroke-width":width});
+}
+
+function poly(root, points, stroke, width = 3, dash = "") {
+  svg(root, "polyline", {
+    points:points.map(p => p.join(",")).join(" "), fill:"none", stroke,
+    "stroke-linecap":"round", "stroke-linejoin":"round", "stroke-width":width, "stroke-dasharray":dash
+  });
+}
+
+// Fit all paths together in simulator coordinates. The marker ring is a symbol,
+// distinct from the filled disk that shows the physical 0.20 arrival radius.
+function ground(id, original, goal, frame, edited = [], random = [], donor = null) {
+  const all = [...original, ...edited, ...random, goal];
+  if (pair(donor)) all.push(donor);
+  const bounds = [0, 1].map(d => {
+    const values = all.map(p => p[d]);
+    return [Math.min(...values), Math.max(...values)];
+  });
+  const [[xmin, xmax], [ymin, ymax]] = bounds;
+  const scale = Math.min(404 / Math.max(xmax - xmin, .55), 215 / Math.max(ymax - ymin, .55));
+  const X = x => 268 + scale * (x - (xmin + xmax) / 2);
+  const Y = y => 142 - scale * (y - (ymin + ymax) / 2);
+  const plot = ([x, y]) => [X(x), Y(y)];
+  const root = chart(id, 500, 300, edited.length ? "Paired paths with a shared start" :
+    "Original path. Position " + original[frame].map(x => number(x)).join(", ") +
+    ". Target " + goal.map(x => number(x)).join(", "));
+  const axis = {fill:"#b8d3d4", "font-size":15, "font-family":"monospace"};
+  const base = 10 ** Math.floor(Math.log10(80 / scale));
+  const tick = base * [1, 2, 5, 10].find(d => d * base * scale >= 80);
+  for (let k = Math.ceil(((xmin + xmax) / 2 - 222 / scale) / tick); X(k * tick) <= 490; k++) {
+    const x = X(k * tick);
+    line(root, x, 12, x, 272, "#30535b");
+    svg(root, "text", {...axis, x, y:291, "text-anchor":"middle"}, number(k * tick, 4));
+  }
+  for (let k = Math.ceil(((ymin + ymax) / 2 - 130 / scale) / tick); Y(k * tick) >= 12; k++) {
+    const y = Y(k * tick);
+    line(root, 46, y, 490, y, "#30535b");
+    svg(root, "text", {...axis, x:39, y:y + 5, "text-anchor":"end"}, number(k * tick, 4));
+  }
+  function target(xy, color) {
+    const [cx, cy] = plot(xy);
+    svg(root, "circle", {cx, cy, r:.2 * scale, fill:color, opacity:.15});
+    svg(root, "circle", {cx, cy, r:9, fill:"none", stroke:color, "stroke-width":2.5});
+    svg(root, "circle", {cx, cy, r:2.5, fill:color});
+  }
+  target(goal, "var(--yellow)");
+  if (pair(donor)) target(donor, "var(--rose)");
+  const points = original.map(plot);
+  poly(root, points, "#5e8787", 2);
+  poly(root, points.slice(0, frame + 1), "var(--mint)", 4);
+  if (random.length) poly(root, random.map(plot), "var(--blue)", 3, "1 5");
+  if (edited.length) poly(root, edited.map(plot), "var(--rose)", 3, "8 5");
+  svg(root, "rect", {x:points[0][0] - 4, y:points[0][1] - 4, width:8, height:8, fill:"white"});
+  const [cx, cy] = points[frame];
+  svg(root, "circle", {cx, cy, r:6, fill:"var(--mint)", stroke:"#102f35", "stroke-width":2});
+}
+
+// The marks use actual decision numbers, including gaps in the saved sample.
+function trace(id, values, description, w) {
+  const {example, frame} = app;
+  const frames = example.frames;
+  const lo = Math.min(...values, 0), hi = Math.max(...values, 0);
+  const x = i => 49 + (w - 64) * (frames[i] - frames[0]) / (frames.at(-1) - frames[0] || 1);
+  const y = v => 124 - 109 * (v - lo) / (hi - lo || 1);
+  const root = chart(id, w, 156, description + " from " + number(Math.min(...values)) +
+    " to " + number(Math.max(...values)) + " across recorded decisions");
+  const axis = {"font-size":13, "font-family":"monospace", fill:"#50676b", "text-anchor":"end"};
+  for (const v of new Set([lo, hi])) {
+    line(root, x(0), y(v), w - 15, y(v), "#e0e8e4");
+    svg(root, "text", {...axis, x:43, y:y(v) + 4}, number(v, 2));
+  }
+  if (lo < 0 && hi > 0) line(root, x(0), y(0), w - 15, y(0), "#99aaa3");
+  for (const i of new Set([0, values.length - 1])) {
+    svg(root, "text", {...axis, x:x(i), y:147, "text-anchor":"middle"}, frames[i]);
+  }
+  poly(root, values.map((value, i) => [x(i), y(value)]), "#007464", 2.7);
+  line(root, x(frame), 10, x(frame), 130, "#c35a1d", 1.5);
+  svg(root, "circle", {cx:x(frame), cy:y(values[frame]), r:5, fill:"#c35a1d", stroke:"white"});
+}
+
+function bar(parent, label, value, motor) {
+  const item = node(parent, "div");
+  item.className = "bar";
+  node(item, "span", label);
+  const fill = node(node(item, "i"), "b");
+  const offset = motor ? 50 + Math.min(value, 0) * 50 : 0;
+  fill.style.left = offset + "%";
+  fill.style.width = Math.abs(value) * (motor ? 50 : 100) + "%";
+  if (value < 0) fill.style.background = "#c65c25";
+  node(item, "strong", motor ? signed(value, 2) : percent(value));
+}
+
+function selectUnit(index, focus = false) {
+  app.unit = Math.max(0, Math.min(255, index));
+  $("unit").value = app.unit;
+  renderUnit();
+  if (focus) $("matrix").children[app.unit].focus();
+}
+
+function renderUnit() {
+  const {layer, unit, frame, example:e} = app;
+  const start = layer * 256;
+  const peak = app.peaks[layer];
+  put("unit-region", "Layer " + layer + " · Unit " + unit);
+  put("peak", number(peak));
+  Array.from($("matrix").children).forEach((btn, i) => {
+    const v = e.h[frame][start + i];
+    const fraction = peak ? v / peak : 0;
+    btn.style.background = "rgb(" + [234 - 234 * fraction, 243 - 146 * fraction,
+      241 - 158 * fraction].map(Math.round).join(",") + ")";
+    btn.title = "Unit " + i + " · " + number(v, 5);
+    btn.setAttribute("aria-label", btn.title);
+    btn.setAttribute("aria-pressed", i === unit);
+    btn.tabIndex = i === unit ? 0 : -1;
+  });
+  const activity = e.h.map(row => row[start + unit]);
+  put("activation", number(activity[frame], 4));
+  put("unit-stats", "Positive in " + activity.filter(x => x > 0).length + " of " +
+    activity.length + " samples. Peak " + number(Math.max(...activity), 4) + ".");
+  trace("neuron-chart", activity, "Neuron activation", 250);
+  const detail = app.units?.[layer + ":" + unit];
+  const box = $("unit-detail");
+  box.replaceChildren();
+  if (detail?.rule) node(box, "p", "Fitted rule · " + detail.rule);
+  if (detail?.explanation) node(box, "p", "Model description · " + detail.explanation);
+  show("unit-detail", box.childElementCount > 0);
+  $("prev").disabled = unit === 0;
+  $("next").disabled = unit === 255;
+}
+
+function renderSignal() {
+  const values = app.example.obs.map(row => row[app.signal]);
+  put("signal-value", number(values[app.frame], 4));
+  trace("signal-chart", values, $("signal").selectedOptions[0].text, 420);
+}
+
+function renderFrame(i) {
+  const e = app.example;
+  app.frame = i;
+  $("frame").value = i;
+  put("frame-count", (i + 1) + " / " + e.frames.length);
+  put("decision", "Decision " + e.frames[i]);
+  put("distance", number(Math.hypot(e.xy[i][0] - e.goal[0], e.xy[i][1] - e.goal[1]), 2) + " to target");
+  ground("map", e.xy, e.goal, i);
+  renderUnit();
+  renderSignal();
+  $("motors").replaceChildren();
+  if (e.action?.[i]?.length === 8) {
+    e.action[i].forEach((v, j) => bar($("motors"), e.motors[j], v, true));
+  } else put("motors", "No action recorded at this frame.");
+}
+
+function pause() {
+  clearInterval(app.timer);
+  app.timer = null;
+  put("play", "Play");
+}
+
+function setupExplorer(e, units) {
+  const valid = e?.frames?.length && pathOK(e.xy) && pair(e.goal) && e.names?.length === 29 &&
+    e.motors?.length === 8 && e.frames.every((t, i) => finite(t) && pair(e.xy[i]) &&
+      e.h?.[i]?.length === 1024 && e.obs?.[i]?.length === 29);
+  show("explorer", valid);
+  show("architecture", !valid);
+  if (!valid) { pause(); app.example = null; return; }
+  const same = app.example?.id === e.id && app.example?.frames?.length === e.frames.length;
+  app.example = e;
+  app.units = units;
+  app.peaks = [0, 1, 2, 3].map(l => Math.max(...e.h.map(row => Math.max(...row.slice(l * 256, (l + 1) * 256)))));
+  put("trip", "Pilot · start " + e.id + " · " + e.frames.length + " samples");
+  $("signal").replaceChildren();
+  e.names.forEach((name, i) => $("signal").add(new Option(name.replaceAll("_", " "), i)));
+  $("signal").value = app.signal;
+  $("frame").max = e.frames.length - 1;
+  $("play").disabled = $("frame").disabled = e.frames.length < 2;
+  // Open on the last sample with the complete path visible. Never auto-play.
+  if (!same) pause();
+  renderFrame(same ? app.frame : e.frames.length - 1);
+}
+
+function bindControls() {
+  for (let l = 0; l < 4; l++) $("layer").add(new Option(l, l));
+  const moves = {ArrowLeft:-1, ArrowRight:1, ArrowUp:-16, ArrowDown:16};
+  for (let i = 0; i < 256; i++) {
+    const button = node($("matrix"), "button");
+    button.type = "button";
+    button.onclick = () => selectUnit(i);
+    button.onkeydown = event => {
+      if (Object.hasOwn(moves, event.key)) {
+        event.preventDefault();
+        selectUnit(i + moves[event.key], true);
+      }
+    };
+  }
+  $("layer").onchange = e => { app.layer = Number(e.target.value); renderUnit(); };
+  $("unit").onchange = e => selectUnit(Number.isInteger(e.target.valueAsNumber) ? e.target.valueAsNumber : app.unit);
+  $("prev").onclick = () => selectUnit(app.unit - 1);
+  $("next").onclick = () => selectUnit(app.unit + 1);
+  $("signal").onchange = e => { app.signal = Number(e.target.value); renderSignal(); };
+  $("frame").oninput = e => { pause(); renderFrame(e.target.valueAsNumber); };
+  $("play").onclick = () => {
+    if (app.timer) { pause(); return; }
+    const last = app.example.frames.length - 1;
+    if (app.frame === last) renderFrame(0);
+    put("play", "Pause");
+    app.timer = setInterval(() => {
+      renderFrame(app.frame + 1);
+      if (app.frame === last) pause();
+    }, 350);
+  };
+}
+
+function renderPilot(p) {
+  const rows = Object.keys(labels).filter(k => finite(p?.success?.[k]));
+  show("pilot", rows.length > 0);
+  if (!rows.length) return;
+  put("pilot-count", (p.complete ? "Pilot" : "Partial pilot") + " · " + p.starts + " starts");
+  $("success").replaceChildren();
+  for (const key of rows) bar($("success"), labels[key], p.success[key], false);
+  put("gain", finite(p.gain) ? signed(p.gain * 100, 1) + " pp" : "Pending");
+  put("gain-ci", pair(p.ci) ? "Paired 95% interval from " + signed(p.ci[0] * 100, 1) +
+    " to " + signed(p.ci[1] * 100, 1) + " percentage points." : "");
+  const values = p.metrics?.actor;
+  put("pilot-stats", values && finite(values.steps) && finite(values.unhealthy) ?
+    "Original policy · " + number(values.steps, 1) + " decisions on average, with " +
+    percent(values.unhealthy) + " of trips outside the simulator’s healthy range at least once." : "");
+}
+
+function renderPair(e) {
+  const valid = pathOK(e?.original) && pathOK(e?.edited) && pair(e?.goal);
+  show("paired", valid);
+  if (!valid) return;
+  const random = pathOK(e.random) ? e.random : [];
+  put("paired-id", "Layer " + e.layer + " · Unit " + e.unit);
+  $("paired-legend").replaceChildren();
+  const entries = {start:"Start", actual:"Original", edited:"One swap", goal:"Target"};
+  if (random.length) entries.random = "Random control";
+  if (pair(e.donor)) entries.donor = "Other target";
+  for (const [key, label] of Object.entries(entries)) node($("paired-legend"), "span", label).className = "key " + key;
+  ground("paired-map", e.original, e.goal, e.original.length - 1, e.edited, random, e.donor);
+  put("paired-note", "One paired trial in simulator units. Paths can overlap. A shift toward the other goal on this trial alone cannot establish a reliable steering effect.");
+}
+
+function renderEvidence(data) {
+  const {rules:r, language:l, steering:s} = data;
+  for (const id of ["rules", "language", "steering"]) $(id).replaceChildren();
+  if (finite(r?.delta)) {
+    node($("rules"), "strong", "Neuron advantage Δ " + signed(r.delta, 4));
+    if (pair(r.ci)) node($("rules"), "p", "Paired 95% interval [" + r.ci.map(x => number(x, 4)).join(", ") + "].");
+    if (finite(r.native) && finite(r.rotated)) {
+      node($("rules"), "p", "Prediction skill · neurons " + number(r.native) +
+        ", mixtures " + number(r.rotated) + ". Zero matches a constant prediction.");
+    }
+  }
+  if (l?.stage) node($("language"), "strong", [l.model, l.stage].filter(Boolean).join(" · "));
+  const done = l?.completed ?? l?.done, planned = l?.total ?? l?.planned;
+  if (finite(done) && finite(planned)) node($("language"), "p", done + " / " + planned + " completed.");
+  const calibrated = l?.calibration?.passed ?? l?.calibration;
+  if (typeof calibrated === "boolean") {
+    node($("language"), "p", calibrated ? "Evaluator calibration passed." : "Calibration failed. The language evidence is inconclusive.");
+  }
+  // These contrasts are measured in accuracy points. Only the archived analysis
+  // decides whether enough pairs were scored and the evaluator was calibrated.
+  if (finite(l?.native?.gain)) {
+    node($("language"), "strong", "Gain over shuffled descriptions");
+    for (const [label, result] of [["Neurons", l.native], ["Mixtures", l.rotated], ["Difference", l.difference]]) {
+      if (!finite(result?.gain) || !pair(result.ci95)) continue;
+      node($("language"), "p", label + " · " + signed(100 * result.gain, 2) +
+        " percentage points, 95% interval [" + result.ci95.map(x => signed(100 * x, 2)).join(", ") +
+        "]" + (result.conclusion ? " · " + result.conclusion : "") + ".");
+    }
+  }
+  if (finite(s?.starts)) {
+    const phase = {pilot:"Engineering pilot", discovery:"Candidate search", test:"Held-out test"}[s.phase];
+    node($("steering"), "strong", [phase, s.complete ? "Completed" : "Partial", s.starts + " starts"].filter(Boolean).join(" · "));
+    for (const c of s.candidates || []) {
+      const verdict = !s.complete || typeof c.supported !== "boolean" ? "pending" :
+        c.supported ? "meets steering criteria" : "steering criteria unmet";
+      node($("steering"), "p", "Layer " + c.layer + ", unit " + c.unit +
+        (finite(c.d5) ? " · shift " + signed(c.d5, 6) + " units" : "") + " · " + verdict + ".");
+    }
+  }
+  renderPair(s?.example);
+}
+
+function render(data) {
+  put("stage", data.stage);
+  const time = new Date(data.updated);
+  put("updated", Number.isFinite(+time) ? "Updated " + time.toLocaleString() : data.updated || "");
+  const s = data.status;
+  show("status", local && s && finite(s.done) && s.planned > 0);
+  if (!$("status").hidden) {
+    put("status-title", [s.split, labels[s.arm] || s.arm].filter(Boolean).join(" · "));
+    $("progress").max = s.planned;
+    $("progress").value = s.done;
+    put("counts", s.done + " / " + s.planned + (finite(s.elapsed) ? " · " + number(s.elapsed, 0) + " s elapsed" : ""));
+  }
+  setupExplorer(data.example, data.units);
+  renderPilot(data.pilot);
+  renderEvidence(data);
+}
+
+// Poll only the local copy. Preserve the last good view across partial writes.
+// https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch
+let previous;
+async function refresh() {
+  try {
+    const response = await fetch("./data.json", {cache:"no-store"});
+    if (!response.ok) throw new Error("HTTP " + response.status);
+    const raw = await response.text();
+    if (raw !== previous) {
+      const data = JSON.parse(raw);
+      if (!data.stage) throw new Error("Missing stage");
+      render(data);
+      previous = raw;
+    }
+    put("notice", "");
+  } catch (error) {
+    if (!previous) put("stage", "Study snapshot unavailable");
+    put("notice", previous ? "Refresh failed. Showing the previous snapshot." :
+      location.protocol === "file:" ? "Open this directory through a local HTTP server." : "Could not read the saved data.");
+    console.warn("Snapshot read failed", error);
+  } finally {
+    if (local) setTimeout(refresh, 8000);
+  }
+}
+bindControls();
+refresh();

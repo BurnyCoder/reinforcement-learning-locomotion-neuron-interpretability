@@ -1,0 +1,58 @@
+# Reproducing the Ant study
+
+Run the following from the repository root in order. The full primary protocol is in [reports/preregistration.md](../reports/preregistration.md). The published study uses a compatible [Gymnasium 0.29.1](https://pypi.org/project/gymnasium/0.29.1/) Ant-v4 and [MuJoCo 2.3.7](https://pypi.org/project/mujoco/2.3.7/) with Python 3.11. The source archive used Gymnasium 0.29.0 and did not record its exact physics patch. Log mismatches. Model weights stay fixed.
+
+## Environment
+
+Install [uv](https://docs.astral.sh/uv/getting-started/installation/). Use `uv sync --frozen` and `uv run --frozen pytest -q`. Optional settings belong in a local `.env` using [.env.example](../.env.example). The checkpoint is downloaded from [Farama's pinned source](https://github.com/Farama-Foundation/Minari-Dataset-Generation-Scripts/blob/a8b7c7736451d422c46843876dccc0e078ec922b/scripts/D4RL/antmaze/GoalReachAnt_model.zip) and both the archive and weight digests are checked before reading parameters.
+
+Run `uv run python run.py dashboard` in a separate terminal for local progress at http://127.0.0.1:8765/. The dashboard reads status and the latest offline report. Prompts and outputs remain in timestamped local logs.
+
+## Engineering pilot only
+
+```powershell
+uv run python run.py pilot
+uv run python run.py steer-pilot
+uv run python run.py report
+```
+
+The first command runs all original trials before random and goal controls. It writes one compressed state and activation trace per original start and paired control records. Each file becomes visible only after a complete write. Resume with the same command. An optional `--limit 2` uses the first two starts only. The second command checks the one-step intervention on a small predefined subset, including full-layer and identity controls. These are engineering checks. Do not select neurons or thresholds from their apparent outcomes.
+
+## Local text models
+
+Install a [CUDA-enabled llama.cpp release](https://github.com/ggml-org/llama.cpp/releases) and [hf](https://huggingface.co/docs/huggingface_hub/guides/cli). Obtain the language weights from the published repositories. No image projector is needed. Point `MODEL_DIR` to the same shared location and use a local server only. Model files, revision and prompt digests belong in the experimental record.
+
+```powershell
+hf download unsloth/Qwen3.5-4B-GGUF Qwen3.5-4B-Q4_K_M.gguf --local-dir artifacts/models
+hf download google/gemma-4-E2B-it-qat-q4_0-gguf gemma-4-E2B_q4_0-it.gguf --revision 675cff42a74c774d6cb76f76d8eacb49b48c9b93 --local-dir artifacts/models
+llama-server -m artifacts/models/Qwen3.5-4B-Q4_K_M.gguf -ngl auto -c 8192 -np 1 --host 127.0.0.1 --port 8080
+```
+
+Use a second terminal for `uv run python run.py llm-pilot`. Stop that server and start the same command with the Gemma file for `uv run python run.py llm-calibrate`. Test the longest prompts before committing a batch size and use the same setting during scoring. If memory is tight, offload fewer layers to the GPU. Keep the two models separate. The [local server contract](https://github.com/ggml-org/llama.cpp/blob/master/tools/server/README.md) includes structured output. A failed calibration makes the text result inconclusive.
+
+## Discovery and held-out comparisons
+
+```powershell
+uv run python run.py discovery
+uv run python run.py validation
+uv run python run.py fit
+uv run python run.py steer-discovery
+# Run the local Qwen server for writing, then unload it.
+uv run python run.py llm-write
+uv run python run.py freeze
+```
+
+Archive the resulting manifest, fitted rules, prompts, model IDs and candidate list before opening the locked data. Keep the same source, weights and generated records across restarts. A manifest mismatch needs an explicit amendment. For a fresh replication use a new checkout.
+
+```powershell
+uv run python run.py test
+uv run python run.py score
+uv run python run.py steer-test
+uv run python run.py secondary
+# Start the same local Gemma server used for calibration.
+uv run python run.py llm-judge
+uv run python run.py llm-score
+uv run python run.py report
+```
+
+The primary comparison uses 32 rotation banks. Secondary sensitivity checks use the first four, plus matching untrained random features. Secondary symbolic regression uses a bounded search over physical terms. The methods and their limitations are documented in the source and [run matrix](../reports/runs.md). The rendering command is offline. The rest of the controller roster and replacement experiments are later stages.
