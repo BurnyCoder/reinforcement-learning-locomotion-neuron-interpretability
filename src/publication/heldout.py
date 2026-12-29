@@ -9,6 +9,7 @@ import numpy as np
 from locomotion.runtime import read
 
 from . import ablation
+from .primary_audit import trip_energy, verify_archive
 
 
 def criterion(ci):
@@ -53,18 +54,22 @@ def attach_rules(root, inventory, primary):
     """Check all native layer estimates against the signed rule files."""
     with np.load(root / "test/sample.npz", allow_pickle=False) as sample:
         x, h, start = (sample[k] for k in ("obs", "h", "start"))
+    energy, errors = [], []
     for layer, scores in enumerate(primary["layer_scores"]):
         model = read(root / f"rules/layer-{layer}.json")
         mean, sd = np.array(model["mean"]), np.array(model["std"])
         cols = np.flatnonzero(sd > 0)
         predictions = np.column_stack([tree_response(model["rules"][i], x) for i in cols])
         truth = (h[:, layer, cols] - mean[cols]) / sd[cols]
+        energy.append(trip_energy(truth, start))
+        errors.append(trip_energy(truth - predictions, start))
         unit_scores, pooled = per_neuron(truth, predictions, start)
         np.testing.assert_allclose(pooled, scores[0], atol=1e-10, rtol=1e-10)
         for unit, value in zip(cols, unit_scores, strict=True):
             inventory[layer * len(sd) + unit]["test_skill"] = value
         for unit in np.flatnonzero(sd == 0):
             inventory[layer * len(sd) + unit]["test_variable"] = bool(np.ptp(h[:, layer, unit]) > 0)
+    primary["reproduction"] = verify_archive(root, primary, np.stack(energy), np.stack(errors))
 
 
 def paired_means(data, units):
@@ -235,6 +240,17 @@ def _primary(r, primary):
         f"{primary['rotations']} rotation banks. Newly varying counts refer to previously constant "
         "units outside the primary score. The result is conditional on this checkpoint and tree family."
     )
+    if check := primary.get("reproduction"):
+        r.text(
+            "The offline check reproduced each native error from the archived trees and verified "
+            "every rotation error file against the comparison matrix. Pooling within-start "
+            "differences before division gave the same primary estimate and interval. Layer "
+            "intervals below are pointwise descriptions with no separate hypothesis tests."
+        )
+        r.table(
+            ["Layer", "Gap", "Low 95%", "High 95%"],
+            [[str(i), *[f"{v:+.5f}" for v in row]] for i, row in enumerate(check["layers"])],
+        )
 
 
 def _text(r, h2):
