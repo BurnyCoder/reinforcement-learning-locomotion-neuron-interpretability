@@ -13,3 +13,7 @@ The [archived transfer configuration](../../configs/transfer.json) and [tensor m
 ## Swimmer pilot
 
 The [pilot trace summary](../../results/transfer/swimmer/pilot/summary.json) records exact agreement with the published actor for every normalized input, hidden activation, raw output and bounded motor. The [state-based audit](../../results/transfer/swimmer/audit/pilot.json) also verified the clock, physical reward components, stop flags and ordering. The episode cap was reached in every replay. Many motor outputs are at their limits, so sensitivity of the raw output alone is insufficient evidence for steering. The paired passive and random controls are still unopened at this checkpoint.
+
+## Paired Swimmer controls
+
+The [paired comparisons](../../results/transfer/swimmer/controls/summary.json) favor PPO in mean forward speed against both passive and uniform random commands. The [command audit](../../results/transfer/swimmer/audit/controls.json) independently recovered the control observations and rewards and verified the stop flags. All arms ran to the same cap, so exposure length cannot explain this speed difference. This check supports proceeding to discovery. It does not show that a particular hidden unit controls speed or timing.
