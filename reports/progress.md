@@ -200,6 +200,8 @@ With one pair, Gemma chose A on 54.7% of exact, 54.7% of reversed and 27.3% of u
 All checkpoints are pretrained. No hosted inference or GPU rental charges were incurred. Electricity is unmetered. The [run matrix](runs.md) lists the remaining models and circuits. See the [local monitor](http://127.0.0.1:18436/) for live progress.
 <!-- end-measured-progress -->
 
+2026-12-29 20:32:09 UTC · PointMass · [reward and observation checks](reviews/21-pointmass.md) cover each step, including paired rewards with the same sum. Qualification starts with the unmodified DDPG pilot. The adapter distinguishes entering the target from staying inside it.
+
 2026-12-29 20:28:51 UTC · The [PPO neuron comparison](experiments/car-ppo/experiment.md) has finished. The [policy comparison](https://burnycoder.github.io/reinforcement-learning-locomotion-neuron-interpretability/#policies) keeps the signs and uncertainty for every controller. Gemma’s native gain interval includes zero and its calibration failed. Next comes the pretrained [PointMass controller](controller-sources.md) and its original-library pilot. The later circuit starts remain reserved.
 
 2026-12-29 20:23:13 UTC · MountainCar PPO · [test review](reviews/19-car-ppo.md). All natural test trips reached the flag. Both candidate swaps affected the next push. Short trees predicted random mixtures slightly better overall. The [direction diagnostic](experiments/car-ppo/direction.md) includes accurate and reversed Qwen claims. Blind reading continues locally. The next controller is PointMass.

@@ -76,10 +76,16 @@ def _trials(r, row):
         stages = ", ".join(c["stage"] for c in checks)
         note = (
             f"The offline trajectory audit covered {count:,} commands across the following phases "
-            f"({stages}). It recomputed first arrivals, stops, speed, rewards and the sampling indices from the archives."
+            f"({stages}). It checked arrivals, stops, speed, return totals and the sampling indices from the archives."
         )
         if key.startswith("car-"):
             note += " An independent calculation also reproduced each recorded position, velocity, target crossing and effort cost."
+        elif key == "pointmass":
+            note += (
+                " The recorded physical states also reproduce the observations, proximity, control "
+                "penalty and reward at each step. Arrival includes reset. Occupancy counts only "
+                "states after commands, so a brief crossing need not imply staying inside."
+            )
         r.text(note)
         if pilot := row["trials"]["pilot"].get("audit"):
             r.text(
