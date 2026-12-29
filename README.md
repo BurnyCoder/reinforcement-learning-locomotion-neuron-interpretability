@@ -12,6 +12,8 @@ The [Ant discovery lock](https://github.com/BurnyCoder/reinforcement-learning-lo
 
 The [source inventory](reports/controller-sources.md) gives the measured layer sizes, training metadata and original publishers’ evaluation returns for the later agents. These source results are separate from our replays.
 
+The [transfer design](reports/transfer-protocol.md) tests fixed goals and forward movement with pairs of actual observations. For example, a mountain car can return to almost the same position while travelling in the opposite direction. We can transfer a response between those visits and test the resulting push.
+
 **Ant follows the requested destination.** In the [held-out comparison](reports/summary.md#locked-goal-reaching-check) the original controller reached almost every target. Giving it another goal from the same set sharply reduced arrivals at the scored target. Sending no motor commands earned a higher cumulative reward because unsuccessful episodes lasted longer and the environment rewards survival. The [trial review](reports/reviews/09-goal-use.md) explains the distinction.
 
 ![Fraction reaching the scored goal by each decision on matched held-out starts](docs/first-hits.svg)

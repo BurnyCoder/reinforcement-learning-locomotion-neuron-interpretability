@@ -4,6 +4,8 @@ The study adapts established techniques to [Farama’s GoalReachAnt](https://git
 
 ## What is the experimental unit?
 
+**Transfer clarification added during the Ant run.** Two visits within one trajectory share a controller history. The [transfer protocol](transfer-protocol.md) pairs matched visits within the reset. We retain both directions in the reset average and resample whole resets. An unmatched reset contributes to the denominator for coverage and is never paired to a convenient donor after seeing the edit. The interpretation is conditional on eligible visits. [Henderson et al.](https://arxiv.org/abs/1709.06560) discuss distinct variation across training runs. Many simulator resets still describe one set of learned weights.
+
 A reset draws a new starting condition. Its frames, alternate goals, edited trajectories and controls belong together. Splitting adjacent frames across discovery and test would let the rules exploit nearly repeated poses. Counting those frames as independent would also understate uncertainty, a form of [pseudoreplication](https://doi.org/10.1186/1471-2202-11-5).
 
 Separate the engineering pilot, discovery, validation, locked neuron evaluation, paired steering evaluation and reserved circuit evaluation by reset. Preserve unsuccessful trips. Count a time-zero arrival as a hit and retain its initial observation for prediction without taking a simulator step, following the [binding protocol](preregistration.md#binding-implementation-details).

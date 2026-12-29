@@ -54,6 +54,8 @@ Keep a dashboard of completed and remaining starts, neurons, control arms and la
 
 ### 4 · Finish individual neuron studies
 
+The [transfer protocol](transfer-protocol.md) states the natural observation matches, exact action comparison and descriptive tests for the six later networks. The [pre-evaluation review](reviews/10-transfer-design.md) explains why a command change cannot substitute for an arrival result.
+
 Run discovery, validation, the locked comparison and paired steering tests for Ant. Save all units, successful or otherwise. Recompute summary scores directly from raw records, review discrepancies and publish that checkpoint’s results before beginning the next one.
 
 Transfer the same explanation limits, paired design and evaluation categories to the remaining actors. Adapt the intervention to a feature the agent actually sees. Use a distinct held-out test for each network. If paired states lack support, report insufficient coverage and keep deliberate out-of-distribution probes separate.
