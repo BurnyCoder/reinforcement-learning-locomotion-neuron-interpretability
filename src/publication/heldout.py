@@ -7,6 +7,7 @@ screen names confirmatory candidates. See reports/preregistration.md.
 import numpy as np
 
 from locomotion.runtime import read
+from . import ablation
 
 
 def criterion(ci):
@@ -84,15 +85,20 @@ def paired_means(data, units):
 def attach_steering(folder, inventory, result):
     """Check each frozen candidate against its own raw swaps and control draws."""
     measures = []
+    long = [[] for _ in result["candidates"]]
     for index in range(result["starts"]):
         with np.load(folder / f"start_{index:03d}.npz", allow_pickle=False) as data:
             if int(data["index"]) != index or str(data["signature"]) != result["signature"]:
                 raise ValueError("Mismatched steering archive")
             measures.append(paired_means(data, len(inventory)))
+            arrays = {key: data[key] for key in ablation.FIELDS}
+            for candidate, rows in zip(result["candidates"], long, strict=True):
+                rows.append(ablation.summarize_start(arrays, candidate))
     swaps, random = np.mean(measures, axis=0)
     for i, unit in enumerate(inventory):
         unit.update(test_swap=float(swaps[i]), control=float(random[i]))
-    for candidate in result["candidates"]:
+    for candidate, rows in zip(result["candidates"], long, strict=True):
+        candidate["extended"] = ablation.aggregate(rows, candidate)
         i = 256 * candidate["layer"] + candidate["unit"]
         comp = candidate["contrasts"]
         peers = [256 * candidate["layer"] + p for p in candidate["peers"]]
@@ -336,6 +342,19 @@ def _steering(r, h3):
         "in each layer. Both directions remain paired within each reset. Recovery and sustained "
         "ablations are separate descriptive tests."
     )
+    extended = [c for c in h3["candidates"] if "extended" in c]
+    if extended:
+        r.text(
+            "The following tables show mean absolute command changes per motor before and after "
+            "the output nonlinearity. Shift is projected displacement at decision 25. Speed is "
+            "horizontal speed and angle measures the relative torso rotation in degrees at that "
+            "decision or earlier arrival. Steps include misses at the cap. Hit uses the destination "
+            "shown throughout the run. Flag means at least one unhealthy state. The new goal "
+            "row reverses the assigned destinations and is a replay check. The intervals for the "
+            "additional outcomes describe the observed starts without a multiplicity correction."
+        )
+        for candidate in extended:
+            ablation.describe(r, candidate)
 
 
 def _secondary(r, record):

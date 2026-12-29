@@ -71,3 +71,23 @@ def test_pulse_and_held_have_identical_first_actions_and_never_omit_peers():
     data["unit"][4] = 17
     with pytest.raises(ValueError):
         summarize_start(data, target)
+
+
+def test_aggregate_and_print_check_all_extended_arms():
+    import typst
+
+    from publication.ablation import aggregate, describe
+    from publication.heldout import Results
+
+    data, target = fixture()
+    row = summarize_start(data, target)
+    target["recovery"] = {k: {"hit": v["hit"]} for k, v in row.items()}
+    target["extended"] = aggregate([row, row], target)
+    assert target["extended"]["swap"]["versus_peers"] == [-1 / 16] * 3
+    summary = Results()
+    describe(summary, target)
+    assert "Hold zero" in " ".join(summary.md)
+    assert typst.compile("\n\n".join(summary.typ).encode()).startswith(b"%PDF")
+    target["recovery"]["held_zero_peers"]["hit"] = 0.1
+    with pytest.raises(AssertionError):
+        aggregate([row], target)
