@@ -60,11 +60,11 @@ def main(url):
         if clip := ledger.get("car_hold", {}).get("clip"):
             car = ledger["car_hold"]["controls"]
             player = page.locator("#car-video")
-            page.wait_for_function("document.querySelector('#car-video')?.readyState>=1")
+            page.wait_for_function("()=>document.querySelector('#car-video')?.readyState>=1")
             assert abs(player.evaluate("v=>v.duration") - clip["seconds"]) < 0.002
             assert player.evaluate("v=>v.videoWidth") == clip["size"][0]
             player.evaluate("v=>v.play()")
-            page.wait_for_function("document.querySelector('#car-video').currentTime>.08")
+            page.wait_for_function("()=>document.querySelector('#car-video').currentTime>.08")
             player.evaluate("v=>v.pause()")
             for value in ("peer", "random", "original"):
                 page.locator("#car-comparator").select_option(value)

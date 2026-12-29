@@ -209,7 +209,7 @@ def showcase(data):
     return (
         "### A car that needs longer to climb the hill\n\n"
         f"Holding MountainCar ARS neuron **{n}** at zero changed how the car built momentum. "
-        f"In this replay the original took **{a}** more decisions to reach the flag, the first random "
+        f"From the same saved state the original took **{a}** decisions to reach the flag, the first random "
         f"direction took **{b}**, and the edited car took **{d}**. The {d - a}-decision delay is "
         "closest to the median across individual visits.\n\n"
         f"[![Three cars start together. With unit {n} suppressed the orange car reaches the flag later.]"
