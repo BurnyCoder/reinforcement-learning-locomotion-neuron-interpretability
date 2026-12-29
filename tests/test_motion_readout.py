@@ -12,15 +12,15 @@ def example(width, obs_width):
     early = np.zeros((2, 2, 5, obs_width))
     path[0, 1, -1, 0] = 5
     path[1, 1, 2:, 0] = -2
-    return dict(
-        trajectory=path,
-        early=early,
-        steps=np.array([[80, 20], [10, 2]]),
-        dt=0.5,
-        arm=np.array(["original", "swap"]),
-        layer=np.array([-1, 0]),
-        unit=np.array([-1, 0]),
-    )
+    return {
+        "trajectory": path,
+        "early": early,
+        "steps": np.array([[80, 20], [10, 2]]),
+        "dt": 0.5,
+        "arm": np.array(["original", "swap"]),
+        "layer": np.array([-1, 0]),
+        "unit": np.array([-1, 0]),
+    }
 
 
 def test_swimmer_difference_and_stopped_time():

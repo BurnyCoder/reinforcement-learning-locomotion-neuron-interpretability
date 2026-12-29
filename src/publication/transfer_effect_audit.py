@@ -11,6 +11,8 @@ import numpy as np
 from locomotion.freeze import fingerprint
 from locomotion.runtime import read
 
+from .motion_readout import measurements
+
 
 def projections(actions, original):
     """Project onto a fresh donor axis in each direction. Identical goals give zero."""
@@ -113,6 +115,7 @@ def audit(root):
         ):
             raise ValueError("Missing or incompatible records")
         records = []
+        motion = []
         starts = []
         for i in range(summary["planned"]):
             name = f"start_{i:03d}.npz"
@@ -140,9 +143,13 @@ def audit(root):
                         "steps",
                         "speed",
                         "fell",
+                        "early",
+                        "trajectory",
+                        "dt",
                     )
                 }
                 records.append(pair(entries, widths, selected))
+                motion.append(measurements(root.name, entries, widths))
                 n_total += entries["action"].shape[1] * 2
                 starts.append(i)
         np.testing.assert_equal(len(records), summary["matched"])
@@ -174,6 +181,14 @@ def audit(root):
             raise ValueError("Changed start-level effects")
         with np.load(raw) as z:
             np.testing.assert_equal(z["index"], starts)
+            for name in motion[0]:
+                # The audit uses hypot for radius. Check each start, then retain
+                # the archived last bits when verifying counts of exact zeros.
+                values = z[name]
+                np.testing.assert_allclose(
+                    values, np.stack([m[name] for m in motion]), atol=1e-12, rtol=1e-9
+                )
+                effects[name] = values
             for name, array in effects.items():
                 np.testing.assert_allclose(z[name], array, atol=1e-11)
                 np.testing.assert_allclose(
@@ -190,6 +205,7 @@ def audit(root):
                         verify_interval(v, c["outcomes"][arm][metric]["minus_original"])
     return {
         "key": root.name,
+        "physical_fields": sorted(motion[0]) if motion else [],
         "matched": counts,
         "directions_and_arms": n_total,
         "selected": list(selected.values()),
