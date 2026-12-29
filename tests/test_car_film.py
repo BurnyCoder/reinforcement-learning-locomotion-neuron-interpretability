@@ -1,6 +1,7 @@
 """Check the real hill and the timing of the supplementary recording."""
 
 import numpy as np
+
 from publication.car_film import hill, marker, states
 
 
