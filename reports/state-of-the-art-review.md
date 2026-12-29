@@ -41,3 +41,7 @@ Each later actor needs its own provenance, preprocessing and replay checks. For 
 ## Manipulating posture
 
 [Policy Dissection](https://github.com/metadriverse/policydissect) supplies a precedent for holding a neural response constant. [Quality-Diversity Actor-Critic](https://adaptive-intelligent-robotics.github.io/QDAC/) shows how foot-specific descriptors reveal different behaviors. Our [additional Ant tests](ant-posture-protocol.md) separate a single lifted leg from whole-body clearance. They also distinguish intentional extrapolation from the observed scalar range, assess peer and direction controls and keep an explicit test of destabilization.
+
+## Selecting observations and explaining them
+
+[OpenAI’s simulator evaluation](https://openaipublic.blob.core.windows.net/neuron-explainer/paper/index.html) and [EleutherAI’s detection implementation](https://github.com/EleutherAI/sae-auto-interp) assess explanations using a model. Here each observation already has a short public vocabulary. We can check whether literal names convey target-specific predictive information to a simple statistical predictor, even if language comprehension remains unresolved. The [field protocol](field-protocol.md) grants the statistical predictor additional discovery labels and assigns no credit for correctly explaining the sign.
