@@ -1,0 +1,59 @@
+# Methods and validity checks
+
+The study adapts established techniques to [Farama’s GoalReachAnt](https://github.com/Farama-Foundation/Minari-Dataset-Generation-Scripts/tree/a8b7c7736451d422c46843876dccc0e078ec922b/scripts/D4RL/antmaze). H1 is the primary comparison. H2–H4 ask separate questions about language, intervention and reconstruction. The sampling budgets, matching rules and acceptance margins are study choices. The sources below motivate methods and explain their limitations.
+
+## What is the experimental unit?
+
+A reset draws a new starting condition. Its frames, alternate goals, edited trajectories and controls belong together. Splitting adjacent frames across discovery and test would let the rules exploit nearly repeated poses. Counting those frames as independent would also understate uncertainty, a form of [pseudoreplication](https://doi.org/10.1186/1471-2202-11-5).
+
+Separate the engineering pilot, discovery, validation, locked neuron evaluation, paired steering evaluation and reserved circuit evaluation by reset. Preserve unsuccessful trips. Count a time-zero arrival as a hit and retain its initial observation for prediction without taking a simulator step, following the [binding protocol](preregistration.md#binding-implementation-details).
+
+The [source wrapper](https://github.com/Farama-Foundation/Minari-Dataset-Generation-Scripts/blob/a8b7c7736451d422c46843876dccc0e078ec922b/scripts/D4RL/antmaze/reach_goal_ant.py#L85-L154) can seed its goal and body with the same integer. Check the original reset for compatibility. Separate these streams in the main analysis, preserving the uniform angle and uniform radius law about the world origin. Uniform radius places more probability per unit area near the center than sampling uniformly over a disk.
+
+Keep the original target when scoring the first hit. Use the radius from the [training configuration](https://github.com/Farama-Foundation/Minari-Dataset-Generation-Scripts/blob/a8b7c7736451d422c46843876dccc0e078ec922b/scripts/D4RL/antmaze/train_ant.py#L27-L54). Compare the unmodified actor with zero commands, random commands and a misleading goal while scoring the same destination. A paired advantage over the misleading goal is the competence check for interpreting steering.
+
+## H1 · Physical rules at a fixed complexity
+
+[Wang et al., Appendix E.2](https://proceedings.mlr.press/v229/wang23c/wang23c.pdf#page=18) use shallow trees to interpret locomotion units. The adaptation fits an independent [regression tree](https://scikit-learn.org/stable/modules/generated/sklearn.tree.DecisionTreeRegressor.html) for every varying coordinate. Use squared error, depth at most three, and at least one percent of total discovery **weight** per leaf. Give each trip equal weight and divide its share equally among its selected pre-action frames. Restrict predictors to the actor’s current body and goal inputs.
+
+**Scale and direction.** Positive rescaling of a ReLU and inverse rescaling of its outgoing weights preserve the network’s function ([Neyshabur et al.](https://proceedings.neurips.cc/paper_files/paper/2015/file/eaa32c96f620053cf442ad32258076b9-Paper.pdf#page=2)). Center and scale each varying unit with discovery data. Call this vector $z$. Track exactly constant discovery units outside the rotation and report any that later vary. Keep their original values when checking that the transformation preserves the policy.
+
+Compare $z$ with $Qz$ for independent [Haar orthogonal matrices](https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.ortho_group.html), which sample orientations uniformly and can include reflections. Apply $Q^\top$ and undo standardization before continuing through the actor, following the [change of basis in Network Dissection](https://netdissect.csail.mit.edu/final-network-dissection.pdf#page=5). Check the original action and use signed permutations as a control for the score.
+
+**Why separate trees matter.** For any fixed leaf, its weighted mean transforms from $\bar z$ to $Q\bar z$. Orthogonality gives $\|Q(z-\bar z)\|^2=\|z-\bar z\|^2$. A tree sharing all splits across outputs can therefore give every candidate split the same aggregate gain before and after rotation. Separate trees let each coordinate choose its own splits.
+
+**Score and inference.** Let $A$ average within trip and then across trips. For layer $\ell$, let $f_Q$ collect the scalar predictions and define
+
+$$
+S_\ell(Q)=1-\frac{A\!\left[\|Qz-f_Q(x)\|^2\right]}{A\!\left[\|z\|^2\right]}.
+$$
+
+The common denominator measures squared error from predicting discovery means. Keep negative scores and flag zero denominators. Rescaling after rotation would change the comparison. Average the native advantage over the rotation mean within each layer, then give each layer equal weight.
+
+Resample entire test resets and rotation draws separately, preserving pairs and recomputing the ratios. This adapts [Owen’s crossed bootstrap](https://arxiv.org/pdf/0712.1111). The percentile interval is approximate and conditional on the fitted rules and checkpoint. It omits discovery refitting and policy training variation. Report rotation variability and layer estimates alongside the pooled interval.
+
+Withholding goal inputs, changing to body coordinates and comparing frequency-matched random rectified features address different alternatives. A native advantage could reflect how the architecture transforms inputs or how the chosen rules partition physical coordinates. It cannot alone identify a learning effect.
+
+## H2 · Blinded use of descriptions
+
+Adapt [Goodfire’s detection task](https://www.goodfire.com/research/neurons-as-an-interpretable-basis) to ordered activation comparisons. Freeze descriptions from high, middle and low discovery observations before exposing new pairs. Use the same randomized pair order for all targets, with no unit names, example responses, timestamps, future outcomes or correct labels available to the reader.
+
+Because each row of reader predictions uses the same observations, permuting prediction rows within layer and target type estimates performance with reassigned descriptions. This control relies on identical prompts apart from the description and independent reader contexts. Also test missing and deliberately flawed descriptions. Calibrate on known physical rules as motivated by [explanation sanity checks](https://proceedings.mlr.press/v267/oikarinen25a.html).
+
+Resample observation pairs together with all corresponding predictions. Show ties, invalid responses and coverage. Keep the sparse-unit panel separate because selecting pairs by response strength changes the question. A failed calibration leaves the language evidence inconclusive.
+
+## H3 · From an activation to movement
+
+Restore the [MuJoCo integration state](https://mujoco.readthedocs.io/en/stable/programming/simulation.html#state-and-control), target, wrapper state and random streams. Check a self-swap and require a whole-layer donor swap to reproduce the donor action. Record both the [actor’s pre-squash mean](https://stable-baselines3.readthedocs.io/en/master/_modules/stable_baselines3/sac/policies.html) and bounded command. A raw change near saturation can barely affect the command.
+
+For one decision, replace a single post-ReLU value while retaining the recipient goal. Project the difference in position after five decisions onto the unit vector **from recipient goal to donor goal**. This measures a sideways shift toward the donor side. Average both directions within each reset. Report later recovery, body orientation, falls and original-goal arrival separately.
+
+Compare with matched peers and equal-length random perturbations. Flag out-of-range values. A sustained goal change checks responsiveness, while a whole-layer pulse checks sensitivity at the short horizon. Mean and zero replacements test loss of function, as distinct from the donor substitution. [Rush et al.](https://doi.org/10.3389/frobt.2024.1324404) and [Makelov et al.](https://arxiv.org/pdf/2311.17030) motivate these controls.
+
+Freeze at most one discovery candidate per layer. Its steering label requires successful prediction of the activation change over reassigned rules, a positive displacement, and positive differences from both control classes. Use [Bonferroni allocation](https://www.itl.nist.gov/div898/handbook/prc/section4/prc473.htm) across the full family of planned one-sided bounds even if some layers have no candidate. This controls multiplicity only to the extent that the individual bootstrap bounds have adequate coverage. Report unadjusted intervals too. The all-unit map remains exploratory.
+
+## H4 · Reconstruction
+
+After the neuron studies, compare constant, linear, tree and [symbolic regression](https://arxiv.org/pdf/2305.01582) replacements. Fix operation and complexity budgets. Select on validation and reserve new starts for the chosen circuit. Count retained weights and required observations. An expression that expands the original weights verbatim supplies a reference calculation without simplifying it.
+
+Measure action error on shared observations and task performance under the replacement’s own trajectories. Require a corresponding intervention test for a mechanism claim, following [causal abstraction analysis](https://proceedings.neurips.cc/paper_files/paper/2021/file/4f5c422f4d49a5a807eda27434231040-Paper.pdf). Preserve failed reductions and distinguish diagnostic comparisons from the locked test. Report assumptions, uncertainty, source licenses and reproducibility details following the [NeurIPS checklist](https://neurips.cc/public/guides/PaperChecklist).
