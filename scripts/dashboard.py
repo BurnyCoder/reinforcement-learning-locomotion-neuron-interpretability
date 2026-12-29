@@ -24,6 +24,7 @@ MOVIES = (
     "ant-hip",
     "ant-inversion",
     "ant-highlights",
+    "point-directions",
 )
 
 

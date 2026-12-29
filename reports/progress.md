@@ -35,13 +35,14 @@ Device totals include concurrent local language work. The Ant simulator and dete
 
 ### PointMass direction tests
 
-Verified stages include pilot, screen. See [results](experiments/point-hold/experiment.md) and [design](point-hold-protocol.md).
+Verified stages include pilot, screen, replicate. See [results](experiments/point-hold/experiment.md) and [design](point-hold-protocol.md).
 
 | Stage | CPU | RAM | GPU | VRAM | Simulation CPU | Simulation RAM |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | pilot | 71.36% | 83.16% | 65.33% | 54.71% | 6.78% | 1.46% |
 | screen | 89.87% | 81.16% | 44.66% | 30.30% | 19.08% | 5.36% |
 | freeze | 93.26% | 78.11% | 55.60% | 34.68% | 4.53% | 0.48% |
+| replicate | 90.64% | 91.44% | 82.50% | 50.01% | 10.78% | 2.88% |
 
 ### Sustained MountainCar follow-up
 
@@ -55,7 +56,7 @@ The remaining 1,536 Qwen targets and 2,536 Gemma panels would use about 1.71 hou
 | --- | --- | ---: | ---: | ---: | ---: |
 | MountainCar ARS | Neuron study complete | 16/16 | 32/32 | 32/32 | 127/128 |
 | MountainCar PPO | Neuron study complete | 128/128 | 256/256 | 256/256 | 128/128 |
-| PointMass | Held-out comparisons | 500/500 | 1000/1000 | 0/1000 | — |
+| PointMass | Held-out comparisons | 500/500 | 1000/1000 | 0/1000 | 128/128 |
 | Swimmer | Awaiting pilot | 0/128 | 0/256 | 0/256 | — |
 | Hopper | Awaiting pilot | 0/512 | 0/1024 | 0/1024 | — |
 | BipedalWalker | Awaiting pilot | 0/128 | 0/256 | 0/256 | — |
@@ -72,6 +73,8 @@ The Windows samples below isolate the dedicated model runner’s busiest GPU eng
 | MountainCar PPO | write | 2026-12-29T20:07:17 | 62.6 | 68.6% | 39.5% | 6.9% | 6.2% |
 | MountainCar PPO | judge | 2026-12-29T20:20:52 | 62.7 | 47.0% | 21.7% | 7.0% | 11.5% |
 | PointMass | write | 2026-12-29T20:54:39 | 77.8 | 69.0% | 39.5% | 6.8% | 6.5% |
+| PointMass | judge | 2026-12-29T21:54:15 | 78.0 | 3.6% | 18.4% | 1.0% | 10.7% |
+| PointMass | judge | 2026-12-29T21:55:57 | 78.8 | 26.4% | 21.8% | 6.2% | 11.7% |
 
 Whole-computer means by transfer phase include other programs and concurrent runs. Worker means cover the stage process and its descendants. They exclude the separate inference server. Worker CPU samples require unchanged process membership. Working sets can include shared pages. A short phase can lack any eligible interval.
 
@@ -115,6 +118,8 @@ Whole-computer means by transfer phase include other programs and concurrent run
 | PointMass | llm-calibrate | 37 | 72.8% | 74.8% | 29.4% | 54.0% | 0.42% | 0.84% |
 | PointMass | freeze | 7 | 62.3% | 84.9% | 65.6% | 49.4% | 5.77% | 0.75% |
 | PointMass | test | 94 | 76.0% | 77.7% | 56.1% | 32.9% | 5.23% | 1.04% |
+| PointMass | steer-test | 111 | 83.0% | 87.4% | 74.8% | 43.9% | 27.16% | 6.51% |
+| PointMass | score | 10 | 95.3% | 86.9% | 81.8% | 52.1% | 17.45% | 1.00% |
 
 ## Ant snapshot from the archived records
 
@@ -234,6 +239,10 @@ With one pair, Gemma chose A on 54.7% of exact, 54.7% of reversed and 27.3% of u
 
 All checkpoints are pretrained. No hosted inference or GPU rental charges were incurred. Electricity is unmetered. The [run matrix](runs.md) lists the remaining models and circuits. See the [local monitor](http://127.0.0.1:18436/) for live progress.
 <!-- end-measured-progress -->
+
+2026-12-29 22:09:13 UTC · The [PointMass tree score](experiments/pointmass/experiment.md) has an interval spanning zero. The shallower and deeper trees favored different bases. The local Gemma panel continues after a failed validation check, so a language advantage cannot be established. The [matched movement film](../README.md#pointmass--controlled-test-at-one-fixed-target) is independent of those labels. The next policy is the archived Swimmer PPO. It has a forward speed objective and receives a time feature.
+
+2026-12-29 22:08:39 UTC · PointMass passed the [directional hold comparison](experiments/point-hold/experiment.md) on new starts. Most controls also moved the mass. The result concerns direction. The [one-decision test](experiments/pointmass/experiment.md) yielded a positive command contrast for one candidate and an inconclusive one for the other. The local reader and rule comparisons are still separate. No controller was trained.
 
 2026-12-29 21:56:45 UTC · The [video gallery](../README.md#steering-videos-by-strength-of-evidence) now orders clips by evidence for each stated effect. The [display rule](../docs/video-evidence.md) is retrospective. No statistical result changed. The combined Ant film follows the same order, with the original clips preserved. PointMass interventions and reader evaluation use the previously frozen study inputs.
 

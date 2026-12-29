@@ -19,3 +19,7 @@ The wider-angle comparisons used the original and the held policy. They lack the
 ## Rebuilding and verifying
 
 The [gallery code](../src/publication/steering_gallery.py) and [movie assembler](../src/publication/highlights.py) share one ordering function. Run `uv run --frozen python scripts/ant_highlights.py` to reassemble the passing Ant clips and `uv run --frozen python run.py report` to regenerate the README from the checked summaries. The [chapter receipt](../results/ant-posture/highlights.json) binds the source filenames, timestamps and hashes. [Tests](../tests/test_steering_gallery.py) check boundaries, ties, control failures, source links and preservation of both null results. The [full explorer](https://burnycoder.github.io/reinforcement-learning-locomotion-neuron-interpretability/#posture) keeps each experiment's protocol order to match the data files.
+
+## Comparing the fixed target
+
+The [PointMass video](point-holds.md) follows the Ant results that retained a clear average across directions. It precedes the Ant results with uncertain transfer. This placement reflects a controlled, prospective replication with a single fixed destination. Different targets were unavailable. Both agents' original measurements and intervals remain separate. This cross-task placement is an editorial choice. A failed fixed-target test would appear with the failed movements.

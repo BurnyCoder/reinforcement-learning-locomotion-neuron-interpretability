@@ -628,9 +628,56 @@ In the intact pilot, 3.51% of motor values were exactly at a command limit. The 
 
 Discovery yielded 279 varying and 221 constant responses. All retain individual records.
 
+The primary transfer comparison uses 32 rotations and 256 new starts. The other rules use 4 rotations. Positive gaps favor the native responses. Intervals use crossed resampling of starts and rotation banks.
+
+#block(breakable: false)[
+#set text(size: 8.5pt)
+#table(columns: (1.7fr, 1fr, 1fr, 1fr, 1fr, 1fr), stroke: 0.4pt + rgb("#95aeb1"), fill: (_, y) => if y == 0 {rgb("#e7f3f1")}, [Predictor], [Native], [Rotated], [Gap], [Low 95%], [High 95%], [Depth 3], [0.72180], [0.71802], [0.00378], [-0.00082], [0.00846], [Depth 2], [0.67077], [0.63746], [0.03331], [0.02635], [0.04106], [Depth 4], [0.74004], [0.74828], [-0.00823], [-0.01259], [-0.00345], [Linear], [0.63996], [0.63996], [0.00000], [-0.00000], [0.00000], [Formula], [0.71585], [0.74170], [-0.02584], [-0.03461], [-0.01717], [Mean], [0.00000], [0.00000], [-0.00000], [-0.00000], [0.00000])
+]
+
 Qwen provided 1000 descriptions with all required fields in 1000 requests, including the control panel. 66 exceeded the word limit. No entry is filtered on length.
 
 Gemma failed calibration. Accuracy was 60.9% for a known rule, 49.2% for its reversal and 51.6% without a description.
+
+Matching covered 128 of 128 scheduled test starts. The estimates below condition on a match. Both directions count equally within each start.
+
+Commands were identical on 0.0% of matches. Those projections count as zero. Each registered comparison uses the same recipients.
+
+Layer 0, unit 7 was selected in discovery. Mean projected command change was +0.010035 (-0.0080234 to +0.027528). Its advantage over same-layer peers was +0.013476 (-0.0043243 to +0.030837), and over equal-length random directions +0.0085724 (-0.0097616 to +0.02634). The rule's sign accuracy gain over shuffling was +0.00085938 (+0 to +0.0017578). Intervals are pointwise paired 95% intervals.
+
+#block(breakable: false)[
+#set text(size: 8.5pt)
+#table(columns: (1.7fr, 1fr, 1fr, 1fr, 1fr, 1fr), stroke: 0.4pt + rgb("#95aeb1"), fill: (_, y) => if y == 0 {rgb("#e7f3f1")}, [Arm], [Projection], [Motor MAE], [Steps], [Hit], [Fell], [original], [0.0000], [0.0000], [797.4883], [1.0000], [0.0000], [peers], [-0.0034], [0.0052], [797.4883], [1.0000], [0.0000], [swap], [0.0100], [0.0420], [797.4883], [1.0000], [0.0000], [random], [0.0015], [0.0210], [797.4883], [1.0000], [0.0000], [mean], [0.0051], [0.0361], [797.4883], [1.0000], [0.0000], [zero], [0.0308], [0.5003], [797.4883], [1.0000], [0.0000], [held mean], [0.0051], [0.0361], [797.4883], [1.0000], [0.0000], [held zero], [0.0308], [0.5003], [797.4883], [1.0000], [0.0000])
+]
+
+Motor MAE is the mean absolute change per bounded command component. Later outcomes refer to the suffix after the matched state. A held replacement continues until the task ends. Other changes last one decision.
+
+#block(breakable: false)[
+#set text(size: 8.5pt)
+#table(columns: (1.7fr, 1fr, 1fr, 1fr), stroke: 0.4pt + rgb("#95aeb1"), fill: (_, y) => if y == 0 {rgb("#e7f3f1")}, [Arm], [Occupancy], [Closest], [Crossed], [original], [100.00%], [0.006072], [4.69%], [peers], [100.00%], [0.006071], [4.69%], [swap], [100.00%], [0.006067], [4.69%], [random], [100.00%], [0.006071], [4.69%], [mean], [100.00%], [0.006064], [4.69%], [zero], [100.00%], [0.006090], [4.69%], [held mean], [100.00%], [0.005653], [6.25%], [held zero], [1.81%], [0.006575], [12.11%])
+]
+
+The simulator runs to a fixed horizon. The remaining step count is therefore fixed by the chosen visit. Here occupancy, closest distance and crossing use only post-edit states. Crossing uses the radius at the visit. Paired occupancy changes relative to the original, in fractions of the remaining trip, were swap +0 (+0 to +0), held zero -0.98188 (-0.98219 to -0.98158), held mean +0 (+0 to +0).
+
+Changes in remaining decisions relative to the original, with paired 95% intervals, were swap +0 (+0 to +0), held zero +0 (+0 to +0), held mean +0 (+0 to +0). The fraction with any activation outside that layer’s discovery ranges was 0.00% for a swap and 100.00% for a matched random perturbation.
+
+Layer 1, unit 132 was selected in discovery. Mean projected command change was +0.02904 (+0.016944 to +0.041658). Its advantage over same-layer peers was +0.023235 (+0.010298 to +0.03633), and over equal-length random directions +0.028378 (+0.01621 to +0.041202). The rule's sign accuracy gain over shuffling was +0.00070313 (+0.00019531 to +0.00125). Intervals are pointwise paired 95% intervals.
+
+#block(breakable: false)[
+#set text(size: 8.5pt)
+#table(columns: (1.7fr, 1fr, 1fr, 1fr, 1fr, 1fr), stroke: 0.4pt + rgb("#95aeb1"), fill: (_, y) => if y == 0 {rgb("#e7f3f1")}, [Arm], [Projection], [Motor MAE], [Steps], [Hit], [Fell], [original], [0.0000], [0.0000], [797.4883], [1.0000], [0.0000], [peers], [0.0058], [0.0315], [797.4883], [1.0000], [0.0000], [swap], [0.0290], [0.0373], [797.4883], [1.0000], [0.0000], [random], [0.0007], [0.0396], [797.4883], [1.0000], [0.0000], [mean], [0.0146], [0.0874], [797.4883], [1.0000], [0.0000], [zero], [0.0168], [0.1575], [797.4883], [1.0000], [0.0000], [held mean], [0.0146], [0.0874], [797.4883], [1.0000], [0.0000], [held zero], [0.0168], [0.1575], [797.4883], [1.0000], [0.0000])
+]
+
+Motor MAE is the mean absolute change per bounded command component. Later outcomes refer to the suffix after the matched state. A held replacement continues until the task ends. Other changes last one decision.
+
+#block(breakable: false)[
+#set text(size: 8.5pt)
+#table(columns: (1.7fr, 1fr, 1fr, 1fr), stroke: 0.4pt + rgb("#95aeb1"), fill: (_, y) => if y == 0 {rgb("#e7f3f1")}, [Arm], [Occupancy], [Closest], [Crossed], [original], [100.00%], [0.006072], [4.69%], [peers], [100.00%], [0.006073], [4.69%], [swap], [100.00%], [0.006065], [4.69%], [random], [100.00%], [0.006070], [4.69%], [mean], [100.00%], [0.006063], [4.69%], [zero], [100.00%], [0.006059], [4.69%], [held mean], [100.00%], [0.005937], [3.52%], [held zero], [100.00%], [0.006349], [11.72%])
+]
+
+The simulator runs to a fixed horizon. The remaining step count is therefore fixed by the chosen visit. Here occupancy, closest distance and crossing use only post-edit states. Crossing uses the radius at the visit. Paired occupancy changes relative to the original, in fractions of the remaining trip, were swap +0 (+0 to +0), held zero +0 (+0 to +0), held mean +0 (+0 to +0).
+
+Changes in remaining decisions relative to the original, with paired 95% intervals, were swap +0 (+0 to +0), held zero +0 (+0 to +0), held mean +0 (+0 to +0). The fraction with any activation outside that layer’s discovery ranges was 0.00% for a swap and 100.00% for a matched random perturbation.
 
 #pagebreak()
 = Sustained MountainCar comparisons
@@ -662,7 +709,23 @@ The screen examined 500 units on 16 further starts. We ranked nonconstant units 
 #table(columns: (1.7fr, 1fr, 1fr, 1fr, 1fr, 1fr, 1fr), stroke: 0.4pt + rgb("#95aeb1"), fill: (_, y) => if y == 0 {rgb("#e7f3f1")}, [Unit], [Held value], [Shift x], [Shift y], [Axis x], [Axis y], [Score], [L1 U142], [6.4223], [+0.13040], [+0.12990], [+0.70845], [+0.70576], [+0.18243], [L1 U18], [12.2385], [+0.01549], [-0.09882], [+0.15490], [-0.98793], [+0.09935])
 ]
 
-The choice is frozen. The screen alone supplies no replication evidence.
+The joint directional test passed on 128 further paired starts. Project both shifts onto their respective frozen axes. Compare the angle between the two average displacement vectors. Each lower bound must exceed its cutoff. The one-sided tail is 0.05 divided by the number of tests. We resample whole resets together for all contrasts in 10,000 draws. The two-sided 95% intervals are descriptive.
+
+#block(breakable: false)[
+#set text(size: 8.5pt)
+#table(columns: (1.7fr, 1fr, 1fr, 1fr, 1fr, 1fr, 1fr), stroke: 0.4pt + rgb("#95aeb1"), fill: (_, y) => if y == 0 {rgb("#e7f3f1")}, [Contrast], [Mean], [95% low], [95% high], [Lower bound], [Cutoff], [Passed], [L1 U142 original], [0.18445], [0.18421], [0.18472], [0.18415], [0.01500], [Yes], [L1 U142 peers], [0.14360], [0.14337], [0.14386], [0.14332], [0.00000], [Yes], [L1 U142 random], [0.17254], [0.16870], [0.17635], [0.16781], [0.00000], [Yes], [L1 U18 original], [0.09990], [0.09984], [0.09996], [0.09983], [0.01500], [Yes], [L1 U18 peers], [0.14119], [0.14116], [0.14121], [0.14115], [0.00000], [Yes], [L1 U18 random], [0.10288], [0.09913], [0.10667], [0.09812], [0.00000], [Yes], [Separation (deg)], [126.38921], [126.23172], [126.56758], [126.19967], [60.00000], [Yes])
+]
+
+At the start of the hold 100.0% were within the target radius. Release and recovery give the percentage inside at those two instants. Distances are mean unsigned offsets from matched unedited positions. Outside counts the fraction of decisions during the hold with any hidden coordinate beyond its discovery range. Each control pools eight draws per start. The largest error in edit length was 1.7e-07.
+
+#block(breakable: false)[
+#set text(size: 8.5pt)
+#table(columns: (1.7fr, 1fr, 1fr, 1fr, 1fr, 1fr), stroke: 0.4pt + rgb("#95aeb1"), fill: (_, y) => if y == 0 {rgb("#e7f3f1")}, [Arm], [Release], [Recovery], [Offset], [Residual], [Outside], [Original], [100.0%], [100.0%], [0.00000], [0.00000], [0.0%], [L1 U142 hold], [0.0%], [100.0%], [0.18446], [0.01015], [4.6%], [L1 U142 peers], [0.0%], [100.0%], [0.10155], [0.00328], [0.0%], [L1 U142 random], [0.3%], [98.8%], [0.07303], [0.00247], [100.0%], [L1 U18 hold], [0.0%], [100.0%], [0.09991], [0.00354], [0.0%], [L1 U18 peers], [0.0%], [100.0%], [0.11189], [0.00496], [0.3%], [L1 U18 random], [0.0%], [93.4%], [0.09872], [0.00571], [100.0%])
+]
+
+These estimates condition on one controller and on the states reached after the initial approach. Convergence toward a similar state can make different resets yield very similar responses. The test does not establish a direction code used spontaneously, or transfer to a different target.
+
+#figure(image("../docs/point-directions.png",width:96%), caption: [Start 087, at release. The original path is teal, the first matched random direction purple and the selected unit orange. Gold outlines the goal. The scale is shared. Most control interventions also took the mass out of the goal. The joint result concerns the different predicted directions. #link("https://burnycoder.github.io/reinforcement-learning-locomotion-neuron-interpretability/point-directions.mp4")[Movie] · #link("https://github.com/BurnyCoder/reinforcement-learning-locomotion-neuron-interpretability/blob/main/results/point-hold/replicate/087.npz")[Poses]])
 
 #figure(image("../docs/goal-response-discovery.png", width: 100%), caption: [Discovery control diagnostic across 32 paired starts. After five decisions the sustained goal change minus the one-action pulse was -0.021141 simulator units (pointwise paired 95% interval -0.036823 to -0.004269). The discovery endpoint was known when this time course was added. The original five-decision test and candidate set are unchanged.])
 

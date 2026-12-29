@@ -11,7 +11,7 @@
 | [GoalReachAnt](ant/experiment.md) | Neuron study complete | 1,024 | 2,048 | 2,048 | +0.0599 | inconclusive |
 | [MountainCar ARS](car-ars/experiment.md) | Neuron study complete | 16 | 32 | 32 | +0.0628 | inconclusive |
 | [MountainCar PPO](car-ppo/experiment.md) | Neuron study complete | 128 | 256 | 256 | -0.0079 | inconclusive |
-| [PointMass](pointmass/experiment.md) | Held-out comparisons | 500 | 1,000 | 0 | — | inconclusive |
+| [PointMass](pointmass/experiment.md) | Held-out comparisons | 500 | 1,000 | 0 | +0.0038 | inconclusive |
 | Swimmer | Awaiting pilot | 128 | 0 | 0 | — | — |
 | Hopper | Awaiting pilot | 512 | 0 | 0 | — | — |
 | BipedalWalker | Awaiting pilot | 128 | 0 | 0 | — | — |
