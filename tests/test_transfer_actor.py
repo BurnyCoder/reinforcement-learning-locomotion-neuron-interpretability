@@ -18,7 +18,12 @@ def sample(key):
 
 
 def test_reference_standardization_keeps_original_dtype_until_subtraction():
-    config = dict(mean=np.array([1e8, -2.0]), variance=np.array([4.0, 1.0]), clip=3.0, epsilon=1e-8)
+    config = {
+        "mean": np.array([1e8, -2.0]),
+        "variance": np.array([4.0, 1.0]),
+        "clip": 3.0,
+        "epsilon": 1e-8,
+    }
     x = np.array([1e8 + 1, 100.0])
     result = standardize(x, config)
     np.testing.assert_array_equal(result, [0.5, 3.0])
