@@ -2,6 +2,7 @@
 
 import numpy as np
 import pytest
+
 from publication.alternatives import complexity, formula, shared_energy
 
 
@@ -31,3 +32,15 @@ def test_complexity_requires_minimum_admissible_size():
     assert res["count"] == [1, 0, 2]
     with pytest.raises(ValueError):
         complexity(measured, nodes, np.array([1, 2, 2]), 0.01)
+
+
+def test_correlated_inputs_can_rotate_to_unequal_variances():
+    """Rotating two axes at 45 degrees gives variances 1 +/- correlation."""
+    from publication.alternatives import variances
+
+    x = np.array([[-1, -1], [-1, -1], [1, 1], [1, 1], [-1, 1], [1, -1]], float)
+    q = np.array([[1.0, -1.0], [1.0, 1.0]]) / np.sqrt(2)
+    v = variances(x, np.arange(6), q)
+    np.testing.assert_allclose(v, [4 / 3, 2 / 3])
+    m = np.array([[1.0, 1.0], [0.99, 0.99], [0.99, 0.99]])
+    complexity(m, np.array([[1, 1], [5, 5], [9, 9]]), np.array([0, 1]), 0.01 * v)

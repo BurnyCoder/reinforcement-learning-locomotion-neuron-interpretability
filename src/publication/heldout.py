@@ -162,12 +162,16 @@ def attach(root, data):
                     np.mean([r[metric] for r in half]), language[label][metric], atol=1e-12, rtol=0
                 )
     if "secondary" in data:
+        from .alternatives import verify as verify_secondary
+
+        data["secondary"]["audit"] = verify_secondary(root, data["secondary"])
         for i in range(len(items) // 256):
             models = read(root / f"secondary/layer-{i}.json")["units"]
             if [r["unit"] for r in models] != list(range(256)):
                 raise ValueError("Misaligned symbolic rules")
             for model in models:
                 items[i * 256 + model["unit"]]["formula"] = model["formula"]
+                items[i * 256 + model["unit"]]["nodes"] = model["nodes"]
 
 
 class Results:
@@ -312,9 +316,14 @@ def _primary(r, primary):
         )
         total = sum(row["eligible"] for row in extra["units"])
         negative = sum(row["below_mean"] for row in extra["units"])
+        largest = extra["largest_start"]
+        label = (
+            f"Zero-based start {largest[0]} accounted for the largest share in every layer."
+            if len(set(largest)) == 1
+            else f"The largest shares came from starts {', '.join(map(str, largest))} in layer order."
+        )
         r.text(
-            f"The largest single-trip contributions came from zero-based starts "
-            f"{', '.join(map(str, extra['largest_start']))} in layer order. "
+            f"{label} "
             f"Of {total} native units with a defined score, {negative} were worse than predicting "
             "their discovery means. Equal weighting of trips does not constrain the size of a "
             "standardized response within each trip."
@@ -469,6 +478,12 @@ def _steering(r, h3):
 
 def _secondary(r, record):
     r.section("Secondary rule comparisons")
+    r.text(
+        "Each predictor is fitted separately. Removing the goal hides the two offsets from "
+        "the tree only. The policy still sees them. The body-frame tree uses torso-relative "
+        "velocity and goal direction. Short formulas use at most two terms. Each comparison "
+        "uses the first rotation banks from the primary analysis. These are descriptive checks."
+    )
     rows = []
     for method, result in record["comparisons"].items():
         label = method.replace("_", " ").replace("depth", "Depth ").capitalize()
@@ -490,6 +505,30 @@ def _secondary(r, record):
         f"The mean absolute activation-frequency mismatch was {c['mean_abs_frequency_gap']:.6f}. "
         "These controls cannot isolate the effect of training."
     )
+    if "audit" in record:
+        audit = record["audit"]
+        r.text(
+            "The linear fit can use every input. An orthogonal change of the output coordinates "
+            "must preserve its total squared error. The largest relative discrepancy across trips "
+            f"was {audit['linear_max_relative_error']:.2e}. The depth-three outcomes also matched "
+            "the corresponding primary scores. We independently replayed the full-precision "
+            "formulas on the original test observations."
+        )
+        r.section("Validation of short formulas")
+        r.text(
+            f"Accept the smallest expression within {record['validation_tolerance']:.2f} discovery "
+            "variances of the lowest validation error for that coordinate. The table shows mean "
+            "validation squared error for each size across the varying neurons and the numbers "
+            "selecting each size. A two-term expression can include products and absolute values. "
+            "The discovery-constant neurons retain their original constants separately."
+        )
+        r.table(
+            ["Layer", "Constant", "One term", "Two terms", "Selected counts"],
+            [
+                [str(i), *[f"{v:.4f}" for v in x["validation"]], " / ".join(map(str, x["count"]))]
+                for i, x in enumerate(audit["paths"])
+            ],
+        )
 
 
 def evidence(data):

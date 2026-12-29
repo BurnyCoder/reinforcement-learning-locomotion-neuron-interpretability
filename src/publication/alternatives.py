@@ -3,7 +3,7 @@
 import numpy as np
 from threadpoolctl import threadpool_limits
 
-from locomotion.runtime import read
+from locomotion.runtime import read, seed
 
 from .primary_audit import audit_intervals, trip_energy
 
@@ -40,8 +40,16 @@ def shared_energy(native, all_bases):
     return float(relative.max())
 
 
+def variances(x, starts, q):
+    """Rotations preserve total variance but can redistribute it between correlated axes."""
+    weight = 1 / np.bincount(starts)[starts]
+    v = x @ q if q is not None else x
+    centered = v - np.average(v, axis=0, weights=weight)
+    return np.average(centered**2, axis=0, weights=weight)
+
+
 def complexity(mse, nodes, selected, tolerance):
-    """Constant, first term or both terms. The targets each have unit discovery variance."""
+    """Constant, first term or both terms. Allowance is specific to the response."""
     if np.any(np.diff(nodes, axis=0) <= 0) or nodes.max() > 15 or not np.isfinite(mse).all():
         raise ValueError("Invalid search cost or validation loss")
     expected = np.argmax(mse <= mse.min(0) + tolerance + 1e-12, axis=0)
@@ -101,18 +109,36 @@ def verify(root, record):
     audit = {}
     for method, summary in record["comparisons"].items():
         audit[method] = audit_intervals(loss["base"], loss[method], summary)
+    from scipy.stats import ortho_group
+
+    with np.load(root / "discovery/sample.npz") as discovery:
+        h, start = discovery["h"], discovery["start"]
     for i in range(len(loss["base"])):
+        stats = read(root / f"rules/layer-{i}.json")
+        sd = np.array(stats["std"])
+        keep = sd > 0
+        x = (h[:, i] - stats["mean"])[:, keep] / sd[keep]
         for j in range(banks):
+            q = (
+                ortho_group.rvs(
+                    x.shape[1], random_state=np.random.default_rng(seed("discovery", i, 99 + j))
+                )
+                if j
+                else None
+            )
+            v = variances(x, start, q)
+            np.testing.assert_allclose(v.sum(), x.shape[1], atol=1e-10)
             with np.load(root / f"secondary/basis-{i}-{j}.npz") as f:
                 for method in audit:
                     np.testing.assert_array_equal(loss[method][i, j], f[method])
                 complexity(
-                    f["validation_mse"], f["nodes"], f["selected"], record["validation_tolerance"]
+                    f["validation_mse"], f["nodes"], f["selected"], record["validation_tolerance"] * v
                 )
     random = record["first_layer_random_relu"]
     scores = 1 - loss["random_loss"].sum(1) / loss["random_base"].sum(1)
     np.testing.assert_allclose(scores, random["bank_scores"])
     np.testing.assert_allclose(random["native"] - scores.mean(), random["delta"])
+    backgrounds(root, loss, random)
     paths = _verify_native(root, record, loss)
     return {
         "verified": True,
@@ -120,3 +146,26 @@ def verify(root, record):
         "layer_intervals": audit,
         "linear_max_relative_error": residual,
     }
+
+
+def backgrounds(root, loss, random):
+    """Rebuild the first-layer contrast, preserving the distinct random-control denominators."""
+    native = loss["depth3"][0, 0]
+    denom = loss["base"][0]
+    n, k = len(native), len(loss["random_base"])
+    for i in range(k):
+        with np.load(root / f"secondary/random-relu-{i}.npz") as b:
+            np.testing.assert_array_equal(b["base"], loss["random_base"][i])
+            np.testing.assert_array_equal(b["loss"], loss["random_loss"][i])
+            np.testing.assert_array_equal(abs(b["positive"] - b["target"]), loss["frequency_gaps"][i])
+    np.testing.assert_allclose(loss["frequency_gaps"].mean(), random["mean_abs_frequency_gap"])
+    np.testing.assert_allclose(1 - native.sum() / denom.sum(), random["native"])
+    rng = np.random.default_rng(seed("test", 0, 311))
+    replicas = []
+    for _ in range(100):
+        counts = rng.multinomial(n, [1 / n] * n, size=100)
+        bank = rng.multinomial(k, [1 / k] * k, size=100)
+        control = (counts @ loss["random_loss"].T) / (counts @ loss["random_base"].T)
+        delta = control - ((counts @ native) / (counts @ denom))[:, None]
+        replicas.extend(np.einsum("ib,ib->i", delta, bank) / k)
+    np.testing.assert_allclose(np.percentile(replicas, [2.5, 97.5]), random["ci"])
