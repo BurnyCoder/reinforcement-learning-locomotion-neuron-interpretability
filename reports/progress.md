@@ -166,6 +166,8 @@ With one pair, Gemma chose A on 54.7% of exact, 54.7% of reversed and 27.3% of u
 All checkpoints are pretrained. No hosted inference or GPU rental charges were incurred. Electricity is unmetered. The [run matrix](runs.md) lists the remaining models and circuits. See the [local monitor](http://127.0.0.1:18436/) for live progress.
 <!-- end-measured-progress -->
 
+2026-12-29 19:20:08 UTC · The [sustained pilot](../results/ant-hold/pilot/summary.json) passed the four-layer identity and norm checks. An independent quaternion conversion agreed with the measured torso rotations. The [pilot review](reviews/17-ant-clamp-design.md) notes unstable edited arms. The dashboard now counts completed screening blocks and later fresh resets.
+
 2026-12-29 19:18:17 UTC · The additional [sustained Ant protocol](ant-clamp-protocol.md) is archived. [Synthetic tests](../tests/test_sustained.py) passed. The [simulator pilot and all-unit screen](../docs/ant-holds.md) come before any new held-out comparisons. The published overall progress count tracks the original roster separately from this supplemental experiment.
 
 2026-12-29 19:09:49 UTC · The [MountainCar ARS neuron study](experiments/car-ars/experiment.md) finished. Its [independent review](reviews/16-car-ars.md) verified the matched-pair motor result and found opposite outcomes for two literal language predictions. The next priority is a separate Ant study of sustained interventions with matched controls and motion videos. The original Ant test, its negative result, the rest of the controller roster and the reserved circuit splits stay intact.
