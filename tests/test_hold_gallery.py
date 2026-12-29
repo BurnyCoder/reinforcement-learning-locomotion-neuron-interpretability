@@ -5,9 +5,10 @@ from xml.etree import ElementTree
 
 import pytest
 
-from publication.hold_gallery import showcase, validate
+from publication.hold_gallery import validate
 from publication.holds import read_study
 from publication.records import insert
+from publication.steering_gallery import gallery
 
 
 def test_keep_other_records_when_refreshing_films(tmp_path):
@@ -26,7 +27,7 @@ def test_published_films():
         pytest.skip("Video release is optional on a pre-replication checkout")
     d = read_study(root)
     assert len(d["movies"]) == len(d["replicate"]["outcomes"]) == 3
-    block = showcase(d)
+    block = gallery(d, None)
     for clip in d["movies"]:
         assert clip["name"] + ".gif" in block
         assert clip["name"] + ".mp4" in block
