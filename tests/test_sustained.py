@@ -59,6 +59,42 @@ def test_random_seed_disjointness_and_bounds():
     assert estimate(np.zeros(128), 1)["lower"] == 0
 
 
+def test_decision_depends_on_both_controls_and_health():
+    """A positive signed shift alone never earns a supported manipulation."""
+    from sustained.statistics import evaluate
+
+    chosen = [{"name": "sideways", "sign": -1, "diagnostic": False}]
+    arms = ["original", "0_sham", "0_full", "0_pulse", "0_half"]
+    arms.extend(f"0_{kind}{i}" for kind in ("peer", "random") for i in range(8))
+    shape = (128, len(arms))
+    fields = (
+        "arrival",
+        "stable",
+        "outside",
+        "health_faults",
+        "steps",
+        "rms",
+        "distance",
+        "at_distance",
+    )
+    data = {k: np.ones(shape) for k in fields}
+    data.update(names=np.array(arms), pose=np.zeros((*shape, 3)))
+    data["pose"][:, 2, 0] = -1
+
+    def result():
+        return evaluate("replicate", data, chosen)["outcomes"][0]
+
+    assert result()["passed"] and result()["illustration"] == 0
+    data["pose"][:, -8:, 0] = -1
+    assert not result()["passed"]
+    data["pose"][:, -8:, 0] = 0
+    data["stable"][:13, 2] = 0
+    assert not result()["passed"]
+    data["stable"][:13, 2] = 1
+    data["pose"][:, 5:13, 0] = -1
+    assert not result()["passed"]
+
+
 def test_patch_changes_only_one_coordinate_and_matches_control_norm():
     original = np.arange(256, dtype=np.float32) / 256
     axis = np.full(256, 1 / 16)
