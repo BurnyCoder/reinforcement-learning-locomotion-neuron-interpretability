@@ -19,6 +19,7 @@ OUTPUTS = (
     "docs/data.json",
     "docs/paired-pilot.svg",
     "docs/first-hits.svg",
+    "docs/rule-effects.svg",
     "docs/overview.png",
     "docs/poster.png",
     "docs/goal-response-discovery.png",

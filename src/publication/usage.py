@@ -1,0 +1,26 @@
+"""Per-process Windows GPU timers over a common interval, independent of one-second peaks."""
+
+
+def interval(row):
+    """Use the busiest engine for the entire window. Never add overlapping engines.
+
+    Microsoft defines PERF_100NSEC_TIMER as the ratio of two counter differences.
+    https://learn.microsoft.com/en-us/windows/win32/wmisdk/timer-algorithm-counter-types
+    """
+    engines = row["engines"]
+    if not engines or len({e["name"] for e in engines}) != len(engines):
+        raise ValueError("Missing or repeated GPU timer")
+    bad = [e for e in engines if not (e["ticks"] > 0 and 0 <= e["end"] - e["start"] <= e["ticks"])]
+    work = {
+        label: {
+            "cpu": 100 * w["cpu_seconds"] / (row["elapsed"] * row["logical"]),
+            "ram": 100 * w["resident_bytes"] / row["capacity"],
+        }
+        for label, w in row["work"].items()
+    }
+    return {
+        "elapsed": row["elapsed"],
+        "invalid": len(bad),
+        "gpu": None if bad else 100 * max((e["end"] - e["start"]) / e["ticks"] for e in engines),
+        "work": work,
+    }

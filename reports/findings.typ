@@ -39,7 +39,7 @@ The input audit reconstructed 2,048 writer prompts from 7,470 sampled discovery 
 
 The longest validation pose repeated across an eight-pair text stress check with the longest audited description used 5,764 tokenizer IDs. The local request budget was 8,192 tokens including up to 256 output tokens. This estimate excludes chat formatting and uses the separately released tokenizer.
 
-Across 632 samples, mean CPU utilization was 60.4% and mean RAM use was 76.8%. Peak sampled RAM was 30.81 GiB. Mean GPU utilization was 69.2% and mean video memory use was 66.0%. Peak sampled video memory was 6.47 GiB. These readings include other applications and cover only the logged intervals.
+Across 783 samples, mean CPU utilization was 60.6% and mean RAM use was 77.1%. Peak sampled RAM was 30.81 GiB. Mean GPU utilization was 66.6% and mean video memory use was 62.5%. Peak sampled video memory was 6.47 GiB. These readings include other applications and cover only the logged intervals.
 
 Local Gemma 4 calibration failed, leaving the language evidence inconclusive. On 128 synthetic pairs, accuracy was 49.2% for the exact rule, 50.8% for its reversal and 53.1% without a description. Valid predictions numbered 384.
 

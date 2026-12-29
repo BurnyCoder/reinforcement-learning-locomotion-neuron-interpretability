@@ -300,6 +300,17 @@
           <p>After the neuron studies, substitute short rules for parts of the network. Test whether the smaller circuit preserves commands, successful trips and responses to intervention.</p>
         </article>
       </div>
+      <article class="card" id="fit-summary" hidden>
+        <div class="row"><span class="eyebrow">Held-out prediction · H1</span>
+          <label for="rotation">Rotation <output id="bank-number" for="rotation"></output></label>
+        </div>
+        <h3>Are the original neurons easier to predict?</h3>
+        <p id="skill-gap"></p>
+        <input id="rotation" type="range" min="0" step="1" value="0" aria-label="Select a random rotation bank">
+        <p>Each panel uses the same scale. The teal diamond marks the native neurons. The gray points show all random rotations. Move the slider to inspect one rotation in orange.</p>
+        <div id="basis-grid"></div>
+        <p>Prediction skill measures the fraction of squared error avoided compared with always predicting the discovery mean. Zero matches that baseline. A negative value means the rule did worse. The primary comparison averages layers equally and includes every rotation.</p>
+      </article>
       <article class="card" id="response" hidden>
         <div class="row">
           <span class="eyebrow">Goal controls · exploratory</span>

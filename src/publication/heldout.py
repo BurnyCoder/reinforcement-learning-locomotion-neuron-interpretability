@@ -274,6 +274,13 @@ def _primary(r, primary):
             ["Layer", "Gap", "Low 95%", "High 95%"],
             [[str(i), *[f"{v:+.5f}" for v in row]] for i, row in enumerate(check["layers"])],
         )
+        note = (
+            "The primary contrast is the equal-layer mean. Points to the right of zero favor "
+            "individual neurons. The dashed line marks the prespecified practical margin for the "
+            "overall estimate. Whiskers show paired bootstrap intervals."
+        )
+        r.md.extend(["![Prediction skill gaps](../docs/rule-effects.svg)", note])
+        r.typ.append(f'#figure(image("../docs/rule-effects.svg", width: 100%), caption: [{note}])')
 
 
 def _text(r, h2):
