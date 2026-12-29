@@ -8,6 +8,8 @@ The corrected [discovery](../results/ant-sb3/discovery/summary.json), [validatio
 
 ## Run order
 
+**PointMass addition.** After qualifying the agent and collecting its natural discovery data, use the [separate deflection protocol](point-hold-protocol.md). Verify identity on the simulator, screen all units at their observed maxima, fix two directions, then check those directions and both sets of controls on new resets. The geometry test has its own seeds and does not change the transfer comparison or the order of the later policies.
+
 **Additional priority after MountainCar ARS.** The [sustained Ant protocol](ant-clamp-protocol.md) adds an all-neuron clamp screen, independent confirmation with matched units and directions, varied goal headings, and synchronized films from archived motion. The existing five-step transfer and all original neuron and circuit studies retain their own seeds, estimands and status.
 
 The [Ant language evaluation](summary.md#h2--blind-description-test) finished, including the rotated panel, deliberate reversals and sparse comparisons. The [independent audit](../results/ant-sb3/audit/blind.json) checked the observed answers and intervals. The [reader review](reviews/15-ant-language.md) explains the inconclusive result. The [transfer implementation review](reviews/14-transfer-implementation.md) identifies checks required before interpreting each new controller.
@@ -44,7 +46,7 @@ ARS stands for Augmented Random Search, which adjusts weights using returns. PPO
 | [GoalReachAnt](experiments/ant/experiment.md) | Neuron study complete | 1,024 | 2,048 | 2,048 | +0.0599 | inconclusive |
 | [MountainCar ARS](experiments/car-ars/experiment.md) | Neuron study complete | 16 | 32 | 32 | +0.0628 | inconclusive |
 | [MountainCar PPO](experiments/car-ppo/experiment.md) | Neuron study complete | 128 | 256 | 256 | -0.0079 | inconclusive |
-| [PointMass](experiments/pointmass/experiment.md) | Pilot complete | 500 | 0 | 0 | — | — |
+| [PointMass](experiments/pointmass/experiment.md) | Controls complete | 500 | 0 | 0 | — | — |
 | Swimmer | Awaiting pilot | 128 | 0 | 0 | — | — |
 | Hopper | Awaiting pilot | 512 | 0 | 0 | — | — |
 | BipedalWalker | Awaiting pilot | 128 | 0 | 0 | — | — |

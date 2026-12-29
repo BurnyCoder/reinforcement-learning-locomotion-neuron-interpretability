@@ -13,3 +13,9 @@ The open-loop pilot replays all actions and checks all stored states. The offlin
 All [pilot trips](../../results/transfer/pointmass/pilot/summary.json) entered the target after reset. Every roll-out ran to the fixed time limit. The high occupancy is compatible with remaining nearby, although first entry alone cannot distinguish that from leaving immediately. The scale of the smooth return need not equal a count of visits, as it includes proximity outside the target and a control penalty inside it.
 
 The deterministic [reference comparison](../experiments/pointmass/experiment.md) was exact for hidden responses, inputs, pre-squash outputs and both bounded motors. The [independent audit](../../results/transfer/pointmass/audit/pilot.json) also passed. Evaluating the bounding transform separately in double precision produced a tiny discrepancy within tolerance. The pilot alone establishes neither an advantage over controls nor a neuron-level mechanism.
+
+## Pilot controls
+
+The [controls](../../results/transfer/pointmass/controls/summary.json) used the same pilot starts. Zero action never entered the target. Uniform action reached it on one start. The median time to first entry for random actions therefore describes a single lucky trip. Compare the fraction of all starts reaching the target and the mean fraction of time inside, both of which strongly favor this controller. The positive return for zero action despite no arrival follows from nonzero proximity reward just outside the target.
+
+The [offline calculation](../../results/transfer/pointmass/audit/controls.json) also passed. All paired differences against zero action are identical on this pilot. A bootstrap interval computed on those data has zero width. The [marginal exact intervals](../experiments/pointmass/experiment.md) document that future performance is still uncertain. Neither comparison establishes optimality or contrasts training algorithms.

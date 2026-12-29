@@ -20,7 +20,7 @@ Zero and uniform random actions use the intact pilot's reset seeds. Contrasts us
 
 Supplementary marginal 95% Clopper–Pearson intervals for arrival on independent resets are actor 89.11% to 100.00%, zero 0.00% to 10.89%, random 0.00% to 10.89%. These quantify each rate separately. Identical paired outcomes can give an empirical bootstrap interval of zero width even with uncertain future success.
 
-The offline trajectory audit covered 266,710 commands across the following phases (pilot, controls, discovery, validation, test). It recomputed first arrivals, stops, speed, rewards and the sampling indices from the archives. An independent calculation also reproduced each recorded position, velocity, target crossing and effort cost.
+The offline trajectory audit covered 266,710 commands across the following phases (pilot, controls, discovery, validation, test). It checked arrivals, stops, speed, return totals and the sampling indices from the archives. An independent calculation also reproduced each recorded position, velocity, target crossing and effort cost.
 
 In the intact pilot, 3.01% of motor values were exactly at a command limit. The maximum discrepancy from computing the output constraint in double precision was 0.
 
@@ -67,7 +67,7 @@ Layer 0, unit 11 was selected in discovery. Mean projected command change was +0
 
 Motor MAE is the mean absolute change per bounded command component. Later outcomes refer to the suffix after the matched state. A held replacement continues until the task ends. Other changes last one decision.
 
-Changes in remaining decisions relative to the original, with paired 95% intervals, were swap +0.85156 (-0.10938 to +2.3867), held zero +26.215 (+20.758 to +31.781), held mean +25.738 (+20.379 to +31.219). A short trip can also reflect an early fall. The fraction with any activation outside that layer’s discovery ranges was 0.39% for a swap and 60.99% for a matched random perturbation.
+Changes in remaining decisions relative to the original, with paired 95% intervals, were swap +0.85156 (-0.10938 to +2.3867), held zero +26.215 (+20.758 to +31.781), held mean +25.738 (+20.379 to +31.219). The fraction with any activation outside that layer’s discovery ranges was 0.39% for a swap and 60.99% for a matched random perturbation.
 
 Layer 1, unit 19 was selected in discovery. Mean projected command change was +0.065314 (+0.060167 to +0.070699). Its advantage over same-layer peers was +0.042719 (+0.039212 to +0.046371), and over equal-length random directions +0.066886 (+0.06146 to +0.0726). The rule's sign accuracy gain over shuffling was +0.55254 (+0.55035 to +0.55477). Intervals are pointwise paired 95% intervals.
 
@@ -84,7 +84,7 @@ Layer 1, unit 19 was selected in discovery. Mean projected command change was +0
 
 Motor MAE is the mean absolute change per bounded command component. Later outcomes refer to the suffix after the matched state. A held replacement continues until the task ends. Other changes last one decision.
 
-Changes in remaining decisions relative to the original, with paired 95% intervals, were swap -0.046875 (-0.11719 to +0.019531), held zero +16.219 (+11.504 to +21.145), held mean +16.082 (+11.348 to +21.039). A short trip can also reflect an early fall. The fraction with any activation outside that layer’s discovery ranges was 1.56% for a swap and 67.48% for a matched random perturbation.
+Changes in remaining decisions relative to the original, with paired 95% intervals, were swap -0.046875 (-0.11719 to +0.019531), held zero +16.219 (+11.504 to +21.145), held mean +16.082 (+11.348 to +21.039). The fraction with any activation outside that layer’s discovery ranges was 1.56% for a swap and 67.48% for a matched random perturbation.
 
 Exploratory direction check on 128 opposite passes. After seeing some examples and before opening the test, a fixed grammar selected complete velocity predictions in the first rule field. The selection covered 37 of 256 targets. The table gives the predicted side, fraction correct with half credit for ties, uncorrected 95% reset intervals and the tree’s ordering accuracy for native targets. Mixed targets use the writer’s original rotated panel. The IDs are from the complete writer list. This checks only one ordering in selected statements.
 

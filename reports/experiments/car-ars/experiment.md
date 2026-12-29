@@ -20,7 +20,7 @@ Zero and uniform random actions use the intact pilot's reset seeds. Contrasts us
 
 Supplementary marginal 95% Clopper–Pearson intervals for arrival on independent resets are actor 89.11% to 100.00%, zero 0.00% to 10.89%, random 0.00% to 10.89%. These quantify each rate separately. Identical paired outcomes can give an empirical bootstrap interval of zero width even with uncertain future success.
 
-The offline trajectory audit covered 227,223 commands across the following phases (pilot, controls, discovery, validation, test). It recomputed first arrivals, stops, speed, rewards and the sampling indices from the archives. An independent calculation also reproduced each recorded position, velocity, target crossing and effort cost.
+The offline trajectory audit covered 227,223 commands across the following phases (pilot, controls, discovery, validation, test). It checked arrivals, stops, speed, return totals and the sampling indices from the archives. An independent calculation also reproduced each recorded position, velocity, target crossing and effort cost.
 
 In the intact pilot, 0.00% of motor values were exactly at a command limit. The maximum discrepancy from computing the output constraint in double precision was 8.93e-08.
 
@@ -67,7 +67,7 @@ Layer 0, unit 8 was selected in discovery. Mean projected command change was +0.
 
 Motor MAE is the mean absolute change per bounded command component. Later outcomes refer to the suffix after the matched state. A held replacement continues until the task ends. Other changes last one decision.
 
-Changes in remaining decisions relative to the original, with paired 95% intervals, were swap +2.315 (+0.2874 to +4.8346), held zero +41.307 (+34.374 to +48.217), held mean +45.185 (+39.141 to +51.292). A short trip can also reflect an early fall. The fraction with any activation outside that layer’s discovery ranges was 0.00% for a swap and 99.95% for a matched random perturbation.
+Changes in remaining decisions relative to the original, with paired 95% intervals, were swap +2.315 (+0.2874 to +4.8346), held zero +41.307 (+34.374 to +48.217), held mean +45.185 (+39.141 to +51.292). The fraction with any activation outside that layer’s discovery ranges was 0.00% for a swap and 99.95% for a matched random perturbation.
 
 Exploratory direction check on 127 opposite passes. After seeing Qwen’s examples and before opening the test we manually selected unqualified velocity rules. The selection covered 9 of 32 targets. The table gives the predicted side, fraction correct with half credit for ties, uncorrected 95% reset intervals and the tree’s ordering accuracy for native targets. Mixed targets use the writer’s original rotated panel. The IDs are from the complete writer list. This checks only one ordering in selected statements.
 
