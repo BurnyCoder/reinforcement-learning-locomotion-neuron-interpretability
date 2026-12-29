@@ -499,6 +499,61 @@ function showFits(result) {
   slider.oninput();
 }
 
+// Share one horizontal scale between the reference line, each point and its interval.
+const signed5 = v => Math.abs(v)<.000005 ? "0.00000" : (v>0?"+":"") + v.toFixed(5);
+function signedInterval(grid,id,label,[m,a,b],lo,hi) {
+  const x = value => 14 + (value-lo)*272/(hi-lo);
+  const box=node(grid,"div");
+  const name=node(box,"div");
+  node(name,"strong",label);
+  const text=signed5(m)+" ["+signed5(a)+", "+signed5(b)+"]";
+  const graph=svg(box,"svg",{viewBox:"0 0 300 44",role:"img","aria-label":label+" "+text});
+  svg(graph,"path",{d:"M14 13H286",stroke:"#b1c9c4"});
+  svg(graph,"path",{d:"M"+x(0)+" 2v22",stroke:"#597373","stroke-width":1.5});
+  const colour=m<-.000005?"#b64d1a":Math.abs(m)<.000005?"#52636f":"#007464";
+  svg(graph,"path",{d:"M"+x(a)+" 13H"+x(b),stroke:colour,"stroke-width":4});
+  svg(graph,"circle",{cx:x(m),cy:13,r:5,fill:colour});
+  for (const [pos,v,anchor] of [[14,lo,"start"],[286,hi,"end"]]) {
+    svg(graph,"text",{x:pos,y:39,"font-size":12,fill:"#38565b","text-anchor":anchor},v.toFixed(2));
+  }
+  node(box,"output",text).id=id;
+  return name;
+}
+
+function showPolicies(data) {
+  const series=data.transfer?.filter(r=>r.primary) || [];
+  show("policies",series.length && data.rules);
+  if (!series.length || !data.rules) return;
+  const rows=[{key:"ant",name:"GoalReachAnt",primary:data.rules,secondary:data.secondary?.comparisons}];
+  for(const entry of series) {
+    const meta=data.ledger.transfer.find(x=>x.key===entry.key);
+    rows.push({...entry,name:meta.name.endsWith(meta.algorithm)?meta.name:meta.name+" · "+meta.algorithm});
+  }
+  const grid=$("policy-plot"), menu=$("policy-family");
+  const score=(r,method)=>method==="depth3"?r.primary:r.secondary?.[method];
+  const methods=[...menu.options].filter(o=>rows.every(r=>score(r,o.value)));
+  for(const option of menu.options) option.disabled=!methods.includes(option);
+  if (menu.selectedOptions[0].disabled) menu.value="depth3";
+  const all=rows.flatMap(r=>methods.flatMap(o=>{
+    const x=score(r,o.value);
+    return [x.delta,...x.ci];
+  }));
+  const lo=Math.floor(Math.min(0,...all)*100)/100, hi=Math.ceil(Math.max(.01,...all)*100)/100;
+  menu.onchange=()=>{
+    grid.replaceChildren();
+    for (const r of rows) {
+      const s=score(r,menu.value);
+      const name=signedInterval(grid,"policy-"+r.key,r.name,[s.delta,...s.ci],lo,hi);
+      node(name,"small","Neuron "+number(s.native,4)+" · Mixed "+number(s.rotated,4));
+    }
+    const banks=Array.from(new Set(rows.map(r=>score(r,menu.value).rotations)));
+    put("policy-note","Rotations per layer for this comparison · "+banks.join(" / ")+". The axis stays fixed as you change prediction rules. "+
+      (menu.value==="linear"?"An unconstrained linear fit should give the same total error after rotating the targets.":
+        "Each trip contributes equally to the prediction score. Each layer contributes equally to the controller average."));
+  };
+  menu.onchange();
+}
+
 // Display the secondary comparisons together so a different rule family cannot
 // silently broaden the conclusion of the original depth-three test.
 function showSensitivity(record) {
@@ -509,14 +564,12 @@ function showSensitivity(record) {
     body_frame:"Body coordinates", symbolic:"Short formula", linear:"Linear fit", discovery_mean:"Mean response"};
   const all = Object.values(rows).flatMap(r => [r.overall,...r.layers]).flat();
   const lo = Math.floor(Math.min(0,...all)*100)/100, hi = Math.ceil(Math.max(.01,...all)*100)/100;
-  const x = value => 14 + (value-lo)*272/(hi-lo);
   const menu=$("sensitivity-layer"), grid=$("alternative-grid");
   menu.replaceChildren();
   node(menu,"option","All layers").value="overall";
   rows.depth3.layers.forEach((_,i)=>{ node(menu,"option","Layer "+i).value=String(i); });
   put("sensitivity-detail","Each row compares a rule with the same rule fitted to random rotations. We use " +
     record.rotations + " rotations per layer here. The linear rule can use every input, so it should give the same total error under rotation.");
-  const signed5 = v => Math.abs(v)<.000005 ? "0.00000" : (v>0?"+":"") + v.toFixed(5);
   const random=record.first_layer_random_relu;
   put("random-feature-test","Separate first-layer test · Depth-three trees scored " + random.native.toFixed(5) +
     " for learned neurons and " + random.random.toFixed(5) + " for random rectified features matched on activation frequency. " +
@@ -526,20 +579,8 @@ function showSensitivity(record) {
     grid.replaceChildren();
     for (const [key,label] of Object.entries(labels)) {
       const row=rows[key];
-      const [m,a,b]=menu.value==="overall"?row.overall:row.layers[Number(menu.value)];
-      const box=node(grid,"div");
-      node(box,"strong",label);
-      const text=signed5(m)+" ["+signed5(a)+", "+signed5(b)+"]";
-      const graph=svg(box,"svg",{viewBox:"0 0 300 44",role:"img","aria-label":label+" "+text});
-      svg(graph,"path",{d:"M14 13H286",stroke:"#b1c9c4"});
-      svg(graph,"path",{d:"M"+x(0)+" 2v22",stroke:"#597373","stroke-width":1.5});
-      const colour=m<-.000005?"#b64d1a":Math.abs(m)<.000005?"#52636f":"#007464";
-      svg(graph,"path",{d:"M"+x(a)+" 13H"+x(b),stroke:colour,"stroke-width":4});
-      svg(graph,"circle",{cx:x(m),cy:13,r:5,fill:colour});
-      for (const [pos,v,anchor] of [[14,lo,"start"],[286,hi,"end"]]) {
-        svg(graph,"text",{x:pos,y:39,"font-size":12,fill:"#38565b","text-anchor":anchor},v.toFixed(2));
-      }
-      node(box,"output",text).id="alternative-"+key;
+      const value=menu.value==="overall"?row.overall:row.layers[Number(menu.value)];
+      signedInterval(grid,"alternative-"+key,label,value,lo,hi);
     }
   };
   menu.onchange();
@@ -1200,6 +1241,7 @@ function render(data) {
   setupArrivals(data);
   showFits(data.rules);
   showSensitivity(data.secondary);
+  showPolicies(data);
   showCausal(data.steering);
   renderEvidence(data);
   showReader(data.language,data.inventory);
