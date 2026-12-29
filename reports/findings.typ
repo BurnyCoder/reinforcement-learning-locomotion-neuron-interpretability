@@ -1,4 +1,4 @@
-*Engineering pilot · 32 starts*
+*Ant discovery · exploratory*
 
 Exploratory replay checks only. These starts are excluded from the final tests.
 
@@ -16,3 +16,5 @@ Separate body and goal seeds. 31 of 32 starts reached their target. Across 2,306
 The two seed designs reuse body states. The simulator versions repeat the same cases. Rewards and joint states matched through first hit or timeout. At arrival the adapter kept the scored destination while Farama supplied a new one. These are engineering checks on PyTorch 2.16.0+cpu and MuJoCo 2.3.7.
 
 Paired pilot replays across 2 starts. No-change and whole-layer action checks passed. Tested 16 single-unit swaps per direction. Mean signed displacement after five decisions was -0.01182 for the layer pulse and -0.04930 for the sustained goal change. Positive values indicate movement toward the donor relative to the unchanged path.
+
+Discovery produced 925 varying responses and 99 constant responses. The paired discovery screen covers 0 neurons. Valid Qwen discovery descriptions available at this snapshot: 0 of 1024. Pilot replies are excluded. Discovery effects are exploratory.
