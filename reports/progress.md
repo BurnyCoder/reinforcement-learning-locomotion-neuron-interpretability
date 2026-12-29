@@ -7,7 +7,7 @@ Rules cover 1,024 of the 2,436 planned neurons (42.0%). 0 of 7 policies have com
 
 The [plan](plan.md) has three stages for each controller, covering individual neurons, circuit analysis and reconstruction. Counting these equally gives 0 of 21 completed controller stages (0.0%). Circuit runs have yet to start. This coarse count assigns no partial credit to work underway.
 
-The remaining 2,824 Qwen targets and 3,115 Gemma panels would use about 4.71 hours of local inference at the latest sampled rates (2.65 and 3.04 seconds per target). Prompt sizes differ by controller. Calibration, startup, simulation, estimates, reviews and publication take additional time. No fixed waiting period is scheduled between stages.
+The remaining 2,824 Qwen targets and 3,035 Gemma panels would use about 4.60 hours of local inference at the latest sampled rates (2.65 and 2.99 seconds per target). Prompt sizes differ by controller. Calibration, startup, simulation, estimates, reviews and publication take additional time. No fixed waiting period is scheduled between stages.
 
 | Later policy | Stage | Rules | Qwen | Gemma | Matched starts |
 | --- | --- | ---: | ---: | ---: | ---: |
@@ -32,15 +32,15 @@ Rules count native neurons. Language counts include a second panel with rotated 
 | Qwen discovery replies | 2,048 | 2,048 | Native responses and first rotation, including constants |
 | Gemma calibration | 1 | 1 | Synthetic comparisons on validation poses |
 | Held-out rule comparison | 128 | 128 | Rotation fits across layers |
-| Blinded Gemma panels | 1,757 | 2,048 | One panel per target, including failures |
+| Blinded Gemma panels | 1,837 | 2,048 | One panel per target, including failures |
 | Paired steering test | 128 | 128 | Both directions per reset, with matched controls |
 | Sensitivity analysis | 1 | 1 | Alternative rules, inputs and random features |
 
 100.0% of Ant writer requests and 42.0% of projected study writer requests are archived.
 
-The last 32 complete Gemma targets took 128 requests, averaging 3.04 seconds per target. The remaining 291 targets would need about 0.25 hours at this rate. Extra sparse and reversed controls vary by target. This estimate excludes interruptions.
+The last 32 complete Gemma targets took 128 requests, averaging 2.99 seconds per target. The remaining 211 targets would need about 0.18 hours at this rate. Extra sparse and reversed controls vary by target. This estimate excludes interruptions.
 
-Latest resource sample at 2026-12-29T18:23:24.795654+00:00. Values below are sample means for the whole computer, including unrelated applications. Missing GPU samples are excluded.
+Latest resource sample at 2026-12-29T18:27:00.022809+00:00. Values below are sample means for the whole computer, including unrelated applications. Missing GPU samples are excluded.
 
 | Phase | Samples | CPU | RAM | GPU | VRAM |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -48,11 +48,11 @@ Latest resource sample at 2026-12-29T18:23:24.795654+00:00. Values below are sam
 | write | 544 | 62.7% | 76.5% | 77.1% | 70.0% |
 | llm-calibrate | 27 | 50.3% | 82.6% | 24.4% | 44.5% |
 | test | 56 | 39.2% | 77.8% | 21.4% | 40.4% |
-| llm-judge | 598 | 43.4% | 74.7% | 60.5% | 48.7% |
+| llm-judge | 619 | 42.9% | 74.8% | 60.7% | 48.8% |
 | score | 108 | 60.0% | 76.8% | 57.7% | 48.0% |
 | steer-test | 409 | 47.4% | 75.5% | 58.8% | 48.6% |
 | secondary | 87 | 61.1% | 77.2% | 67.0% | 49.1% |
-| Most recent samples | 6 | 35.5% | 75.3% | 40.2% | 49.1% |
+| Most recent samples | 6 | 26.5% | 76.7% | 63.8% | 53.9% |
 
 The following [short Windows measurements](../results/ant-sb3/usage/) isolate local inference. GPU shows the runner's busiest engine. VRAM is the runner's dedicated allocation. CPU and RAM include the model runner, local serving process and study worker. CPU uses total logical capacity. The sum of working sets can count shared pages more than once. These samples do not cover the full run.
 
@@ -120,7 +120,7 @@ The input audit reconstructed 2,048 writer prompts from 7,470 sampled discovery 
 
 The longest validation pose repeated across an eight-pair text stress check with the longest audited description used 5,764 tokenizer IDs. The local request budget was 8,192 tokens including up to 256 output tokens. This estimate excludes chat formatting and uses the separately released tokenizer.
 
-Across 1,834 samples, mean CPU utilization was 52.0% and mean RAM use was 75.9%. Peak sampled RAM was 30.81 GiB. Mean GPU utilization was 63.2% and mean video memory use was 54.5%. Peak sampled video memory was 6.47 GiB. These readings include other applications and cover only the logged intervals.
+Across 1,855 samples, mean CPU utilization was 51.7% and mean RAM use was 75.9%. Peak sampled RAM was 30.81 GiB. Mean GPU utilization was 63.3% and mean video memory use was 54.5%. Peak sampled video memory was 6.47 GiB. These readings include other applications and cover only the logged intervals.
 
 Local Gemma 4 calibration failed, leaving the language evidence inconclusive. On 128 synthetic pairs, accuracy was 49.2% for the exact rule, 50.8% for its reversal and 53.1% without a description. Valid predictions numbered 384.
 
