@@ -62,6 +62,8 @@ Transfer the same explanation limits, paired design and evaluation categories to
 
 - **BipedalWalker.** Pair comparable gait states with different foot contact. Record motor commands, contact timing, falls and [finish-line crossings](https://github.com/openai/gym/blob/v0.21.0/gym/envs/box2d/bipedal_walker.py#L414-L457). Prefer deterministic replay of the full action prefix if the physics engine cannot restore all contact state. Reject any unmatched replay.
 
+The [Ant recovery analysis](experiments/ant/recovery.md) specifies how we verify control identities and separate immediate command changes from later movement, orientation and arrival. It supplements the registered steering test.
+
 ### 5 · Reconstruct and challenge the circuits
 
 After all neuron studies, begin with the 16-unit MountainCar. Test circuits in the deeper MountainCar and progressively more complex systems. Return to Ant for the broadest reconstruction. Compare intervention fidelity and behavior in normal and perturbed settings. Keep all failed replacements and all comparison curves.
