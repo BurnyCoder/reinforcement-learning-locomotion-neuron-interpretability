@@ -405,7 +405,7 @@ function renderEvidence(data) {
   show("coverage", Boolean(q?.count));
   if (q?.count) {
     const total = 2 * data.ledger.inventory;
-    put("coverage", number(q.count, 0) + " / " + number(total, 0) + " Qwen replies archived ↗");
+    put("coverage", number(q.count, 0) + " / " + number(total, 0) + " Qwen replies ↗");
     node($("language"), "strong", "Discovery descriptions");
     node($("language"), "p", number(q.native_valid, 0) + " neurons and " +
       number(q.control_valid, 0) + " controls with all three fields. " +
