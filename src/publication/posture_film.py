@@ -100,6 +100,7 @@ def overlay(c):
             np.array([1.0, 0.83, 0.08, 1.0], np.float32),
         )
         scene.ngeom += 1
+        return pos.copy()
 
     return mark
 
@@ -171,7 +172,9 @@ class Motion(Layout):
         d.rounded_rectangle((32, 633, 1016, 918), 16, fill=PANEL)
         d.rounded_rectangle((1036, 633, 1568, 918), 16, fill=PANEL)
         text(d, 56, 665, caption(c), 26, limit=554)
-        annotation = "Gold dot marks the leg" if key in ("hip", "foot") else "Shading marks the hold"
+        annotation = (
+            "Ring tracks the leg even if hidden" if key in ("hip", "foot") else "Shading marks the hold"
+        )
         text(d, 986, 665, annotation, 20, GOLD if key in ("hip", "foot") else LIGHT, False, "rm")
         # No interpolation of physics. Lines join consecutive recorded measurements.
         a, b = 140, 969

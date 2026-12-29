@@ -4,7 +4,7 @@ from contextlib import closing, contextmanager
 
 import mujoco as mj
 import numpy as np
-from PIL import Image
+from PIL import Image, ImageDraw
 
 from locomotion.ant import GOAL_THRESHOLD, Ant
 
@@ -54,6 +54,21 @@ def arrow(scene, data):
     scene.ngeom += 1
 
 
+def project(camera, position):
+    """Project through the monoscopic camera frustum, with y increasing down the image.
+
+    https://mujoco.readthedocs.io/en/2.3.7/programming/visualization.html#cameras
+    """
+    delta = np.asarray(position) - camera.pos
+    depth = camera.forward @ delta
+    if depth <= 0:
+        raise ValueError("Selected joint behind camera")
+    offset = delta * (camera.frustum_near / depth)
+    scale = H / (camera.frustum_top - camera.frustum_bottom)
+    x = np.cross(camera.forward, camera.up) @ offset - camera.frustum_center
+    return W / 2 + x * scale, (camera.frustum_top - camera.up @ offset) * scale
+
+
 @contextmanager
 def camera(goal, axis, *, elevation=-54, overlay=None):
     """One camera convention for all arms, looking down obliquely with goal to the right."""
@@ -78,9 +93,18 @@ def camera(goal, axis, *, elevation=-54, overlay=None):
             mj.mj_forward(model, data)
             renderer.update_scene(data, camera=cam)
             arrow(renderer.scene, data)
-            if overlay is not None:
-                overlay(renderer.scene, model, data)
-            return Image.fromarray(renderer.render())
+            anchor = overlay(renderer.scene, model, data) if overlay is not None else None
+            image = Image.fromarray(renderer.render())
+            if anchor is not None:
+                # The ring stays visible even when the body hides the small 3D marker.
+                camera = mj.mjv_averageCamera(*renderer.scene.camera)
+                u, v = project(camera, anchor)
+                brush = ImageDraw.Draw(image)
+                for radius, color, width in ((21, "#10212A", 6), (19, "#FFE269", 3)):
+                    brush.ellipse(
+                        (u - radius, v - radius, u + radius, v + radius), outline=color, width=width
+                    )
+            return image
 
         try:
             yield frame, dt

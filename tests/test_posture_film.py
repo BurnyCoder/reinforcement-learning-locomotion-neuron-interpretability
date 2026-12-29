@@ -30,13 +30,20 @@ def test_identical_scales_include_zero_and_all_paths():
 
 def test_perspective_right_and_up_in_mujoco_camera_coordinates():
     from types import SimpleNamespace
+
     from publication.hold_scene import H, W, project
 
-    cam = SimpleNamespace(pos=np.zeros(3), forward=np.array([0.,0.,-1.]),
-                         up=np.array([0.,1.,0.]), frustum_center=0.,
-                         frustum_near=1., frustum_top=1., frustum_bottom=-1.)
-    np.testing.assert_allclose(project(cam,[0.,0.,-2.]),[W/2,H/2])
-    np.testing.assert_allclose(project(cam,[1.,1.,-2.]),[W/2+H/4,H/4])
+    cam = SimpleNamespace(
+        pos=np.zeros(3),
+        forward=np.array([0.0, 0.0, -1.0]),
+        up=np.array([0.0, 1.0, 0.0]),
+        frustum_center=0.0,
+        frustum_near=1.0,
+        frustum_top=1.0,
+        frustum_bottom=-1.0,
+    )
+    np.testing.assert_allclose(project(cam, [0.0, 0.0, -2.0]), [W / 2, H / 2])
+    np.testing.assert_allclose(project(cam, [1.0, 1.0, -2.0]), [W / 2 + H / 4, H / 4])
 
 
 def test_mismatched_movie_manifest_rejected_before_publication(tmp_path):
