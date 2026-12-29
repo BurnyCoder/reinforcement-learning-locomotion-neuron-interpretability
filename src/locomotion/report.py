@@ -130,45 +130,6 @@ def _discovery(root, units):
     return lines
 
 
-def _operating_notes(root):
-    """Report observed system-wide telemetry separately from per-request elapsed time."""
-    samples = []
-    for file in sorted((root / "resources").glob("*.jsonl")):
-        for line in file.read_text(encoding="utf-8").splitlines():
-            samples.append(json.loads(line))
-    if samples:
-        ram = max(row["memory"][0] for row in samples)
-        cpu = sum(row["cpu"] for row in samples) / len(samples)
-        note = (
-            f"Across {len(samples)} machine-wide samples, mean CPU utilization was {cpu:.1f}% "
-            f"and peak sampled RAM use was {ram:.2f} GiB. "
-        )
-        gpu = [g for row in samples for g in row["gpu"]]
-        if gpu:
-            note += (
-                f"Peak sampled GPU memory was {max(g['memory'][0] for g in gpu):.2f} GiB "
-                f"and mean GPU utilization was {sum(g['utilization'] for g in gpu) / len(gpu):.1f}%. "
-            )
-        yield note + "These readings include other applications and cover only the logged intervals."
-    writes = [_read(f) for f in (root / "language/write").glob("????.json")]
-    if writes:
-        complete = sum(item["finish"] == "stop" for item in writes)
-        seconds = sum(item["seconds"] for item in writes)
-        yield (
-            f"Qwen discovery calls, including rotated controls. {len(writes)} of 2048 archived, "
-            f"{complete} normal completions. Mean time {seconds / len(writes):.2f} s per call. "
-            "Per-call timing excludes model verification and data preparation."
-        )
-    calibration = root / "language/calibrate/calibration.json"
-    if calibration.exists():
-        c = _read(calibration)["summary"]
-        yield (
-            "Gemma calibration passed."
-            if c["passed"]
-            else "Gemma failed calibration. Text evidence is inconclusive."
-        )
-
-
 def reference_notes(folder):
     """Reconcile both simulator builds and regenerate the reference comparison."""
     versions = [_read(file) for file in sorted(folder.glob("comparison-*.json"))]
@@ -209,6 +170,16 @@ def reference_notes(folder):
         "kept the scored destination while Farama supplied a new one. These are engineering checks "
         f"on PyTorch {primary['torch']} and MuJoCo {primary['mujoco']}."
     )
+    download = folder / "hub-download.json"
+    if download.is_file():
+        result = _read(download)["check"]
+        replay = result["replay"]
+        lines.append(
+            f"The downloaded SafeTensors actor was compared separately on the corrected pilot. "
+            f"Across {result['decisions']:,} decisions ({result['motors']:,} commands) the maximum "
+            f"absolute error was {result['max_absolute_error']:.6g}. The standalone replay ended "
+            f"after {replay['steps']} decisions at distance {replay['end_distance']:.4f}."
+        )
     return lines
 
 
@@ -301,7 +272,12 @@ def render(base: Path):
             )
             md.append(note)
             typ.append(note)
-    for note in _operating_notes(root):
+    from publication.ledger import operating_notes, progress_table, rollup, update_history
+
+    data["ledger"] = rollup(root)
+    if data["ledger"]["inventory"]:
+        update_history(reports / "progress.md", progress_table(data["ledger"]))
+    for note in operating_notes(data["ledger"]):
         md.append(note)
         typ.append(note)
     _write(

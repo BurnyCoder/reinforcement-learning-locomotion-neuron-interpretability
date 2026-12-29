@@ -1,6 +1,6 @@
 # Planned runs and implementation sequence
 
-See the [current progress ledger](progress.md). This is the prospective run matrix. All forecast counts are derived from layer widths and design constants, subject to runtime verification.
+See the [current progress ledger](progress.md) for phase counts, measured hardware percentages and timing. This is the prospective run matrix. All forecast counts are derived from layer widths and design constants, subject to runtime verification.
 
 **Run record.** [Reference replays](../results/reference/), [corrected natural pilot](../results/ant-sb3/pilot/summary.json) and [paired pilot](../results/ant-sb3/steering/pilot/summary.json) are complete. [Generated estimates](summary.md) include timings and current coverage. The [previous discovery and local inference records](../results/ant/) were retired under [amendment 01](amendment-01.md). Nothing in this record constitutes a locked score. There is no hosted inference bill. Remaining agents have no study runs.
 

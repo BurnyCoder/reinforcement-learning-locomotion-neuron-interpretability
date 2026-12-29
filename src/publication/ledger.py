@@ -1,0 +1,289 @@
+"""Offline accounting for saved work. A prompt or a decision is never a training seed."""
+
+import json
+from pathlib import Path
+from statistics import mean
+
+from locomotion.runtime import COUNT, read
+
+# Planned actor widths in reports/runs.md, before independent archive qualification.
+AGENTS = {
+    "GoalReachAnt": 1024,
+    "MountainCar ARS": 16,
+    "MountainCar PPO": 128,
+    "PointMass": 500,
+    "Swimmer": 128,
+    "Hopper": 512,
+    "BipedalWalker": 128,
+}
+NATIVE = AGENTS["GoalReachAnt"]
+TARGETS = 2 * NATIVE
+START = "<!-- measured-progress -->"
+END = "<!-- end-measured-progress -->"
+
+
+def machine(rows):
+    """Average each resource over the samples where the device was present."""
+    if not rows:
+        return None
+    gpu = [row["gpu"][0] for row in rows if row["gpu"]]
+
+    def occupancy(samples):
+        """Use true capacity to avoid spurious percentage changes from rounding GiB."""
+        return mean(100 * used / total for used, total in (r["memory"] for r in samples))
+
+    return {
+        "last": rows[-1]["time"],
+        "samples": len(rows),
+        "gpu_samples": len(gpu),
+        "cpu": mean(r["cpu"] for r in rows),
+        "ram": occupancy(rows),
+        "ram_gib": mean(r["memory"][0] for r in rows),
+        "ram_total": rows[-1]["memory"][1],
+        "peak_ram": max(r["memory"][0] for r in rows),
+        "gpu": mean(g["utilization"] for g in gpu) if gpu else None,
+        "vram": occupancy(gpu) if gpu else None,
+        "vram_gib": mean(g["memory"][0] for g in gpu) if gpu else None,
+        "vram_total": gpu[-1]["memory"][1] if gpu else None,
+        "peak_vram": max(g["memory"][0] for g in gpu) if gpu else None,
+    }
+
+
+def samples(root):
+    """The monitor writes one JSON object per line. Ignore an unfinished trailing record."""
+    rows = []
+    for path in sorted((root / "resources").glob("*.jsonl")):
+        for line in path.read_bytes().splitlines(keepends=True):
+            if line.endswith(b"\n") and line.strip():
+                rows.append(json.loads(line))
+    return sorted(rows, key=lambda row: row["time"])
+
+
+def writer_stats(root):
+    """Separate complete schemas from adherence to the requested word budget."""
+    times = []
+    native = controls = stopped = verbose = 0
+    for path in sorted((root / "language/write").glob("[0-9][0-9][0-9][0-9].json")):
+        target = int(path.stem)
+        if target >= TARGETS:
+            raise ValueError(f"Unknown writer target in {path}")
+        response = read(path)
+        times.append(response["seconds"])
+        if response["finish"] != "stop":
+            continue
+        stopped += 1
+        try:
+            answer = json.loads(response["text"])
+        except (json.JSONDecodeError, TypeError):
+            continue
+        fields = ("rule", "exceptions", "prediction")
+        if isinstance(answer, dict) and all(
+            isinstance(answer.get(k), str) and answer[k].strip() for k in fields
+        ):
+            native += int(target < NATIVE)
+            controls += int(target >= NATIVE)
+            verbose += int(sum(len(answer[k].split()) for k in fields) > 60)
+    recent = mean(times[-30:]) if times else None
+    return {
+        "count": len(times),
+        "stopped": stopped,
+        "native_valid": native,
+        "control_valid": controls,
+        "valid": native + controls,
+        "over_budget": verbose,
+        "mean_seconds": mean(times) if times else None,
+        "recent_seconds": recent,
+        "eta_hours": (TARGETS - len(times)) * recent / 3600 if times else None,
+    }
+
+
+def rollup(root: Path):
+    """Only count fully persisted records, even with multiple active processes."""
+
+    def record(path):
+        file = root / path
+        return read(file) if file.is_file() else {}
+
+    def count(pattern):
+        return sum(1 for _ in root.glob(pattern))
+
+    def trips(name):
+        paths = sorted((root / name / "trips").glob("????-actor.json"))
+        return {
+            "starts": len(paths),
+            "hits": sum(read(path)["hit"] for path in paths),
+            "planned": COUNT[name],
+            "complete": record(f"{name}/summary.json").get("complete", False),
+        }
+
+    rows = samples(root)
+    groups = {}
+    for row in rows:
+        phase = row.get("run") or row["status"].get("phase", "startup")
+        groups.setdefault(phase, []).append(row)
+    qwen = writer_stats(root)
+    judged = count("language/judge/????/choices.json")
+    calibration = record("language/calibrate/calibration.json").get("summary")
+    return {
+        "writer": qwen,
+        "judged": judged,
+        "calibration": calibration,
+        "trips": {name: trips(name) for name in ("pilot", "discovery", "validation", "test")},
+        "machine": machine(rows),
+        "recent": machine(rows[-6:]),
+        "by_phase": {phase: machine(group) for phase, group in groups.items()},
+        "rules": record("rules/summary.json").get("rotations", 0),
+        "banks": count("rules/errors/*-*.npz"),
+        "steering": count("steering/test/start_???.npz"),
+        "discovery": count("steering/discovery/start_???.npz"),
+        "inventory": sum(len(read(f)["rules"]) for f in (root / "rules").glob("layer-?.json")),
+        "secondary": bool(record("secondary/summary.json")),
+        "frozen": (root / "freeze.json").exists(),
+        "completed": bool(
+            record("language/summary.json").get("complete")
+            and record("steering/test/summary.json").get("complete")
+            and record("rules/summary.json")
+            and record("secondary/summary.json")
+        ),
+    }
+
+
+def operating_notes(stats):
+    """Return plain paragraphs suitable for both Markdown and Typst."""
+    q = stats["writer"]
+    if q["count"]:
+        yield (
+            f"Qwen 3.5 produced {q['count']:,} of {TARGETS:,} discovery replies. "
+            f"{q['native_valid']:,} native and {q['control_valid']:,} control descriptions had all "
+            f"three required fields. Of these, {q['over_budget']:,} exceeded the requested 60 words "
+            "by whitespace count. All responses are retained. Format checks do not measure prediction quality. "
+            f"Mean request time was {q['mean_seconds']:.2f} seconds, excluding loading and input preparation."
+        )
+    m = stats["machine"]
+    if m:
+        details = (
+            f"Mean GPU utilization was {m['gpu']:.1f}% and mean video memory use was "
+            f"{m['vram']:.1f}%. Peak sampled video memory was {m['peak_vram']:.2f} GiB. "
+            if m["gpu_samples"]
+            else ""
+        )
+        yield (
+            f"Across {m['samples']:,} samples, mean CPU utilization was {m['cpu']:.1f}% and mean RAM use "
+            f"was {m['ram']:.1f}%. Peak sampled RAM was {m['peak_ram']:.2f} GiB. {details}"
+            "These readings include other applications and cover only the logged intervals."
+        )
+    if c := stats["calibration"]:
+        verdict = "passed" if c["passed"] else "failed, leaving the language evidence inconclusive"
+        acc = c["accuracy"]
+        yield (
+            f"Local Gemma 4 calibration {verdict}. On {c['pairs']} synthetic pairs, accuracy was "
+            f"{acc['exact']:.1%} for the exact rule, {acc['wrong']:.1%} for its reversal and "
+            f"{acc['absent']:.1%} without a description. Valid predictions numbered {c['valid_predictions']}."
+        )
+
+
+def progress_table(stats):
+    """Use separate denominators for study coverage and completed evaluations."""
+    q = stats["writer"]
+    total, n = sum(AGENTS.values()), stats["inventory"]
+    parts = [
+        "## Ant snapshot from the archived records",
+        (
+            f"Rules cover {n:,} of the {total:,} planned neurons ({n / total:.1%}). "
+            f"{int(stats['completed'])} of {len(AGENTS)} policies have completed the neuron comparisons. "
+            "These counts describe coverage. They do not measure elapsed or remaining compute."
+        ),
+        "| Phase | Complete | Planned | What it measures |\n| --- | ---: | ---: | --- |",
+    ]
+    table = []
+    for name, row in stats["trips"].items():
+        detail = f"{row['hits']} goals reached in saved original trials" if row["starts"] else "Pending"
+        table.append((name.capitalize() + " starts", row["starts"], row["planned"], detail))
+    table.extend(
+        [
+            ("Paired discovery", stats["discovery"], 32, "Choose candidates from alternate goals"),
+            (
+                "Qwen discovery replies",
+                q["count"],
+                TARGETS,
+                "Native responses and first rotation, including constants",
+            ),
+            (
+                "Gemma calibration",
+                int(bool(stats["calibration"])),
+                1,
+                "Synthetic comparisons on validation poses",
+            ),
+            ("Held-out rule comparison", stats["banks"], 128, "Rotation fits across layers"),
+            (
+                "Blinded Gemma panels",
+                stats["judged"],
+                TARGETS,
+                "One panel per target, including failures",
+            ),
+            (
+                "Paired steering test",
+                stats["steering"],
+                128,
+                "Both directions per reset, with matched controls",
+            ),
+            (
+                "Sensitivity analysis",
+                int(stats["secondary"]),
+                1,
+                "Alternative rules, inputs and random features",
+            ),
+        ]
+    )
+    parts[-1] += "".join(
+        f"\n| {name} | {done:,} | {planned:,} | {why} |" for name, done, planned, why in table
+    )
+    if q["count"]:
+        parts.append(
+            f"{q['count'] / TARGETS:.1%} of Ant writer requests and "
+            f"{q['count'] / (2 * total):.1%} of projected study writer requests are archived. "
+            "Later policies still require archive qualification."
+        )
+        if q["count"] < TARGETS:
+            parts.append(
+                f"At the snapshot, the last {min(30, q['count'])} Qwen calls averaged "
+                f"{q['recent_seconds']:.2f} seconds. The remaining {TARGETS - q['count']:,} calls "
+                f"would take about {q['eta_hours']:.2f} hours at that rate, excluding interruptions."
+            )
+    if m := stats["machine"]:
+        parts.append(
+            f"Latest resource sample at {m['last']}. Values below are sample means for the "
+            "whole computer, including unrelated applications. Missing GPU samples are excluded."
+        )
+        parts.append(
+            "| Phase | Samples | CPU | RAM | GPU | VRAM |\n| --- | ---: | ---: | ---: | ---: | ---: |"
+        )
+        for group, row in [*stats["by_phase"].items(), ("Most recent samples", stats["recent"])]:
+            measures = [
+                f"{row[k]:.1f}%" if row[k] is not None else "unknown"
+                for k in ("cpu", "ram", "gpu", "vram")
+            ]
+            parts[-1] += f"\n| {group} | {row['samples']} | " + " | ".join(measures) + " |"
+    parts.extend(operating_notes(stats))
+    parts.append(
+        "All checkpoints are pretrained. No hosted inference or GPU rental charges were incurred. "
+        "Electricity is unmetered. The [run matrix](runs.md) lists the remaining models and circuits. "
+        "See the [local monitor](http://127.0.0.1:18436/) for live progress."
+    )
+    return "\n\n".join(parts)
+
+
+def update_history(path: Path, text: str):
+    """Replace only the delimited live section while preserving earlier milestones."""
+    if not path.is_file():
+        return
+    history = path.read_text(encoding="utf-8")
+    if history.count(START) != history.count(END) or history.count(START) > 1:
+        raise ValueError("Ambiguous progress history delimiters")
+    if START in history:
+        before, tail = history.split(START)
+        after = tail.split(END)[1]
+    else:
+        title, _, rest = history.partition("\n\n")
+        before, after = title + "\n\n", "\n\n" + rest
+    path.write_text(f"{before}{START}\n{text}\n{END}{after}", encoding="utf-8", newline="\n")

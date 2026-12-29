@@ -381,6 +381,28 @@ function renderPair(e) {
 function renderEvidence(data) {
   const {rules:r, language:l, steering:s} = data;
   for (const id of ["rules", "language", "steering"]) $(id).replaceChildren();
+  const q = data.ledger?.writer, calibration = data.ledger?.calibration;
+  show("coverage", Boolean(q?.count));
+  if (q?.count) {
+    const total = 2 * data.ledger.inventory;
+    put("coverage", number(q.count, 0) + " / " + number(total, 0) + " Qwen replies archived ↗");
+    node($("language"), "strong", "Discovery descriptions");
+    node($("language"), "p", number(q.native_valid, 0) + " neurons and " +
+      number(q.control_valid, 0) + " controls with all three fields. " +
+      number(q.over_budget, 0) + " exceeded 60 words. All responses are retained.");
+    if (!l && !calibration) node($("language"), "p", "Blind prediction accuracy is still unmeasured.");
+    if (!l && calibration) {
+      node($("language"), "p", "Reader calibration " + (calibration.passed ? "passed." :
+        "failed. The language evidence is inconclusive."));
+      if (data.ledger.judged > 0) node($("language"), "p",
+        number(data.ledger.judged, 0) + " of " + number(total, 0) + " blinded panels archived.");
+    }
+  }
+  if (calibration) {
+    const a = calibration.accuracy;
+    node($("language"), "p", "Synthetic pairs · exact rule " + percent(a.exact) +
+      ", reversed " + percent(a.wrong) + ", absent " + percent(a.absent) + ".");
+  }
   if (finite(r?.delta)) {
     node($("rules"), "strong", "Neuron advantage Δ " + signed(r.delta, 4));
     if (pair(r.ci)) node($("rules"), "p", "Paired 95% interval [" + r.ci.map(x => number(x, 4)).join(", ") + "].");
@@ -456,7 +478,8 @@ function renderMonitor(data) {
   put("monitor-warning", data.warning || "");
   const root = $("resources");
   root.replaceChildren();
-  const memory = pair => pair.map(v => number(v, 1)).join(" / ") + " GiB";
+  const memory = pair => percent(pair[0] / pair[1]) + " · " +
+    pair.map(v => number(v, 1)).join(" / ") + " GiB";
   function stat(label, value) {
     const box = node(root, "div");
     node(box, "span", label);

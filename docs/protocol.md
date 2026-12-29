@@ -41,12 +41,12 @@ The Windows [Ollama import](https://docs.ollama.com/import) is an alternative lo
 ```powershell
 uv run python run.py discovery
 uv run python run.py validation
-# Load Gemma in the local server using the same launch settings.
-uv run python run.py llm-calibrate
 uv run python run.py fit
 uv run python run.py steer-discovery
 # Run the local Qwen server for writing, then unload it.
 uv run python run.py llm-write
+# Launch the Gemma reader only after completing the Qwen writer.
+uv run python scripts/measure.py llm-calibrate
 uv run python run.py freeze
 ```
 
@@ -64,3 +64,9 @@ uv run python run.py report
 ```
 
 The primary comparison uses 32 rotation banks. Secondary sensitivity checks use the first four, plus matching untrained random features. Secondary symbolic regression uses a bounded search over physical terms. The methods and their limitations are documented in the source and [run matrix](../reports/runs.md). The rendering command is offline. The rest of the controller roster and replacement experiments are later stages.
+
+## Resource accounting and snapshots
+
+Use `uv run --frozen python scripts/measure.py STAGE` instead of `uv run --frozen python run.py STAGE` to sample [CPU and system memory](https://psutil.readthedocs.io/en/latest/) and [GPU utilization and memory](https://docs.nvidia.com/deploy/nvidia-smi/) during a run. Extra options such as `--jobs 4` follow the stage. Readings are machine-wide snapshots, so concurrent jobs can appear in the same interval. The local dashboard shows current readings. The [progress report](../reports/progress.md) summarizes recorded intervals only.
+
+Run `uv run --frozen python run.py report` to rebuild from local data. To publish while the queue is active, stage the intended records, source and report templates with Git, then run `uv run --frozen python scripts/render_staged.py`. This renders a temporary copy of the exact staged tree. Review and stage the generated outputs without adding newer responses to the same snapshot. The export never queries a policy or language model.

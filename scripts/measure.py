@@ -1,0 +1,51 @@
+"""Run one stage in the foreground with whole-machine resource sampling.
+
+Example: uv run --frozen python scripts/measure.py llm-calibrate
+The child streams its complete terminal output as usual. The monitor only saves
+aggregate CPU, RAM, GPU utilization, VRAM and task progress, never terminal text.
+"""
+
+import argparse
+import json
+import subprocess
+import sys
+from datetime import UTC, datetime
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
+from locomotion.dashboard import resources
+from locomotion.runtime import ROOT, START, read
+
+
+def measure(stage, arguments, period=10):
+    """Stop recording when this process finishes, including partial runs and errors."""
+    folder = ROOT / "resources"
+    folder.mkdir(parents=True, exist_ok=True)
+    command = [sys.executable, "-u", "-X", "utf8", "run.py", stage, *arguments]
+    with (
+        (folder / f"{START}.jsonl").open("x", encoding="utf-8", newline="\n") as out,
+        subprocess.Popen(command) as child,
+    ):
+        while child.poll() is None:
+            row = resources()
+            row.update(time=datetime.now(UTC).isoformat(), run=stage)
+            # Several independent workers may share the dashboard's last update.
+            # Run identifies the measured interval, status is context only.
+            try:
+                row["status"] = read(ROOT / "status.json")
+            except (ValueError, OSError):
+                row["status"] = {}
+            print(json.dumps(row), file=out, flush=True)
+            try:
+                child.wait(timeout=period)
+            except subprocess.TimeoutExpired:
+                continue
+        return child.returncode
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("stage")
+    parser.add_argument("arguments", nargs=argparse.REMAINDER)
+    args = parser.parse_args()
+    raise SystemExit(measure(args.stage, args.arguments))
