@@ -1,36 +1,26 @@
-# Ant discovery · exploratory
+# Engineering pilot · 32 starts
 
 Exploratory replay checks only. These starts are excluded from the final tests.
 
 | Condition | Arrived | Mean steps | Progress |
 | --- | ---: | ---: | ---: |
-| Original policy | 96.9% | 71.7 | 3.919 |
+| Original policy | 96.9% | 72.1 | 3.921 |
 | Zero commands | 3.1% | 968.8 | -0.067 |
 | Random commands | 6.2% | 938.6 | -1.633 |
-| Wrong target | 6.2% | 937.8 | -1.824 |
+| Wrong target | 6.2% | 937.8 | -1.737 |
 
-Paired difference in arrival rate between the original and wrong-target conditions +90.6 percentage points (95% bootstrap interval +78.1 to +100.0). Starts already at the target: 1. The interval is approximate because each goal is reused for another trial's control. Wall time 59.9 s. Maximum motor discrepancy on the reference reset 4.17e-07.
+Paired difference in arrival rate between the original and wrong-target conditions +90.6 percentage points (95% bootstrap interval +78.1 to +100.0). Starts already at the target: 1. The interval is approximate because each goal is reused for another trial's control. Wall time 74.9 s. Maximum motor discrepancy on the reference reset 0.
+
+Reference comparison with Stable-Baselines3 2.0.0 and Gymnasium 0.29.0 and 0.29.1. On 2,293 archived decisions the historical NumPy actor exceeded 1e-06 on 34 decisions, with maximum error 3.15905e-06. With PyTorch the largest discrepancy across 18,344 motor values was 0. Maximum hidden-layer error was 0.
+
+Original shared seed. 31 of 32 starts reached their target. Across 2,360 decisions, the maximum action discrepancy was 0. Exact moving-state replay passed on 31 starts and Farama replaced 30 goals after a step.
+
+Separate body and goal seeds. 31 of 32 starts reached their target. Across 2,306 decisions, the maximum action discrepancy was 0. Exact moving-state replay passed on 31 starts and Farama replaced 30 goals after a step.
+
+The two seed designs reuse body states. The simulator versions repeat the same cases. Rewards and joint states matched through first hit or timeout. At arrival the adapter kept the scored destination while Farama supplied a new one. These are engineering checks on PyTorch 2.16.0+cpu and MuJoCo 2.3.7.
+
+[Reference runs and numerical correction](../docs/reference.md)
 
 Paired pilot replays across 2 starts. No-change and whole-layer action checks passed. Tested 16 single-unit swaps per direction. Mean signed displacement after five decisions was -0.01182 for the layer pulse and -0.04930 for the sustained goal change. Positive values indicate movement toward the donor relative to the unchanged path.
-
-Discovery produced 921 varying responses and 103 constant responses. The paired discovery screen covers 1024 neurons. Valid Qwen discovery descriptions available at this snapshot: 0 of 1024. Pilot replies are excluded. Discovery effects are exploratory.
-
-The discovery screen selected 4 candidates on 32 paired starts. Each estimate uses the same data that selected its layer maximum. These magnitudes are optimistically selected and require fresh controls.
-
-Layer 0, neuron 99. Mean signed shift +0.001316 simulator units.
-
-Layer 1, neuron 216. Mean signed shift +0.002891 simulator units.
-
-Layer 2, neuron 243. Mean signed shift +0.003170 simulator units.
-
-Layer 3, neuron 34. Mean signed shift +0.002682 simulator units.
-
-Across discovery starts the whole-layer pulse averaged +0.009308 and the sustained goal change averaged -0.011833. This short horizon may be insensitive to turning. Indices start at zero.
-
-Local Qwen 3.5 pilot via llama.cpp. 3 of 3 replies finished normally, averaging 3.42 seconds per call. Completion does not measure explanation accuracy.
-
-Local Qwen 3.5 pilot via Ollama. 4 of 4 replies finished normally, averaging 60.66 seconds per call. Completion does not measure explanation accuracy.
-
-Across 88 machine-wide samples, mean CPU utilization was 40.0% and peak sampled RAM use was 26.52 GiB. Peak sampled GPU memory was 6.01 GiB and mean GPU utilization was 19.6%. These readings include other applications and cover only the logged intervals.
 
 [Design and interpretation](preregistration.md)

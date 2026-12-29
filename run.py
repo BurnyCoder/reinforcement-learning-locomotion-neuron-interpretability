@@ -37,6 +37,7 @@ def main():
     )
     parser.add_argument("--limit", type=int, help="Engineering checks or a resumable prefix")
     parser.add_argument("--jobs", type=int, default=4)
+    parser.add_argument("--movie", action="store_true", help="Render the recorded Ant trip during report generation")
     args = parser.parse_args()
     phase = args.phase
     if args.limit is not None and args.limit < 1:
@@ -45,7 +46,11 @@ def main():
     if phase == "report":
         from locomotion.report import render
 
-        return render(Path.cwd())
+        render(Path.cwd())
+        if args.movie:
+            from locomotion.movie import render_movie
+            print(render_movie(Path.cwd()))
+        return
     from dotenv import load_dotenv
 
     load_dotenv()

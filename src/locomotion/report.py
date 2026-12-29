@@ -169,6 +169,49 @@ def _operating_notes(root):
         )
 
 
+def reference_notes(folder):
+    """Reconcile both simulator builds and regenerate the reference comparison."""
+    versions = [_read(file) for file in sorted(folder.glob("comparison-*.json"))]
+    if not versions:
+        return []
+    primary = versions[0]
+    for other in versions[1:]:
+        for field in ("fixed", "independent", "coupled", "wrapper", "source_revision", "policy"):
+            if other[field] != primary[field]:
+                raise ValueError(f"Different reference results for {field}")
+    fixed = primary["fixed"]
+    old, new = fixed["original"], fixed["corrected"]
+    gyms = " and ".join(row["gymnasium"] for row in versions)
+    lines = [
+        (
+            f"Reference comparison with Stable-Baselines3 {primary['sb3']} and Gymnasium {gyms}. "
+            f"On {new['decisions']:,} archived decisions the historical NumPy actor exceeded "
+            f"{primary['tolerance']:.0e} on {old['outside']} decisions, with maximum error {old['max_abs']:.6g}. "
+            f"With PyTorch the largest discrepancy across {new['motor_values']:,} motor values "
+            f"was {new['max_abs']:.6g}. Maximum hidden-layer error was {fixed['hidden_max_abs']:.6g}."
+        )
+    ]
+    for variant, caption in (
+        ("coupled", "Original shared seed"),
+        ("independent", "Separate body and goal seeds"),
+    ):
+        rows = primary[variant]
+        lines.append(
+            f"{caption}. {sum(r['first_hit'] for r in rows)} of {len(rows)} starts reached their target. "
+            f"Across {sum(r['steps'] for r in rows):,} decisions, the maximum action discrepancy "
+            f"was {max(r['max_abs'] for r in rows):.6g}. Exact moving-state replay passed "
+            f"on {sum(r['branch'] for r in rows)} starts and Farama replaced "
+            f"{sum(r['goal_replaced'] for r in rows)} goals after a step."
+        )
+    lines.append(
+        "The two seed designs reuse body states. The simulator versions repeat the same cases. "
+        "Rewards and joint states matched through first hit or timeout. At arrival the adapter "
+        "kept the scored destination while Farama supplied a new one. These are engineering checks "
+        f"on PyTorch {primary['torch']} and MuJoCo {primary['mujoco']}."
+    )
+    return lines
+
+
 def render(base: Path):
     """No simulation, parameter fitting or network calls during publication."""
     root = base / "results/ant-sb3"
@@ -192,6 +235,11 @@ def render(base: Path):
         trace = example(root / "pilot/trips")
         if trace:
             data["example"] = trace
+    reference = reference_notes(base / "results/reference")
+    if reference:
+        md.extend(reference)
+        md.append("[Reference runs and numerical correction](../docs/reference.md)")
+        typ.extend(reference)
     for phase in ("test", "pilot"):
         directory = root / "steering" / phase
         if (directory / "summary.json").exists():
