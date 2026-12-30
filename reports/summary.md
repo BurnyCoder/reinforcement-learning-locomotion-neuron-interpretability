@@ -583,6 +583,8 @@ On the additional full-circle starts, the same intervention increased mean foot 
 
 [Replay the recorded starts](https://burnycoder.github.io/reinforcement-learning-locomotion-neuron-interpretability/replay.html?clip=ant-foot) · [Pose checks](reviews/31-ant-replay.md)
 
+The supplementary goal-switch test holds the warmed body constant and compares a target to the east with one to the south. The largest observed drop in the earlier recordings informed this choice. We reserved new resets for the comparison.
+
 ## Transfer to other policies
 
 These are descriptive tests on different controllers and tasks. A transfer swap copies one response from another state of the same intact trip. The command projection measures movement toward that state's bounded motor command. The controller continues from the recipient's unchanged physical state. This quantity has different units from the Ant displacement. Intervals use whole starts.
