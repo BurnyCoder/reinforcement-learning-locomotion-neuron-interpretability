@@ -8,8 +8,8 @@ import pytest
 from scipy.stats import ecdf
 
 from locomotion.runtime import read
-from publication.film_arrivals import by_time, first_hits
 from publication.arrival_strip import figure
+from publication.film_arrivals import by_time, first_hits
 from publication.steering_gallery import ordered
 from sustained.design import FREE, HOLD, WARM
 

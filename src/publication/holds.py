@@ -84,10 +84,12 @@ def read_study(folder):
         by_phase[row["run"]].append(row)
     out["machine"] = {k: machine(v) for k, v in by_phase.items()}
     if (folder / "movies.json").is_file():
+        from .film_arrivals import first_hits
         from .hold_gallery import distribution, validate
 
         out["movies"] = validate(folder, out)
         out["effects"] = distribution(folder, out)
+        out["timing"] = first_hits(folder, out["replicate"], out["movies"])
     return out
 
 

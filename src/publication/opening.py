@@ -195,6 +195,14 @@ def render(base, root, data):
         from .hold_plot import scatter
 
         (base / "docs/ant-bearings.svg").write_text(scatter(h), encoding="utf-8", newline="\n")
+        posture = data["ledger"].get("posture", {})
+        if h.get("timing") and posture.get("timing"):
+            from .arrival_strip import figure
+            from .steering_gallery import ordered
+
+            (base / "docs/film-arrivals.svg").write_text(
+                figure(ordered(h, posture)), encoding="utf-8", newline="\n"
+            )
     if panel := data.get("language", {}).get("panel"):
         from .reader_display import pattern_chart
 
