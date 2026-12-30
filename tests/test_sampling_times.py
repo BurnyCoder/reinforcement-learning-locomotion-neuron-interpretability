@@ -8,6 +8,42 @@ import pytest
 from publication.sampling_times import capture, timing
 
 
+def test_fully_missed_response_marks_time_and_preserves_late_events():
+    from xml.etree import ElementTree as ET
+
+    from publication.activity_plot import figure, statement
+
+    row = {"units": [[1, 172]], "reference": [0.0], "splits": {}}
+    for name in ("discovery", "validation", "test"):
+        row["splits"][name] = {
+            "frames": 2000,
+            "starts": 2,
+            "trips": [2],
+            "different": [2],
+            "timing": [
+                {
+                    "index": 0,
+                    "hits": [[6, 1], [9, 1]],
+                    "grid": 0,
+                    "first_gap": 2,
+                    "random": 0.06,
+                    "gaps": [[32, 2]],
+                }
+            ],
+        }
+    assert "6 to 9" in statement(row)
+    test = row["splits"]["test"]
+    before = figure(row)
+    assert "L1 U172" in before
+    test["timing"][0]["hits"].append([999, 1])
+    test["different"][0] += 1
+    after = figure(row)
+    assert 'data-later="1"' in after and 'data-later="0"' in before
+    assert ET.fromstring(after).tag.endswith("svg")
+    with pytest.raises(ValueError):
+        statement(row)
+
+
 def test_match_every_legal_subsample_and_every_short_signal():
     # Keep both endpoints, then draw the same number of interior frames without replacement.
     for n in range(2, 9):
