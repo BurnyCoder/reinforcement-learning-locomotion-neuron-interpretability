@@ -1,6 +1,8 @@
 """Distinguish a recorded pose from a frozen frame and a hold average."""
 
 from pathlib import Path
+from urllib.parse import parse_qs, urlparse
+from xml.etree import ElementTree
 
 import numpy as np
 import pytest
@@ -8,6 +10,7 @@ import pytest
 from locomotion.runtime import read
 from publication.film_release import AFTER, RELEASE, attach, snapshots, summarize
 from publication.release_notes import caption, clocks
+from publication.release_plot import figure
 from sustained.design import HOLD, WARM
 
 
@@ -86,3 +89,29 @@ def test_snapshots_align_with_every_original_film_and_its_release_time(name):
             a = study["replicate"]["outcomes"][slot]["candidate"]
             sign = a["sign"] * (-1 if k == "delay" else 1)
             assert sign * (sample[-1][0] - sample[0][0]) == pytest.approx(clip["effect"])
+
+
+def test_release_plot_links_are_real_complete_pairs():
+    """Include every eligible row, show the selected start last and keep the sign convention."""
+    root = Path("results/ant-posture")
+    study = {p: read(root / p / "summary.json") for p in ("replicate", "bearings")}
+    clips = study["movies"] = read(root / "movies.json")["clips"]
+    attach(root, study)
+    rows = [
+        {"clip": c, "name": c["name"][4:], "candidate": r["candidate"]}
+        for c, r in zip(clips, study["replicate"]["outcomes"], strict=True)
+    ]
+    svg = ElementTree.fromstring(figure(rows))
+    for row in rows:
+        if row["name"] not in ("hip", "left"):
+            continue
+        c = row["clip"]
+        links = [parse_qs(urlparse(a.attrib["href"]).query) for a in svg.findall(".//{*}a")]
+        starts = [int(q["start"][0]) for q in links if q["clip"] == [c["name"]]]
+        pairs = np.array(c["release"]["replicate"], dtype=float)
+        expected = np.flatnonzero(np.isfinite(pairs[:, [0, 2]]).all(axis=(1, 2)))
+        assert sorted(starts) == expected.tolist()
+        assert starts[-1] == c["start"]
+        x, y = (pairs[expected, 2] - pairs[expected, 0]).T
+        count = np.sum((x < 0) & (y > 0) if row["name"] == "hip" else y > x)
+        assert f"{count} of {len(x)}" in "".join(svg.itertext())
