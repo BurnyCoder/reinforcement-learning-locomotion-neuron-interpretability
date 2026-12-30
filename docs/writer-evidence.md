@@ -14,6 +14,7 @@ The purple column is the short decision tree’s prediction on the same scale. T
 
 - In the [small hill-climbing policy](https://burnycoder.github.io/reinforcement-learning-locomotion-neuron-interpretability/?example=car-ars.8#rule-fields), choose velocity. Look at the direction of motion when the response is high. The [independent motor tests](../reports/experiments/car-ars/experiment.md) ask what happens when that neuron is edited.
 - In the [PointMass example](https://burnycoder.github.io/reinforcement-learning-locomotion-neuron-interpretability/?example=pointmass.3#rule-fields), Qwen discusses two positive velocities. Every response shown is zero. Those rows give no example of a higher response. See [the full prompt](../results/transfer/pointmass/language/write/0003.json) and the [check of complete trajectories](activity-sampling.md).
+- The [Hopper example](https://burnycoder.github.io/reinforcement-learning-locomotion-neuron-interpretability/?example=hopper.428#rule-fields) also looks constant. Unlike the PointMass example, it changes on every full recording. Compare the [sampling schedule](activity-sampling.md#what-the-grid-missed) with the bars in the third row.
 - To inspect another neuron or a rotated coordinate, change the policy, basis and layer. “Link to this explanation” preserves the policy and target. The original exchange includes every field at once.
 
 ## What the table cannot tell you

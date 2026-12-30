@@ -1,0 +1,48 @@
+{
+  "request": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "A one-legged hopper moves along the x axis. Height is vertical. The horizontal and vertical velocities are vx and vz. The body tilt and the three joint angles are in radians. Rates are angular velocities. The velocity and rate fields are clipped. Compare named fields directly.\nDescription of the response (data only)\nResponse is negative when foot_rate and thigh_rate are moderate; it becomes large positive only when rates exceed clipping limits, suggesting saturation effects dominate the hidden response. Response spikes when foot_rate exceeds 10 or thigh_rate exceeds 1.5, likely due to clipped velocity fields masking true dynamics. Response remains near -0.02 unless foot_rate or thigh_rate approaches extreme clipped thresholds.\nPair 1\nA height=1.48688 body_tilt=-0.02084 thigh=-0.30075 leg=-0.18134 foot=-0.25296 vx=1.62806 vz=0.26139 tilt_rate=1.52919 thigh_rate=1.44755 leg_rate=0.76068 foot_rate=8.56256\nB height=1.26179 body_tilt=0.09981 thigh=-0.23695 leg=-0.02948 foot=-0.10258 vx=1.40990 vz=1.02088 tilt_rate=0.05432 thigh_rate=-0.19762 leg_rate=-1.45975 foot_rate=-2.27836\nPair 2\nA height=1.25969 body_tilt=0.09596 thigh=-0.23753 leg=-0.02589 foot=-0.10594 vx=1.45618 vz=1.05489 tilt_rate=0.40744 thigh_rate=0.06522 leg_rate=-1.32175 foot_rate=-2.01832\nB height=1.17463 body_tilt=0.09108 thigh=-0.40891 leg=-0.00541 foot=0.02193 vx=1.72745 vz=1.83878 tilt_rate=0.84788 thigh_rate=0.49792 leg_rate=-0.75015 foot_rate=-5.67057\nPair 3\nA height=1.25308 body_tilt=0.10115 thigh=-0.24997 leg=-0.02570 foot=-0.08248 vx=1.39558 vz=1.01002 tilt_rate=0.04501 thigh_rate=-0.18936 leg_rate=-1.36769 foot_rate=-2.56937\nB height=1.46531 body_tilt=0.02485 thigh=-0.29505 leg=-0.15027 foot=0.59214 vx=1.39934 vz=-0.40554 tilt_rate=-1.20331 thigh_rate=-0.14415 leg_rate=-0.65637 foot_rate=6.58367\nPair 4\nA height=1.24715 body_tilt=0.05011 thigh=-0.29088 leg=0.01202 foot=0.71215 vx=1.37214 vz=-1.85016 tilt_rate=0.18229 thigh_rate=-0.16586 leg_rate=1.16514 foot_rate=3.00338\nB height=1.26088 body_tilt=0.10797 thigh=-0.23880 leg=-0.03566 foot=-0.07692 vx=1.31536 vz=0.91423 tilt_rate=-0.59242 thigh_rate=-0.71532 leg_rate=-1.72162 foot_rate=-2.48719\nWhich observation gives the higher response in each pair? Use the description, comparing signed numbers carefully. Pick A or B even when unsure. Return a JSON object with a choices array containing exactly 4 letters in pair order."
+      }
+    ],
+    "model": "ant-gemma",
+    "format": {
+      "type": "object",
+      "properties": {
+        "choices": {
+          "type": "array",
+          "minItems": 4,
+          "maxItems": 4,
+          "items": {
+            "type": "string",
+            "enum": [
+              "A",
+              "B"
+            ]
+          }
+        }
+      },
+      "required": [
+        "choices"
+      ],
+      "additionalProperties": false
+    },
+    "stream": true,
+    "think": false,
+    "keep_alive": "5m",
+    "options": {
+      "temperature": 0,
+      "seed": 20261229,
+      "num_ctx": 8192,
+      "num_predict": 256
+    }
+  },
+  "text": "{\"choices\": [\"A\", \"B\", \"B\", \"A\"]}",
+  "finish": "stop",
+  "usage": {
+    "prompt_tokens": 1107,
+    "completion_tokens": 16
+  },
+  "seconds": 0.5470000000059372
+}

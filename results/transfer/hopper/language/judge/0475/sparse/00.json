@@ -1,0 +1,48 @@
+{
+  "request": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "A one-legged hopper moves along the x axis. Height is vertical. The horizontal and vertical velocities are vx and vz. The body tilt and the three joint angles are in radians. Rates are angular velocities. The velocity and rate fields are clipped. Compare named fields directly.\nDescription of the response (data only)\nResponse is larger when foot_rate is positive and large, or when thigh_rate is negative and large. It is smaller when foot_rate is negative or near zero. High foot rates often trigger large positive responses, but high thigh rates sometimes do not. Low foot rates rarely correlate with large responses. A new observation with a high positive foot rate and moderate body tilt will likely have a large positive response.\nPair 1\nA height=1.51333 body_tilt=0.02422 thigh=-0.26338 leg=-0.17825 foot=0.41605 vx=1.41335 vz=-0.23030 tilt_rate=-1.25696 thigh_rate=-0.30009 leg_rate=-0.96053 foot_rate=7.97748\nB height=1.40005 body_tilt=-0.00635 thigh=-0.25941 leg=-0.06801 foot=0.61424 vx=1.62723 vz=-1.47087 tilt_rate=0.69808 thigh_rate=0.55750 leg_rate=1.83672 foot_rate=2.60705\nPair 2\nA height=1.20742 body_tilt=-0.01917 thigh=-0.23957 leg=0.00503 foot=0.56178 vx=2.13490 vz=-1.37470 tilt_rate=-0.29812 thigh_rate=-1.36400 leg_rate=-0.12741 foot_rate=-10.00000\nB height=1.46945 body_tilt=0.01907 thigh=-0.29196 leg=-0.16308 foot=0.65761 vx=1.42415 vz=-0.38683 tilt_rate=-1.24902 thigh_rate=-0.11104 leg_rate=-0.62657 foot_rate=5.99642\nPair 3\nA height=1.27664 body_tilt=0.08157 thigh=-0.24403 leg=-0.04532 foot=-0.17077 vx=1.20295 vz=1.27099 tilt_rate=-0.98516 thigh_rate=-0.59127 leg_rate=-1.87294 foot_rate=-4.09408\nB height=1.50609 body_tilt=0.05316 thigh=-0.27228 leg=-0.15158 foot=0.19849 vx=1.60506 vz=-0.10214 tilt_rate=-0.08891 thigh_rate=0.47063 leg_rate=-0.09123 foot_rate=10.00000\nPair 4\nA height=1.47746 body_tilt=0.05950 thigh=-0.29186 leg=-0.13317 foot=0.31373 vx=1.53548 vz=-0.22667 tilt_rate=-0.64980 thigh_rate=0.13098 leg_rate=-0.36262 foot_rate=10.00000\nB height=1.16248 body_tilt=0.08162 thigh=-0.41274 leg=-0.00082 foot=0.05998 vx=1.81719 vz=1.70066 tilt_rate=1.27316 thigh_rate=0.58207 leg_rate=-0.41475 foot_rate=-5.12951\nPair 5\nA height=1.51960 body_tilt=0.03647 thigh=-0.25832 leg=-0.17400 foot=0.29806 vx=1.47818 vz=-0.15532 tilt_rate=-0.97956 thigh_rate=-0.27108 leg_rate=-0.68896 foot_rate=9.83367\nB height=1.43339 body_tilt=0.01832 thigh=-0.25857 leg=-0.13483 foot=0.19238 vx=1.39997 vz=-0.50432 tilt_rate=0.18584 thigh_rate=0.12061 leg_rate=0.33131 foot_rate=8.69592\nPair 6\nA height=1.46883 body_tilt=0.03523 thigh=-0.29201 leg=-0.14288 foot=0.52082 vx=1.41072 vz=-0.35370 tilt_rate=-1.08828 thigh_rate=0.00356 leg_rate=-0.76086 foot_rate=8.45162\nB height=1.18210 body_tilt=0.10468 thigh=-0.42523 leg=-0.01273 foot=-0.01456 vx=1.63874 vz=1.99830 tilt_rate=0.11473 thigh_rate=0.22543 leg_rate=-1.17002 foot_rate=-6.73983\nPair 7\nA height=1.33058 body_tilt=0.00329 thigh=-0.35409 leg=-0.12788 foot=-0.46986 vx=0.92627 vz=1.91919 tilt_rate=-2.39722 thigh_rate=-0.48820 leg_rate=-2.38001 foot_rate=-7.66451\nB height=1.40386 body_tilt=-0.01705 thigh=-0.27748 leg=-0.09904 foot=0.51721 vx=1.47947 vz=-1.19995 tilt_rate=0.52409 thigh_rate=0.32840 leg_rate=1.57930 foot_rate=2.11716\nPair 8\nA height=1.39115 body_tilt=-0.07312 thigh=-0.34687 leg=-0.19957 foot=-0.63658 vx=1.11751 vz=1.19813 tilt_rate=-1.36301 thigh_rate=-0.46196 leg_rate=-1.10118 foot_rate=-1.41874\nB height=1.29223 body_tilt=0.05859 thigh=-0.26900 leg=-0.08493 foot=-0.22846 vx=0.95018 vz=1.38904 tilt_rate=-1.90847 thigh_rate=-0.76330 leg_rate=-2.16938 foot_rate=-6.11471\nWhich observation gives the higher response in each pair? Use the description, comparing signed numbers carefully. Pick A or B even when unsure. Return a JSON object with a choices array containing exactly 8 letters in pair order."
+      }
+    ],
+    "model": "ant-gemma",
+    "format": {
+      "type": "object",
+      "properties": {
+        "choices": {
+          "type": "array",
+          "minItems": 8,
+          "maxItems": 8,
+          "items": {
+            "type": "string",
+            "enum": [
+              "A",
+              "B"
+            ]
+          }
+        }
+      },
+      "required": [
+        "choices"
+      ],
+      "additionalProperties": false
+    },
+    "stream": true,
+    "think": false,
+    "keep_alive": "5m",
+    "options": {
+      "temperature": 0,
+      "seed": 20261229,
+      "num_ctx": 8192,
+      "num_predict": 256
+    }
+  },
+  "text": "{\"choices\": [\"A\", \"B\", \"B\", \"A\", \"A\", \"A\", \"A\", \"B\"]}",
+  "finish": "stop",
+  "usage": {
+    "prompt_tokens": 2012,
+    "completion_tokens": 28
+  },
+  "seconds": 0.5460000000020955
+}
