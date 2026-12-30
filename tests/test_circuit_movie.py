@@ -1,5 +1,7 @@
 """Choose a demonstrative circuit suffix without filtering by success, sign or duration."""
 
+from itertools import pairwise
+
 import numpy as np
 import pytest
 
@@ -68,11 +70,7 @@ def test_published_turnarounds_agree_with_velocity_before_wall_contact():
             wall = moving[v[moving + 1] == 0]
             assert np.all(x[wall + 1] == np.float32(-1.2)) and np.all(velocity[wall] < 0)
             walls += len(wall)
-            expected = [
-                int(j)
-                for h, j in zip(moving[:-1], moving[1:], strict=True)
-                if (velocity[j] < 0) != (velocity[h] < 0)
-            ]
+            expected = [int(j) for h, j in pairwise(moving) if (velocity[j] < 0) != (velocity[h] < 0)]
             assert panel["turns"] == expected
     assert walls > 0
 
