@@ -3,7 +3,7 @@
 <!-- measured-progress -->
 ## Study coverage
 
-Rules cover 2,436 of the 2,436 planned neurons (100.0%). 6 of 7 policies have completed the neuron comparisons. These counts describe coverage. They do not measure elapsed or remaining compute.
+Rules cover 2,436 of the 2,436 planned neurons (100.0%). 7 of 7 policies have completed the neuron comparisons. These counts describe coverage. They do not measure elapsed or remaining compute.
 
 ### Sustained Ant follow-up
 
@@ -48,9 +48,7 @@ Verified stages include pilot, screen, replicate. See [results](experiments/poin
 
 [Supplementary results](experiments/car-hold/experiment.md) · Replay worker CPU 21.1% and RAM 2.2%. Machine CPU 42.8%, RAM 59.8%, GPU 20.9% and VRAM 22.0%. Controls worker CPU 20.6% and RAM 3.1%. Machine CPU 48.7%, RAM 59.6%, GPU 15.0% and VRAM 25.9%.
 
-The [plan](plan.md) has three stages for each controller, covering individual neurons, circuit analysis and reconstruction. Counting these equally gives 6 of 21 completed controller stages (28.6%). Circuit runs have yet to start. This coarse count assigns no partial credit to work underway.
-
-The remaining 0 Qwen targets and 256 Gemma panels would use about 0.16 hours of local inference at the latest sampled rates (2.93 and 2.30 seconds per target). Prompt sizes differ by controller. Calibration, startup, simulation, estimates, reviews and publication take additional time. No fixed waiting period is scheduled between stages.
+The [plan](plan.md) has three stages for each controller, covering individual neurons, circuit analysis and reconstruction. Counting these equally gives 7 of 21 completed controller stages (33.3%). Circuit runs have yet to start. This coarse count assigns no partial credit to work underway.
 
 | Later policy | Stage | Rules | Qwen | Gemma | Matched starts |
 | --- | --- | ---: | ---: | ---: | ---: |
@@ -59,7 +57,7 @@ The remaining 0 Qwen targets and 256 Gemma panels would use about 0.16 hours of 
 | PointMass | Neuron study complete | 500/500 | 1000/1000 | 1000/1000 | 128/128 |
 | Swimmer | Neuron study complete | 128/128 | 256/256 | 256/256 | 128/128 |
 | Hopper | Neuron study complete | 512/512 | 1024/1024 | 1024/1024 | 128/128 |
-| BipedalWalker | Inputs frozen | 128/128 | 256/256 | 0/256 | — |
+| BipedalWalker | Neuron study complete | 128/128 | 256/256 | 256/256 | 128/128 |
 
 Rules count native neurons. Language counts include a second panel with rotated responses and constant placeholders. Matches refer to held-out interventions. A dash means the measurement is unavailable. See the [run matrix](runs.md) for phase order.
 
@@ -82,6 +80,7 @@ The Windows samples below isolate the dedicated model runner’s busiest GPU eng
 | Hopper | judge | 2026-12-30T01:08:31 | 93.3 | invalid (1) | 21.9% | 6.4% | 11.8% |
 | Hopper | judge | 2026-12-30T01:10:11 | 174.7 | 32.3% | 21.9% | 6.3% | 12.0% |
 | BipedalWalker | write | 2026-12-30T02:05:20 | 92.8 | 71.4% | 39.6% | 6.6% | 5.5% |
+| BipedalWalker | judge | 2026-12-30T02:36:20 | 92.9 | 52.1% | 21.9% | 6.4% | 11.5% |
 
 Whole-computer means by transfer phase include other programs and concurrent runs. Worker means cover the stage process and its descendants. They exclude the separate inference server. Worker CPU samples require unchanged process membership. Working sets can include shared pages. A short phase can lack any eligible interval.
 
@@ -166,6 +165,11 @@ Whole-computer means by transfer phase include other programs and concurrent run
 | BipedalWalker | llm-write | 77 | 56.3% | 60.7% | 79.0% | 59.2% | 0.45% | 0.96% |
 | BipedalWalker | llm-calibrate | 6 | 62.4% | 65.5% | 48.8% | 40.5% | 1.46% | 0.75% |
 | BipedalWalker | freeze | 5 | 60.7% | 68.6% | 13.8% | 47.4% | 5.83% | 0.60% |
+| BipedalWalker | test | 96 | 35.8% | 56.9% | 23.9% | 23.3% | 5.76% | 0.86% |
+| BipedalWalker | llm-judge | 81 | 70.3% | 64.7% | 54.4% | 40.5% | 0.46% | 0.95% |
+| BipedalWalker | steer-test | 176 | 61.4% | 58.2% | 40.5% | 29.8% | 29.12% | 6.05% |
+| BipedalWalker | llm-score | 2 | 75.0% | 66.7% | 15.0% | 38.6% | 5.75% | 0.51% |
+| BipedalWalker | score | 15 | 49.9% | 45.0% | 23.7% | 17.1% | 23.77% | 0.95% |
 
 ## Ant snapshot from the archived records
 
@@ -285,6 +289,10 @@ With one pair, Gemma chose A on 54.7% of exact, 54.7% of reversed and 27.3% of u
 
 All checkpoints are pretrained. No hosted inference or GPU rental charges were incurred. Electricity is unmetered. The [run matrix](runs.md) lists the remaining models and circuits. See the [local monitor](http://127.0.0.1:18436/) for live progress.
 <!-- end-measured-progress -->
+
+2026-12-30 03:12:05 UTC · The [seven-policy comparison](runs.md) now includes the [last walker](experiments/walker/experiment.md), with all signed replacements checked. Both swaps shifted the immediate motor output toward the donor, with no increase in mean speed across the remaining trip. The language reader failed its calibration for every controller. No policy weights changed. Next is the first circuit test in the shallow MountainCar controller.
+
+2026-12-30 02:57:56 UTC · Walker’s [held-out sample](../results/transfer/walker/test/archive.json) and [independent reader audit](../results/transfer/walker/audit/reader.json) are complete. The [field diagnostic](../results/rule-fields/walker/summary.json) has an interval that includes zero. The local language runs are finished, the temporary inference server was stopped, and only byte-identical scratch copies of the original weights were removed. The paired edits and rule scoring use the CPU. The [resource table](#study-coverage) distinguishes these jobs from whole-machine utilization.
 
 2026-12-30 02:48:36 UTC · The [filmed command readout](../docs/video-evidence.md#what-changed-inside-the-controller) compares the original, random and held actions at the first shared input and shows subsequent feedback. [All recorded starts](../docs/film-commands.svg) reveal which motor changes are typical of the individual examples. No new controller inference was needed for these annotations.
 

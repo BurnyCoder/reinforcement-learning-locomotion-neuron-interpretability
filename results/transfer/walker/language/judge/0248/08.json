@@ -1,0 +1,48 @@
+{
+  "request": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "A two-legged walker moves across terrain. The hull tilt and hip values are angles. Knee values are angles with an offset of one radian. Rates and speeds are scaled. A contact value of one indicates ground contact. Range fields are fractions of ray lengths. Compare named fields directly.\nDescription of the response (data only)\nResponse is larger when contact_1 is 1.00000 and hull_tilt is positive; smaller when contact_1 is 0.00000 and hull_tilt is near zero. Contact values of 1.00000 often coincide with large positive response values, though not exclusively. When contact_1 is 1.00000 and hull_tilt is high, response will likely be positive.\nPair 1\nA hull_tilt=0.46978 hull_rate=-0.00148 vx_scaled=0.47905 vy_scaled=0.06921 hip_1=-0.56365 hip_rate_1=-1.00020 knee_1=-0.02980 knee_rate_1=0.86037 contact_1=1.00000 hip_2=1.10645 hip_rate_2=1.00004 knee_2=-0.05748 knee_rate_2=1.00004 contact_2=0.00000 range_0=0.36471 range_1=0.36668 range_2=0.38144 range_3=0.40808 range_4=0.44805 range_5=0.50616 range_6=0.59661 range_7=0.71666 range_8=0.97223 range_9=1.00000\nB hull_tilt=0.42025 hull_rate=0.04182 vx_scaled=0.41029 vy_scaled=0.03559 hip_1=-0.74443 hip_rate_1=-1.25692 knee_1=0.35234 knee_rate_1=1.00000 contact_1=1.00000 hip_2=1.10074 hip_rate_2=-0.21539 knee_2=0.50391 knee_rate_2=1.00000 contact_2=0.00000 range_0=0.38449 range_1=0.39259 range_2=0.40500 range_3=0.42893 range_4=0.46593 range_5=0.51768 range_6=0.59779 range_7=0.75943 range_8=1.00000 range_9=1.00000\nPair 2\nA hull_tilt=0.56160 hull_rate=-0.03343 vx_scaled=0.34293 vy_scaled=-0.19566 hip_1=-0.10191 hip_rate_1=0.59947 knee_1=-0.63155 knee_rate_1=0.00000 contact_1=0.00000 hip_2=0.65614 hip_rate_2=1.00005 knee_2=-0.05834 knee_rate_2=0.28712 contact_2=1.00000 range_0=0.33059 range_1=0.33371 range_2=0.34503 range_3=0.36464 range_4=0.39377 range_5=0.43476 range_6=0.49715 range_7=0.61196 range_8=0.83418 range_9=1.00000\nB hull_tilt=0.78504 hull_rate=0.04638 vx_scaled=0.27321 vy_scaled=-0.06482 hip_1=-0.63527 hip_rate_1=1.00000 knee_1=-0.60236 knee_rate_1=0.00000 contact_1=0.00000 hip_2=0.62050 hip_rate_2=-0.63782 knee_2=0.18226 knee_rate_2=-1.00000 contact_2=0.00000 range_0=0.35665 range_1=0.35309 range_2=0.35858 range_3=0.37453 range_4=0.39998 range_5=0.44217 range_6=0.51583 range_7=0.62696 range_8=0.85519 range_9=1.00000\nPair 3\nA hull_tilt=0.12919 hull_rate=0.01942 vx_scaled=0.44463 vy_scaled=0.10587 hip_1=-0.78271 hip_rate_1=0.67263 knee_1=0.44742 knee_rate_1=-1.00000 contact_1=0.00000 hip_2=1.13436 hip_rate_2=-0.00000 knee_2=-0.04279 knee_rate_2=-1.00039 contact_2=1.00000 range_0=0.29996 range_1=0.30492 range_2=0.32095 range_3=0.34642 range_4=0.38217 range_5=0.43694 range_6=0.51517 range_7=0.62865 range_8=0.82041 range_9=1.00000\nB hull_tilt=0.56956 hull_rate=0.05722 vx_scaled=0.53921 vy_scaled=-0.03566 hip_1=-0.70002 hip_rate_1=-1.42992 knee_1=-0.32421 knee_rate_1=0.74832 contact_1=1.00000 hip_2=0.90710 hip_rate_2=-0.99991 knee_2=0.52013 knee_rate_2=1.00005 contact_2=0.00000 range_0=0.30051 range_1=0.30778 range_2=0.32041 range_3=0.34087 range_4=0.37493 range_5=0.42974 range_6=0.50935 range_7=0.62442 range_8=0.81320 range_9=1.00000\nPair 4\nA hull_tilt=0.46910 hull_rate=0.00157 vx_scaled=0.45097 vy_scaled=0.08692 hip_1=-0.57897 hip_rate_1=-1.00097 knee_1=-0.02095 knee_rate_1=0.89648 contact_1=1.00000 hip_2=0.76550 hip_rate_2=1.00020 knee_2=-0.45797 knee_rate_2=1.00012 contact_2=0.00000 range_0=0.35620 range_1=0.36025 range_2=0.37285 range_3=0.39558 range_4=0.43158 range_5=0.49122 range_6=0.57163 range_7=0.69150 range_8=0.96788 range_9=1.00000\nB hull_tilt=0.13624 hull_rate=-0.16070 vx_scaled=0.52155 vy_scaled=-0.00118 hip_1=-0.83095 hip_rate_1=0.03597 knee_1=0.24304 knee_rate_1=1.00000 contact_1=0.00000 hip_2=1.07018 hip_rate_2=1.63117 knee_2=0.41723 knee_rate_2=-1.00000 contact_2=1.00000 range_0=0.26985 range_1=0.27706 range_2=0.29158 range_3=0.31521 range_4=0.35161 range_5=0.39661 range_6=0.48416 range_7=0.61074 range_8=0.83474 range_9=1.00000\nPair 5\nA hull_tilt=0.29200 hull_rate=0.11466 vx_scaled=0.50934 vy_scaled=0.05554 hip_1=-0.62840 hip_rate_1=0.48271 knee_1=-0.20228 knee_rate_1=-1.00000 contact_1=0.00000 hip_2=0.84284 hip_rate_2=-1.00001 knee_2=-0.51084 knee_rate_2=-1.00003 contact_2=0.00000 range_0=0.32584 range_1=0.33350 range_2=0.34964 range_3=0.37640 range_4=0.41379 range_5=0.46323 range_6=0.54341 range_7=0.67631 range_8=0.93325 range_9=1.00000\nB hull_tilt=0.29914 hull_rate=0.02314 vx_scaled=0.42472 vy_scaled=0.00554 hip_1=-0.76997 hip_rate_1=-1.00000 knee_1=0.28019 knee_rate_1=0.26101 contact_1=1.00000 hip_2=1.09790 hip_rate_2=-0.44693 knee_2=0.14931 knee_rate_2=1.00000 contact_2=0.00000 range_0=0.33388 range_1=0.34359 range_2=0.35648 range_3=0.38040 range_4=0.42427 range_5=0.49426 range_6=0.60805 range_7=0.76456 range_8=1.00000 range_9=1.00000\nPair 6\nA hull_tilt=0.79440 hull_rate=0.02885 vx_scaled=0.07957 vy_scaled=-0.17750 hip_1=-0.66271 hip_rate_1=0.52357 knee_1=-0.63147 knee_rate_1=0.00000 contact_1=0.00000 hip_2=0.13538 hip_rate_2=1.35027 knee_2=0.54624 knee_rate_2=-1.92288 contact_2=1.00000 range_0=0.35103 range_1=0.35501 range_2=0.36744 range_3=0.38984 range_4=0.42532 range_5=0.47975 range_6=0.56471 range_7=0.70548 range_8=0.94031 range_9=1.00000\nB hull_tilt=0.50310 hull_rate=-0.15402 vx_scaled=0.56306 vy_scaled=-0.01645 hip_1=-0.83557 hip_rate_1=0.01869 knee_1=-0.22302 knee_rate_1=0.62929 contact_1=1.00000 hip_2=0.66825 hip_rate_2=0.77369 knee_2=0.81991 knee_rate_2=-1.00101 contact_2=0.00000 range_0=0.26942 range_1=0.27667 range_2=0.29128 range_3=0.31352 range_4=0.34643 range_5=0.39077 range_6=0.45812 range_7=0.58311 range_8=0.78393 range_9=1.00000\nPair 7\nA hull_tilt=0.15811 hull_rate=0.00744 vx_scaled=0.41050 vy_scaled=0.13782 hip_1=-0.83267 hip_rate_1=0.00633 knee_1=0.57184 knee_rate_1=0.16780 contact_1=0.00000 hip_2=1.13469 hip_rate_2=0.00000 knee_2=0.06820 knee_rate_2=-0.75472 contact_2=1.00000 range_0=0.29357 range_1=0.29781 range_2=0.31071 range_3=0.33286 range_4=0.36755 range_5=0.41459 range_6=0.49175 range_7=0.63263 range_8=0.88930 range_9=1.00000\nB hull_tilt=0.71610 hull_rate=0.07992 vx_scaled=0.28973 vy_scaled=-0.02441 hip_1=-0.82896 hip_rate_1=0.08828 knee_1=-0.52604 knee_rate_1=-1.00000 contact_1=0.00000 hip_2=0.81995 hip_rate_2=-0.83249 knee_2=0.18007 knee_rate_2=-1.00000 contact_2=0.00000 range_0=0.39558 range_1=0.39554 range_2=0.40559 range_3=0.42547 range_4=0.46192 range_5=0.52314 range_6=0.61709 range_7=0.76834 range_8=1.00000 range_9=1.00000\nPair 8\nA hull_tilt=0.14403 hull_rate=0.02668 vx_scaled=0.35606 vy_scaled=0.17047 hip_1=-0.68260 hip_rate_1=1.00210 knee_1=0.35418 knee_rate_1=-0.99995 contact_1=0.00000 hip_2=1.13240 hip_rate_2=-0.00004 knee_2=0.16316 knee_rate_2=-1.00441 contact_2=0.00000 range_0=0.30952 range_1=0.31088 range_2=0.31972 range_3=0.33602 range_4=0.36326 range_5=0.41304 range_6=0.48359 range_7=0.60841 range_8=0.92920 range_9=1.00000\nB hull_tilt=0.60763 hull_rate=0.00196 vx_scaled=0.31102 vy_scaled=-0.13521 hip_1=-0.35768 hip_rate_1=1.00000 knee_1=-0.61086 knee_rate_1=0.00000 contact_1=0.00000 hip_2=0.50067 hip_rate_2=1.00000 knee_2=-0.32735 knee_rate_2=-1.39663 contact_2=0.00000 range_0=0.37043 range_1=0.37097 range_2=0.37802 range_3=0.39322 range_4=0.42200 range_5=0.47011 range_6=0.55113 range_7=0.68952 range_8=0.94318 range_9=1.00000\nWhich observation gives the higher response in each pair? Use the description, comparing signed numbers carefully. Pick A or B even when unsure. Return a JSON object with a choices array containing exactly 8 letters in pair order."
+      }
+    ],
+    "model": "ant-gemma",
+    "format": {
+      "type": "object",
+      "properties": {
+        "choices": {
+          "type": "array",
+          "minItems": 8,
+          "maxItems": 8,
+          "items": {
+            "type": "string",
+            "enum": [
+              "A",
+              "B"
+            ]
+          }
+        }
+      },
+      "required": [
+        "choices"
+      ],
+      "additionalProperties": false
+    },
+    "stream": true,
+    "think": false,
+    "keep_alive": "5m",
+    "options": {
+      "temperature": 0,
+      "seed": 20261229,
+      "num_ctx": 8192,
+      "num_predict": 256
+    }
+  },
+  "text": "{\"choices\": [\"A\", \"B\", \"A\", \"B\", \"A\", \"B\", \"A\", \"B\"]}",
+  "finish": "stop",
+  "usage": {
+    "prompt_tokens": 4631,
+    "completion_tokens": 28
+  },
+  "seconds": 0.7030000000086147
+}

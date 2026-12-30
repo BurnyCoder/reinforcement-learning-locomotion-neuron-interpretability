@@ -504,6 +504,17 @@ These are descriptive tests on different controllers and tasks. A transfer swap 
 
 #figure(image("../docs/policies.svg",width:100%),caption:[Depth-three tree prediction skill for neurons minus random rotations. Each row uses a single pretrained controller. Car refers to MountainCar. Bars give pointwise 95% intervals over test starts and rotations. Positive values favor the original neurons. Different policies and tasks do not isolate the effect of a training algorithm.])
 
+How predictable was the activity? Tree and Linear predict ordinary neuron outputs on held-out trips. Mixed gives the same tree method random mixtures of each layer. Zero skill matches guessing the discovery mean. A score of one means zero squared error. The last three columns test Gemma separately on validation pairs with an exact rule, its reversal or no description.
+
+#block(breakable: false)[
+#set text(size: 8.5pt)
+#table(columns: (1.7fr, 1fr, 1fr, 1fr, 1fr, 1fr, 1fr), stroke: 0.4pt + rgb("#95aeb1"), fill: (_, y) => if y == 0 {rgb("#e7f3f1")}, [Controller], [Tree], [Mixed], [Linear], [Exact], [Reversed], [Absent], [Ant], [0.1759], [0.1160], [0.2496], [49.2%], [50.8%], [53.1%], [Car · ARS], [0.8378], [0.7750], [0.6349], [51.6%], [46.1%], [50.8%], [Car · PPO], [0.8435], [0.8514], [0.8896], [52.3%], [47.7%], [53.9%], [PointMass], [0.7218], [0.7180], [0.6400], [60.9%], [49.2%], [51.6%], [Swimmer], [0.9485], [0.9356], [0.9539], [63.3%], [57.0%], [62.5%], [Hopper], [0.8747], [0.7955], [0.8268], [49.2%], [44.5%], [50.8%], [BipedalWalker], [0.6929], [0.6362], [0.8057], [52.3%], [50.8%], [53.1%])
+]
+
+The paired interval favored individual neurons for 5 of 7 controllers (Ant, Car · ARS, Swimmer, Hopper, BipedalWalker), favored mixtures for Car · PPO and included zero for PointMass. The lower endpoint exceeded the proposed 0.02 margin for Ant, Car · ARS, Hopper, BipedalWalker. These are separate comparisons on fixed checkpoints. They share tasks and cannot estimate prevalence across trained policies.
+
+Ant illustrates why the two questions differ. Its native tree score of 0.1759 exceeds the mixed score of 0.1160, yet the native linear rule scores 0.2496. This last comparison is descriptive. Gemma failed the calibration requirements for 7 of 7 controllers. A failed reader leaves the quality of the explanations unresolved.
+
 == MountainCar ARS
 
 The released ARS controller has widths 2 → 16 → 1 from input to motor. The archive records 501,072 training steps and seed 0. The policy remains fixed.
@@ -942,22 +953,76 @@ The Stable Baselines3 1.5.1a8 reference comparison covered 38,942 decisions, 4,9
 
 #block(breakable: false)[
 #set text(size: 8.5pt)
-#table(columns: (1.7fr, 1fr, 1fr, 1fr, 1fr, 1fr, 1fr), stroke: 0.4pt + rgb("#95aeb1"), fill: (_, y) => if y == 0 {rgb("#e7f3f1")}, [Phase or arm], [Starts], [Arrivals], [Steps], [Return], [Falls], [Cap], [pilot], [32], [32/32], [1216.9], [287.45], [0], [0], [zero], [32], [0/32], [118.6], [-91.95], [32], [0], [random], [32], [0/32], [599.2], [-97.96], [21], [11], [discovery], [256], [255/256], [1207.6], [287.12], [1], [0], [validation], [128], [127/128], [1208.9], [285.53], [1], [0])
+#table(columns: (1.7fr, 1fr, 1fr, 1fr, 1fr, 1fr, 1fr), stroke: 0.4pt + rgb("#95aeb1"), fill: (_, y) => if y == 0 {rgb("#e7f3f1")}, [Phase or arm], [Starts], [Arrivals], [Steps], [Return], [Falls], [Cap], [pilot], [32], [32/32], [1216.9], [287.45], [0], [0], [zero], [32], [0/32], [118.6], [-91.95], [32], [0], [random], [32], [0/32], [599.2], [-97.96], [21], [11], [discovery], [256], [255/256], [1207.6], [287.12], [1], [0], [validation], [128], [127/128], [1208.9], [285.53], [1], [0], [test], [256], [255/256], [1208.4], [287.57], [1], [0])
 ]
 
 Zero and uniform random actions use the intact pilot's reset seeds. Contrasts use arrival fractions. The original minus control estimates with paired 95% intervals are +1 (+1 to +1) for zero and +1 (+1 to +1) for random.
 
 Supplementary marginal 95% Clopper–Pearson intervals for arrival on independent resets are actor 89.11% to 100.00%, zero 0.00% to 10.89%, random 0.00% to 10.89%. These quantify each rate separately. Identical paired outcomes can give an empirical bootstrap interval of zero width even with uncertain future success.
 
-The offline trajectory audit covered 525,783 commands across the following phases (pilot, controls, discovery, validation). It checked arrivals, stops, speed, return totals and the sampling indices from the archives.
+The offline trajectory audit covered 835,134 commands across the following phases (pilot, controls, discovery, validation, test). It checked arrivals, stops, speed, return totals and the sampling indices from the archives.
 
 In the intact pilot, 21.82% of motor values were exactly at a command limit. The maximum discrepancy from computing the output constraint in double precision was 0.
 
 Discovery yielded 128 varying and 0 constant responses. All retain individual records.
 
+The primary transfer comparison uses 32 rotations and 256 new starts. The other rules use 4 rotations. Positive gaps favor the native responses. Intervals use crossed resampling of starts and rotation banks.
+
+#block(breakable: false)[
+#set text(size: 8.5pt)
+#table(columns: (1.7fr, 1fr, 1fr, 1fr, 1fr, 1fr), stroke: 0.4pt + rgb("#95aeb1"), fill: (_, y) => if y == 0 {rgb("#e7f3f1")}, [Predictor], [Native], [Rotated], [Gap], [Low 95%], [High 95%], [Depth 3], [0.69286], [0.63618], [0.05669], [0.05525], [0.05812], [Depth 2], [0.59158], [0.53232], [0.05926], [0.05591], [0.06213], [Depth 4], [0.75163], [0.70378], [0.04785], [0.04570], [0.04980], [Linear], [0.80575], [0.80575], [-0.00000], [-0.00000], [0.00000], [Formula], [0.60297], [0.57370], [0.02927], [0.02359], [0.03439], [Mean], [0.00000], [-0.00000], [0.00000], [-0.00000], [0.00000])
+]
+
 Qwen provided 256 descriptions with all required fields in 256 requests, including the control panel. 76 exceeded the word limit. No entry is filtered on length.
 
 Gemma failed calibration. Accuracy was 52.3% for a known rule, 50.8% for its reversal and 53.1% without a description.
+
+#block(breakable: false)[
+#set text(size: 8.5pt)
+#table(columns: (1.7fr, 1fr, 1fr, 1fr, 1fr, 1fr, 1fr), stroke: 0.4pt + rgb("#95aeb1"), fill: (_, y) => if y == 0 {rgb("#e7f3f1")}, [Basis], [Assigned], [Shuffled], [Gain], [Low 95%], [High 95%], [Untied], [Native], [51.06%], [51.27%], [-0.21%], [-0.71%], [0.10%], [51.06%], [Rotated], [50.46%], [50.28%], [0.18%], [-0.05%], [0.51%], [50.46%])
+]
+
+The native description advantage is inconclusive. Gemma produced 9 distinct sequences over 128 native targets. Untied accuracy excludes exact activation ties.
+
+Matching covered 128 of 128 scheduled test starts. The estimates below condition on a match. Both directions count equally within each start.
+
+Commands were identical on 0.0% of matches. Those projections count as zero. Each registered comparison uses the same recipients.
+
+Layer 0, unit 7 was selected in discovery. Mean projected command change was +0.094815 (+0.07283 to +0.11627). Its advantage over same-layer peers was +0.085134 (+0.064165 to +0.10566), and over equal-length random directions +0.08263 (+0.061871 to +0.10329). The rule's sign accuracy gain over shuffling was +0.1857 (+0.11246 to +0.25704). Intervals are pointwise paired 95% intervals.
+
+#block(breakable: false)[
+#set text(size: 8.5pt)
+#table(columns: (1.7fr, 1fr, 1fr, 1fr, 1fr, 1fr), stroke: 0.4pt + rgb("#95aeb1"), fill: (_, y) => if y == 0 {rgb("#e7f3f1")}, [Arm], [Projection], [Motor MAE], [Steps], [Hit], [Fell], [original], [0.0000], [0.0000], [1142.3203], [0.9922], [0.0078], [peers], [0.0097], [0.0955], [1148.6919], [0.9976], [0.0024], [swap], [0.0948], [0.1279], [1149.0195], [0.9922], [0.0078], [random], [0.0122], [0.0693], [1147.0547], [0.9937], [0.0063], [mean], [0.0391], [0.0868], [1141.2344], [0.9844], [0.0156], [zero], [0.0344], [0.0917], [1151.0234], [0.9922], [0.0078], [held mean], [0.0391], [0.0868], [1169.3242], [0.9453], [0.0547], [held zero], [0.0344], [0.0917], [1203.7031], [0.9805], [0.0195])
+]
+
+Motor MAE is the mean absolute change per bounded command component. Later outcomes refer to the suffix after the matched state. A held replacement continues until the task ends. Other changes last one decision.
+
+The next table shows the change from the original motion after five decisions or at an earlier stop. Mean x speed uses the elapsed part of that window. Other rows describe the last pose. Each column gives a signed paired mean and a pointwise 95% interval. Opposite changes can cancel across the two directions of a swap. Contact changes are differences in fractions. Offsets measure lower-leg body positions relative to the hull along x. They do not measure where the foot touched the ground. Matching uses the early gait only.
+
+#block(breakable: false)[
+#set text(size: 8.5pt)
+#table(columns: (1.7fr, 1fr, 1fr), stroke: 0.4pt + rgb("#95aeb1"), fill: (_, y) => if y == 0 {rgb("#e7f3f1")}, [Early change], [Donor swap], [Random direction], [Mean x speed], [+0.0031599 (+0.00014943 to +0.0061913)], [+0.00065337 (-0.0013231 to +0.00273)], [Leg 1 contact], [+0.0039062 (-0.011719 to +0.023438)], [+0 (-0.0087891 to +0.0083008)], [Leg 2 contact], [+0 (-0.015625 to +0.015625)], [+0.0014648 (-0.0078125 to +0.010742)], [Leg 1 offset], [-0.0021142 (-0.0045375 to +0.00019715)], [-0.00042003 (-0.0014672 to +0.00060887)], [Leg 2 offset], [+0.0024851 (-0.0016967 to +0.0071988)], [+0.0012458 (-9.6253e-05 to +0.0027221)])
+]
+
+Changes in remaining decisions relative to the original, with paired 95% intervals, were swap +6.6992 (-2.1806 to +16.336), held zero +61.383 (+48.09 to +74.161), held mean +27.004 (+9.2612 to +42.274). A short trip can also reflect an early fall. The fraction with any activation outside that layer’s discovery ranges was 2.73% for a swap and 97.80% for a matched random perturbation.
+
+Layer 1, unit 0 was selected in discovery. Mean projected command change was +0.28026 (+0.24239 to +0.31875). Its advantage over same-layer peers was +0.2181 (+0.18331 to +0.25388), and over equal-length random directions +0.26666 (+0.23042 to +0.30356). The rule's sign accuracy gain over shuffling was +0.37762 (+0.33328 to +0.41809). Intervals are pointwise paired 95% intervals.
+
+#block(breakable: false)[
+#set text(size: 8.5pt)
+#table(columns: (1.7fr, 1fr, 1fr, 1fr, 1fr, 1fr), stroke: 0.4pt + rgb("#95aeb1"), fill: (_, y) => if y == 0 {rgb("#e7f3f1")}, [Arm], [Projection], [Motor MAE], [Steps], [Hit], [Fell], [original], [0.0000], [0.0000], [1142.3203], [0.9922], [0.0078], [peers], [0.0622], [0.0857], [1147.0146], [0.9917], [0.0083], [swap], [0.2803], [0.2186], [1147.1289], [0.9961], [0.0039], [random], [0.0136], [0.0984], [1148.4648], [0.9922], [0.0078], [mean], [0.1140], [0.1420], [1145.0039], [0.9883], [0.0117], [zero], [0.1215], [0.1451], [1145.9883], [0.9883], [0.0117], [held mean], [0.1140], [0.1420], [1207.7930], [0.9844], [0.0156], [held zero], [0.1215], [0.1451], [1217.7539], [0.9766], [0.0234])
+]
+
+Motor MAE is the mean absolute change per bounded command component. Later outcomes refer to the suffix after the matched state. A held replacement continues until the task ends. Other changes last one decision.
+
+The next table shows the change from the original motion after five decisions or at an earlier stop. Mean x speed uses the elapsed part of that window. Other rows describe the last pose. Each column gives a signed paired mean and a pointwise 95% interval. Opposite changes can cancel across the two directions of a swap. Contact changes are differences in fractions. Offsets measure lower-leg body positions relative to the hull along x. They do not measure where the foot touched the ground. Matching uses the early gait only.
+
+#block(breakable: false)[
+#set text(size: 8.5pt)
+#table(columns: (1.7fr, 1fr, 1fr), stroke: 0.4pt + rgb("#95aeb1"), fill: (_, y) => if y == 0 {rgb("#e7f3f1")}, [Early change], [Donor swap], [Random direction], [Mean x speed], [-0.0011544 (-0.0053884 to +0.0031221)], [-0.0013305 (-0.0031851 to +0.00051903)], [Leg 1 contact], [-0.011719 (-0.03125 to +0.0078125)], [-0.00048828 (-0.013184 to +0.01123)], [Leg 2 contact], [+0.0078125 (-0.011719 to +0.03125)], [+0.0014648 (-0.01123 to +0.013684)], [Leg 1 offset], [-0.013467 (-0.018149 to -0.0092816)], [-0.0013787 (-0.0030616 to +0.00015776)], [Leg 2 offset], [+0.012688 (+0.0083085 to +0.01782)], [+0.0040768 (+0.0018982 to +0.0064667)])
+]
+
+Changes in remaining decisions relative to the original, with paired 95% intervals, were swap +4.8086 (-5.3829 to +14.492), held zero +75.434 (+55.394 to +92.785), held mean +65.473 (+49.023 to +80.313). A short trip can also reflect an early fall. The fraction with any activation outside that layer’s discovery ranges was 0.00% for a swap and 98.58% for a matched random perturbation.
 
 #pagebreak()
 = Sustained MountainCar comparisons
@@ -1054,12 +1119,12 @@ Named counts targets with a literal field. Assigned is the mean accuracy using e
 
 #block(breakable: false)[
 #set text(size: 8.5pt)
-#table(columns: (1.7fr, 1fr, 1fr, 1fr, 1fr, 1fr), stroke: 0.4pt + rgb("#95aeb1"), fill: (_, y) => if y == 0 {rgb("#e7f3f1")}, [Basis], [Named], [Assigned], [Shuffled], [Uniform], [Gain (pp)], [Ant native], [711/1024], [51.99%], [51.73%], [51.69%], [+0.26 (+0.10 to +0.43)], [Ant rotated], [810/1024], [52.92%], [52.93%], [52.43%], [−0.01 (−0.35 to +0.33)], [Car ARS native], [16/16], [68.16%], [64.90%], [64.65%], [+3.26 (+1.78 to +4.80)], [Car ARS rotated], [16/16], [71.29%], [68.19%], [66.60%], [+3.10 (+1.54 to +4.57)], [Car PPO native], [128/128], [77.36%], [75.02%], [73.12%], [+2.34 (+1.64 to +3.07)], [Car PPO rotated], [128/128], [74.82%], [72.90%], [71.70%], [+1.92 (+1.36 to +2.47)], [PointMass native], [163/500], [50.80%], [50.52%], [52.27%], [+0.28 (+0.12 to +0.43)], [PointMass rotated], [197/500], [51.67%], [50.81%], [52.65%], [+0.86 (+0.56 to +1.15)], [Swimmer native], [128/128], [65.58%], [66.02%], [67.02%], [−0.44 (−0.89 to +0.01)], [Swimmer rotated], [122/128], [65.76%], [65.33%], [65.70%], [+0.43 (−0.11 to +0.99)], [Hopper native], [484/512], [60.17%], [59.28%], [58.22%], [+0.89 (+0.56 to +1.22)], [Hopper rotated], [493/512], [59.79%], [59.48%], [58.70%], [+0.31 (−0.00 to +0.61)])
+#table(columns: (1.7fr, 1fr, 1fr, 1fr, 1fr, 1fr), stroke: 0.4pt + rgb("#95aeb1"), fill: (_, y) => if y == 0 {rgb("#e7f3f1")}, [Basis], [Named], [Assigned], [Shuffled], [Uniform], [Gain (pp)], [Ant native], [711/1024], [51.99%], [51.73%], [51.69%], [+0.26 (+0.10 to +0.43)], [Ant rotated], [810/1024], [52.92%], [52.93%], [52.43%], [−0.01 (−0.35 to +0.33)], [Car ARS native], [16/16], [68.16%], [64.90%], [64.65%], [+3.26 (+1.78 to +4.80)], [Car ARS rotated], [16/16], [71.29%], [68.19%], [66.60%], [+3.10 (+1.54 to +4.57)], [Car PPO native], [128/128], [77.36%], [75.02%], [73.12%], [+2.34 (+1.64 to +3.07)], [Car PPO rotated], [128/128], [74.82%], [72.90%], [71.70%], [+1.92 (+1.36 to +2.47)], [PointMass native], [163/500], [50.80%], [50.52%], [52.27%], [+0.28 (+0.12 to +0.43)], [PointMass rotated], [197/500], [51.67%], [50.81%], [52.65%], [+0.86 (+0.56 to +1.15)], [Swimmer native], [128/128], [65.58%], [66.02%], [67.02%], [−0.44 (−0.89 to +0.01)], [Swimmer rotated], [122/128], [65.76%], [65.33%], [65.70%], [+0.43 (−0.11 to +0.99)], [Hopper native], [484/512], [60.17%], [59.28%], [58.22%], [+0.89 (+0.56 to +1.22)], [Hopper rotated], [493/512], [59.79%], [59.48%], [58.70%], [+0.31 (−0.00 to +0.61)], [Walker native], [90/128], [55.04%], [54.94%], [60.40%], [+0.09 (−0.29 to +0.48)], [Walker rotated], [95/128], [55.35%], [55.37%], [58.78%], [−0.03 (−0.66 to +0.58)])
 ]
 
 On Swimmer, prediction accuracy was 65.58% with the observations named for each neuron and 66.02% with shuffled lists. The difference was −0.44 percentage points (95% interval −0.89 to +0.01). The point estimate goes against the prediction. The interval includes zero.
 
-Native minus rotated gains in percentage points follow. Ant +0.27 (−0.07 to +0.61). Car ARS +0.16 (−1.67 to +2.08). Car PPO +0.42 (−0.10 to +0.96). PointMass −0.58 (−0.81 to −0.34). Swimmer −0.87 (−1.53 to −0.17). Hopper +0.58 (+0.13 to +1.07).
+Native minus rotated gains in percentage points follow. Ant +0.27 (−0.07 to +0.61). Car ARS +0.16 (−1.67 to +2.08). Car PPO +0.42 (−0.10 to +0.96). PointMass −0.58 (−0.81 to −0.34). Swimmer −0.87 (−1.53 to −0.17). Hopper +0.58 (+0.13 to +1.07). Walker +0.12 (−0.61 to +0.82).
 
 Retrospective checks cover Ant, Car ARS, Car PPO, PointMass. Only the Swimmer native comparison has a designated decision. The other estimates are descriptive. All calibration failures still apply.
 
@@ -1073,14 +1138,14 @@ Start with the neurons whose sampled discovery responses were exactly constant. 
 
 #block(breakable: false)[
 #set text(size: 8.5pt)
-#table(columns: (1.7fr, 1fr, 1fr, 1fr, 1fr, 1fr, 1fr), stroke: 0.4pt + rgb("#95aeb1"), fill: (_, y) => if y == 0 {rgb("#e7f3f1")}, [Actor], [Constant], [Discovery], [Validation], [Test sample], [Full test], [Any], [Ant], [99], [10], [6], [7], [12], [16], [Car ARS], [0], [0], [0], [0], [0], [0], [Car PPO], [0], [0], [0], [0], [0], [0], [PointMass], [221], [0], [0], [0], [0], [0], [Swimmer], [0], [0], [0], [0], [0], [0], [Hopper], [100], [4], [4], [0], [4], [4])
+#table(columns: (1.7fr, 1fr, 1fr, 1fr, 1fr, 1fr, 1fr), stroke: 0.4pt + rgb("#95aeb1"), fill: (_, y) => if y == 0 {rgb("#e7f3f1")}, [Actor], [Constant], [Discovery], [Validation], [Test sample], [Full test], [Any], [Ant], [99], [10], [6], [7], [12], [16], [Car ARS], [0], [0], [0], [0], [0], [0], [Car PPO], [0], [0], [0], [0], [0], [0], [PointMass], [221], [0], [0], [0], [0], [0], [Swimmer], [0], [0], [0], [0], [0], [0], [Hopper], [100], [4], [4], [0], [4], [4], [Walker], [0], [0], [0], [0], [0], [0])
 ]
 
 Each cell below gives sampled observations / all recorded observations. Trips ending at reset contribute their initial observation. Long trips contribute more to these counts.
 
 #block(breakable: false)[
 #set text(size: 8.5pt)
-#table(columns: (1.7fr, 1fr, 1fr, 1fr), stroke: 0.4pt + rgb("#95aeb1"), fill: (_, y) => if y == 0 {rgb("#e7f3f1")}, [Actor], [Discovery], [Validation], [Test], [Ant], [7,470 / 16,616], [3,717 / 9,922], [7,466 / 13,149], [Car ARS], [8,192 / 62,336], [4,096 / 31,983], [8,192 / 61,981], [Car PPO], [8,192 / 77,511], [4,096 / 38,060], [8,192 / 76,906], [PointMass], [8,192 / 256,000], [4,096 / 128,000], [8,192 / 256,000], [Swimmer], [8,192 / 256,000], [4,096 / 128,000], [8,192 / 256,000], [Hopper], [8,192 / 256,000], [4,096 / 128,000], [8,192 / 256,000])
+#table(columns: (1.7fr, 1fr, 1fr, 1fr), stroke: 0.4pt + rgb("#95aeb1"), fill: (_, y) => if y == 0 {rgb("#e7f3f1")}, [Actor], [Discovery], [Validation], [Test], [Ant], [7,470 / 16,616], [3,717 / 9,922], [7,466 / 13,149], [Car ARS], [8,192 / 62,336], [4,096 / 31,983], [8,192 / 61,981], [Car PPO], [8,192 / 77,511], [4,096 / 38,060], [8,192 / 76,906], [PointMass], [8,192 / 256,000], [4,096 / 128,000], [8,192 / 256,000], [Swimmer], [8,192 / 256,000], [4,096 / 128,000], [8,192 / 256,000], [Hopper], [8,192 / 256,000], [4,096 / 128,000], [8,192 / 256,000], [Walker], [8,192 / 309,133], [4,096 / 154,740], [8,192 / 309,351])
 ]
 
 This retrospective check leaves every original score and exclusion in place. A quiet sample cannot establish inactivity on other inputs. A single departure does not show that the neuron controls movement.

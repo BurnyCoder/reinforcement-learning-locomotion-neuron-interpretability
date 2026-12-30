@@ -25,3 +25,17 @@ The perfect pilot did not extend to every terrain. The [discovery audit](../../r
 ## Walker inventory before test
 
 The [full inventory](../../results/transfer/walker/language/frozen.json) has one local Qwen description per unit or rotation direction. The [calibration record](../../results/transfer/walker/language/calibrate/calibration.json) failed the frozen reader requirement. I recomputed choices from the submitted arrays. The exact rule scored slightly below omission, and reversing its sign changed very few choices. Gemma frequently alternated answer position. Keep the held-out accuracy comparison as a diagnostic even if its interval excludes zero. The [pretest lock](../../results/transfer/walker/freeze.json) was created before held-out trips, edits, reader decisions or scores existed. No circuit starts were used.
+
+## Held-out walking and blind reading
+
+One terrain ended with a fall in the [new test](../../results/transfer/walker/audit/test.json). I kept it and verified every bounded motor command. The archived trials are complete. I checked the [episode bundle](../../results/transfer/walker/test/archive.json) on both hosts and verified every file after a fresh download. A single trained policy and the built-in terrain distribution limit generalization. A perfect small pilot was compatible with occasional failures on every larger split.
+
+The [independent language replay](../../results/transfer/walker/audit/reader.json) reproduced the native, rotated and difference estimates on the held-out pairs. The [full score record](../../results/transfer/walker/language/summary.json) shows considerable reuse of the same answer pattern. Assigned descriptions did slightly worse than shuffling them for native coordinates. Both the native interval and the native versus rotation interval include zero. The [calibration failure](../../results/transfer/walker/language/calibrate/calibration.json) would preclude a positive conclusion even with a larger measured difference. The sample does not establish that the text is uninformative.
+
+## Causal effects
+
+The [motion review](28-transfer-motion.md#walker-transfers-and-recovery) separates the first action, subsequent lower-leg displacement and eventual task performance. Both candidates changed the next command in the predicted direction compared with matched peers and random directions. The physical sign of a leg offset does not describe the direction of each individual step. These outcomes use the frozen actuator and archived terrain starts. The [full comparison](36-controller-comparison.md) also distinguishes relative and absolute rule skill.
+
+## Tree skill and alternative predictors
+
+I checked all completed [predictor scores](../../results/transfer/walker/score/summary.json) before comparing controllers. The paired depth-three difference favors neurons. The shallower and deeper trees and restricted symbolic family have the same ordering. The linear score exceeds both depth-three scores and ties across bases to the displayed precision. This is evidence about the simplicity of a representation under a particular predictor family, with uncertainty across resets in one checkpoint. It does not show that mixing erases information, that trees are the best predictor or that the verbal descriptions explain motion.
