@@ -1245,12 +1245,81 @@ function movieClocks(prefix, clip, curves) {
     node(button,"b",(step*dt).toFixed(2)+" s");
     button.onclick=()=>pauseAt(step);
   });
-  arrivalTiming(prefix,clip,curves,dt);
+  const signals=motorReadout(prefix,clip,dt,pauseAt);
+  arrivalTiming(prefix,clip,curves,dt,signals);
 }
 
 // Step curves use every start through the common time limit. A movie can end earlier.
 // https://developer.mozilla.org/en-US/docs/Web/API/HTMLMediaElement/timeupdate_event
-function arrivalTiming(prefix,clip,curves,dt) {
+// A command belongs to the pose just before the robot moves. The orange input
+// is recorded on its own evolving trajectory, before the neuron is overwritten.
+function motorReadout(prefix,clip,dt,jump) {
+  const box=$(prefix+"-signals"), data=clip.signals;
+  box.replaceChildren();
+  box.hidden=!data;
+  if (!data) return ()=>{};
+  const {before,level,motors,commands,largest,start}=data;
+  const n=before.length, at=t=>(t*dt).toFixed(2)+" s";
+  const colors=["#007465","#7056a1","#bd4709"];
+  box.dataset.clip=clip.name;
+  node(box,"h3","Inside the controller · L"+Math.floor(clip.index/256)+" U"+clip.index%256);
+  const stack=node(box,"div");
+  const phase=node(stack,"strong");
+  const plot=node(stack,"div");
+  plot.id=prefix+"-response";
+  const fig=chart(plot.id,456,204,"Orange robot’s neuron output before replacement and the level used by the policy");
+  // A step trace spans one decision. Its right endpoint is the release.
+  const ceiling=Math.max(level,...before,1e-6);
+  const x=i=>60+364*i/n, y=v=>154-116*v/ceiling;
+  for (const v of [0,ceiling/2,ceiling]) {
+    line(fig,x(0),y(v),x(n),y(v),"#c4d2cc");
+    svg(fig,"text",{x:51,y:y(v)+5,"text-anchor":"end"},v.toFixed(2));
+  }
+  for(const i of [0,n/2,n])
+    svg(fig,"text",{x:x(i),y:184,"text-anchor":"middle"},at(i+start));
+  poly(fig,before.flatMap((v,i)=>[[x(i),y(v)],[x(i+1),y(v)]]),"#255667",3);
+  line(fig,x(0),y(level),x(n),y(level),colors[2],3).setAttribute("stroke-dasharray","7 4");
+  const cursor=line(fig,0,29,0,160,"#192e33",1.5);
+  const dots=["#255667",colors[2]].map(fill=>svg(fig,"circle",{r:5,fill,stroke:"white","stroke-width":1.4}));
+  const read=node(stack,"p");
+  const controls=node(stack,"div");
+  controls.className="decision-controls";
+  const buttons=["Previous","First","Next"].map(text=>{
+    const button=node(controls,"button",text);
+    button.type="button";
+    return button;
+  });
+  const table=node(box,"table"), head=node(node(table,"thead"),"tr");
+  node(head,"th","Drive");
+  ["Teal","Purple","Orange"].forEach((label,j)=>node(head,"th",label).style.color=colors[j]);
+  const body=node(table,"tbody");
+  const cells=motors.map((name,m)=>{
+    const row=node(body,"tr");
+    node(row,"th",name.replace("_"," ")).scope="row";
+    row.classList.toggle("initial-change",m===largest);
+    return colors.map(()=>node(row,"td"));
+  });
+  node(box,"p","Blue shows what the orange robot computes before each overwrite. The dashed orange line is the value passed on. Commands range from −1 to +1. The highlighted row changed most between orange and teal on the first edited decision. Only that decision starts from the same pose. Later inputs reflect how each body moved.");
+  return step=>{
+    const i=Math.min(n-1,Math.max(0,step-start));
+    box.dataset.decision=i;
+    const when=step<start?"Before hold · first command":step>=start+n?"Released · last held command":"Held command "+(i+1)+" of "+n;
+    phase.textContent=when+" · "+at(start+i);
+    const cx=x(i);
+    for(const key of ["x1","x2"]) cursor.setAttribute(key,cx);
+    [before[i],level].forEach((v,j)=>{
+      dots[j].setAttribute("cx",cx);
+      dots[j].setAttribute("cy",y(v));
+    });
+    read.textContent="Computed "+before[i].toFixed(3)+" → used "+level.toFixed(3);
+    cells.forEach((cols,m)=>cols.forEach((cell,j)=>cell.textContent=signed(commands[j][i][m],3)));
+    buttons[0].disabled=i===0;
+    buttons[2].disabled=i===n-1;
+    [i-1,0,i+1].forEach((target,b)=>buttons[b].onclick=()=>jump(start+target));
+  };
+}
+
+function arrivalTiming(prefix,clip,curves,dt,signals) {
   const box=$(prefix+"-timing"), video=$(prefix+"-video");
   video.ontimeupdate=video.onseeked=null;
   box.replaceChildren();
@@ -1304,6 +1373,7 @@ function arrivalTiming(prefix,clip,curves,dt) {
     for (const side of ["x1","x2"]) marker.setAttribute(side,x(i));
     clock.textContent="At "+t(i);
     for (const update of live) update(i);
+    signals(i);
     box.dataset.step=i;
   };
   video.ontimeupdate();

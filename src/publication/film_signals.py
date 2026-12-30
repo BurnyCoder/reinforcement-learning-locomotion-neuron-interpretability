@@ -80,3 +80,37 @@ def first_command(record):
         f"The largest motor change was at {name}. Its command was {ref:+.2f} in teal, "
         f"{control:+.2f} in purple and {edit:+.2f} in orange."
     )
+
+
+def describe(r, rows):
+    """Make the video annotations available to readers of the paper without a player."""
+    table = []
+    zeros = 0
+    for row in rows:
+        c = row["candidate"]
+        record = row["clip"]["signals"]
+        m = record["largest"]
+        zeros += not any(record["before"])
+        table.append(
+            [
+                f"L{c['layer']} U{c['unit']}",
+                f"{record['before'][0]:.2f}",
+                f"{record['level']:.2f}",
+                record["motors"][m].replace("_", " "),
+                *(f"{arm[0][m]:+.3f}" for arm in record["commands"]),
+            ]
+        )
+    r.section("The first command in each filmed Ant trial")
+    r.text(
+        "Each row uses one illustrated start. Before and Held are the computed and forced outputs of the neuron. "
+        "We show the motor with the largest absolute command difference between Held and Original at that decision, "
+        "using the first motor in model order for ties. Random uses that same motor from the filmed random direction. "
+        "Each command lies between −1 and +1. It is a drive signal and does not specify a joint angle."
+    )
+    r.table(["Neuron", "Before", "Held", "Motor", "Original", "Random", "Edited"], table)
+    r.text(
+        f"In {zeros} of {len(rows)} examples, the response computed on the edited trajectory was zero "
+        "before every overwrite. This describes the feedback states reached under the hold. "
+        "Only the first decision compares identical inputs. The largest initial change may occur on a different leg "
+        "from the measured movement. The table is a post hoc description of filmed starts and does not identify a unique path."
+    )

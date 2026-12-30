@@ -133,6 +133,19 @@ section { margin: clamp(26px, 3.5vw, 44px) 0 }
 .trial-pace th:first-child { text-align:left }
 .trial-pace thead { color:var(--muted) }
 .trial-pace tr > :nth-child(2) { background:#e9f4f0; font-weight:650; width:27% }
+.drive-panel tr > :nth-child(2) { background:none; font-weight:400; width:auto }
+.drive-panel tr.initial-change > * { background:#fff0d6; font-weight:700 }
+.drive-panel table { table-layout:fixed; font:500 clamp(.74rem,1.05vw,.94rem)/1.2 var(--mono) }
+.drive-panel th:first-child { width:29%; font-family:var(--sans,system-ui) }
+.drive-panel div > strong { display:block; min-height:2.5em; line-height:1.25 }
+.drive-panel div > p { font:600 clamp(.78rem,1.35vw,1.02rem)/1.45 var(--mono); color:var(--ink) }
+.decision-controls { display:flex; flex-wrap:wrap; gap:.45rem; margin-top:.8rem }
+.decision-controls button { padding:.45rem .65rem; font-size:.86rem }
+.decision-controls button:disabled { cursor:default; opacity:.5 }
+@media(max-width:470px) {
+  .drive-panel.trial-pace table { font-size:clamp(.65rem,3.2vw,.86rem) }
+  .drive-panel.trial-pace td, .drive-panel.trial-pace th { padding:.43rem .06rem }
+}
 @media(max-width:930px){
   .trial-pace:not([hidden]) { grid-template-columns:minmax(0,1fr); padding:.75rem }
   .trial-pace table { font-size:clamp(.72rem,3.3vw,.93rem) }

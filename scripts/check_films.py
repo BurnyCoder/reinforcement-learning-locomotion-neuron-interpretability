@@ -6,12 +6,54 @@ from pathlib import Path
 from playwright.sync_api import sync_playwright
 
 
+def check_signals(page, prefix, clip):
+    """Seek each recorded hold and check the values actually printed by Chrome."""
+    data = clip["signals"]
+    panel = page.locator(f"#{prefix}-signals")
+    assert panel.get_attribute("data-clip") == clip["name"]
+    names = panel.locator("tbody th").all_text_contents()
+    assert names == [m.replace("_", " ") for m in data["motors"]]
+    assert panel.locator("tr.initial-change th").inner_text() == names[data["largest"]]
+    buttons = panel.locator("button")
+    n = len(data["before"])
+    for button, frame in [(1, 0), (2, 1), (0, 0), (None, n // 2), (None, n - 1)]:
+        if button is None:
+            page.locator(f"#{prefix}-video").evaluate(
+                "(v,time)=>{v.pause();v.currentTime=time}",
+                (frame + data["start"]) * clip["frames"] / clip["poses"] / clip["fps"],
+            )
+        else:
+            buttons.nth(button).click()
+        page.wait_for_function(
+            """([id,frame])=>!document.getElementById(id+'-video').seeking &&
+            document.getElementById(id+'-signals').dataset.decision===String(frame)""",
+            arg=[prefix, frame],
+        )
+        displayed = panel.locator("tbody td").all_text_contents()
+        expected = [arm[frame][m] for m in range(len(names)) for arm in data["commands"]]
+        assert all(abs(float(a) - b) <= 0.000501 for a, b in zip(displayed, expected, strict=True))
+        assert f"{data['before'][frame]:.3f}" in panel.locator("div p").first.inner_text()
+        assert f"{data['level']:.3f}" in panel.locator("div p").first.inner_text()
+        assert buttons.first.is_disabled() == (frame == 0)
+        assert buttons.last.is_disabled() == (frame == n - 1)
+    if clip["name"] == "ant-foot":
+        buttons.nth(1).click()
+        for width in (320, 390, 768, 1280):
+            page.set_viewport_size({"width": width, "height": 920})
+            assert panel.evaluate(
+                "p=>[p,...p.querySelectorAll('td')].every(e=>e.scrollWidth<=e.clientWidth+1)"
+            )
+            panel.screenshot(path=f"artifacts/commands-{width}.png")
+        page.set_viewport_size({"width": 1360, "height": 920})
+
+
 def check_clocks(page, prefix, clip, timing):
     """Seek each arm independently, including panels that stop without arrival."""
     dt = clip.get("seconds_per_pose") or clip["bare_seconds_per_pose"]
     buttons = page.locator(f"#{prefix}-clocks button")
     assert buttons.count() == len(clip["decisions"]) == len(clip["arrived"])
     assert int(page.locator(f"#{prefix}-id").input_value()) == clip["start"]
+    check_signals(page, prefix, clip)
     # Each example must load its own distributions, even when two films end together.
     panel = page.locator(f"#{prefix}-timing")
     assert panel.locator("svg path[data-arm]").count() == len(timing)
@@ -35,6 +77,10 @@ def check_clocks(page, prefix, clip, timing):
             arg=[prefix + "-timing", step],
         )
         for arm, curve in timing.items():
+            assert (
+                int(page.locator(f"#{prefix}-signals").get_attribute("data-decision"))
+                == len(clip["signals"]["before"]) - 1
+            )
             cells = panel.locator(f'tr[data-arm="{arm}"] td')
             # Use underlying integer counts to avoid browser-specific percentage rounding.
             assert int(cells.nth(0).get_attribute("data-count")) == curve["counts"][step]
@@ -47,6 +93,8 @@ def main(url):
     with sync_playwright() as pw:
         browser = pw.chromium.launch(channel="chrome", headless=True, args=["--disable-gpu"])
         page = browser.new_page(viewport={"width": 1360, "height": 920})
+        page.set_default_timeout(90000)
+        page.set_default_navigation_timeout(90000)
         page.route("**/*.gif", lambda r: r.abort())
         errors = []
         page.on("pageerror", lambda e: errors.append(str(e)))
@@ -55,7 +103,7 @@ def main(url):
         ledger = response.value.json()["ledger"]
         h = ledger["holds"]
         buttons = page.locator("#film-options button")
-        buttons.first.wait_for(timeout=9000)
+        buttons.first.wait_for(timeout=90000)
         assert buttons.count() == len(h["movies"])
         for j, (clip, out) in enumerate(zip(h["movies"], h["replicate"]["outcomes"], strict=True)):
             buttons.nth(j).click()

@@ -691,7 +691,8 @@ def evidence(data):
             r.typ.append(
                 f'#figure(image("../docs/film-arrivals.svg", width: 100%), caption: [{caption()}])'
             )
-            r.text(interpretation(ordered(holds, posture)))
+            film_rows = ordered(holds, posture)
+            r.text(interpretation(film_rows))
             wide = posture["bearings"]
             foot = next(i for i, row in enumerate(wide["outcomes"]) if row["name"] == "foot")
             changes = np.asarray(wide["values"])[:, foot, 0]
@@ -706,6 +707,10 @@ def evidence(data):
                 f"[Replay the recorded starts]({replay}) · [Pose checks](reviews/31-ant-replay.md)"
             )
             r.typ.append(f'#link("{replay}")[Replay the recorded starts in 3D]')
+            if all("signals" in row["clip"] for row in film_rows):
+                from .film_signals import describe
+
+                describe(r, film_rows)
             r.text(
                 "The supplementary goal-switch test holds the warmed body constant and compares "
                 "a target to the east with one to the south. The largest observed drop in the "
