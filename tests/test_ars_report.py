@@ -6,8 +6,8 @@ from xml.etree import ElementTree as ET
 import pytest
 
 from locomotion.runtime import read
-from publication.ars_report import assemble, brief, describe
 from publication.ars_plot import figure
+from publication.ars_report import assemble, brief, describe
 from publication.heldout import Results
 
 ROOT = Path("results/ars-circuit")
