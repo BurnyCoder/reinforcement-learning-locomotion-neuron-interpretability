@@ -55,7 +55,7 @@ def figure(rows):
     ET.SubElement(root, "rect", width="100%", height="100%", fill="#f7faf8")
     page = ET.SubElement(root, "g", attrib={"font-family": "Arial, sans-serif"})
 
-    def label(parent, x, y, text, size=20, color="#14373c", anchor="middle", weight="normal"):
+    def label(parent, x, y, size=20, color="#14373c", anchor="middle", weight="normal"):
         return ET.SubElement(
             parent,
             "text",
@@ -66,21 +66,24 @@ def figure(rows):
         )
 
     label(
-        page, 22, 38, "", 26, anchor="start", weight="bold"
+        page, 22, 38, 26, anchor="start", weight="bold"
     ).text = "Which motor changed most on the first decision?"
-    label(page, 1095, 37, "", 19, anchor="end").text = f"Each row totals {total} starts"
-    label(page, 22, 83, "", 19, anchor="start").text = "Movement and neuron"
+    label(page, 1095, 37, 19, anchor="end").text = f"Each row totals {total} starts"
+    label(page, 22, 83, 19, anchor="start").text = "Movement and neuron"
     for j, key in enumerate(motors):
-        label(page, 338 + j * 100, 83, "", 19, weight="bold").text = key.replace("_", " ").title()
+        label(page, 338 + j * 100, 83, 19, weight="bold").text = key.replace("_", " ").title()
     for i, (row, s) in enumerate(zip(rows, records, strict=True)):
         y = 97 + i * step
         group = ET.SubElement(page, "g", attrib={"data-clip": row["name"]})
-        label(group, 22, y + 21, "", 20, anchor="start", weight="bold").text = LABELS[row["name"]]
-        label(group, 22, y + 42, "", 17, color="#44626a", anchor="start").text = unit(row["candidate"])
+        label(group, 22, y + 21, 20, anchor="start", weight="bold").text = LABELS[row["name"]]
+        label(group, 22, y + 42, 17, color="#44626a", anchor="start").text = unit(row["candidate"])
         for j, k in enumerate(s["counts"]):
             f = k / total
-            shade = "#%02x%02x%02x" % tuple(
-                round(a + (b - a) * f) for a, b in zip((233, 242, 241), (0, 82, 85), strict=True)
+            shade = (
+                "#"
+                + bytes(
+                    round(a + (b - a) * f) for a, b in zip((233, 242, 241), (0, 82, 85), strict=True)
+                ).hex()
             )
             rect = ET.SubElement(
                 group,
@@ -95,7 +98,7 @@ def figure(rows):
             if j == s["largest"]:
                 rect.attrib.update({"data-example": str(j), "stroke": "#c24c0d", "stroke-width": "4"})
             cell = label(
-                group, 338 + 100 * j, y + 32, "", 21, "white" if f >= 0.64 else "#092225", weight="bold"
+                group, 338 + 100 * j, y + 32, 21, "white" if f >= 0.64 else "#092225", weight="bold"
             )
             cell.set("data-count", str(k))
             cell.text = str(k)
@@ -111,6 +114,6 @@ def figure(rows):
         fill="none",
         attrib={"stroke-width": "3"},
     )
-    label(page, 62, height - 18, "", 19, anchor="start").text = "Motor highlighted for the filmed start"
-    label(page, 1095, height - 18, "", 19, anchor="end").text = "Darker cells indicate more starts"
+    label(page, 62, height - 18, 19, anchor="start").text = "Motor highlighted for the filmed start"
+    label(page, 1095, height - 18, 19, anchor="end").text = "Darker cells indicate more starts"
     return ET.tostring(root, encoding="unicode") + "\n"

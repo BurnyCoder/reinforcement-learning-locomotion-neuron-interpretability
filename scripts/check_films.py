@@ -1,5 +1,6 @@
 """Check each hosted MP4 in Chrome, including frame seeking, phone layout and the unit links."""
 
+import json
 import sys
 from pathlib import Path
 
@@ -98,9 +99,10 @@ def main(url):
         page.route("**/*.gif", lambda r: r.abort())
         errors = []
         page.on("pageerror", lambda e: errors.append(str(e)))
-        with page.expect_response(lambda r: r.url.endswith("/data.json")) as response:
-            page.goto(url, wait_until="domcontentloaded")
-        ledger = response.value.json()["ledger"]
+        # Compare rendered values with the local release. Large JSON responses
+        # can be evicted from Chrome's inspector cache before a read.
+        ledger = json.loads(Path("docs/data.json").read_bytes())["ledger"]
+        page.goto(url, wait_until="domcontentloaded")
         h = ledger["holds"]
         buttons = page.locator("#film-options button")
         buttons.first.wait_for(timeout=90000)

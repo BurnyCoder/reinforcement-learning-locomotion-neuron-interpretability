@@ -1315,7 +1315,10 @@ function motorReadout(prefix,clip,dt,jump) {
       dots[j].setAttribute("cy",y(v));
     });
     read.textContent="Computed "+before[i].toFixed(3)+" → used "+level.toFixed(3);
-    cells.forEach((cols,m)=>cols.forEach((cell,j)=>cell.textContent=signed(commands[j][i][m],3)));
+    cells.forEach((cols,m)=>cols.forEach((cell,j)=>{
+      const value=commands[j][i][m];
+      cell.textContent=(value>0?"+":"")+value.toFixed(3);
+    }));
     buttons[0].disabled=i===0;
     buttons[2].disabled=i===n-1;
     [i-1,0,i+1].forEach((target,b)=>buttons[b].onclick=()=>jump(start+target));

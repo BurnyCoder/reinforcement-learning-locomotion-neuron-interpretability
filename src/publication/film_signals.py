@@ -11,6 +11,7 @@ import numpy as np
 
 from locomotion.ant import ACTION_NAMES
 from locomotion.freeze import fingerprint
+from locomotion.runtime import read
 from sustained.design import HOLD, WARM
 
 
@@ -55,10 +56,13 @@ def signals(trace, slot, candidate):
 
 def biggest_changes(root, report):
     """Count first-command changes on every matched start, independent of clip choice."""
+    # The public study summary omits the already verified per-start hashes.
+    # Read the complete manifest so the standalone exporter checks them too.
+    hashes = read(root / "summary.json")["hashes"]
     changes = []
     for i in range(report["n"]):
         path = root / f"{i:03}.npz"
-        if fingerprint(path) != report["hashes"][path.name]:
+        if fingerprint(path) != hashes[path.name]:
             raise ValueError("First decision source changed")
         with np.load(path, allow_pickle=False) as t:
             ref = t["original_actions"][0].astype(float)

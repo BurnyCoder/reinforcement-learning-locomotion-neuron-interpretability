@@ -85,6 +85,8 @@ def test_film_highlight_is_not_assumed_to_be_the_most_frequent_motor():
         root = Path("results") / key
         data = {split: read(root / split / "summary.json") for split in ("replicate", "bearings")}
         data["movies"] = read(root / "movies.json")["clips"]
+        # Both published study readers validate and strip this field before attaching films.
+        data["replicate"].pop("hashes")
         attach(data)
         studies.append(data)
         for j, clip in enumerate(data["movies"]):
