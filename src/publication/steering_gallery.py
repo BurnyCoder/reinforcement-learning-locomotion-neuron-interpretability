@@ -284,9 +284,8 @@ def gallery(holds, posture, car=None, point=None, switch=None, hopper=None, circ
         from .release_notes import paper
 
         report = Results()
-        paper(report, rows)
+        paper(report, rows, "docs")
         report.md[0] = "#" + report.md[0]
-        report.md[-1] = report.md[-1].replace("../docs/", "docs/")
         lines.extend(report.md)
     if timing:
         from .film_arrivals import caption, interpretation

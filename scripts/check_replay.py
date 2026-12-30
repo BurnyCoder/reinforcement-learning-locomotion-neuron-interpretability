@@ -2,6 +2,7 @@
 
 import sys
 from pathlib import Path
+from urllib.parse import parse_qs, urlparse
 
 from playwright.sync_api import sync_playwright
 
@@ -23,6 +24,38 @@ def ready(page, name, split, start):
            return new Set(new Uint32Array(b.buffer)).size;
         }""")
         assert colors > 60, "Flat or empty canvas"
+
+
+def check_chart(page, url, index):
+    """Inspect every link on the standalone plot, then follow both filmed points."""
+    data = {}
+    for clip in index["clips"]:
+        if clip["name"] in ("ant-hip", "ant-left"):
+            data[clip["name"]] = [
+                i
+                for i, arms in enumerate(clip["snapshots"]["replicate"])
+                if all(None not in pair for pair in (arms[0], arms[-1]))
+            ]
+    for name in data:
+        page.goto(url.rstrip("/") + "/film-release.svg", wait_until="domcontentloaded")
+        links = page.locator("svg a")
+        hrefs = links.evaluate_all("nodes=>nodes.map(e=>e.getAttribute('href'))")
+        keys = [parse_qs(urlparse(href).query) for href in hrefs]
+        assert sorted((q["clip"][0], int(q["start"][0])) for q in keys) == sorted(
+            (key, i) for key, starts in data.items() for i in starts
+        )
+        anchor = page.locator(f'svg a[href*="clip={name}"]').last
+        path = urlparse(anchor.get_attribute("href"))
+        start = next(c["start"] for c in index["clips"] if c["name"] == name)
+        assert int(parse_qs(path.query)["start"][0]) == start
+        # A local rehearsal keeps all navigation on the loopback dashboard.
+        if urlparse(url).hostname in ("127.0.0.1", "localhost"):
+            anchor.evaluate("(e,href)=>e.setAttribute('href',href)", "replay.html?" + path.query)
+        anchor.locator("circle").click()
+        ready(page, name, "replicate", start)
+        page.locator("#after").click()
+        assert page.locator("#snapshots").get_attribute("data-now") == "after"
+    print("Verified", len(keys), "release chart links and both filmed replays.")
 
 
 def check(url):
@@ -102,6 +135,8 @@ def check(url):
             page.set_viewport_size({"width": w, "height": 920})
             assert page.evaluate("document.documentElement.scrollWidth") == w
             page.screenshot(path=f"artifacts/replay-{w}.png", full_page=True)
+        page.set_viewport_size({"width": 1120, "height": 730})
+        check_chart(page, url, index)
         assert not errors, errors
         print("Verified cameras, both release snapshots, early arrival, six layouts and deep links.")
         browser.close()

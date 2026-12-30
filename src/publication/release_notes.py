@@ -1,6 +1,7 @@
 """Describe the actual motion of the filmed bodies as their controllers resume."""
 
 from .film_release import AFTER, RELEASE
+from .hold_gallery import SITE
 
 # Report physical coordinates rather than reorienting them to look like test scores.
 LABELS = {
@@ -130,11 +131,18 @@ def table(rows):
 
 def explanation(rows):
     """Distinguish between a persisting gap and a continuing intervention."""
-    hip = next(row["clip"]["release"]["summary"] for row in rows if row["name"] == "hip")
-    if not hip["gap"][0] < 0 < hip["gap"][1]:
-        raise ValueError("Revisit the hip reversal")
-    return (
-        "The average hip angle difference changes sign, while the forward distance gap grows. "
+    measures = {row["name"]: row["clip"]["release"]["summary"] for row in rows}
+    example = ""
+    if "hip" in measures and "delay" in measures:
+        if not (
+            measures["hip"]["gap"][0] < 0 < measures["hip"]["gap"][1]
+            and measures["delay"]["change"] < 0
+        ):
+            raise ValueError("Revisit the hip reversal and forward lag")
+        example = (
+            "The average hip angle difference changes sign, while the forward distance gap grows. "
+        )
+    return example + (
         "Once the hold ends, the same controller sees different poses, speeds and distances to the goal. "
         "These two frames cannot tell us how long a difference lasts or what caused it to persist."
     )
@@ -148,19 +156,29 @@ READING = (
     "Change is the later gap minus the gap at release."
 )
 LIMITS = (
-    "Only pairs still recorded at both times enter either column. A frozen arrival frame supplies no later observation. "
-    "The intervals resample complete starts and describe each change separately. The comparison was chosen after viewing "
+    "Only pairs recorded at both times enter either column. A frozen arrival frame supplies no later observation. "
+    "The intervals use 10,000 paired bootstrap resamples and describe each change separately. "
+    "The comparison was chosen after viewing "
     "the films. It leaves the original tests and ranking unchanged."
 )
 
 
-def paper(r, rows):
+def paper(r, rows, docs="../docs"):
     """Reuse the gallery values in both the text report and typeset manuscript."""
     r.section(TITLE)
     r.text(READING)
+    if {"hip", "left"} <= {row["name"] for row in rows}:
+        from .release_plot import description
+
+        link = SITE + "film-release.svg"
+        r.md.append(
+            f"[![Each dot is a paired start. Gold marks the hip reversal and leftward path shown in the films.]({docs}/film-release.svg)]({link})"
+        )
+        r.md.append(description() + f" [Open the chart and select a dot to replay its start.]({link})")
+        r.typ.append(f'#figure(image("{docs}/film-release.svg",width:100%),caption:[{description()}])')
     r.table(*table(rows))
     r.text(explanation(rows))
     r.text(LIMITS)
     r.md.append(
-        "[How the snapshots were measured](../docs/video-evidence.md#what-happens-after-release)"
+        f"[How the snapshots were measured]({docs}/video-evidence.md#what-happens-after-release)"
     )

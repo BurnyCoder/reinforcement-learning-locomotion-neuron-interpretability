@@ -231,6 +231,7 @@ def render(base, root, data):
         posture = data["ledger"].get("posture", {})
         if h.get("timing") and posture.get("timing"):
             from .arrival_strip import figure
+            from .release_plot import figure as release_plot
             from .replay import export
             from .steering_gallery import ordered
 
@@ -244,6 +245,9 @@ def render(base, root, data):
             rows = ordered(h, posture)
             (base / "docs/film-arrivals.svg").write_text(figure(rows), encoding="utf-8", newline="\n")
             (base / "docs/film-commands.svg").write_text(commands(rows), encoding="utf-8", newline="\n")
+            (base / "docs/film-release.svg").write_text(
+                release_plot(rows), encoding="utf-8", newline="\n"
+            )
     if panel := data.get("language", {}).get("panel"):
         from .reader_display import pattern_chart
 
