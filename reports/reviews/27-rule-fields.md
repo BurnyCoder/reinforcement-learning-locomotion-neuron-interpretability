@@ -33,3 +33,7 @@ On the [locked pairs](../../results/rule-fields/hopper/summary.json), the names 
 ## Walker before test
 
 I checked the [literal field inventory](../../results/rule-fields/walker/freeze.json) against the [saved writer outputs](../../results/transfer/walker/language/write/). It covers both native and rotated descriptions. Some rules name no field by its exact identifier. Keep those rules in the denominator with chance credit, and preserve the original discovery signs. This check is descriptive. Swimmer remains the prespecified policy for this comparison. The [reader calibration failure](../../results/transfer/walker/language/calibrate/calibration.json) is a separate limitation.
+
+## Walker results
+
+The [scored field test](../../results/rule-fields/walker/summary.json) has slightly higher native accuracy than shuffling the input lists within layers. Its interval includes zero. A uniform choice across all inputs had higher accuracy than the assigned lists in both bases. The native minus rotation contrast is also uncertain. These are descriptive estimates, separate from the [failed language reader](../../results/transfer/walker/audit/reader.json) and from the prespecified Swimmer question. In particular a field missing from the literal text can still be described in other words.

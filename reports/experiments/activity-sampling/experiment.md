@@ -15,6 +15,7 @@ Start with the neurons whose sampled discovery responses were exactly constant. 
 | PointMass | 221 | 0 | 0 | 0 | 0 | 0 |
 | Swimmer | 0 | 0 | 0 | 0 | 0 | 0 |
 | Hopper | 100 | 4 | 4 | 0 | 4 | 4 |
+| Walker | 0 | 0 | 0 | 0 | 0 | 0 |
 
 Each cell below gives sampled observations / all recorded observations. Trips ending at reset contribute their initial observation. Long trips contribute more to these counts.
 
@@ -26,6 +27,7 @@ Each cell below gives sampled observations / all recorded observations. Trips en
 | PointMass | 8,192 / 256,000 | 4,096 / 128,000 | 8,192 / 256,000 |
 | Swimmer | 8,192 / 256,000 | 4,096 / 128,000 | 8,192 / 256,000 |
 | Hopper | 8,192 / 256,000 | 4,096 / 128,000 | 8,192 / 256,000 |
+| Walker | 8,192 / 309,133 | 4,096 / 154,740 | 8,192 / 309,351 |
 
 This retrospective check leaves every original score and exclusion in place. A quiet sample cannot establish inactivity on other inputs. A single departure does not show that the neuron controls movement.
 

@@ -374,10 +374,11 @@ def sections(data):
             "the Ant displacement. Intervals use whole starts."
         )
     if any(item.get("primary") for item in data["transfer"]):
-        from .compare_plot import CAPTION
+        from .compare_plot import CAPTION, overview
 
         result.md.append(f"![{CAPTION}](../docs/policies.svg)\n\n{CAPTION}")
         result.typ.append(f'#figure(image("../docs/policies.svg",width:100%),caption:[{CAPTION}])')
+        overview(result, data)
     for row, detail in zip(rows, data["transfer"], strict=True):
         if row["key"] != detail["key"]:
             raise ValueError("Mixed transfer tables")
