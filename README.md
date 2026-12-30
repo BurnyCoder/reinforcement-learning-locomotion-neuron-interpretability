@@ -6,6 +6,8 @@ We test these possibilities in [Farama's GoalReachAnt](https://github.com/Farama
 
 The controllers have already learned from rewards. We keep their weights fixed. Across the [planned agents](reports/runs.md) we ask how much of a learned movement strategy can be described, predicted, changed and eventually reconstructed.
 
+The same foot can rise on one walk and fall on another. Our [follow-up test](reports/foot-goal-protocol.md) asks what happens when we put Ant back in exactly the same pose and move only the target.
+
 **[Watch Ant change its gait](https://burnycoder.github.io/reinforcement-learning-locomotion-neuron-interpretability/ant-highlights.mp4).** Holding different neurons made Ant veer left, crouch or change the angle of a hip. A stronger intervention, twice the largest activation we saw while it was walking normally, raised a foot or tilted its torso. The foot rose while the rest of the body stayed close to the ground. Separate attempts to increase whole-body clearance or make Ant tip over [failed their tests](reports/experiments/ant-posture/experiment.md).
 
 The target direction mattered. With targets all around Ant, the lower stance and hip change remained clear on average. The tilt weakened, and the leftward shift and foot lift became uncertain. Some edits moved several body parts at once. These [experiments](reports/ant-posture-protocol.md) show what we can change in this one trained controller. They leave open how it uses those neurons during ordinary walking.

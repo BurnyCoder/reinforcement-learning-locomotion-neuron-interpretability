@@ -8,6 +8,8 @@ The corrected [discovery](../results/ant-sb3/discovery/summary.json), [validatio
 
 ## Run order
 
+The [foot and target comparison](foot-goal-protocol.md) adds one independent supplementary run on the frozen Ant. Use the existing CPU reference actor for exact single-observation replay. Cross two warm-ups, two current directions and all intervention arms within each fresh reset. No RL training or additional language inference is involved.
+
 **PointMass addition.** After qualifying the agent and collecting its natural discovery data, use the [separate deflection protocol](point-hold-protocol.md). Verify identity on the simulator, screen all units at their observed maxima, fix two directions, then check those directions and both sets of controls on new resets. The geometry test has its own seeds and does not change the transfer comparison or the order of the later policies.
 
 **Additional priority after MountainCar ARS.** The [sustained Ant protocol](ant-clamp-protocol.md) adds an all-neuron clamp screen, independent confirmation with matched units and directions, varied goal headings, and synchronized films from archived motion. The existing five-step transfer and all original neuron and circuit studies retain their own seeds, estimands and status.
