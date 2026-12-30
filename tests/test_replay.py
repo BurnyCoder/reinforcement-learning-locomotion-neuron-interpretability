@@ -72,6 +72,5 @@ def test_no_silent_overflow_or_invalid_frames():
     for value in (np.nan, np.inf, 1e6, -1e6):
         with pytest.raises(ValueError):
             encode(np.full((1, 15, 3), value))
-    with closing(Ant()) as ant:
-        with pytest.raises(ValueError):
-            geometry(ant.env, np.zeros((1, 15)))  # zero quaternion
+    with closing(Ant()) as ant, pytest.raises(ValueError):
+        geometry(ant.env, np.zeros((1, 15)))  # zero quaternion
