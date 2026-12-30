@@ -8,6 +8,8 @@ The films each show one start chosen for a typical movement. The viewer lets you
 
 ## A first comparison
 
+Open the [hip example](https://burnycoder.github.io/reinforcement-learning-locomotion-neuron-interpretability/replay.html?clip=ant-hip). Toggle **Release** and **+0.25 s**. The orange angle starts below teal and crosses above it. The highlighted column shows the angle at the displayed instant. The values immediately below the robots summarize the earlier hold. If a body has already arrived, its panel freezes and the later cell says **Ended**. See [both examples across starts](https://burnycoder.github.io/reinforcement-learning-locomotion-neuron-interpretability/film-release.svg) and [how the readings were checked](../reports/reviews/38-ant-release.md).
+
 Choose **Lower torso** and switch to the side camera. Orange spreads its legs and lowers its body. The camera follows horizontal travel. The ground stays at a fixed height for the side view. The numbers under the bodies show mean height over the hold, even when you pause at another time. Drag the timeline to see how quickly the low stance develops. Use **Play** to watch the robot walk again after release.
 
 Now choose **Foot 1 lift**. The gold ring follows the same foot in each panel. In the [filmed start](https://burnycoder.github.io/reinforcement-learning-locomotion-neuron-interpretability/replay.html?clip=ant-foot), orange lifts that foot more on average. Change **Target directions** to **Full circle**. Select dots above and below zero and compare the paths. The [example links](../README.md#l1-u165--foot-1-lift) include both extremes and a trial closest to the median. Body poses also vary across starts. A reversal alone cannot isolate goal direction as the cause.

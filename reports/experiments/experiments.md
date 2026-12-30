@@ -1,5 +1,7 @@
 # Experiment index
 
+- [What the Ant films show after release](film-release/experiment.md) compares the same two moments across the archived starts. This descriptive comparison reuses the recorded movement tests. [Lessons](film-release/learnings.md).
+
 - [Hopper speed from start to finish](hopper-hold/experiment.md) compares whole-trip suppression with the intact policy, individual peers and random directions. [Lessons](hopper-hold/learnings.md).
 
 - [Sustained Ant interventions](ant-hold/experiment.md) use new starts for a longer edit and separate control arms. [Lessons](ant-hold/learnings.md).
