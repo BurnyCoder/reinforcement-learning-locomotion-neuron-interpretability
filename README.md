@@ -6,7 +6,7 @@ We test these possibilities in [Farama's GoalReachAnt](https://github.com/Farama
 
 The controllers have already learned from rewards. We keep their weights fixed. Across the [planned agents](reports/runs.md) we ask how much of a learned movement strategy can be described, predicted, changed and eventually reconstructed.
 
-**Can a shorter calculation keep the same behavior?** The [first circuit test](reports/ars-circuit-protocol.md) starts with the smallest MountainCar controller. A replacement has to match its motor commands, get the car to the flag and preserve how the car responds when we change the same internal signal. A short rule can solve the hill climb while failing the last check.
+**Can a shorter calculation keep the same behavior?** The [first circuit test](reports/ars-circuit-protocol.md) starts with the smallest MountainCar controller. A replacement has to match its motor commands, get the car to the flag and preserve how the car responds when we change the same internal signal. A short rule can solve the hill climb while failing the last check. [Reproduce the comparison](docs/ars-circuit.md).
 
 The same foot can rise on one walk and fall on another. [Watch the same body try both targets](https://burnycoder.github.io/reinforcement-learning-locomotion-neuron-interpretability/goal-switch.html). Holding one neuron high raised the marked foot on average when the goal was east. With the goal to the south the whole body crouched, bringing all four feet closer to the floor. [See the paired test and its limits](reports/experiments/foot-goal/experiment.md).
 

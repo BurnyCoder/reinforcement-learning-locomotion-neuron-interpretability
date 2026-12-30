@@ -40,6 +40,9 @@ def measure(stage, arguments, period=10):
     elif stage == "foot-goal":
         root, entry = Path("results/foot-goal"), ["-I", "scripts/foot_goal.py"]
         stage, period = arguments[0], 2
+    elif stage == "ars-circuit":
+        root, entry = Path("results/ars-circuit"), ["-I", "scripts/ars_circuit.py"]
+        stage, period = arguments[0], 3
     elif stage == "car-hold":
         root, entry = Path("results/car-hold"), ["-I", "scripts/car_hold.py"]
         stage, period = arguments[0], 2
