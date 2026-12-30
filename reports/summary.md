@@ -579,6 +579,10 @@ Each curve shows the fraction of runs that reached the target by that point on t
 
 The foot-lift clip ends with orange still short of the goal. Across all 128 starts, 102 reached it with that edit. Half had arrived by 5.50 s, compared with 3.40 s without the edit. We chose the clip for a typical change in foot height. Its ending was less common.
 
+On the additional full-circle starts, the same intervention increased mean foot height on 29 trials and decreased it on 35. Both body pose and target bearing vary across trials. Comparing two such starts cannot determine the effect of target bearing in isolation.
+
+[Replay the recorded starts](https://burnycoder.github.io/reinforcement-learning-locomotion-neuron-interpretability/replay.html?clip=ant-foot) · [Pose checks](reviews/31-ant-replay.md)
+
 ## Transfer to other policies
 
 These are descriptive tests on different controllers and tasks. A transfer swap copies one response from another state of the same intact trip. The command projection measures movement toward that state's bounded motor command. The controller continues from the recipient's unchanged physical state. This quantity has different units from the Ant displacement. Intervals use whole starts.

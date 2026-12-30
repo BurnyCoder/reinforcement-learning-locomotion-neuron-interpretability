@@ -6,7 +6,7 @@ the published raw results. See docs/video-evidence.md for tie breaking.
 """
 
 from .car_control import showcase as car_showcase
-from .clip_notes import describe_clip, guide
+from .clip_notes import describe_clip, foot_cases, guide
 from .hold_gallery import SITE
 from .holds import heading, unit
 from .posture import label, level
@@ -166,7 +166,10 @@ def gallery(holds, posture, car=None, point=None):
     timing = holds and posture and holds.get("timing") and posture.get("timing")
     if timing:
         lines.append(
-            "[How typical was the ending?](#how-typical-was-the-ending) Compare arrival times across all starts."
+            f"**[Replay any Ant start in 3D]({SITE}replay.html)** · [How typical was the ending?](#how-typical-was-the-ending) · [How the replays work](docs/replay.md)\n\n"
+            "Choose a movement and a start, or select a dot below the replay. The camera opens at release. "
+            "Press **Play** to watch from the beginning. Try the side view for height and the overhead view for turning. "
+            "The full-circle trials have two panels because they compared only the original and the held neuron."
         )
     table = [
         "| Movement | Neuron | Hold level | Narrow sector | Full circle | Arrived with edit / original |",
@@ -208,9 +211,11 @@ def gallery(holds, posture, car=None, point=None):
                     f"**{verdict}.**{warning} {support(row)}",
                     describe_clip(row),
                     f"[![{title}. Original, matched random change and held neuron on the same Ant start.](docs/{clip['name']}.gif)]({url})",
-                    f"[MP4]({url}) · [Inspect this trial]({explorer}) · [Recorded start {clip['start']:03d}]({clip['path']})",
+                    f"[MP4]({url}) · [Inspect this trial]({explorer}) · [Replay other starts]({SITE}replay.html?clip={clip['name']}) · [Recorded start {clip['start']:03d}]({clip['path']})",
                 ]
             )
+            if row["name"] == "foot" and timing:
+                lines.append(foot_cases(posture["bearings"], row["slot"]))
             table.append(
                 f"| {row['title']} | {unit(c)} | {row['level']} | {interval(row['narrow'], c)} | "
                 f"{interval(row['broad'], c)} | {row['arrival']:.1%} / {row['baseline']:.1%} |"

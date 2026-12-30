@@ -1,0 +1,40 @@
+# Replay every Ant intervention shown in the gallery
+
+[Open the replay viewer](https://burnycoder.github.io/reinforcement-learning-locomotion-neuron-interpretability/replay.html) · [Watch the original films](../README.md#steering-videos-by-strength-of-evidence) · [Check the recordings](../results/ant-replay/audit.json)
+
+The films each show one start chosen for a typical movement. The viewer lets you choose any start from the main replication or the additional full-circle check. It uses the original body positions, including falls and misses. Changing the camera does not run the policy again.
+
+[![The recorded crouch comparison at release, with the selected start highlighted in the distribution](replay-screen.png)](https://burnycoder.github.io/reinforcement-learning-locomotion-neuron-interpretability/replay.html?clip=ant-crouch)
+
+## A first comparison
+
+Choose **Lower torso** and switch to the side camera. Orange spreads its legs and lowers its body. The camera follows horizontal travel. The ground stays at a fixed height for the side view. The numbers under the bodies show mean height over the hold, even when you pause at another time. Drag the timeline to see how quickly the low stance develops. Use **Play** to watch the robot walk again after release.
+
+Now choose **Foot 1 lift**. The gold ring follows the same foot in each panel. In the [filmed start](https://burnycoder.github.io/reinforcement-learning-locomotion-neuron-interpretability/replay.html?clip=ant-foot), orange lifts that foot more on average. Change **Target directions** to **Full circle**. Select dots above and below zero and compare the paths. The [example links](../README.md#l1-u165--foot-1-lift) include both extremes and a trial closest to the median. Body poses also vary across starts. A reversal alone cannot isolate goal direction as the cause.
+
+## Reading the evidence
+
+- **Time.** The opening frame shows release. Play from there to start at the initial pose. After seeking, Play resumes at the chosen point. A branch freezes at its first hit. A miss remains visible until the observation limit. Each frame corresponds to a recorded simulator decision. Playback never interpolates a pose.
+- **Colors.** Teal is the original. Orange holds the named activation. Purple is the first matched random direction from the same start. The main test also used other random directions and matched neurons. The broad-direction check recorded just the original and the held neuron. The [arrival chart](video-evidence.md#time-to-goal) uses every random draw from the main test.
+- **Coordinates.** All camera views use the original goal direction as screen right. The map has a fixed scale within a trial. Its square is the initial torso position. The disk is the target at the actual arrival radius. The arrow shows the torso's local X axis. A body can face one way and travel another.
+- **Effect.** The vertical axis uses the sign chosen before replication. A positive value means the named motion increased in the proposed direction. For a lower stance, less progress, a rightward shift or a decrease in hip angle, this reverses the sign of the physical difference. Only the selected start is gold. Selectors and previous or next buttons also reach coincident dots.
+- **Scope.** The title's verdict always refers to the [main path test](../reports/ant-clamp-protocol.md) or [main posture test](../reports/ant-posture-protocol.md). A selected start alone cannot establish that verdict. Full-circle trials are descriptive. No effect is a claim of a unique biological role or invariance across checkpoints.
+
+## How it works
+
+The [exporter](../src/publication/replay.py) restores each saved position vector in the [original Ant geometry](https://github.com/Farama-Foundation/Gymnasium/blob/v0.29.1/gymnasium/envs/mujoco/assets/ant.xml). [MuJoCo's position calculation](https://mujoco.readthedocs.io/en/2.3.7/APIreference/APIfunctions.html#mj-fwdposition) gives the torso and capsule transforms without stepping the dynamics. The warmup ends at the starting pose of each branch. The exporter includes that pose once. It packs the sphere center, distal endpoint of each capsule and torso arrow endpoints as signed coordinates with the [index](poses/index.json) scale. The [reader](replay.js) decodes them with [DataView](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/DataView/getInt16) and follows elapsed time with [requestAnimationFrame](https://developer.mozilla.org/en-US/docs/Web/API/Window/requestAnimationFrame). Slow displays can skip frames during playback. Drag the slider for individual decisions.
+
+The [camera](replay-draw.js) uses orthographic projection and orders whole limb segments by depth. Overlapping segments, the arrow, markers and shadows are schematic. The original MP4s use MuJoCo's renderer. Display coordinates are rounded. All outcome labels use full-precision measurements from the [path](../results/ant-hold/replicate) and [posture](../results/ant-posture/replicate) records. The [review](../reports/reviews/31-ant-replay.md) describes the separate analytic check.
+
+## Reproduce
+
+After [installation](../README.md), regenerate all reports with `uv run --frozen python run.py report`. To verify the viewer independently, run these commands from the repository root in PowerShell.
+
+```powershell
+$env:PYTHONPATH = 'src'
+uv run --frozen python -m publication.replay_audit
+uv run --frozen pytest -q tests/test_replay.py tests/test_replay_archive.py
+uv run --frozen python scripts/dashboard.py
+```
+
+Open [the local viewer](http://127.0.0.1:18436/replay.html) or use another terminal to run `uv run --isolated --no-project --with playwright python scripts/check_replay.py` with Chrome installed. The [browser checks](../scripts/check_replay.py) write screenshots under `artifacts/`.

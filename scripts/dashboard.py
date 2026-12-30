@@ -86,10 +86,25 @@ def current():
 
 
 if __name__ == "__main__":
+    from sustained.design import COUNTS
+
     load_dotenv(".env")
     # Keep an explicit allowlist. The published clips are static and contain no local logs.
     for name in MOVIES:
         dashboard.PUBLIC[name + ".png"] = "image/png"
+    dashboard.PUBLIC.update(
+        {
+            "replay.html": "text/html",
+            "replay.css": "text/css",
+            "replay.js": "text/javascript",
+            "replay-draw.js": "text/javascript",
+            "poses/index.json": "application/json",
+        }
+    )
+    for study in ("ant-posture", "ant-hold"):
+        for phase in ("replicate", "bearings"):
+            for start in range(COUNTS[phase]):
+                dashboard.PUBLIC[f"poses/{study}-{phase}-{start:03d}.json"] = "application/json"
     dashboard.Dashboard = Player
     dashboard.monitor = current
     dashboard.serve()

@@ -675,6 +675,7 @@ def evidence(data):
             illustrations(r, posture)
         if holds and holds.get("timing") and posture.get("timing"):
             from .film_arrivals import caption, interpretation
+            from .hold_gallery import SITE
             from .steering_gallery import ordered
 
             r.section("When did the filmed interventions reach the goal?")
@@ -683,6 +684,18 @@ def evidence(data):
                 f'#figure(image("../docs/film-arrivals.svg", width: 100%), caption: [{caption()}])'
             )
             r.text(interpretation(ordered(holds, posture)))
+            wide = posture["bearings"]
+            foot = next(i for i, row in enumerate(wide["outcomes"]) if row["name"] == "foot")
+            changes = np.asarray(wide["values"])[:, foot, 0]
+            r.text(
+                f"On the additional full-circle starts, the same intervention increased mean foot height "
+                f"on {sum(changes > 0)} trials and decreased it on {sum(changes < 0)}. "
+                "Both body pose and target bearing vary across trials. Comparing two such starts cannot "
+                "determine the effect of target bearing in isolation."
+            )
+            replay = SITE + "replay.html?clip=ant-foot"
+            r.md.append(f"[Replay the recorded starts]({replay}) · [Pose checks](reviews/31-ant-replay.md)")
+            r.typ.append(f'#link("{replay}")[Replay the recorded starts in 3D]')
     if data.get("transfer"):
         from .transfer import sections
 

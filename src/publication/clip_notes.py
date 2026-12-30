@@ -9,6 +9,28 @@ import numpy as np
 
 from sustained.design import HOLD, WARM
 
+from .hold_gallery import SITE
+
+
+def foot_cases(bearings, slot):
+    """Include both signs, with the original reset order breaking ties in the median."""
+    shifts = np.array([start[slot][0] for start in bearings["values"]], dtype=float)
+    if not (shifts.min() < 0 < shifts.max()) or len(shifts) != bearings["n"]:
+        raise ValueError("Check the foot examples against the broader starts")
+    link = SITE + "replay.html?clip=ant-foot&set=bearings&start="
+    examples = [
+        ("Lowest", shifts.argmin()),
+        ("Nearest the median", np.argmin(np.abs(shifts - np.median(shifts)))),
+        ("Highest", shifts.argmax()),
+    ]
+    return (
+        f"**What if the goal moves?** With targets around the full circle, the same edit raised the marked foot "
+        f"on {(shifts > 0).sum()} starts and lowered it on {(shifts < 0).sum()}. "
+        "Compare the middle of the distribution with both extremes. The numbers are changes in mean foot height. "
+        "These starts also differ in body pose.\n\n"
+        + " · ".join(f"[{title} ({shifts[i]:+.3f})]({link}{i})" for title, i in examples)
+    )
+
 
 def seconds(clip):
     """The two exporters name the simulation time step differently."""

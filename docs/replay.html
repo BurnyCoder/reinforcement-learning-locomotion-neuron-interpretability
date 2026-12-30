@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Replay an Ant trial · Locomotion and neural computation</title>
+  <link rel="stylesheet" href="replay.css">
+  <script defer src="replay-draw.js"></script>
+  <script defer src="replay.js"></script>
+</head>
+<body>
+  <main>
+    <nav><a href="./#posture">← Neuron explorer</a><span>GoalReachAnt / Motion archive</span>
+      <a id="source">Raw poses ↗</a><a id="movie">Original film ↗</a></nav>
+    <header>
+      <div><p id="unit"></p><h1 id="title">Replay an Ant trial</h1></div>
+      <p id="verdict"></p>
+    </header>
+    <p id="guide"></p>
+    <div class="filters">
+      <label>Movement<select id="clip"></select></label>
+      <label>Target directions<select id="split"><option value="replicate">Main test · narrow sector</option>
+        <option value="bearings">Additional test · full circle</option></select></label>
+      <div><label for="start">Start</label><div class="switch">
+        <button id="prev" aria-label="Previous start">←</button><select id="start"></select>
+        <button id="next" aria-label="Next start">→</button></div></div>
+      <label>Camera<select id="camera"><option value="angle">Angled</option>
+        <option value="top">Overhead</option><option value="side">Side</option></select></label>
+      <button id="as-filmed">Filmed start</button>
+    </div>
+    <p id="message" role="status">Reading the saved trial…</p>
+    <section id="player" aria-label="Recorded motion" hidden>
+      <div id="scenes"></div>
+      <div class="timeline">
+        <button id="play" type="button">▶ Play</button>
+        <label id="speed-label"><span>Speed</span><select id="speed" aria-label="Playback speed">
+          <option value=".25">0.25×</option><option value=".5" selected>0.5×</option><option value="1">1×</option>
+        </select></label>
+        <div id="track"><input type="range" id="step" min="0" step="1" value="0" aria-label="Simulation step"></div>
+        <output id="time" for="step"></output>
+        <div class="jump"><button id="hold">Hold starts</button><button id="release">Release</button><button id="end">End</button></div>
+      </div>
+    </section>
+    <div class="info" id="outcome" hidden>
+      <article>
+        <h2>Path to the goal</h2>
+        <p id="heading"></p>
+        <canvas id="map" width="1040" height="340" aria-label="Paths through the current step, with the goal to the right"></canvas>
+        <p>The square is the start and the gold disk is the target. Each camera follows the torso. The map stays fixed.</p>
+      </article>
+      <article>
+        <div class="row"><h2 id="metric"></h2><strong id="delta"></strong></div>
+        <p id="meaning"></p>
+        <div id="cases"></div>
+        <p id="distribution"></p>
+      </article>
+    </div>
+    <footer>
+      <h2>What this replay shows</h2>
+      <p id="method"></p>
+      <p>These are 3D projections of recorded body positions. The gold arrow follows the torso’s X axis.
+        All panels share the starting pose, target and simulation clock. Each freezes on arrival or at the time limit.
+        Lowering the torso, shifting a path or changing a joint angle can happen together. An edit that moves a leg
+        does not establish that the neuron controls only that leg.</p>
+      <p><a id="method-link">Geometry and selection checks ↗</a> · <a id="back">Compare the original film and all arrival times ↗</a></p>
+    </footer>
+  </main>
+</body>
+</html>

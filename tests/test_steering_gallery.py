@@ -93,6 +93,8 @@ def test_each_example_opens_its_own_study_and_recording():
         clip = row["clip"]
         (line,) = [line for line in text.splitlines() if clip["path"] in line]
         assert f"?clip={clip['name']}#{row['source']})" in line
+        assert f"replay.html?clip={clip['name']})" in line
         assert f"Recorded start {clip['start']:03d}" in line
         assert f"{clip['name']}.mp4" in line
-    assert text.count("?clip=") == len(old["movies"]) + len(new["movies"])
+    expected = len(old["movies"]) + len(new["movies"])
+    assert text.count("[Inspect this trial]") == text.count("[Replay other starts]") == expected

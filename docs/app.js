@@ -1285,6 +1285,7 @@ function showPosture(h) {
         for (const point of plot.querySelectorAll("circle")) point.classList.toggle("picked",+point.dataset.reset===i);
         put("post-point","Start "+i+"  ·  "+format(scores[i])+(k!==3 && i===clip.start?"  ·  Movie example":""));
         $("post-record").href=raw+phase+"/"+String(i).padStart(3,"0")+".npz";
+        $("post-replay").href="replay.html?"+new URLSearchParams({clip:clip.name,set:phase,start:i});
       }
       scores.forEach((value,i)=>{
         const dot=svg(plot,"circle",{cx:x(i),cy:y(value),r:4.6,fill:k===3?"#63539b":"#007464","data-reset":i});
@@ -1336,6 +1337,7 @@ function plotTrials(h, j, clip, suffix) {
     active.classList.add("picked");
     active.parentNode.append(active);
     $("film-observation").href = raw + key + "/" + String(i).padStart(3,"0") + ".npz";
+    $("film-replay").href="replay.html?"+new URLSearchParams({clip:clip.name,set:key,start:i});
     put("film-point","Start " + i + "  ·  Goal at " + signed(angle,1) + "°  ·  Change " +
       signed(d[j],2) + suffix + (key==="replicate" && i===clip.start ? "  ·  Shown in the film" : ""));
   }
