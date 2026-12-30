@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>What did the smaller car learn? · MountainCar</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="replay.css">
+  <link rel="stylesheet" href="ars-replay.css">
+  <script defer src="ars-replay.js"></script>
+</head>
+<body>
+<main>
+  <nav><span>HYPERCURIOUS LAB · MOUNTAINCAR</span>
+    <a href="./#car-movie">Earlier steering study</a>
+    <a href="./?example=car-ars.8#rule-fields">Qwen’s original explanation</a>
+    <a href="ars-suppression.mp4">Full video ↗</a>
+    <a href="https://github.com/BurnyCoder/reinforcement-learning-locomotion-neuron-interpretability/blob/main/reports/experiments/ars-circuit/experiment.md">Methods and controls ↗</a>
+  </nav>
+  <header>
+    <div><p id="unit">ONE INTERVENTION · TWO CONTROLLERS</p><h1>What did the smaller car learn?</h1></div>
+    <p id="verdict"></p>
+  </header>
+  <p id="guide">Read across each row. Both cars start with the same position and velocity. On the right we silence a single response from this decision onward. The top row uses the trained network. The bottom row uses three short rules fitted to its responses. Watch how many swings each car needs to reach the red flag.</p>
+  <div id="options">
+    <label>Starting state<select id="pick" disabled></select></label>
+    <button id="typical" disabled>Filmed visit</button>
+    <button id="other" disabled>Other visit</button>
+    <button id="reverse" disabled>Reversed example</button>
+    <button id="miss" disabled>Time limit</button>
+  </div>
+  <p id="message" role="status">Loading the recorded comparisons…</p>
+  <div id="player" aria-busy="true">
+    <div class="timeline">
+      <button id="play">Play</button>
+      <button id="rewind">Start</button>
+      <input id="track" type="range" min="0" max="1" value="0" aria-label="Decisions since the shared state">
+      <output id="time" for="track"></output>
+      <select aria-label="Playback speed" id="speed"><option value="0.25">¼ speed</option><option value="0.5">½ speed</option><option value="1" selected>Film speed</option><option value="2">2× speed</option></select>
+    </div>
+    <div id="panels"></div>
+  </div>
+  <div id="jumps"></div>
+  <p id="comparison"></p>
+  <p class="note">The push is the next motor command. Positive means right. Velocity shows which way the car is actually moving. At the flag or the original time limit, the car freezes and has no next push. The clock counts decisions since this visit. A longer trip can include a timeout.</p>
+  <section class="spread">
+    <div class="row"><h2>How unusual is this visit?</h2><a id="raw">Recorded motor commands ↗</a></div>
+    <p id="distribution"></p>
+    <canvas id="dots" width="1300" height="215" aria-label="Select a ranked difference between the two delays"></canvas>
+    <p class="note">Select any bar to load its visit. The marker follows the selected pair. A value above zero means silencing the rule delayed the smaller car more than silencing the original neuron delayed the trained car. Negative values mean the reverse. Each start contributes two visits. The confidence interval keeps them together.</p>
+  </section>
+  <section class="spread">
+    <h2>What changed inside the replacement?</h2>
+    <p>One rule looks at signed velocity alone. Moving faster to the left gives it a larger output, which adds a leftward push through a negative weight. Silencing this rule removes that contribution. The other rules still respond to position and velocity. Later commands therefore include feedback from earlier movement.</p>
+    <p id="rule"></p>
+    <p class="note">The value here is computed on the orange car’s own state in the bottom row. The original controller can use position as well as velocity. Coinciding signs on these tests do not establish that the models have the same internal mechanism.</p>
+    <a href="https://github.com/BurnyCoder/reinforcement-learning-locomotion-neuron-interpretability/blob/main/results/ars-circuit/freeze.json">Inspect the exact rules and readout ↗</a>
+  </section>
+</main>
+</body>
+</html>

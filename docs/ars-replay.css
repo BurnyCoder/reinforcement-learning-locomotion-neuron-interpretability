@@ -1,0 +1,33 @@
+/* Keep both versions on the same clock, including on narrow screens. */
+#options,#jumps{display:flex;align-items:end;gap:8px;flex-wrap:wrap;margin:15px 0}
+#options label{flex:1;min-width:220px}
+#pick{font-family:var(--mono)}
+#message{font-size:1rem}
+#panels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-top:8px}
+.tile{border-radius:8px;background:#193840;min-width:0;overflow:hidden}
+.tile h2,.tile p{padding:8px 14px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:4px 12px;color:var(--accent);font-size:1.04rem}
+.tile h2{border-top:4px solid var(--accent)}
+.tile span{font-size:.92rem;font-weight:500;color:#e3eeee}
+.tile canvas{height:clamp(170px,20vh,260px)}
+.tile p{font:600 .94rem var(--mono)}
+.tile p span{font:inherit}
+#jumps button{font:600 .88rem/1.3 "Segoe UI",sans-serif}
+#comparison,.spread h2{font-size:1.22rem;line-height:1.36;font-weight:650}
+#comparison{margin:12px 0 7px}
+.note{color:var(--muted);max-width:106ch;font-size:.95rem}
+.spread{background:white;border:1px solid var(--rule);border-radius:12px;padding:20px;margin-top:20px}
+.spread p{margin:10px 0}
+#dots{cursor:pointer;width:100%;height:185px}
+#rule{font-family:var(--mono);background:#f3f6f7;border-radius:6px;padding:10px}
+@media(min-width:1220px){#options label{max-width:390px}#guide{max-width:112ch}}
+@media(max-width:760px){
+ #options label{flex-basis:100%}
+ #options button,#jumps button{flex:1 1 43%;padding:5px;font-size:.87rem}
+ .tile h2,.tile p{padding:6px 7px;font-size:.86rem}
+ .tile h2 span,.tile p span{font-size:.76rem}
+ .tile p{font-size:.75rem}
+ .tile canvas{height:clamp(98px,27vw,170px)}
+ .spread{padding:12px}
+ #comparison,.spread h2{font-size:1.08rem}
+}
+@media(max-width:385px){.tile h2{font-size:.73rem}.tile h2 span{font-size:.69rem}#panels{gap:4px}.tile p,.tile p span{font-size:.68rem}}

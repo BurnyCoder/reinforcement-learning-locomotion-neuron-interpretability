@@ -125,7 +125,7 @@ def support(row):
     return f"The effect had the predicted sign on {primary['positive']:.1%} of paired starts in the main test. {reason}"
 
 
-def gallery(holds, posture, car=None, point=None, switch=None, hopper=None):
+def gallery(holds, posture, car=None, point=None, switch=None, hopper=None, circuit=None):
     """Keep the original videos, the precise estimates and links to both experiments."""
     rows = ordered(holds, posture)
     if not rows:
@@ -190,6 +190,10 @@ def gallery(holds, posture, car=None, point=None, switch=None, hopper=None):
             from .point_report import preview
 
             lines.append(preview(point))
+        if tier == 3 and circuit and circuit.get("movie"):
+            from .ars_report import preview as circuit_preview
+
+            lines.append(circuit_preview(circuit))
         if tier == 3 and car and car.get("clip"):
             lines.extend(
                 [

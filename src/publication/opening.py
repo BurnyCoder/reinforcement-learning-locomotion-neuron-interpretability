@@ -180,6 +180,15 @@ def summary(data):
             f"motion effects replicated over {rep['n']} starts with similarly directed goals. "
             "Only slowing remained clear on average over a full circle of target directions."
         )
+    if "circuit" in (d := data.get("ledger", {}).get("ars_circuit", {})):
+        test = d["circuit"]
+        row = test[d["choice"]]
+        sentences.append(
+            f"A {row['cost']['paths']}-rule replacement for the shallow MountainCar reached the flag on "
+            f"{row['hits']} of {row['starts']} new starts. Suppression added "
+            f"{row['delay']['mean']:.1f} decisions on average in the replacement and "
+            f"{test['original']['delay']['mean']:.1f} in the original."
+        )
     return " ".join(sentences)
 
 
@@ -201,6 +210,10 @@ def render(base, root, data):
         (base / "docs/ars-circuit.svg").write_text(
             circuit_plot(circuit), encoding="utf-8", newline="\n"
         )
+        if circuit.get("movie"):
+            from .circuit_replay import export as export_circuit
+
+            export_circuit(root.parent / "ars-circuit", base / "docs")
     if (hopper := data.get("activity_sampling", {}).get("hopper")) and "timing" in hopper["splits"][
         "test"
     ]:
