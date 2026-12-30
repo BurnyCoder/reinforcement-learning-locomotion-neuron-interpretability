@@ -101,9 +101,13 @@ def matrix(data, prefix):
     panel = ""
     link = {"": "../../", "experiments/": "../", "reports/experiments/": ""}[prefix]
     if any(item.get("primary") for item in data["transfer"]):
-        from .compare_plot import CAPTION
+        from .compare_plot import CAPTION, overview
 
         panel = f"\n\n![{CAPTION}]({link}docs/policies.svg)\n\n{CAPTION}"
+        summary = Results()
+        overview(summary, data)
+        if summary.md:
+            panel += "\n\n" + "\n\n".join(summary.md)
     if ant := data.get("activity_sampling", {}).get("ant-sb3"):
         from .activity_report import finding as sampling
 
