@@ -188,6 +188,12 @@ def render(base, root, data):
     from .compare_plot import policy_chart
     from .records import notebooks
 
+    if studies := data.get("field_checks"):
+        from .field_examples import export as export_examples
+
+        note = export_examples(base, studies)
+        if switch := data.get("goal_switch"):
+            switch["prompt_note"] = note
     notebooks(base, data)
     if picture := policy_chart(data):
         (base / "docs/policies.svg").write_text(picture, encoding="utf-8", newline="\n")

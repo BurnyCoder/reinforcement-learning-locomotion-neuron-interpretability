@@ -183,6 +183,8 @@ With the first four actions toward the east, the average changes across bodies w
 
 The third chapter shows a counterexample. At the observed maximum after an eastward warm-up, the foot drops for **both** targets. These rows describe a single body. The group estimates above use all the new bodies.
 
+**What made this neuron fire?** [Inspect Qwen’s examples](https://burnycoder.github.io/reinforcement-learning-locomotion-neuron-interpretability/?example=ant-sb3.421#rule-fields). In rows 4 and 5, the goal lies toward positive x (`goal_dx` above zero) and the torso is moving down (`vz` below zero). Yet the responses are +3.97 and -1.78 standard deviations from the mean. Those signs alone cannot predict the response. The rows are separate observations from discovery. The film asks a different question about what happens when we force the response high.
+
 ### Exploratory evidence from MountainCar
 
 The delay was seen before adding the matched controls. This comparison carries less weight than a fresh, planned replication.
@@ -294,6 +296,8 @@ The [transfer design](reports/transfer-protocol.md) tests fixed goals and forwar
 [Scrub through the arrivals](https://burnycoder.github.io/reinforcement-learning-locomotion-neuron-interpretability/#pilot) to see how quickly successes accumulate. Each panel keeps all starts in the denominator, even after a timeout.
 
 **Explore the explanations.** The [neuron browser](https://burnycoder.github.io/reinforcement-learning-locomotion-neuron-interpretability/#inventory) pairs each native Ant unit’s mathematical rule with its local Qwen 3.5 description. The [frozen inventory](results/ant-sb3/language/frozen.json) also includes the comparison panel, and the [audit](results/ant-sb3/audit/writer-complete.json) verifies the discovery prompts. A readable description can still predict the wrong response. The separate Gemma 4 test measures that risk.
+
+**Check what Qwen actually saw.** Compare [Ant’s foot example](https://burnycoder.github.io/reinforcement-learning-locomotion-neuron-interpretability/?example=ant-sb3.421#rule-fields) with [a hill climber sensitive to velocity](https://burnycoder.github.io/reinforcement-learning-locomotion-neuron-interpretability/?example=car-ars.8#rule-fields) and [a PointMass example with no variation](https://burnycoder.github.io/reinforcement-learning-locomotion-neuron-interpretability/?example=pointmass.3#rule-fields). Change the input above the table. The green bars show responses the model saw. The purple bars show what a short decision tree predicts for the same observations. These [discovery examples](docs/writer-evidence.md) help explain a rule. The separate scores use new trips.
 
 **The first language check failed.** In [calibration](results/ant-sb3/audit/calibration.json), Gemma 4 performed near chance when given even a correct rule. Reversing the rule rarely changed its choices. With no description, it always returned the same alternating sequence. The [registered language result](reports/preregistration.md#h2--do-words-predict-activity) must therefore remain inconclusive. This leaves the accuracy of Qwen’s descriptions unresolved. The numerical and intervention tests use their own evidence.
 

@@ -275,6 +275,8 @@ With one pair, Gemma chose A on 54.7% of exact, 54.7% of reversed and 27.3% of u
 All checkpoints are pretrained. No hosted inference or GPU rental charges were incurred. Electricity is unmetered. The [run matrix](runs.md) lists the remaining models and circuits. See the [local monitor](http://127.0.0.1:18436/) for live progress.
 <!-- end-measured-progress -->
 
+2026-12-30 01:28 UTC · The [discovery examples](../docs/writer-evidence.md) now let a reader check Qwen’s claims alongside the recorded responses. The Ant foot example contains a counterexample to a simple sign rule within the prompt itself. The [review](reviews/33-description-evidence.md) separates prompt inspection, prediction on new trips and intervention. Hopper’s local Gemma comparison is running. Walker is next. Policy weights remain frozen.
+
 2026-12-30 01:10:58 UTC · Published the [four-chapter comparison](../docs/replay.md#a-clip-for-each-strength-and-warm-up) of both starting histories and hold strengths, including a weaker-dose counterexample. Hopper passed its held-out replay audit. The next comparison tests its fixed intervention candidates, mathematical rules and frozen descriptions. Gemma failed validation, so the language comparison remains inconclusive.
 
 2026-12-30 01:01:09 UTC · Hopper writing is complete. The [validation reader](../results/transfer/hopper/language/calibrate/calibration.json) failed the calibration criterion. Preserve that negative result. Freeze both inventories and verify the published snapshots against a clean checkout before starting the held-out comparison. No policy weights changed.
