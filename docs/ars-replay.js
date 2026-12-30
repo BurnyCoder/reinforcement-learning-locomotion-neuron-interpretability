@@ -102,6 +102,7 @@ function frame(i,t){
 
 function render(value){
   current=Math.max(0,Math.min(longest,Math.round(value)));
+  if(current!==Number(el("turn").value.split("/")[1]))el("turn").selectedIndex=0;
   el("track").value=String(current);
   el("time").textContent=current+" / "+longest+" decisions";
   tiles.forEach(({canvas,readout,motor},i)=>{
@@ -185,12 +186,26 @@ function show(i,step=0){
     signed(a.new)+". Difference "+signed(a.difference)+".";
   el("jumps").replaceChildren();
   const labels=["Original","Silenced neuron","Three rules","Silenced rule"];
+  const turns=el("turn");
+  turns.replaceChildren(new Option("Choose a car and a turn",""));
+  turns.options[0].disabled=true;
   a.tracks.forEach((tr,k)=>{
     const b=document.createElement("button");
     b.textContent=labels[k]+(tr.hit?" arrives · ":" timeout · ")+tr.n;
     b.onclick=()=>{pause();render(tr.n);};
     el("jumps").append(b);
+    // Positions refer to recorded poses. A turn is the last pose before direction changes.
+    const group=document.createElement("optgroup");
+    group.label=labels[k]+" · "+tr.turns.length+(tr.turns.length===1?" turn":" turns");
+    for(const t of tr.turns){
+      const x=frame(k,t).x;
+      const direction=frame(k,t+1).x<x?"left":"right";
+      group.append(new Option(labels[k]+" · "+t+" · "+signed(x,3)+" → "+direction,k+"/"+t));
+    }
+    turns.append(group);
   });
+  turns.disabled=turns.options.length===1;
+  turns.onchange=()=>{pause();render(Number(turns.value.split("/")[1]));};
   render(step);
   bars();
   const u=new URL(location.href);
@@ -200,7 +215,7 @@ function show(i,step=0){
 }
 
 async function start(){
-  const m=await fetch("ars-replay.json");
+  const m=await fetch("ars-replay.json?v=turns");
   if(!m.ok)throw Error("the index could not be loaded");
   meta=await m.json();
   const data=await fetch("ars-replay.bin?v="+meta.sha256.slice(0,12));

@@ -237,9 +237,11 @@ The third chapter shows a counterexample. At the observed maximum after an eastw
 
 The original network and a smaller model made from three rules both push the car back and forth to build momentum. **Read across each row.** The left car uses its usual commands. On the right we set the response of neuron 8 in the top row, or its fitted velocity rule in the bottom row, to zero for the rest of the trip. The purple car here is the unchanged three-rule model.
 
-**Watch the push bar and the slope.** All four cars start partway through the same climb, moving right at +0.0189. At the first decision the edit changes the original push from +0.359 to +0.428 and the smaller model’s push from +0.399 to +0.573. A stronger push to the right on this pass does not guarantee an earlier finish.
+**Watch the push bar and the slope.** All four cars start just left of the valley floor, rolling downhill to the right at +0.0189. They pass the bottom on decision 4. At the first decision the edit changes the original push from +0.359 to +0.428 and the smaller model’s push from +0.399 to +0.573. A stronger push to the right on this pass does not guarantee an earlier finish.
 
 [![Four cars on the same hill. At decision 116, only the car with the velocity rule silenced is still moving.](docs/ars-suppression.gif)](https://burnycoder.github.io/reinforcement-learning-locomotion-neuron-interpretability/ars-suppression.mp4)
+
+**Follow the two bottom cars.** Position increases to the right. On its first swing the lower-right car gets farthest to the right. It turns back at position -0.092, compared with -0.165 for purple. On the return it only gets back to -0.747, while purple reaches -1.175. The lower-right car reverses direction 8 times before finishing. Each other car reverses 2 times. These counts describe the filmed visit. Use **Jump to a turnaround** in the replay to compare them.
 
 **Pause at 4.64 seconds** (decision 116). The original cars reached the flag in 105 and 116 decisions. The lower-left car took 108. The lower-right car is rolling left at -0.0070 even as its next push points right (+0.646). It has to swing back again. It reaches the flag at decision 402. The extra delay is 11 decisions in the network and 294 in the smaller model. The numbers at the bottom compare the two cars in each row. A car that arrives freezes.
 

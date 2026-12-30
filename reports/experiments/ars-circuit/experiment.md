@@ -75,6 +75,8 @@ The chosen controller averaged 10.6 fewer decisions to arrival but its return wa
 
 Reserved start 170, visit 2, at decision 116 after the restart. The top row is the original controller. The bottom row is its replacement. The right column suppresses the aligned response. Only the edited replacement has yet to reach the flag.
 
+On its first swing the lower-right car gets farthest to the right. It turns back at position -0.092, compared with -0.165 for purple. On the return it only gets back to -0.747, while purple reaches -1.175. The lower-right car reverses direction 8 times before finishing. Each other car reverses 2 times. These counts describe the filmed visit.
+
 The example was chosen by the median difference in delay across 510 visits. The delay was greater for the smaller controller on 396 visits, equal on 74 and smaller on 40. Both the first and the second visit contribute to a single paired start. The overall estimate averages these paired starts.
 
 ## Validation estimates

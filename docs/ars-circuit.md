@@ -71,6 +71,14 @@ uv run --frozen python -X utf8 run.py report
 uv run --frozen python scripts/dashboard.py
 ```
 
+## Following a swing
+
+Open the [filmed visit](https://burnycoder.github.io/reinforcement-learning-locomotion-neuron-interpretability/ars-replay.html?start=170&visit=2) and use **Jump to a turnaround**. Compare the first two turns in **Three rules** with those in **Silenced rule**. The first is farthest right on that swing. The next is farthest left on the return. Select an entry to move all four panels to the same decision. The position in the menu is a horizontal coordinate and increases to the right. The flag lies at a positive coordinate, so a less negative position is farther along toward the flag.
+
+The [Gym hill](https://github.com/openai/gym/blob/v0.21.0/gym/envs/classic_control/continuous_mountain_car.py) has height `0.45 sin(3x) + 0.55`. The minimum in the playable interval is at `x = −π/6`. The cars start a little to the left of the minimum and move right. The earliest part of the recording is downhill. A positive motor command can accompany leftward motion since velocity also depends on the previous velocity and the slope.
+
+The [calculation](../src/publication/circuit_replay.py) marks the final observed pose before the next change of direction. It ignores repeated positions when deciding whether a car reversed. If the car stops at the goal or the original time limit, the frozen display adds no new reversal. [The index](ars-replay.json) retains every turn on the recorded portion of each trip. The comparison in the [caption](../README.md#mountaincar--same-direction-different-delay) describes one visit. It does not isolate a causal contribution of the first command to the eventual delay.
+
 With the [local monitor](http://127.0.0.1:18436/ars-replay.html) running, open a separate terminal for the browser check. It requires Chrome and reads the saved results only.
 
 ```powershell

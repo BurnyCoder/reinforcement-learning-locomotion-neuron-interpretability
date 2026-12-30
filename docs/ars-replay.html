@@ -6,8 +6,8 @@
   <title>What did the smaller car learn? · MountainCar</title>
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="replay.css">
-  <link rel="stylesheet" href="ars-replay.css">
-  <script defer src="ars-replay.js"></script>
+  <link rel="stylesheet" href="ars-replay.css?v=turns">
+  <script defer src="ars-replay.js?v=turns"></script>
 </head>
 <body>
 <main>
@@ -41,6 +41,10 @@
     <div id="panels"></div>
   </div>
   <div id="jumps"></div>
+  <div id="turn-panel">
+    <label>Jump to a turnaround<select id="turn" disabled></select></label>
+    <p id="turn-explanation" class="note">Each entry marks the last pose before the car starts moving the other way. Position increases to the right. Stopping at the flag or time limit adds no turn.</p>
+  </div>
   <p id="comparison"></p>
   <p class="note">The push is the next motor command. Positive means right. Velocity shows which way the car is actually moving. At the flag or the original time limit, the car freezes and has no next push. The clock counts decisions since this visit. A longer trip can include a timeout.</p>
   <section class="spread">
