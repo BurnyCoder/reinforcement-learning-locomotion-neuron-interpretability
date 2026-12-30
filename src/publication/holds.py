@@ -85,6 +85,7 @@ def read_study(folder):
     out["machine"] = {k: machine(v) for k, v in by_phase.items()}
     if (folder / "movies.json").is_file():
         from .film_arrivals import first_hits
+        from .film_release import attach as attach_release
         from .film_signals import attach
         from .hold_gallery import distribution, validate
 
@@ -92,6 +93,7 @@ def read_study(folder):
         out["effects"] = distribution(folder, out)
         out["timing"] = first_hits(folder, out["replicate"], out["movies"])
         attach(out)
+        attach_release(folder, out)
     return out
 
 
