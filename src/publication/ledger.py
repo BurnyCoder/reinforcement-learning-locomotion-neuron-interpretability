@@ -145,6 +145,7 @@ def reader_timing(complete, targets=TARGETS):
 
 def rollup(root: Path):
     """Only count fully persisted records, even with multiple active processes."""
+    from .ars_report import assemble as circuit
     from .car_control import sample as car_control
     from .holds import read_study
     from .point_report import load_point
@@ -193,6 +194,7 @@ def rollup(root: Path):
         }
     return {
         "transfer": statuses(root.parent),
+        "ars_circuit": circuit(root.parent / "ars-circuit"),
         "holds": read_study(root.parent / "ant-hold"),
         "posture": read_posture(root.parent / "ant-posture"),
         "car_hold": car_control(root.parent / "car-hold"),
@@ -362,15 +364,35 @@ def progress_table(stats):
         parts.append(
             "[Supplementary results](experiments/car-hold/experiment.md) · " + car_progress(car)
         )
+    circuit = stats.get("ars_circuit")
+    if circuit:
+        from .ars_report import brief
+        from .posture import resource_table
+
+        parts.append("### One-layer MountainCar circuit")
+        parts.append(brief(circuit) + " [Methods and estimates](experiments/ars-circuit/experiment.md)")
+        parts.append(resource_table(circuit["machine"]))
+        parts.append(
+            "The CPU simulation columns cover the worker processes. The other columns describe "
+            "the whole computer. Fitting includes the stopped replay attempt. No GPU was used by this test."
+        )
     if transfer:
         from .records import remaining
         from .transfer import progress
 
+        stages = completed + (2 if circuit and "circuit" in circuit else 0)
+        next_stage = (
+            "The deeper MountainCar circuit is next."
+            if circuit and "circuit" in circuit
+            else "The first circuit awaits its reserved assessment."
+            if circuit
+            else "Circuit runs have yet to start."
+        )
         parts.append(
             f"The [plan](plan.md) has three stages for each controller, covering individual "
             f"neurons, circuit analysis and reconstruction. Counting these equally gives "
-            f"{completed} of {3 * len(AGENTS)} completed controller stages "
-            f"({completed / (3 * len(AGENTS)):.1%}). Circuit runs have yet to start. "
+            f"{stages} of {3 * len(AGENTS)} completed controller stages "
+            f"({stages / (3 * len(AGENTS)):.1%}). {next_stage} "
             "This coarse count assigns no partial credit to work underway."
         )
         work = remaining(stats, total)

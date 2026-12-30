@@ -79,7 +79,7 @@ def figure(d):
         left, right = x + 88, x + 537
         top, bottom = y + 52, y + 178
 
-        def at(i):
+        def at(i, left=left, right=right):
             return left + (i - 1) * (right - left) / (n - 1)
 
         for i in [1, *range(4, n + 1, 4)]:
@@ -103,7 +103,7 @@ def figure(d):
                         add("circle", cx=cx, cy=cy, r=8, fill=color)
             continue
 
-        def point(key):
+        def point(key, metric=metric):
             return metric(rows[key])
 
         values = [point(f"{g}-{i:02d}") for g in labels for i in range(1, n + 1)]
@@ -111,7 +111,7 @@ def figure(d):
         scale = max(max(numbers) - min(numbers), 1e-6)
         lo, hi = min(numbers) - 0.07 * scale, max(numbers) + 0.07 * scale
 
-        def level(a):
+        def level(a, bottom=bottom, top=top, lo=lo, hi=hi):
             return bottom - (bottom - top) * (a - lo) / (hi - lo)
 
         ticks = [threshold]
