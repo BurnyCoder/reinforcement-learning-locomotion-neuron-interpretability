@@ -614,6 +614,17 @@ The second table uses the physical sign in both directions. Stability requires a
 
 [See both targets from each pose](https://burnycoder.github.io/reinforcement-learning-locomotion-neuron-interpretability/goal-switch.html)
 
+**[Watch the 24-second comparison](https://burnycoder.github.io/reinforcement-learning-locomotion-neuron-interpretability/ant-goal-switch.mp4?v=69059fa2)** at half speed. Each chapter starts at the switch. East and south in the last two columns refer to the current target. A positive number means the held foot was higher on average than the original.
+
+| Jump to | Warm-up | Neuron held at | East | South |
+| --- | --- | --- | ---: | ---: |
+| [0:00](https://burnycoder.github.io/reinforcement-learning-locomotion-neuron-interpretability/ant-goal-switch.mp4?v=69059fa2#t=0) | East | Twice maximum | +0.016 | -0.150 |
+| [0:06](https://burnycoder.github.io/reinforcement-learning-locomotion-neuron-interpretability/ant-goal-switch.mp4?v=69059fa2#t=6) | South | Twice maximum | +0.199 | -0.109 |
+| [0:12](https://burnycoder.github.io/reinforcement-learning-locomotion-neuron-interpretability/ant-goal-switch.mp4?v=69059fa2#t=12) | East | Observed maximum | -0.212 | -0.092 |
+| [0:18](https://burnycoder.github.io/reinforcement-learning-locomotion-neuron-interpretability/ant-goal-switch.mp4?v=69059fa2#t=18) | South | Observed maximum | +0.087 | -0.050 |
+
+The third chapter shows a counterexample. At the observed maximum after an eastward warm-up, the foot drops for **both** targets. These rows describe a single body. The group estimates above use all the new bodies.
+
 ## Transfer to other policies
 
 These are descriptive tests on different controllers and tasks. A transfer swap copies one response from another state of the same intact trip. The command projection measures movement toward that state's bounded motor command. The controller continues from the recipient's unchanged physical state. This quantity has different units from the Ant displacement. Intervals use whole starts.

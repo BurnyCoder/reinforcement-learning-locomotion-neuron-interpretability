@@ -480,6 +480,8 @@ The second table uses the physical sign in both directions. Stability requires a
 
 #link("https://burnycoder.github.io/reinforcement-learning-locomotion-neuron-interpretability/goal-switch.html")[Replay both goals from the same body state]
 
+#link("https://burnycoder.github.io/reinforcement-learning-locomotion-neuron-interpretability/ant-goal-switch.mp4?v=69059fa2")[Watch both warm-ups and both hold strengths]
+
 #pagebreak()
 = Transfer to other policies
 
