@@ -9,6 +9,7 @@ import numpy as np
 
 from sustained.design import HOLD, WARM
 
+from .film_signals import first_command
 from .hold_gallery import SITE
 
 
@@ -48,6 +49,11 @@ def guide(rows):
         "of one neuron at the displayed value while the rest of the controller keeps responding to the body. "
         "L and U count hidden layers and neurons from zero. The ring around a hip or foot marks a body part we measure. "
         "We never move a joint by hand.\n\n"
+        "**First edited decision** compares commands while all three bodies still have identical inputs. "
+        "We name the motor whose command changed most between orange and teal. Its command ranges from −1 to +1. "
+        "The sign gives the direction of the motor drive. The joint may still be moving the other way. "
+        "After that first command the bodies can diverge, so later changes include feedback. "
+        "Select **Inspect this trial** to see all the motor commands.\n\n"
         f"**Before** the edit the three runs coincide. During **Hold** ({WARM * dt:.2f}–{(WARM + HOLD) * dt:.2f} s on the clock), "
         "watch for the orange movement to separate from both controls. At **Release** the unmodified controller takes "
         "over from each new pose. An **Arrived** panel freezes at the first hit. **Window ended** means the robot "
@@ -147,4 +153,6 @@ def describe_clip(row):
             ("teal", "purple", "orange"), clip["decisions"], clip["arrived"], strict=True
         )
     ]
+    if "signals" in clip:
+        story += "\n\n" + first_command(clip["signals"])
     return story + "\n\n**Time to goal** · " + " · ".join(results)

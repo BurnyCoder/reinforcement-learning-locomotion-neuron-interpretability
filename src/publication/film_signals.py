@@ -1,0 +1,82 @@
+"""Read the controller signals recorded with each of the three Ant movie branches.
+
+Only the first decision compares identical inputs. The orange trajectory keeps
+its own observations while the intervention replaces one scalar each time.
+See src/sustained/simulate.py and reports/ant-posture-protocol.md.
+"""
+
+from pathlib import Path
+
+import numpy as np
+
+from locomotion.ant import ACTION_NAMES
+from locomotion.freeze import fingerprint
+from sustained.design import HOLD, WARM
+
+
+def signals(trace, slot, candidate):
+    """Use the pre-patch recording on the held branch, never an unused placeholder."""
+    held, random = f"full{slot}", f"random{slot}"
+    frames = []
+    for arm in ("original", random, held):
+        if not np.array_equal(trace[arm + "_state"][0], trace["warm"][-1]):
+            raise ValueError("The first commands require a common body state")
+        commands = trace[arm + "_actions"][:HOLD]
+        if commands.shape != (HOLD, len(ACTION_NAMES)) or not np.all(np.abs(commands) <= 1):
+            raise ValueError("Missing or out-of-range commands")
+        frames.append(commands.astype(float))
+    before = trace[held + "_original"].astype(float)
+    dose = trace[held + "_dose"]
+    level = float(candidate["value"])
+    if (
+        before.shape != (HOLD,)
+        or dose.shape != (HOLD,)
+        or not np.all(np.isfinite(before))
+        or not np.isfinite(level)
+        or not np.all(before >= 0)
+        or not np.allclose(before + dose, level, rtol=0, atol=1e-6)
+        or before[0] != trace[random + "_original"][0]
+    ):
+        raise ValueError("Inconsistent measured response and forced activation")
+    # Keep the original perturbation tolerance from src/sustained/simulate.py.
+    for arm in (random, held):
+        norm = trace[arm + "_magnitude"]
+        if norm.shape != dose.shape or not np.allclose(norm, np.abs(dose), atol=5e-6, rtol=3e-6):
+            raise ValueError("Hidden edit lengths do not match")
+    return {
+        "start": WARM,
+        "before": before.tolist(),
+        "level": level,
+        "motors": list(ACTION_NAMES),
+        "largest": int(np.argmax(np.abs(frames[2][0] - frames[0][0]))),
+        "commands": np.stack(frames).tolist(),
+    }
+
+
+def attach(study):
+    """Verify source bytes before adding the readout to an in-memory copy of each clip."""
+    for slot, (row, clip) in enumerate(
+        zip(study["replicate"]["outcomes"], study["movies"], strict=True)
+    ):
+        c = row["candidate"]
+        path = Path(clip["path"])
+        if (
+            c["index"] != clip["index"]
+            or path.stem != f"{clip['start']:03}"
+            or fingerprint(path) != clip["digest"]
+        ):
+            raise ValueError("Wrong filmed neuron or starting state")
+        with np.load(path, allow_pickle=False) as trace:
+            clip["signals"] = signals(trace, slot, c)
+
+
+def first_command(record):
+    """Select the largest absolute command change at the shared pose, with its sign."""
+    m = record["largest"]
+    name = record["motors"][m].replace("_", " ")
+    ref, control, edit = [arm[0][m] for arm in record["commands"]]
+    return (
+        f"**First edited decision.** The neuron output changed from {record['before'][0]:.2f} to {record['level']:.2f}. "
+        f"The largest motor change was at {name}. Its command was {ref:+.2f} in teal, "
+        f"{control:+.2f} in purple and {edit:+.2f} in orange."
+    )
