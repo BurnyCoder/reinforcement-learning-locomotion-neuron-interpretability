@@ -943,11 +943,13 @@ async function showExamples(s,i) {
     put("evidence-prediction",item.prediction||"No valid prediction was recorded.");
     put("evidence-exceptions",item.exceptions||"No valid exceptions were recorded.");
     put("evidence-tree",tree?
-      "The short decision tree predicts the same standardized response from all the original inputs, before prompt rounding. Qwen saw only the measured response.":
+      "The tree uses the original observations before rounding. Qwen saw the rounded inputs and measured responses. We added the tree predictions for comparison.":
       item.constant?"A constant slot has no fitted tree. A zero here is the placeholder used for the prompt.":
       "The tree column is available for varying native neurons. We omit it for rotated coordinates.");
+    const scale=tree?"Responses are in standard deviations from the discovery mean.":
+      "A rotation mixes standardized responses. A single rotated coordinate need not have unit variance.";
     put("evidence-scale",peak?
-      "Negative values are below the discovery mean. Bars extend from zero to the left or right, in standard deviations. "+
+      scale+" Bars extend left from zero for negative values and right for positive ones. "+
       (tree?"Green shows the measured response and purple the fitted tree on the same scale. ":"")+
       "Full width on either side is "+peak+".":"All printed responses are zero.");
     $("evidence-link").href="?example="+id+"#rule-fields";

@@ -6,7 +6,7 @@ from pathlib import Path
 import numpy as np
 import pytest
 
-from publication.field_examples import examples, order, validate_lines
+from publication.field_examples import examples, foot_contrast, order, validate_lines
 
 
 def test_keep_zero_ties_and_original_order():
@@ -21,6 +21,20 @@ def test_wrong_label_rejected():
     assert validate_lines(["x=0.10000 response=1.2"], ["x"]) == ([["0.10000"]], ["1.2"])
     with pytest.raises(ValueError):
         validate_lines(["y=0.10000 response=1.2"], ["x"])
+
+
+def test_foot_contrast_requires_both_observed_signs():
+    data = {
+        "widths": [256],
+        "names": ["vz", "goal_dx"],
+        "items": [None] * 421 + [{"rows": [0, 1], "response": ["3.615", "-1.147"]}],
+        "obs": [["-0.123", "1.5"], ["-0.949", "2.6"]],
+    }
+    note = foot_contrast(data, "./")
+    assert "ant-sb3.421" in note and "rows 1 and 2" in note and "-1.15" in note
+    data["obs"][0][1] = "-1.5"
+    with pytest.raises(ValueError):
+        foot_contrast(data, "./")
 
 
 def test_hill_climber_predictions_and_prompt_reconstruction():

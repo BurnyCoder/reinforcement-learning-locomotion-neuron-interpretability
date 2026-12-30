@@ -107,8 +107,36 @@ def examples(root):
     return {"key": key, "names": names, "widths": list(widths), "obs": rows, "items": items}
 
 
+def foot_contrast(data, site):
+    """Recheck a counterexample to the two signs mentioned in the Ant foot rule.
+
+    Compare adjacent printed rows, never interpret them as successive frames.
+    This is an illustration picked after inspection, not a held-out test.
+    """
+    i = data["widths"][0] + 165
+    item = data["items"][i]
+    cols = [data["names"].index(n) for n in ("goal_dx", "vz")]
+    pairs = []
+    for k, row in enumerate(item["rows"], 1):
+        x, v = (float(data["obs"][row][j]) for j in cols)
+        if x > 0 and v < 0:
+            pairs.append((k, float(item["response"][k - 1])))
+    for (a, high), (b, low) in zip(pairs, pairs[1:]):
+        if b == a + 1 and high > 0 > low:
+            return (
+                f"**What made this neuron fire?** [Inspect Qwen’s examples]({site}?example=ant-sb3.{i}#rule-fields). "
+                f"In rows {a} and {b}, the goal lies toward positive x (`goal_dx` above zero) "
+                "and the torso is moving down (`vz` below zero). "
+                f"Yet the responses are {high:+.2f} and {low:+.2f} standard deviations from the mean. "
+                "Those signs alone cannot predict the response. The rows are separate observations from discovery. "
+                "The film asks a different question about what happens when we force the response high."
+            )
+    raise ValueError("Check the foot example against the original writer prompt")
+
+
 def export(base, studies):
     """Keep the original landing page small. Fetch just the requested policy on demand."""
+    note = ""
     for study in studies:
         key = study["key"]
         root = base / "results"
@@ -122,3 +150,8 @@ def export(base, studies):
             raise ValueError("Rule viewer and evidence do not agree")
         save(Path(base) / f"docs/qwen-{key}.json", data)
         log(f"{key} verified {len(data['items'])} Qwen prompts")
+        if key == "ant-sb3":
+            from .hold_gallery import SITE
+
+            note = foot_contrast(data, SITE)
+    return note

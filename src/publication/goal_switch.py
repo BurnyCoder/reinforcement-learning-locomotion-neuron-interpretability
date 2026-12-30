@@ -115,6 +115,8 @@ def gallery_note(data):
     h = cell_deltas(data, "full")
     film = data.get("film")
     more = ("\n\n" + chapters_note(film)) if film else ""
+    if note := data.get("prompt_note"):
+        more += "\n\n" + note
     link = movie_link(film) if film else URL
     return (
         "**Does changing only the target matter?** We restored the same starting state and "
