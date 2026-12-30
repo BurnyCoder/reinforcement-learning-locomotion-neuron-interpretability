@@ -275,6 +275,8 @@ With one pair, Gemma chose A on 54.7% of exact, 54.7% of reversed and 27.3% of u
 All checkpoints are pretrained. No hosted inference or GPU rental charges were incurred. Electricity is unmetered. The [run matrix](runs.md) lists the remaining models and circuits. See the [local monitor](http://127.0.0.1:18436/) for live progress.
 <!-- end-measured-progress -->
 
+2026-12-30 01:10:58 UTC · Published the [four-chapter comparison](../docs/replay.md#a-clip-for-each-strength-and-warm-up) of both starting histories and hold strengths, including a weaker-dose counterexample. Hopper passed its held-out replay audit. The next comparison tests its fixed intervention candidates, mathematical rules and frozen descriptions. Gemma failed validation, so the language comparison remains inconclusive.
+
 2026-12-30 01:01:09 UTC · Hopper writing is complete. The [validation reader](../results/transfer/hopper/language/calibrate/calibration.json) failed the calibration criterion. Preserve that negative result. Freeze both inventories and verify the published snapshots against a clean checkout before starting the held-out comparison. No policy weights changed.
 
 2026-12-30 00:54:55 UTC · The [new target switch](experiments/foot-goal/experiment.md) supported opposite mean changes for the same foot in the two directions and exceeded both control families. This is a whole-gait effect with a large imposed activation. [Replays](https://burnycoder.github.io/reinforcement-learning-locomotion-neuron-interpretability/goal-switch.html) preserve both warm-ups. Hopper writing continues locally and the next step is to freeze the calibration and field choices before opening new Hopper test starts.

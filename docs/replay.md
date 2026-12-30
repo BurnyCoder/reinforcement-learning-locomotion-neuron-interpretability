@@ -40,3 +40,15 @@ uv run --frozen python scripts/dashboard.py
 ```
 
 Open [the local viewer](http://127.0.0.1:18436/replay.html) or use another terminal to run `uv run --isolated --no-project --with playwright python scripts/check_replay.py` with Chrome installed. The [browser checks](../scripts/check_replay.py) write screenshots under `artifacts/`.
+
+## A clip for each strength and warm-up
+
+[Watch all four chapters](https://burnycoder.github.io/reinforcement-learning-locomotion-neuron-interpretability/ant-goal-switch.mp4) · [Recorded values and chapters](../results/foot-goal/film.json) · [Mean changes and controls](../reports/experiments/foot-goal/experiment.md)
+
+Read across each row as the clock advances. The gold marker is always on the same anatomical foot, even as the body turns. The top and bottom rows have different targets. At the start of each chapter, the two originals and the two edited bodies share the same state. At the end, the robot is still under the intervention. There is no recovery segment. The clock stops at the last measurement and resets at the next chapter.
+
+The first two chapters use twice the largest sampled activation. The last two use the sampled maximum. Within each pair, the first chapter prepares the pose by walking east and the second by walking south. The typical body was selected using the stronger intervention averaged over the two histories. The weaker change need not give the same sign. The [README guide](../README.md#l1-u165--foot-1-lift) links directly to the starts of all chapters.
+
+Reproduce the silent video with Chrome, FFmpeg and ffprobe on the path. Run `uv --system-certs run --frozen --with playwright python scripts/goal_switch_movie.py` and then `uv run --frozen python run.py report`. [The renderer](../src/publication/goal_movie.py) uses [Playwright screenshots](https://playwright.dev/python/docs/screenshots) at the recorded decision times. Each chapter pauses for a second at both ends and plays at half speed between pauses. [FFmpeg](https://ffmpeg.org/ffmpeg-formats.html#framehash-1) checks that the joined film has the same decoded frames as the individual encodings. Fonts, browser builds and video encoders can affect pixels across machines.
+
+For local playback tests keep the dashboard running as described above. It serves the byte ranges Chrome requests when seeking to another chapter. To test the deployment, append the [site URL](https://burnycoder.github.io/reinforcement-learning-locomotion-neuron-interpretability/) to the command for `scripts/check_goal_switch.py`.

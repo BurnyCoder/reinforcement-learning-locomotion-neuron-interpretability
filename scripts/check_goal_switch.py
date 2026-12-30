@@ -2,9 +2,6 @@
 
 import json
 import sys
-import threading
-from functools import partial
-from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
 from playwright.sync_api import sync_playwright
@@ -34,7 +31,7 @@ def check_movie(page):
         v.src=document.querySelector("#comparison-movie").href;
         document.body.append(v);
     }""")
-    page.wait_for_function("document.querySelector('video').readyState>=2", timeout=60000)
+    page.wait_for_function("()=>document.querySelector('video').readyState>=2", timeout=60000)
     player = page.locator("#verify-movie")
     assert abs(player.evaluate("v=>v.duration") - data["frames"] / data["fps"]) < 0.002
     for ch in data["chapters"]:
@@ -108,14 +105,5 @@ def check(url):
 
 
 if __name__ == "__main__":
-    if len(sys.argv) > 1:
-        check(sys.argv[1])
-    else:
-        with ThreadingHTTPServer(
-            ("127.0.0.1", 0), partial(SimpleHTTPRequestHandler, directory="docs")
-        ) as server:
-            threading.Thread(target=server.serve_forever, daemon=True).start()
-            try:
-                check(f"http://127.0.0.1:{server.server_port}")
-            finally:
-                server.shutdown()
+    # The project dashboard supports byte ranges for seeks, as does GitHub Pages.
+    check(sys.argv[1] if len(sys.argv) > 1 else "http://127.0.0.1:18436")
