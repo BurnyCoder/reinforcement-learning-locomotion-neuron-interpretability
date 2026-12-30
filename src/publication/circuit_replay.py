@@ -55,6 +55,8 @@ def export(root, folder):
         raise ValueError("Displayed gap does not reproduce the experiment")
     result = {
         **d,
+        "rule": read(root / "freeze.json")["rules"][8],
+        "weight": read(root / "freeze.json")["configs"][key]["head"][2],
         "selected": items.index(selected),
         "choice": key,
         "rate": movie["fps"] / 2,
