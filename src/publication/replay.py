@@ -73,7 +73,7 @@ def trial(env, raw, phase):
         if not np.array_equal(warm[-1, :15], branch[0, :15]):
             raise ValueError("Different starting pose")
         q = np.vstack((warm[:-1, :15], branch[:, :15]))
-        near = np.flatnonzero(np.linalg.norm(q[:, :2] - raw["goal"], axis=1) < GOAL_THRESHOLD)
+        near = np.flatnonzero(np.linalg.norm(q[:, :2] - raw["goal"], axis=1) <= GOAL_THRESHOLD)
         hit = bool(raw[arm + "_hit"])
         end = len(q) - 1
         if near.tolist() != ([end] if hit else []) or (not hit and end != WARM + HOLD + FREE):

@@ -198,8 +198,10 @@ def render(base, root, data):
         posture = data["ledger"].get("posture", {})
         if h.get("timing") and posture.get("timing"):
             from .arrival_strip import figure
+            from .replay import export
             from .steering_gallery import ordered
 
+            export(base, h, posture)
             (base / "docs/film-arrivals.svg").write_text(
                 figure(ordered(h, posture)), encoding="utf-8", newline="\n"
             )

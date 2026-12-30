@@ -35,7 +35,7 @@ def test_every_joint_and_arrival(study, phase, start):
             q = np.vstack((raw["warm"][:-1, :15], raw[arm + "_state"][:, :15]))
             data = record["arms"][arm]
             assert data["end"] == len(q) - 1
-            near = np.flatnonzero(np.linalg.norm(q[:, :2] - raw["goal"], axis=1) < 0.20)
+            near = np.flatnonzero(np.linalg.norm(q[:, :2] - raw["goal"], axis=1) <= 0.20)
             assert data["hit"] == bool(len(near))
             if len(near):
                 assert near.tolist() == [len(q) - 1]

@@ -54,8 +54,16 @@ def main():
                 staged = subprocess.check_output(["git", "show", ":" + path.as_posix()])
                 if path.read_bytes().replace(b"\r\n", b"\n") != staged:
                     raise ValueError(f"Unstaged notes in {path}, preserve them before rendering")
-        for file in (*OUTPUTS, *notebooks):
+        # A start groups all interventions from its study and shares one original path.
+        poses = [p.relative_to(target) for p in (target / "docs/poses").glob("*.json")]
+        for file in (*OUTPUTS, *notebooks, *poses):
             if (target / file).exists():
+                if (
+                    file in poses
+                    and Path(file).is_file()
+                    and Path(file).read_bytes() == (target / file).read_bytes()
+                ):
+                    continue
                 temp = Path(file).with_suffix(".tmp")
                 temp.parent.mkdir(exist_ok=True, parents=True)
                 shutil.copyfile(target / file, temp)
