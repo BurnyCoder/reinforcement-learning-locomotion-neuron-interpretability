@@ -25,6 +25,7 @@ MOVIES = (
     "ant-inversion",
     "ant-highlights",
     "point-directions",
+    "hopper-speed",
 )
 
 

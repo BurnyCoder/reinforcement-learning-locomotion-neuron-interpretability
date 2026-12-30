@@ -189,6 +189,31 @@
       </article>
     </section>
 
+    <section id="hopper-film" aria-labelledby="hopper-title" hidden>
+      <div class="section-title"><h2 id="hopper-title">What changes when Hopper runs the whole trip?</h2><span class="mono">Hopper · PPO</span></div>
+      <p id="hopper-intro"></p>
+      <video id="hopper-video" aria-describedby="hopper-intro" controls muted loop playsinline preload="metadata"></video>
+      <div class="row film-tools">
+        <a href="./hopper-speed.mp4">Full video ↗</a>
+        <a id="hopper-source">Filmed trial ↗</a>
+        <a href="https://github.com/BurnyCoder/reinforcement-learning-locomotion-neuron-interpretability/blob/main/reports/experiments/hopper-hold/experiment.md">All results and intervals ↗</a>
+      </div>
+      <div class="card">
+        <h3>Compare speed on any recorded start</h3>
+        <p>These controls change the numbers below. The film stays on its original start. Each speed uses the full scheduled time, even if the body fell. The control rows average several branches.</p>
+        <div class="row field-menu">
+          <label>Held neuron <select id="hopper-unit"></select></label>
+          <label>Start <select id="hopper-start"></select></label>
+          <button type="button" id="hopper-reset">Use filmed trial</button>
+        </div>
+        <div id="hopper-table" aria-live="polite"></div>
+        <p class="field-note">Speed in distance units per second. Bars share a scale across all starts and both neurons. Negative bars extend left of zero.</p>
+        <p id="hopper-single"></p>
+        <p class="field-result" id="hopper-pooled"></p>
+        <p id="hopper-burst"></p>
+        <a href="?example=hopper.428#rule-fields">Inspect the responses Qwen missed ↗</a>
+      </div>
+    </section>
     <section id="point-movie" aria-label="PointMass deflection comparison" hidden>
       <div class="section-title"><h2>One start, two directions</h2><span class="mono">PointMass · DDPG</span></div>
       <p id="point-intro"></p>
