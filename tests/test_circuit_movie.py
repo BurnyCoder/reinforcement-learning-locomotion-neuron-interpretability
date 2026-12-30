@@ -4,6 +4,16 @@ import numpy as np
 import pytest
 
 from publication.circuit_movie import choose, frame_data, visits
+from publication.circuit_replay import turns
+
+
+@pytest.mark.parametrize(
+    "positions, expected",
+    [([1, 2, 1], [1]), ([1, 2, 2, 1, 2], [2, 3]), ([1, 1, 2, 2], []), ([2, 1, 1, 0, 1], [3])],
+)
+def test_last_pose_before_each_observed_reversal(positions, expected):
+    """A pause before a reversal counts once. A stop at arrival is not a turn."""
+    assert turns(np.array(positions)) == expected
 
 
 def row(i, a, b):
@@ -53,3 +63,16 @@ def test_explanation_uses_the_same_illustration_and_reports_them_all():
     assert sum(m[k] for k in ("negative", "tied", "positive")) == m["visits"]
     assert f"{m['velocity_at_still']:+.4f}" in paragraph
     assert f"{m['push_at_still']:+.3f}" in paragraph
+    assert "downhill" in paragraph and "partway through the same climb" not in paragraph
+    # Check all filmed endpoints from observed velocities, independent of position changes.
+    from locomotion.runtime import read
+    from publication.circuit_movie import paths
+
+    trial = read(root / "circuit/trials.json")[row["start"]]
+    tracks = paths(root, d["choice"], trial, row)
+    for arm, track in zip(m["turns"], tracks, strict=True):
+        x, v = track["states"].T
+        assert x[0] < -np.pi / 6 and v[0] > 0
+        assert m["crossed"] == np.flatnonzero(x >= -np.pi / 6)[0]
+        assert arm == np.flatnonzero(np.signbit(v[1:]) != np.signbit(v[:-1])).tolist()
+    assert f"{tracks[-1]['states'][m['turns'][-1][0], 0]:+.3f}" in paragraph
