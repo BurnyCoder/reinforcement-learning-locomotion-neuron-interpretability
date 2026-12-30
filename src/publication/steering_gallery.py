@@ -211,7 +211,8 @@ def gallery(holds, posture, car=None, point=None, switch=None):
                     f"**{verdict}.**{warning} {support(row)}",
                     describe_clip(row),
                     f"[![{title}. Original, matched random change and held neuron on the same Ant start.](docs/{clip['name']}.gif)]({url})",
-                    f"[MP4]({url}) · [Inspect this trial]({explorer}) · [Replay other starts]({SITE}replay.html?clip={clip['name']}) · [Recorded start {clip['start']:03d}]({clip['path']})",
+                    f"[MP4]({url}) · [Inspect this trial]({explorer}) · [Replay other starts]({SITE}replay.html?clip={clip['name']}) · "
+                    f"[Qwen’s examples for {unit(c)}]({SITE}?example=ant-sb3.{c['index']}#rule-fields) · [Recorded start {clip['start']:03d}]({clip['path']})",
                 ]
             )
             if row["name"] == "foot" and timing:
