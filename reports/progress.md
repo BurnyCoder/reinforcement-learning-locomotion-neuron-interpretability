@@ -48,7 +48,17 @@ Verified stages include pilot, screen, replicate. See [results](experiments/poin
 
 [Supplementary results](experiments/car-hold/experiment.md) · Replay worker CPU 21.1% and RAM 2.2%. Machine CPU 42.8%, RAM 59.8%, GPU 20.9% and VRAM 22.0%. Controls worker CPU 20.6% and RAM 3.1%. Machine CPU 48.7%, RAM 59.6%, GPU 15.0% and VRAM 25.9%.
 
-The [plan](plan.md) has three stages for each controller, covering individual neurons, circuit analysis and reconstruction. Counting these equally gives 7 of 21 completed controller stages (33.3%). Circuit runs have yet to start. This coarse count assigns no partial credit to work underway.
+### One-layer MountainCar circuit
+
+The validation choice fit-03 passed on the selection data. Independent assessment is pending. It uses rules for units 4, 8, 11 and 26 numerical values compared with 65 in the original network. It reached the flag on 128 of 128 starts, compared with 128 for the original. The average difference in commands was 2.86% of the full motor range. Silencing unit 8 added 312.4 decisions in the replacement and 41.3 in the original. The test required the same direction of change. The magnitude differed substantially. [Methods and estimates](experiments/ars-circuit/experiment.md)
+
+| Stage | CPU | RAM | GPU | VRAM | Simulation CPU | Simulation RAM |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| fit | 50.99% | 48.00% | 23.30% | 17.08% | 25.50% | 4.73% |
+
+The CPU simulation columns cover the worker processes. The other columns describe the whole computer. Fitting includes the stopped replay attempt. No GPU was used by this test.
+
+The [plan](plan.md) has three stages for each controller, covering individual neurons, circuit analysis and reconstruction. Counting these equally gives 7 of 21 completed controller stages (33.3%). The first circuit awaits its reserved assessment. This coarse count assigns no partial credit to work underway.
 
 | Later policy | Stage | Rules | Qwen | Gemma | Matched starts |
 | --- | --- | ---: | ---: | ---: | ---: |
@@ -289,6 +299,8 @@ With one pair, Gemma chose A on 54.7% of exact, 54.7% of reversed and 27.3% of u
 
 All checkpoints are pretrained. No hosted inference or GPU rental charges were incurred. Electricity is unmetered. The [run matrix](runs.md) lists the remaining models and circuits. See the [local monitor](http://127.0.0.1:18436/) for live progress.
 <!-- end-measured-progress -->
+
+2026-12-30 03:31:59 UTC · The [shallow MountainCar curve](experiments/ars-circuit/experiment.md) has a frozen selection. Its effects agree in sign but differ substantially in magnitude on validation. The first restart check failed because the simulator stores more precision than it exposes to the controller. [The fix](reviews/37-ars-circuit.md#first-restart-check-stopped-the-run) reproduced all pre-existing fit and path digests before validation restarted. Assessment follows public verification of the frozen inputs.
 
 2026-12-30 03:12:05 UTC · The [seven-policy comparison](runs.md) now includes the [last walker](experiments/walker/experiment.md), with all signed replacements checked. Both swaps shifted the immediate motor output toward the donor, with no increase in mean speed across the remaining trip. The language reader failed its calibration for every controller. No policy weights changed. Next is the first circuit test in the shallow MountainCar controller.
 

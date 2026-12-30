@@ -108,6 +108,16 @@ def matrix(data, prefix):
         overview(summary, data)
         if summary.md:
             panel += "\n\n" + "\n\n".join(summary.md)
+    if circuit := s.get("ars_circuit"):
+        from .ars_plot import CAPTION as circuit_caption
+        from .ars_report import brief
+
+        panel += (
+            "\n\n### Can three rules drive the car?\n\n"
+            + brief(circuit)
+            + f" [All versions, controls and interventions]({prefix}ars-circuit/experiment.md)"
+            + f"\n\n![{circuit_caption}]({link}docs/ars-circuit.svg)\n\n{circuit_caption}"
+        )
     if ant := data.get("activity_sampling", {}).get("ant-sb3"):
         from .activity_report import finding as sampling
 
@@ -222,6 +232,29 @@ def notebooks(base, data):
     insert(reports / "runs.md", matrix(data, "experiments/"), "## Milestones and checks")
     insert(notebook / "experiments.md", matrix(data, ""))
     lessons = []
+    if circuit := data["ledger"].get("ars_circuit"):
+        from .ars_report import describe as explain_circuit
+        from .ars_report import lesson
+
+        r = Results()
+        explain_circuit(r, circuit, "../../../docs")
+        intro = (
+            "# Replacing the shallow MountainCar controller\n\n"
+            "[Preregistered comparison](../../ars-circuit-protocol.md) · "
+            "[Implementation review](../../reviews/37-ars-circuit.md) · "
+            "[Reproduction](../../../docs/ars-circuit.md) · "
+            "[Frozen choice](../../../results/ars-circuit/freeze.json) · "
+            "[All raw evidence](../../../results/ars-circuit/)"
+        )
+        insert(notebook / "ars-circuit/experiment.md", "\n\n".join([intro, *r.md[1:]]))
+        insert(
+            notebook / "ars-circuit/learnings.md",
+            "# What the smaller controller kept\n\n"
+            + lesson(circuit)
+            + "\n\n[All comparisons](experiment.md) · "
+            "[Why exact reset precision matters](../../reviews/37-ars-circuit.md#first-restart-check-stopped-the-run)",
+        )
+        lessons.append("- [What the smaller controller kept](ars-circuit/learnings.md)")
     if h := data.get("hopper_hold"):
         from .hopper_report import describe as describe_hopper
         from .hopper_report import interpretation, pulse

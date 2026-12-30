@@ -37,3 +37,22 @@ The [worker](../src/ars_circuit/worker.py) keeps a whole reset in one process. I
 The [path tests](../src/ars_circuit/paths.py) order the two recipients by decision index and store the units in layer order. Pairwise interactions follow `numpy.triu_indices(width, 1)`. The first index of each path array distinguishes the two directions. Reversing the direction of a comparison changes its reference command. The donor projection uses the sign of the original donor minus recipient command. A tied command gives zero. Within-start means feed the [paired estimates](../src/ars_circuit/stats.py).
 
 In `rules.json`, each response has a complete candidate list. Read the selected index before interpreting its formula. Coordinates are raw position then velocity. A formula adds its intercept to the weighted sum of its listed terms, then applies the response domain constraint. An internal tree node stores the input index, threshold, left child and right child. A scalar leaf returns its value. Take the left branch on equality. In `curve.json`, a head lists its intercept before the coefficients in wire order. Partial replacements retain the original output weights. Read the [rejection rule](../reports/ars-circuit-protocol.md#outcomes-and-rejection-rule) before comparing outcomes. Only the chosen version can support acceptance.
+
+## Checking outcomes without loading the actor
+
+The corrected construction starts at [this pre-fit revision](https://github.com/BurnyCoder/reinforcement-learning-locomotion-neuron-interpretability/tree/625ca80b). It verifies the first attempt’s fit hashes before repeating the validation rollouts. The early [reset precision failure](../reports/reviews/37-ars-circuit.md#first-restart-check-stopped-the-run) is retained separately and contributes no trials to the selection.
+
+The [independent replay](../src/publication/circuit_checks.py) uses the published motor sequences and the equations of the [original Gym implementation](https://github.com/openai/gym/blob/v0.21.0/gym/envs/classic_control/continuous_mountain_car.py). It does not import the actor, simulator or selection code. This checks dynamics, return, time budget, shared-state error, intervention delays, matching denominators, paired success limits and the decision implied by the stored confidence limits. It does not independently recover which controller generated a command.
+
+```powershell
+$env:PYTHONPATH = 'src'
+uv run --frozen python -m publication.circuit_checks validation
+uv run --frozen python -m publication.circuit_checks circuit
+uv run --frozen python -X utf8 run.py report
+```
+
+The circuit check requires the assessment files. The [full curve](ars-circuit.svg) always uses validation only. The estimates, scores, plots and study ledger are generated from the same raw results.
+
+## How the illustration will be chosen
+
+For a reserved-start comparison, take the difference between the two suppression delays, replacement minus original, at each matched visit. Show the visit nearest the median of those differences, with ties resolved by ascending start and then visit. Include negative changes, ties, long delays and timeouts in the ordering. The timing starts at the same recorded recipient state in all four panels. Retain the original elapsed episode time. A frozen car must say whether it arrived or ran out of time. This is a choice of illustration only. The statistical comparisons weight each start equally and keep both visits together.

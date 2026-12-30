@@ -485,6 +485,14 @@ The paired interval favored individual neurons for 5 of 7 controllers (Ant, Car 
 
 Ant illustrates why the two questions differ. Its native tree score of 0.1759 exceeds the mixed score of 0.1160, yet the native linear rule scores 0.2496. This last comparison is descriptive. Gemma failed the calibration requirements for 7 of 7 controllers. A failed reader leaves the quality of the explanations unresolved.
 
+### Can three rules drive the car?
+
+The validation choice fit-03 passed on the selection data. Independent assessment is pending. It uses rules for units 4, 8, 11 and 26 numerical values compared with 65 in the original network. It reached the flag on 128 of 128 starts, compared with 128 for the original. The average difference in commands was 2.86% of the full motor range. Silencing unit 8 added 312.4 decisions in the replacement and 41.3 in the original. The test required the same direction of change. The magnitude differed substantially. [All versions, controls and interventions](reports/experiments/ars-circuit/experiment.md)
+
+![Validation only. Teal replaces the least influential hidden functions first, keeping the original readout. Purple reconstructs with the most influential rules first and refits the readout. The horizontal axis counts substituted units for teal and retained rules for purple. Dashed lines mark acceptance thresholds. The outlined dot marks the frozen version. The last four panels use one-sided confidence limits, not averages.](docs/ars-circuit.svg)
+
+Validation only. Teal replaces the least influential hidden functions first, keeping the original readout. Purple reconstructs with the most influential rules first and refits the readout. The horizontal axis counts substituted units for teal and retained rules for purple. Dashed lines mark acceptance thresholds. The outlined dot marks the frozen version. The last four panels use one-sided confidence limits, not averages.
+
 **Did we miss any activity?** 99 Ant neurons stayed constant in the discovery sample. 10 changed between sampled frames on those same trips. On new test trips we saw 7 change in the sample and 12 in the full recordings. Across discovery, validation and test, 16 distinct neurons changed from their sampled value. [All checked policies and recording counts](reports/experiments/activity-sampling/experiment.md)
 
 **A burst that the sampling missed.** Hopper neuron L1 U172 fired on every one of 640 recorded discovery, validation and test trips. It fired only at decision indices 6 to 12. The sample went straight from index 0 to 32, so every recorded example sent to Qwen showed zero. [See the prompt](https://burnycoder.github.io/reinforcement-learning-locomotion-neuron-interpretability/?example=hopper.428#rule-fields).

@@ -386,4 +386,8 @@ def sections(data):
         result.md.append(f"[{row['name']}]({link}) · {row['phase']}")
         if row["trials"]:
             describe(result, row, detail)
+    if circuit := data["ledger"].get("ars_circuit"):
+        from .ars_report import describe as explain_circuit
+
+        explain_circuit(result, circuit)
     return result.md, result.typ

@@ -195,6 +195,12 @@ def render(base, root, data):
         if switch := data.get("goal_switch"):
             switch["prompt_note"] = note
     notebooks(base, data)
+    if circuit := data.get("ledger", {}).get("ars_circuit"):
+        from .ars_plot import figure as circuit_plot
+
+        (base / "docs/ars-circuit.svg").write_text(
+            circuit_plot(circuit), encoding="utf-8", newline="\n"
+        )
     if (hopper := data.get("activity_sampling", {}).get("hopper")) and "timing" in hopper["splits"][
         "test"
     ]:
