@@ -3,9 +3,9 @@
 import numpy as np
 import pytest
 
+from hopper_hold.analysis import changes, compare, speed
 from hopper_hold.design import DRAWS, axes, matched, seeds
 from hopper_hold.experiment import perturb
-from hopper_hold.analysis import changes, compare, speed
 
 
 def test_reproducible_distinct_seeds_and_static_directions():
