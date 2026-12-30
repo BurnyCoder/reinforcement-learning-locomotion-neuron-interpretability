@@ -69,6 +69,28 @@ def test_all_illustrations_bound_to_pose_links_in_evidence_order():
     assert "twice" in text.lower()
 
 
+def test_films_link_each_held_unit_to_its_original_writer_examples():
+    from publication.car_control import sample
+    from publication.point_report import load_point
+
+    old, new = records()
+    car = sample(Path("results/car-hold"))
+    point = load_point(Path("results/point-hold"))
+    text = gallery(old, new, car, point)
+    for row in ordered(old, new):
+        c = row["candidate"]
+        expected = 256 * c["layer"] + c["unit"]
+        assert c["index"] == expected
+        line = next(
+            s for s in text.splitlines() if row["clip"]["name"] + ".mp4" in s and s.startswith("[MP4]")
+        )
+        assert f"?example=ant-sb3.{expected}#rule-fields" in line
+    assert f"?example=car-ars.{car['controls']['candidate']['unit']}#rule-fields" in text
+    for c in point["choices"]:
+        assert c["layer"] == 1
+        assert f"?example=pointmass.{300 + c['unit']}#rule-fields" in text
+
+
 def test_point_movie_has_a_fixed_target_and_does_not_displace_broad_evidence():
     from publication.point_report import load_point
 
