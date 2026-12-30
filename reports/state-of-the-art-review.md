@@ -49,3 +49,9 @@ Each later actor needs its own provenance, preprocessing and replay checks. For 
 ## Changing one part of the task
 
 [Farama’s goal input](https://github.com/Farama-Foundation/Minari-Dataset-Generation-Scripts/blob/a8b7c7736451d422c46843876dccc0e078ec922b/scripts/D4RL/antmaze/reach_goal_ant.py) lets us intervene directly on the requested displacement without resetting the body. The earlier [one-step comparison](preregistration.md) used alternative targets to supply an activation. Here we manipulate the requested direction during a sustained hold, then compare the effect of the same imposed activation in each direction.
+
+## Policy extraction and symbolic alternatives
+
+[PySR](https://arxiv.org/abs/2305.01582) offers an evolutionary search with configurable operators and complexity. [Exhaustive Symbolic Regression](https://arxiv.org/abs/2211.11461) illustrates how small expressions can instead be enumerated. The simplest [released car](https://huggingface.co/sb3/ars-MountainCarContinuous-v0) has two observation coordinates and one hidden layer. This makes a finite list of candidate expressions easy to publish and rerun. Enumeration over a restricted list does not optimize the space of all expression trees. The [SRBench reference](https://github.com/cavalab/srbench) is a useful precedent for exposing errors and model complexity separately.
+
+We compare one hidden response at a time with the exact actor, then give control of the environment to each reconstruction. Small errors can shift later inputs. This problem is familiar from [sequential imitation](https://proceedings.mlr.press/v9/ross10a/ross10a.pdf). We leave those shifts in the evaluation. No labels from candidate-controlled trips are added to the fitting data.
