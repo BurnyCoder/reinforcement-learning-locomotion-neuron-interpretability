@@ -105,6 +105,7 @@ if __name__ == "__main__":
             "goal-switch.js": "text/javascript",
             "goal-switch.css": "text/css",
             "poses/switch.json": "application/json",
+            "hopper-activity.svg": "image/svg+xml",
         }
     )
     for start in range(MATCHED_BODIES):
