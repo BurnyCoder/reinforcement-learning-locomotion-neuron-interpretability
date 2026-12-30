@@ -33,7 +33,7 @@ class Player(dashboard.Dashboard):
 
     def do_GET(self):
         name = self.path.partition("?")[0].removeprefix("/")
-        if name not in {f"{stem}.mp4" for stem in MOVIES}:
+        if name != "ant-goal-switch.mp4" and name not in {f"{stem}.mp4" for stem in MOVIES}:
             return super().do_GET()
         host = f"{dashboard.HOST}:{self.server.server_port}"
         if self.client_address[0] != dashboard.HOST or self.headers.get("Host") != host:

@@ -144,6 +144,24 @@ def chapter(page, part, n, output):
     part["sha256"] = fingerprint(output)
 
 
+def checked(results):
+    """Prevent a stale MP4 or a changed example from appearing in the gallery."""
+    data = read(results / "foot-goal/film.json")
+    parts = plan(results)
+    if data["source"] != fingerprint(results / "foot-goal/summary.json") or (
+        data["sha256"] != fingerprint(results.parent / "docs" / MOVIE)
+        or data["movie"] != MOVIE
+        or data["fps"] != FPS
+        or data["frames"] != sum(p["frames"] for p in parts)
+        or data["chapters"] != chapters(parts)
+    ):
+        raise ValueError("Rebuild matched goal movie")
+    for expected, recorded in zip(parts, data["parts"], strict=True):
+        if any(recorded[k] != v for k, v in expected.items()):
+            raise ValueError("Changed goal switch chapter")
+    return data
+
+
 def render(browser, host):
     """Capture in a fixed world frame so all four starting poses coincide."""
     results = Path("results")

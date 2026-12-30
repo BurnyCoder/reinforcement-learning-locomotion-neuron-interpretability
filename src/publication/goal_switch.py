@@ -38,6 +38,10 @@ def load(folder):
     if any(v != data[k] for k, v in stats.items()):
         raise ValueError("Mismatch in matched goal summary")
     data["resources"] = machine(samples(folder))
+    if (folder / "film.json").exists():
+        from .goal_movie import checked
+
+        data["film"] = checked(folder.parent)
     with np.load(folder / f"bodies/{data['example']:03}.npz", allow_pickle=False) as film:
         tips = film["motion"][..., 1]
         data["example_changes"] = (tips[:, :, 2] - tips[:, :, 0]).tolist()
@@ -65,15 +69,59 @@ def finding(data):
     )
 
 
+def movie_link(film):
+    return SITE + film["movie"] + "?v=" + film["sha256"][:8]
+
+
+def chapters_note(film):
+    """Compare one body with itself. Use physical changes from the film receipt."""
+    url = movie_link(film)
+    length = film["frames"] / film["fps"]
+    lines = [
+        (
+            f"**[Watch the {length:g}-second comparison]({url})** at half speed. Each chapter starts "
+            "at the switch. East and south in the last two columns refer to the current target. "
+            "A positive number means the held foot was higher on average than the original."
+        ),
+        "",
+        "| Jump to | Warm-up | Neuron held at | East | South |",
+        "| --- | --- | --- | ---: | ---: |",
+    ]
+    for chapter, part in zip(film["chapters"], film["parts"], strict=True):
+        t = chapter["start"] // 1000
+        e, s = (v - u for u, v in part["means"])
+        warm, label = chapter["title"].split(" warm-up - ")
+        lines.append(
+            f"| [{t // 60}:{t % 60:02}]({url}#t={t}) | {warm} | {label} | {e:+.3f} | {s:+.3f} |"
+        )
+    lower = film["parts"][2]
+    if not all(v < u for u, v in lower["means"]):
+        raise ValueError("Check lower-dose example")
+    lines.extend(
+        [
+            "",
+            (
+                "The third chapter shows a counterexample. At the observed maximum after an eastward "
+                "warm-up, the foot drops for **both** targets. These rows describe a single body. "
+                "The group estimates above use all the new bodies."
+            ),
+        ]
+    )
+    return "\n".join(lines)
+
+
 def gallery_note(data):
     """Explain how to read the four-pane comparison from the foot film."""
     h = cell_deltas(data, "full")
+    film = data.get("film")
+    more = ("\n\n" + chapters_note(film)) if film else ""
+    link = movie_link(film) if film else URL
     return (
         "**Does changing only the target matter?** We restored the same starting state and "
         "switched the goal. " + finding(data) + "\n\n"
         f"[**Play the four walks together**]({URL}) · [All controls](reports/experiments/foot-goal/experiment.md) · "
         "[Test specified before the new walks](reports/foot-goal-protocol.md)\n\n"
-        f"[![Four synchronized Ant walks. Compare original and held within each target row.](docs/goal-switch-screen.png)]({URL})\n\n"
+        f"[![Four synchronized Ant walks. Compare original and held within each target row.](docs/goal-switch-screen.png)]({link})\n\n"
         "The two rows use different targets. Compare orange with teal **within each row**. "
         "The gold ring identifies foot 1. The tiny charts trace its height above the ground. "
         "The numbers beside the robots change as you play. The means use the whole hold. "
@@ -83,7 +131,7 @@ def gallery_note(data):
         f"With the first four actions toward the east, the average changes across bodies were {h[0, 0]:+.3f} east "
         f"and {h[0, 1]:+.3f} south. [Switch the warm-up to south]({URL}?warm=south) "
         f"to see the other starting gait ({h[1, 0]:+.3f} east, {h[1, 1]:+.3f} south). "
-        "Use **Observed maximum** to try a weaker hold."
+        "Use **Observed maximum** to try a weaker hold." + more
     )
 
 
@@ -142,6 +190,9 @@ def report(r, data, details=False):
     )
     r.md.append(f"[See both targets from each pose]({URL})")
     r.typ.append(f'#link("{URL}")[Replay both goals from the same body state]')
+    if film := data.get("film"):
+        r.typ.append(f'#link("{movie_link(film)}")[Watch both warm-ups and both hold strengths]')
+        r.md.append(chapters_note(film))
     if details:
         diagnostics(r, data)
 
