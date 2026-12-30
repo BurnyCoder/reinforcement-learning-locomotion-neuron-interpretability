@@ -164,9 +164,15 @@ def gallery(holds, posture, car=None, point=None, switch=None, hopper=None):
         ]
     )
     timing = holds and posture and holds.get("timing") and posture.get("timing")
+    commands = timing and all("signals" in row["clip"] for row in rows)
     if timing:
+        motor_link = (
+            "[How typical was the first command?](#how-typical-was-the-first-command) · "
+            if commands
+            else ""
+        )
         lines.append(
-            f"**[Replay any Ant start in 3D]({SITE}replay.html)** · [How typical was the first command?](#how-typical-was-the-first-command) · [How typical was the ending?](#how-typical-was-the-ending) · [How the replays work](docs/replay.md)\n\n"
+            f"**[Replay any Ant start in 3D]({SITE}replay.html)** · {motor_link}[How typical was the ending?](#how-typical-was-the-ending) · [How the replays work](docs/replay.md)\n\n"
             "Choose a movement and a start, or select a dot below the replay. The camera opens at release. "
             "Press **Play** to watch from the beginning. Try the side view for height and the overhead view for turning. "
             "The full-circle trials have two panels because they compared only the original and the held neuron."
@@ -250,7 +256,7 @@ def gallery(holds, posture, car=None, point=None, switch=None, hopper=None):
             ),
         ]
     )
-    if rows and all("signals" in row["clip"] for row in rows):
+    if commands:
         from .command_strip import caption as motor_caption
         from .command_strip import interpretation as explain_motors
 
