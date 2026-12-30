@@ -10,6 +10,21 @@ The corrected [discovery](../results/ant-sb3/discovery/summary.json), [validatio
 
 ## Run order
 
+### First circuit comparison
+
+The [one-layer ARS protocol](ars-circuit-protocol.md) begins after all neuron studies. Use the same trained MountainCar and the [pinned releases](transfer-protocol.md). No new reward training, hosted model calls or language-model grading. CPU evaluation preserves the verified single-observation arithmetic. Worker and system measurements go in the circuit result directory.
+
+| Phase | Inputs | What changes | Outcome |
+|---|---|---|---|
+| Paths | Discovery and validation trips | One input edge, a hidden response or a pair of responses | Contributions before and after the motor bound, sham checks and matched controls |
+| Fitting | Discovery observations and original responses | Mean, affine, tree and short symbolic rules | Validation error and complexity per response |
+| Selection | Full validation starts | Replace successively more hidden functions or reconstruct with a new readout | Every size, rejection reasons and a frozen choice |
+| Assessment | Reserved circuit starts | Selected version, descriptive alternatives, random, constant and direct controls | Action error, closed-loop performance, donor swap, suppression delay and sensitivity to initial velocity |
+
+The [review](reviews/37-ars-circuit.md) records limits of interpreting the result. Test connected layers in the PPO car next.
+
+### Additional studies
+
 The [foot and target comparison](foot-goal-protocol.md) adds one independent supplementary run on the frozen Ant. Use the existing CPU reference actor for exact single-observation replay. Cross two warm-ups, two current directions and all intervention arms within each fresh reset. No RL training or additional language inference is involved.
 
 **PointMass addition.** After qualifying the agent and collecting its natural discovery data, use the [separate deflection protocol](point-hold-protocol.md). Verify identity on the simulator, screen all units at their observed maxima, fix two directions, then check those directions and both sets of controls on new resets. The geometry test has its own seeds and does not change the transfer comparison or the order of the later policies.
