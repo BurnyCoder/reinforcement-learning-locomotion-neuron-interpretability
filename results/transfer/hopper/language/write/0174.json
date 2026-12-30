@@ -1,0 +1,50 @@
+{
+  "request": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "A one-legged hopper moves along the x axis. Height is vertical. The horizontal and vertical velocities are vx and vz. The body tilt and the three joint angles are in radians. Rates are angular velocities. The velocity and rate fields are clipped. Compare named fields directly.\nheight=1.49208 body_tilt=-0.05594 thigh=-0.38590 leg=-0.21500 foot=-0.57377 vx=1.88048 vz=0.90821 tilt_rate=1.84757 thigh_rate=2.03583 leg_rate=0.81314 foot_rate=7.24938 response=2.8857\nheight=1.50139 body_tilt=-0.03581 thigh=-0.36003 leg=-0.20340 foot=-0.47890 vx=1.88652 vz=0.72180 tilt_rate=2.03805 thigh_rate=2.12235 leg_rate=0.91594 foot_rate=8.55512 response=2.88106\nheight=1.28723 body_tilt=0.01623 thigh=-0.39124 leg=-0.11868 foot=-0.29539 vx=0.71265 vz=1.55648 tilt_rate=-1.70013 thigh_rate=-0.20177 leg_rate=-1.90865 foot_rate=-6.03739 response=-0.686\nheight=1.13277 body_tilt=0.05697 thigh=-0.37450 leg=0.00839 foot=0.65135 vx=1.91749 vz=-1.47361 tilt_rate=-0.28861 thigh_rate=-1.63459 leg_rate=-0.21424 foot_rate=-7.22620 response=-0.686\nheight=1.49866 body_tilt=-0.04453 thigh=-0.36979 leg=-0.20858 foot=-0.52000 vx=1.88863 vz=0.79916 tilt_rate=1.97517 thigh_rate=2.09033 leg_rate=0.87396 foot_rate=8.02450 response=2.89716\nheight=1.17089 body_tilt=0.07088 thigh=-0.39374 leg=-0.00033 foot=0.04561 vx=1.78493 vz=1.62080 tilt_rate=1.46050 thigh_rate=0.71682 leg_rate=-0.34120 foot_rate=-4.47353 response=-0.686\nheight=1.22022 body_tilt=0.06727 thigh=-0.30911 leg=-0.00520 foot=-0.05515 vx=1.66644 vz=1.45279 tilt_rate=1.82359 thigh_rate=1.30869 leg_rate=-0.62865 foot_rate=-2.85890 response=-0.686\nheight=1.17104 body_tilt=0.10340 thigh=-0.42691 leg=-0.00744 foot=0.02437 vx=1.69032 vz=1.88195 tilt_rate=0.50787 thigh_rate=0.33367 leg_rate=-0.89346 foot_rate=-6.25641 response=-0.686\nheight=1.15537 body_tilt=0.09357 thigh=-0.42615 leg=-0.00083 foot=0.07376 vx=1.81080 vz=1.69322 tilt_rate=1.24028 thigh_rate=0.57162 leg_rate=-0.43055 foot_rate=-5.21223 response=-0.686\nheight=1.33776 body_tilt=-0.00761 thigh=-0.37909 leg=-0.14027 foot=-0.52746 vx=0.98471 vz=2.00418 tilt_rate=-2.45926 thigh_rate=-0.47810 leg_rate=-2.35457 foot_rate=-7.72365 response=-0.686\nheight=1.48938 body_tilt=-0.05262 thigh=-0.38890 leg=-0.21261 foot=-0.56706 vx=1.89159 vz=0.89584 tilt_rate=1.90148 thigh_rate=2.09467 leg_rate=0.85701 foot_rate=7.42139 response=2.89237\nheight=1.15688 body_tilt=0.03755 thigh=-0.38307 leg=0.00203 foot=0.09723 vx=1.79396 vz=1.30522 tilt_rate=1.35374 thigh_rate=0.28366 leg_rate=-0.04630 foot_rate=-4.04942 response=-0.686\nThe last column is one hidden response. Give a short physical rule for when it is larger or smaller. Use the actual field names and signs. Give exceptions and a prediction for a new observation. State 'no discernible pattern' when appropriate. Avoid causal claims and references to row numbers. Use at most 60 words total. State uncertainty about weak patterns. Return a JSON object with three short strings named rule, exceptions and prediction."
+      }
+    ],
+    "model": "ant-qwen",
+    "format": {
+      "type": "object",
+      "properties": {
+        "rule": {
+          "type": "string",
+          "minLength": 1
+        },
+        "exceptions": {
+          "type": "string",
+          "minLength": 1
+        },
+        "prediction": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "rule",
+        "exceptions",
+        "prediction"
+      ],
+      "additionalProperties": false
+    },
+    "stream": true,
+    "think": false,
+    "keep_alive": "5m",
+    "options": {
+      "temperature": 0,
+      "seed": 20261229,
+      "num_ctx": 8192,
+      "num_predict": 256
+    }
+  },
+  "text": "{\n\"exceptions\": \"Response is -0.686 when foot angle is positive; +2.88 when foot angle is negative.\",\n\"prediction\": \"New observation with negative foot angle will have response ~2.89.\",\n\"rule\": \"Response is positive when foot angle is negative and negative when foot angle is positive.\"\n}",
+  "finish": "stop",
+  "usage": {
+    "prompt_tokens": 1519,
+    "completion_tokens": 76
+  },
+  "seconds": 3.1560000000026776
+}

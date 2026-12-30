@@ -1,0 +1,50 @@
+{
+  "request": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "A one-legged hopper moves along the x axis. Height is vertical. The horizontal and vertical velocities are vx and vz. The body tilt and the three joint angles are in radians. Rates are angular velocities. The velocity and rate fields are clipped. Compare named fields directly.\nheight=1.46587 body_tilt=-0.00259 thigh=-0.29136 leg=-0.17475 foot=0.73602 vx=1.45770 vz=-0.47864 tilt_rate=-1.08770 thigh_rate=-0.20818 leg_rate=-0.01085 foot_rate=2.74939 response=1.93962\nheight=1.28580 body_tilt=0.07075 thigh=-0.26407 leg=-0.08587 foot=-0.17515 vx=0.98093 vz=1.15862 tilt_rate=-1.96625 thigh_rate=-1.02884 leg_rate=-2.17815 foot_rate=-5.43772 response=-1.70366\nheight=1.16716 body_tilt=0.05490 thigh=-0.32632 leg=0.01214 foot=0.73402 vx=1.91005 vz=-1.47181 tilt_rate=0.30999 thigh_rate=-0.92312 leg_rate=-0.28643 foot_rate=-4.05773 response=0.119921\nheight=1.31597 body_tilt=-0.04733 thigh=-0.25083 leg=-0.15026 foot=-0.24917 vx=0.38470 vz=1.01424 tilt_rate=-1.03339 thigh_rate=-0.44611 leg_rate=-0.98001 foot_rate=-1.94566 response=0.12019\nheight=1.26124 body_tilt=0.10139 thigh=-0.25036 leg=-0.06313 foot=-0.06946 vx=1.23595 vz=0.52678 tilt_rate=-1.54976 thigh_rate=-1.84042 leg_rate=-2.34479 foot_rate=-4.44110 response=-2.42771\nheight=1.46431 body_tilt=-0.00409 thigh=-0.29278 leg=-0.17309 foot=0.73700 vx=1.45514 vz=-0.49257 tilt_rate=-1.05414 thigh_rate=-0.21341 leg_rate=0.06525 foot_rate=2.45327 response=1.93258\nheight=1.28861 body_tilt=0.06864 thigh=-0.26360 leg=-0.07972 foot=-0.20350 vx=0.98750 vz=1.30194 tilt_rate=-1.91122 thigh_rate=-0.89150 leg_rate=-2.22633 foot_rate=-5.63122 response=-1.68497\nheight=1.16701 body_tilt=0.05250 thigh=-0.33262 leg=0.01197 foot=0.74154 vx=1.89222 vz=-1.51832 tilt_rate=0.30909 thigh_rate=-0.88964 leg_rate=-0.28342 foot_rate=-3.93641 response=0.120604\nheight=1.46364 body_tilt=-0.00124 thigh=-0.29321 leg=-0.17203 foot=0.73231 vx=1.45089 vz=-0.48149 tilt_rate=-1.09567 thigh_rate=-0.20715 leg_rate=-0.02972 foot_rate=2.82911 response=1.88854\nheight=1.31205 body_tilt=-0.03649 thigh=-0.24291 leg=-0.15002 foot=-0.25703 vx=0.37752 vz=1.27099 tilt_rate=-1.16988 thigh_rate=-0.34671 leg_rate=-1.20739 foot_rate=-3.14928 response=0.1201\nheight=1.46140 body_tilt=-0.00604 thigh=-0.29677 leg=-0.17443 foot=0.75231 vx=1.47678 vz=-0.50614 tilt_rate=-0.98717 thigh_rate=-0.20012 leg_rate=0.21105 foot_rate=1.81031 response=1.94517\nheight=1.27764 body_tilt=0.08031 thigh=-0.25911 leg=-0.07040 foot=-0.14748 vx=1.02375 vz=1.11834 tilt_rate=-1.85192 thigh_rate=-1.08795 leg_rate=-2.19015 foot_rate=-4.83885 response=-1.67897\nThe last column is one hidden response. Give a short physical rule for when it is larger or smaller. Use the actual field names and signs. Give exceptions and a prediction for a new observation. State 'no discernible pattern' when appropriate. Avoid causal claims and references to row numbers. Use at most 60 words total. State uncertainty about weak patterns. Return a JSON object with three short strings named rule, exceptions and prediction."
+      }
+    ],
+    "model": "ant-qwen",
+    "format": {
+      "type": "object",
+      "properties": {
+        "rule": {
+          "type": "string",
+          "minLength": 1
+        },
+        "exceptions": {
+          "type": "string",
+          "minLength": 1
+        },
+        "prediction": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "rule",
+        "exceptions",
+        "prediction"
+      ],
+      "additionalProperties": false
+    },
+    "stream": true,
+    "think": false,
+    "keep_alive": "5m",
+    "options": {
+      "temperature": 0,
+      "seed": 20261229,
+      "num_ctx": 8192,
+      "num_predict": 256
+    }
+  },
+  "text": "{\n\"exceptions\": \"High positive vz often correlates with negative response, but low vz shows mixed results.\",\n\"prediction\": \"When vz is positive and body_tilt is near zero, response tends to be negative.\",\n\"rule\": \"Response is larger when vz is negative and body_tilt is near zero; smaller when vz is positive.\"\n}",
+  "finish": "stop",
+  "usage": {
+    "prompt_tokens": 1537,
+    "completion_tokens": 75
+  },
+  "seconds": 2.7340000000040163
+}

@@ -1,0 +1,50 @@
+{
+  "request": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "A one-legged hopper moves along the x axis. Height is vertical. The horizontal and vertical velocities are vx and vz. The body tilt and the three joint angles are in radians. Rates are angular velocities. The velocity and rate fields are clipped. Compare named fields directly.\nheight=1.25384 body_tilt=0.06006 thigh=-0.48645 leg=-0.10038 foot=-0.36515 vx=1.20120 vz=2.47830 tilt_rate=-2.39637 thigh_rate=0.05121 leg_rate=-2.42385 foot_rate=-10.00000 response=3.4758\nheight=1.24582 body_tilt=0.00079 thigh=-0.00212 leg=-0.00046 foot=0.00106 vx=0.00267 vz=0.00039 tilt_rate=-0.00117 thigh_rate=0.00447 leg_rate=-0.00025 foot_rate=-0.00346 response=-0.671292\nheight=1.43129 body_tilt=0.01938 thigh=-0.26025 leg=-0.13534 foot=0.18775 vx=1.39700 vz=-0.50378 tilt_rate=0.20774 thigh_rate=0.12315 leg_rate=0.35297 foot_rate=8.75371 response=-0.671292\nheight=1.27626 body_tilt=0.05316 thigh=-0.42224 leg=-0.09210 foot=-0.35747 vx=1.14875 vz=2.49658 tilt_rate=-2.29488 thigh_rate=-0.07949 leg_rate=-2.49602 foot_rate=-9.96545 response=3.5009\nheight=1.26308 body_tilt=0.04904 thigh=-0.38550 leg=0.01254 foot=0.76595 vx=1.02936 vz=-1.42189 tilt_rate=-0.12060 thigh_rate=-0.00890 leg_rate=0.22857 foot_rate=4.59236 response=-0.671292\nheight=1.26731 body_tilt=0.04764 thigh=-0.47935 leg=-0.11171 foot=-0.40830 vx=1.15191 vz=2.43427 tilt_rate=-2.50668 thigh_rate=0.01769 leg_rate=-2.46138 foot_rate=-10.00000 response=3.47802\nheight=1.51297 body_tilt=0.01833 thigh=-0.26539 leg=-0.18304 foot=0.43892 vx=1.39277 vz=-0.24824 tilt_rate=-1.33513 thigh_rate=-0.38479 leg_rate=-0.94898 foot_rate=6.95718 response=-0.671292\nheight=1.40372 body_tilt=0.02732 thigh=-0.27369 leg=-0.13057 foot=0.23452 vx=1.38711 vz=-0.64279 tilt_rate=0.19317 thigh_rate=-0.07790 leg_rate=0.44692 foot_rate=8.31754 response=-0.671292\nheight=1.17005 body_tilt=0.06131 thigh=-0.35563 leg=0.01425 foot=0.77549 vx=1.48572 vz=-1.85342 tilt_rate=-0.37869 thigh_rate=-1.03138 leg_rate=-0.22329 foot_rate=-1.56762 response=-0.671292\nheight=1.42536 body_tilt=-0.01654 thigh=-0.25400 leg=-0.08834 foot=0.64467 vx=1.65761 vz=-1.34543 tilt_rate=0.57857 thigh_rate=0.67752 leg_rate=1.65434 foot_rate=1.74251 response=-0.671292\nheight=1.27742 body_tilt=0.03723 thigh=-0.47993 leg=-0.12246 foot=-0.45452 vx=1.14452 vz=2.39206 tilt_rate=-2.57792 thigh_rate=0.00713 leg_rate=-2.48949 foot_rate=-10.00000 response=3.4892\nheight=1.32605 body_tilt=0.01260 thigh=-0.26859 leg=-0.05407 foot=0.60062 vx=1.44189 vz=-1.48690 tilt_rate=0.65394 thigh_rate=0.17047 leg_rate=1.83442 foot_rate=2.28667 response=-0.671292\nThe last column is one hidden response. Give a short physical rule for when it is larger or smaller. Use the actual field names and signs. Give exceptions and a prediction for a new observation. State 'no discernible pattern' when appropriate. Avoid causal claims and references to row numbers. Use at most 60 words total. State uncertainty about weak patterns. Return a JSON object with three short strings named rule, exceptions and prediction."
+      }
+    ],
+    "model": "ant-qwen",
+    "format": {
+      "type": "object",
+      "properties": {
+        "rule": {
+          "type": "string",
+          "minLength": 1
+        },
+        "exceptions": {
+          "type": "string",
+          "minLength": 1
+        },
+        "prediction": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "rule",
+        "exceptions",
+        "prediction"
+      ],
+      "additionalProperties": false
+    },
+    "stream": true,
+    "think": false,
+    "keep_alive": "5m",
+    "options": {
+      "temperature": 0,
+      "seed": 20261229,
+      "num_ctx": 8192,
+      "num_predict": 256
+    }
+  },
+  "text": "{\n\"exceptions\": \"When foot_rate is near -10.0 or 8.75, response is -0.67; otherwise it is ~3.5.\",\n\"prediction\": \"If foot_rate approaches -10.0, response will be -0.671292.\",\n\"rule\": \"Response is -0.671292 when foot_rate is clipped near -10.0 or positive high values; otherwise it is ~3.5.\"\n}",
+  "finish": "stop",
+  "usage": {
+    "prompt_tokens": 1544,
+    "completion_tokens": 111
+  },
+  "seconds": 4.5939999999973224
+}

@@ -1,0 +1,50 @@
+{
+  "request": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "A one-legged hopper moves along the x axis. Height is vertical. The horizontal and vertical velocities are vx and vz. The body tilt and the three joint angles are in radians. Rates are angular velocities. The velocity and rate fields are clipped. Compare named fields directly.\nheight=1.21522 body_tilt=0.05264 thigh=-0.29494 leg=-0.00076 foot=-0.03345 vx=1.73569 vz=1.25460 tilt_rate=2.47318 thigh_rate=1.65892 leg_rate=-0.32735 foot_rate=-1.53720 response=0\nheight=1.46492 body_tilt=0.01557 thigh=-0.29353 leg=-0.15987 foot=0.66358 vx=1.41830 vz=-0.43218 tilt_rate=-1.20002 thigh_rate=-0.14911 leg_rate=-0.49956 foot_rate=5.35257 response=0\nheight=1.26236 body_tilt=0.04068 thigh=-0.38396 leg=-0.08975 foot=-0.19354 vx=0.73910 vz=1.59945 tilt_rate=-1.50032 thigh_rate=-0.16424 leg_rate=-1.84156 foot_rate=-6.15436 response=0\nheight=1.20113 body_tilt=-0.00806 thigh=-0.25248 leg=0.00456 foot=0.57373 vx=2.14849 vz=-1.39163 tilt_rate=-0.30681 thigh_rate=-1.43898 leg_rate=-0.11336 foot_rate=-10.00000 response=0\nheight=1.23644 body_tilt=0.08346 thigh=-0.28800 leg=-0.01276 foot=-0.08301 vx=1.55047 vz=1.36595 tilt_rate=1.11485 thigh_rate=0.82507 leg_rate=-0.94712 foot_rate=-3.12911 response=0\nheight=1.27329 body_tilt=0.04982 thigh=-0.39317 leg=0.00877 foot=0.70715 vx=1.06477 vz=-1.35362 tilt_rate=0.04296 thigh_rate=-0.15364 leg_rate=0.73075 foot_rate=5.42563 response=0\nheight=1.15982 body_tilt=-0.03903 thigh=-0.31567 leg=0.00304 foot=0.14427 vx=1.82418 vz=-0.13237 tilt_rate=-0.34511 thigh_rate=-1.56591 leg_rate=0.00957 foot_rate=-7.21404 response=0\nheight=1.41495 body_tilt=-0.02185 thigh=-0.28091 leg=-0.12081 foot=0.49072 vx=1.42919 vz=-1.02159 tilt_rate=0.29620 thigh_rate=0.19847 leg_rate=1.29618 foot_rate=1.44622 response=0\nheight=1.40312 body_tilt=-0.08275 thigh=-0.41479 leg=-0.21268 foot=-0.74521 vx=1.26940 vz=1.59582 tilt_rate=-1.45401 thigh_rate=-0.23448 leg_rate=-1.18193 foot_rate=-1.85448 response=0\nheight=1.16365 body_tilt=-0.03331 thigh=-0.33017 leg=0.00302 foot=0.07533 vx=1.73550 vz=0.67422 tilt_rate=0.71077 thigh_rate=-0.42367 leg_rate=-0.01736 foot_rate=-3.97129 response=0\nheight=1.40368 body_tilt=-0.08564 thigh=-0.33557 leg=-0.21408 foot=-0.59616 vx=1.27624 vz=0.80974 tilt_rate=-0.24645 thigh_rate=-0.11039 leg_rate=-0.11830 foot_rate=1.66832 response=0\nheight=1.25062 body_tilt=0.05329 thigh=-0.29818 leg=0.00016 foot=0.70573 vx=1.45442 vz=-1.80318 tilt_rate=0.62715 thigh_rate=-0.25415 leg_rate=2.20773 foot_rate=2.50554 response=0\nThe last column is one hidden response. Give a short physical rule for when it is larger or smaller. Use the actual field names and signs. Give exceptions and a prediction for a new observation. State 'no discernible pattern' when appropriate. Avoid causal claims and references to row numbers. Use at most 60 words total. State uncertainty about weak patterns. Return a JSON object with three short strings named rule, exceptions and prediction."
+      }
+    ],
+    "model": "ant-qwen",
+    "format": {
+      "type": "object",
+      "properties": {
+        "rule": {
+          "type": "string",
+          "minLength": 1
+        },
+        "exceptions": {
+          "type": "string",
+          "minLength": 1
+        },
+        "prediction": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "rule",
+        "exceptions",
+        "prediction"
+      ],
+      "additionalProperties": false
+    },
+    "stream": true,
+    "think": false,
+    "keep_alive": "5m",
+    "options": {
+      "temperature": 0,
+      "seed": 20261229,
+      "num_ctx": 8192,
+      "num_predict": 256
+    }
+  },
+  "text": "{\n\"exceptions\": \"High foot rates occur when foot angle exceeds 0.6 rad or drops below -0.2 rad, regardless of velocity.\",\n\"prediction\": \"When foot angle is near 0.0 and vz is negative, response likely remains 0.\",\n\"rule\": \"Response is 0. Large positive foot rates correlate with high positive foot angles; large negative rates with negative angles. Weak correlation exists with vz magnitude.\"\n}",
+  "finish": "stop",
+  "usage": {
+    "prompt_tokens": 1465,
+    "completion_tokens": 96
+  },
+  "seconds": 3.9219999999986612
+}

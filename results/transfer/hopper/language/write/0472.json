@@ -1,0 +1,50 @@
+{
+  "request": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "A one-legged hopper moves along the x axis. Height is vertical. The horizontal and vertical velocities are vx and vz. The body tilt and the three joint angles are in radians. Rates are angular velocities. The velocity and rate fields are clipped. Compare named fields directly.\nheight=1.21659 body_tilt=0.07047 thigh=-0.32552 leg=-0.00620 foot=-0.04605 vx=1.62059 vz=1.52031 tilt_rate=1.42857 thigh_rate=1.01893 leg_rate=-0.70445 foot_rate=-3.55946 response=0\nheight=1.51209 body_tilt=0.03515 thigh=-0.26469 leg=-0.16711 foot=0.36063 vx=1.44037 vz=-0.19610 tilt_rate=-1.16699 thigh_rate=-0.29251 leg_rate=-0.82293 foot_rate=9.66806 response=0\nheight=1.29542 body_tilt=0.00564 thigh=-0.39196 leg=-0.13137 foot=-0.32473 vx=0.69790 vz=1.45723 tilt_rate=-1.69087 thigh_rate=-0.24762 leg_rate=-1.85467 foot_rate=-5.62083 response=0\nheight=1.37738 body_tilt=-0.05761 thigh=-0.41418 leg=-0.19162 foot=-0.69820 vx=1.15321 vz=1.78309 tilt_rate=-2.02580 thigh_rate=-0.38570 leg_rate=-1.73356 foot_rate=-4.44831 response=0\nheight=1.26301 body_tilt=0.04207 thigh=-0.27477 leg=0.00846 foot=0.69407 vx=1.40206 vz=-1.82187 tilt_rate=0.39989 thigh_rate=-0.01709 leg_rate=1.50020 foot_rate=3.14804 response=0\nheight=1.30613 body_tilt=-0.00711 thigh=-0.39827 leg=-0.14613 foot=-0.37140 vx=0.71442 vz=1.37756 tilt_rate=-1.70719 thigh_rate=-0.33641 leg_rate=-1.76061 foot_rate=-5.09734 response=0\nheight=1.51530 body_tilt=0.04064 thigh=-0.26276 leg=-0.16646 foot=0.29750 vx=1.49195 vz=-0.15804 tilt_rate=-0.91294 thigh_rate=-0.18765 leg_rate=-0.62666 foot_rate=10.00000 response=0\nheight=1.42396 body_tilt=-0.09313 thigh=-0.35492 leg=-0.21185 foot=-0.61041 vx=1.35971 vz=0.88625 tilt_rate=0.09006 thigh_rate=0.28445 leg_rate=0.09601 foot_rate=2.67010 response=0\nheight=1.16068 body_tilt=-0.03613 thigh=-0.32870 leg=0.00301 foot=0.10805 vx=1.76482 vz=0.41965 tilt_rate=0.43556 thigh_rate=-0.73697 leg_rate=-0.00310 foot_rate=-4.83613 response=0\nheight=1.25042 body_tilt=-0.00257 thigh=0.00128 leg=-0.00261 foot=-0.00248 vx=-0.00262 vz=0.00378 tilt_rate=-0.00475 thigh_rate=0.00399 leg_rate=-0.00227 foot_rate=0.00103 response=0\nheight=1.20833 body_tilt=-0.06358 thigh=-0.18541 leg=0.00098 foot=0.21664 vx=0.91807 vz=-0.14720 tilt_rate=0.70648 thigh_rate=-0.11295 leg_rate=-0.00521 foot_rate=0.54405 response=0\nheight=1.14592 body_tilt=0.02384 thigh=-0.38356 leg=0.00246 foot=0.13149 vx=1.80109 vz=1.05082 tilt_rate=1.03486 thigh_rate=-0.13075 leg_rate=-0.03803 foot_rate=-4.20029 response=0\nThe last column is one hidden response. Give a short physical rule for when it is larger or smaller. Use the actual field names and signs. Give exceptions and a prediction for a new observation. State 'no discernible pattern' when appropriate. Avoid causal claims and references to row numbers. Use at most 60 words total. State uncertainty about weak patterns. Return a JSON object with three short strings named rule, exceptions and prediction."
+      }
+    ],
+    "model": "ant-qwen",
+    "format": {
+      "type": "object",
+      "properties": {
+        "rule": {
+          "type": "string",
+          "minLength": 1
+        },
+        "exceptions": {
+          "type": "string",
+          "minLength": 1
+        },
+        "prediction": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "rule",
+        "exceptions",
+        "prediction"
+      ],
+      "additionalProperties": false
+    },
+    "stream": true,
+    "think": false,
+    "keep_alive": "5m",
+    "options": {
+      "temperature": 0,
+      "seed": 20261229,
+      "num_ctx": 8192,
+      "num_predict": 256
+    }
+  },
+  "text": "{\n\"exceptions\": \"High foot rates occur when foot angle crosses zero or reaches extremes, regardless of velocity direction.\",\n\"prediction\": \"When foot angle is near zero and vertical velocity is positive, foot rate will be large negative.\",\n\"rule\": \"Foot rate magnitude increases as foot angle approaches zero or extreme values, often coinciding with high vertical velocity changes.\"\n}",
+  "finish": "stop",
+  "usage": {
+    "prompt_tokens": 1465,
+    "completion_tokens": 79
+  },
+  "seconds": 2.5939999999973224
+}

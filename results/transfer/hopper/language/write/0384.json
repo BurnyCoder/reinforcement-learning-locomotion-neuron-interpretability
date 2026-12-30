@@ -1,0 +1,50 @@
+{
+  "request": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "A one-legged hopper moves along the x axis. Height is vertical. The horizontal and vertical velocities are vx and vz. The body tilt and the three joint angles are in radians. Rates are angular velocities. The velocity and rate fields are clipped. Compare named fields directly.\nheight=1.40340 body_tilt=-0.07602 thigh=-0.33463 leg=-0.21204 foot=-0.52062 vx=1.37375 vz=0.52755 tilt_rate=0.50159 thigh_rate=0.21715 leg_rate=0.42011 foot_rate=3.35866 response=0\nheight=1.20690 body_tilt=-0.05855 thigh=-0.19235 leg=0.00096 foot=0.22755 vx=0.93988 vz=-0.16082 tilt_rate=0.75685 thigh_rate=-0.07698 leg_rate=-0.00523 foot_rate=0.56423 response=0\nheight=1.43471 body_tilt=-0.02014 thigh=-0.25058 leg=-0.10101 foot=0.64919 vx=1.68257 vz=-1.28755 tilt_rate=0.54587 thigh_rate=0.71535 leg_rate=1.61675 foot_rate=1.32291 response=0\nheight=1.39848 body_tilt=-0.08140 thigh=-0.35308 leg=-0.20648 foot=-0.64273 vx=1.17767 vz=1.11894 tilt_rate=-1.04673 thigh_rate=-0.34464 leg_rate=-0.78189 foot_rate=-0.30318 response=0\nheight=1.48012 body_tilt=-0.03993 thigh=-0.28573 leg=-0.16877 foot=0.58266 vx=1.58224 vz=-0.77646 tilt_rate=0.09733 thigh_rate=0.23913 leg_rate=1.33867 foot_rate=0.03100 response=0\nheight=1.41057 body_tilt=0.02424 thigh=-0.26813 leg=-0.13017 foot=0.27049 vx=1.36353 vz=-0.64227 tilt_rate=0.03458 thigh_rate=-0.10544 leg_rate=0.31071 foot_rate=7.89594 response=0\nheight=1.40392 body_tilt=-0.03012 thigh=-0.31951 leg=-0.18627 foot=-0.31725 vx=1.53062 vz=0.00544 tilt_rate=1.40555 thigh_rate=0.70427 leg_rate=1.02077 foot_rate=6.63044 response=0\nheight=1.14592 body_tilt=0.02384 thigh=-0.38356 leg=0.00246 foot=0.13149 vx=1.80109 vz=1.05082 tilt_rate=1.03486 thigh_rate=-0.13075 leg_rate=-0.03803 foot_rate=-4.20029 response=0\nheight=1.40348 body_tilt=-0.05237 thigh=-0.33557 leg=-0.20421 foot=-0.42478 vx=1.49103 vz=0.25240 tilt_rate=1.14338 thigh_rate=0.57605 leg_rate=0.82206 foot_rate=5.15199 response=0\nheight=1.21497 body_tilt=-0.00687 thigh=-0.23893 leg=0.00634 foot=0.66105 vx=2.13170 vz=-1.48277 tilt_rate=-0.05440 thigh_rate=-1.08832 leg_rate=-0.16600 foot_rate=-8.17482 response=0\nheight=1.47276 body_tilt=0.03374 thigh=-0.29206 leg=-0.15146 foot=0.56005 vx=1.42798 vz=-0.33311 tilt_rate=-1.16000 thigh_rate=0.01224 leg_rate=-0.84299 foot_rate=8.24768 response=0\nheight=1.13167 body_tilt=0.02023 thigh=-0.38470 leg=0.00288 foot=0.20699 vx=1.82567 vz=0.48671 tilt_rate=0.32887 thigh_rate=-0.96128 leg_rate=-0.01845 foot_rate=-5.57243 response=0\nThe last column is one hidden response. Give a short physical rule for when it is larger or smaller. Use the actual field names and signs. Give exceptions and a prediction for a new observation. State 'no discernible pattern' when appropriate. Avoid causal claims and references to row numbers. Use at most 60 words total. State uncertainty about weak patterns. Return a JSON object with three short strings named rule, exceptions and prediction."
+      }
+    ],
+    "model": "ant-qwen",
+    "format": {
+      "type": "object",
+      "properties": {
+        "rule": {
+          "type": "string",
+          "minLength": 1
+        },
+        "exceptions": {
+          "type": "string",
+          "minLength": 1
+        },
+        "prediction": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "rule",
+        "exceptions",
+        "prediction"
+      ],
+      "additionalProperties": false
+    },
+    "stream": true,
+    "think": false,
+    "keep_alive": "5m",
+    "options": {
+      "temperature": 0,
+      "seed": 20261229,
+      "num_ctx": 8192,
+      "num_predict": 256
+    }
+  },
+  "text": "{\n\"exceptions\": \"High foot rates occur when foot angle changes rapidly, often with large negative thigh rates. Low foot rates happen when foot angle is near zero or changing slowly.\",\n\"prediction\": \"When foot angle is near zero and thigh rate is negative, foot rate will likely be large negative.\",\n\"rule\": \"Foot rate magnitude increases with rapid changes in foot angle, especially when thigh rate is negative. It drops when foot angle is near zero or changing slowly.\"\n}",
+  "finish": "stop",
+  "usage": {
+    "prompt_tokens": 1464,
+    "completion_tokens": 101
+  },
+  "seconds": 4.469000000004598
+}

@@ -1,0 +1,50 @@
+{
+  "request": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "A one-legged hopper moves along the x axis. Height is vertical. The horizontal and vertical velocities are vx and vz. The body tilt and the three joint angles are in radians. Rates are angular velocities. The velocity and rate fields are clipped. Compare named fields directly.\nheight=1.17380 body_tilt=-0.01494 thigh=-0.33507 leg=0.00261 foot=0.03600 vx=1.72918 vz=1.12613 tilt_rate=1.67109 thigh_rate=0.59984 leg_rate=-0.03821 foot_rate=-2.32537 response=0\nheight=1.30722 body_tilt=0.04279 thigh=-0.37427 leg=-0.03015 foot=0.60737 vx=1.15039 vz=-1.16663 tilt_rate=0.30783 thigh_rate=-0.11604 leg_rate=1.27483 foot_rate=5.38285 response=0\nheight=1.20528 body_tilt=-0.04597 thigh=-0.33052 leg=0.00450 foot=0.69710 vx=1.09843 vz=-0.99302 tilt_rate=0.57239 thigh_rate=-0.29420 leg_rate=-0.08295 foot_rate=0.08020 response=0\nheight=1.42591 body_tilt=-0.01763 thigh=-0.26955 leg=-0.09723 foot=0.56293 vx=1.61292 vz=-1.29791 tilt_rate=0.63337 thigh_rate=0.51537 leg_rate=1.70337 foot_rate=2.31109 response=0\nheight=1.25609 body_tilt=0.04574 thigh=-0.37467 leg=-0.08221 foot=-0.15945 vx=0.72975 vz=1.54996 tilt_rate=-1.42103 thigh_rate=-0.19048 leg_rate=-1.79096 foot_rate=-5.95825 response=0\nheight=1.42649 body_tilt=0.01776 thigh=-0.26112 leg=-0.13397 foot=0.17309 vx=1.39607 vz=-0.51777 tilt_rate=0.27221 thigh_rate=0.12029 leg_rate=0.40715 foot_rate=8.68608 response=0\nheight=1.31470 body_tilt=-0.04309 thigh=-0.24659 leg=-0.15019 foot=-0.25384 vx=0.37790 vz=1.12394 tilt_rate=-1.10190 thigh_rate=-0.40439 leg_rate=-1.08798 foot_rate=-2.44996 response=0\nheight=1.23069 body_tilt=0.07614 thigh=-0.29655 leg=-0.00966 foot=-0.07225 vx=1.59251 vz=1.39877 tilt_rate=1.40367 thigh_rate=1.03485 leg_rate=-0.81825 foot_rate=-3.05946 response=0\nheight=1.24603 body_tilt=0.06029 thigh=-0.30904 leg=-0.00815 foot=0.71993 vx=1.43247 vz=-1.75277 tilt_rate=0.55057 thigh_rate=-0.34508 leg_rate=2.05048 foot_rate=1.99366 response=0\nheight=1.21036 body_tilt=0.05188 thigh=-0.30738 leg=0.01700 foot=0.76235 vx=1.24498 vz=-1.95569 tilt_rate=-0.48780 thigh_rate=-0.38213 leg_rate=-0.05372 foot_rate=1.66042 response=0\nheight=1.13617 body_tilt=0.01416 thigh=-0.36130 leg=0.00288 foot=0.23933 vx=1.83160 vz=0.03505 tilt_rate=-0.22662 thigh_rate=-1.54096 leg_rate=-0.00721 foot_rate=-7.15027 response=0\nheight=1.42397 body_tilt=-0.01675 thigh=-0.24011 leg=-0.08796 foot=0.67022 vx=1.68653 vz=-1.37076 tilt_rate=0.53246 thigh_rate=0.73240 leg_rate=1.64297 foot_rate=1.38080 response=0\nThe last column is one hidden response. Give a short physical rule for when it is larger or smaller. Use the actual field names and signs. Give exceptions and a prediction for a new observation. State 'no discernible pattern' when appropriate. Avoid causal claims and references to row numbers. Use at most 60 words total. State uncertainty about weak patterns. Return a JSON object with three short strings named rule, exceptions and prediction."
+      }
+    ],
+    "model": "ant-qwen",
+    "format": {
+      "type": "object",
+      "properties": {
+        "rule": {
+          "type": "string",
+          "minLength": 1
+        },
+        "exceptions": {
+          "type": "string",
+          "minLength": 1
+        },
+        "prediction": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "rule",
+        "exceptions",
+        "prediction"
+      ],
+      "additionalProperties": false
+    },
+    "stream": true,
+    "think": false,
+    "keep_alive": "5m",
+    "options": {
+      "temperature": 0,
+      "seed": 20261229,
+      "num_ctx": 8192,
+      "num_predict": 256
+    }
+  },
+  "text": "{\n\"exceptions\": \"High foot rates often coincide with large negative thigh rates, suggesting rapid limb retraction or impact absorption.\",\n\"prediction\": \"When foot_rate is positive and large, thigh_rate will likely be negative, indicating a rapid extension phase followed by a quick reset.\",\n\"rule\": \"Large positive foot_rate correlates with negative thigh_rate; large negative foot_rate correlates with positive thigh_rate. This suggests an alternating extension-retraction cycle during hopping.\"\n}",
+  "finish": "stop",
+  "usage": {
+    "prompt_tokens": 1464,
+    "completion_tokens": 97
+  },
+  "seconds": 3.672000000005937
+}

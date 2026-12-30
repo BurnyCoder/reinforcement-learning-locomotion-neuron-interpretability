@@ -1,0 +1,50 @@
+{
+  "request": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "A one-legged hopper moves along the x axis. Height is vertical. The horizontal and vertical velocities are vx and vz. The body tilt and the three joint angles are in radians. Rates are angular velocities. The velocity and rate fields are clipped. Compare named fields directly.\nheight=1.51638 body_tilt=0.03631 thigh=-0.25945 leg=-0.17051 foot=0.28940 vx=1.47141 vz=-0.16106 tilt_rate=-0.89409 thigh_rate=-0.21339 leg_rate=-0.61725 foot_rate=9.83457 response=0\nheight=1.51807 body_tilt=0.02999 thigh=-0.25439 leg=-0.17760 foot=0.31392 vx=1.44575 vz=-0.18318 tilt_rate=-1.04182 thigh_rate=-0.32125 leg_rate=-0.73674 foot_rate=8.92784 response=0\nheight=1.42103 body_tilt=-0.09337 thigh=-0.36129 leg=-0.21195 foot=-0.62088 vx=1.34561 vz=0.93662 tilt_rate=-0.04892 thigh_rate=0.21427 leg_rate=-0.00148 foot_rate=2.33030 response=0\nheight=1.19985 body_tilt=-0.04229 thigh=-0.33311 leg=0.00391 foot=0.69265 vx=1.21423 vz=-0.83922 tilt_rate=0.82347 thigh_rate=-0.15588 leg_rate=-0.06611 foot_rate=-0.34057 response=0\nheight=1.39849 body_tilt=-0.08132 thigh=-0.43581 leg=-0.21391 foot=-0.77314 vx=1.30028 vz=1.68964 tilt_rate=-1.59962 thigh_rate=-0.23034 leg_rate=-1.27619 foot_rate=-2.53212 response=0\nheight=1.44678 body_tilt=-0.02576 thigh=-0.26628 leg=-0.11571 foot=0.59705 vx=1.64718 vz=-1.17822 tilt_rate=0.58332 thigh_rate=0.63832 leg_rate=1.60214 foot_rate=1.45005 response=0\nheight=1.42383 body_tilt=-0.01520 thigh=-0.24654 leg=-0.09000 foot=0.65920 vx=1.69160 vz=-1.36732 tilt_rate=0.55331 thigh_rate=0.70982 leg_rate=1.64440 foot_rate=1.54485 response=0\nheight=1.25465 body_tilt=0.04805 thigh=-0.37926 leg=-0.07961 foot=-0.15984 vx=0.75444 vz=1.57652 tilt_rate=-1.42326 thigh_rate=-0.18400 leg_rate=-1.80353 foot_rate=-6.07292 response=0\nheight=1.17698 body_tilt=0.05582 thigh=-0.33138 leg=0.01447 foot=0.76723 vx=1.63221 vz=-1.72009 tilt_rate=-0.05105 thigh_rate=-0.92350 leg_rate=-0.25386 foot_rate=-1.89489 response=0\nheight=1.49752 body_tilt=-0.00735 thigh=-0.29071 leg=-0.18060 foot=-0.19662 vx=1.65632 vz=0.21362 tilt_rate=1.50201 thigh_rate=1.45311 leg_rate=0.70070 foot_rate=9.27857 response=0\nheight=1.27082 body_tilt=0.03253 thigh=-0.38005 leg=-0.09826 foot=-0.22033 vx=0.71466 vz=1.57599 tilt_rate=-1.55199 thigh_rate=-0.17603 leg_rate=-1.86119 foot_rate=-6.05086 response=0\nheight=1.16856 body_tilt=0.06131 thigh=-0.35949 leg=0.01516 foot=0.77725 vx=1.46330 vz=-1.87554 tilt_rate=-0.42066 thigh_rate=-1.01378 leg_rate=-0.24628 foot_rate=-1.50997 response=0\nThe last column is one hidden response. Give a short physical rule for when it is larger or smaller. Use the actual field names and signs. Give exceptions and a prediction for a new observation. State 'no discernible pattern' when appropriate. Avoid causal claims and references to row numbers. Use at most 60 words total. State uncertainty about weak patterns. Return a JSON object with three short strings named rule, exceptions and prediction."
+      }
+    ],
+    "model": "ant-qwen",
+    "format": {
+      "type": "object",
+      "properties": {
+        "rule": {
+          "type": "string",
+          "minLength": 1
+        },
+        "exceptions": {
+          "type": "string",
+          "minLength": 1
+        },
+        "prediction": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "rule",
+        "exceptions",
+        "prediction"
+      ],
+      "additionalProperties": false
+    },
+    "stream": true,
+    "think": false,
+    "keep_alive": "5m",
+    "options": {
+      "temperature": 0,
+      "seed": 20261229,
+      "num_ctx": 8192,
+      "num_predict": 256
+    }
+  },
+  "text": "{\n\"exceptions\": \"High foot rates occur when foot angle reverses direction or exceeds 0.3 rad; low rates happen during stable hopping phases.\",\n\"prediction\": \"Next observation likely shows foot_rate near 0 if foot angle stabilizes around 0.3 rad and vz remains negative.\",\n\"rule\": \"foot_rate magnitude increases when foot angle changes sign or crosses thresholds like 0.3 rad, while staying low during stable vertical oscillations.\"\n}",
+  "finish": "stop",
+  "usage": {
+    "prompt_tokens": 1464,
+    "completion_tokens": 99
+  },
+  "seconds": 4.125
+}

@@ -1,0 +1,50 @@
+{
+  "request": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "A one-legged hopper moves along the x axis. Height is vertical. The horizontal and vertical velocities are vx and vz. The body tilt and the three joint angles are in radians. Rates are angular velocities. The velocity and rate fields are clipped. Compare named fields directly.\nheight=1.15272 body_tilt=0.08456 thigh=-0.42474 leg=0.00053 foot=0.08484 vx=1.85171 vz=1.63973 tilt_rate=1.37432 thigh_rate=0.56755 leg_rate=-0.29795 foot_rate=-5.05888 response=0\nheight=1.25340 body_tilt=0.00011 thigh=0.00057 leg=-0.00390 foot=0.00356 vx=-0.00073 vz=-0.00173 tilt_rate=0.00054 thigh_rate=0.00267 leg_rate=0.00453 foot_rate=-0.00304 response=0\nheight=1.27874 body_tilt=0.08059 thigh=-0.25880 leg=-0.06386 foot=-0.16581 vx=1.05698 vz=1.21913 tilt_rate=-1.73187 thigh_rate=-0.97422 leg_rate=-2.18369 foot_rate=-4.85772 response=0\nheight=1.24843 body_tilt=-0.00146 thigh=0.00122 leg=-0.00063 foot=-0.00022 vx=-0.00065 vz=0.00125 tilt_rate=-0.00191 thigh_rate=0.00031 leg_rate=0.00143 foot_rate=-0.00075 response=0\nheight=1.46064 body_tilt=-0.09383 thigh=-0.43502 leg=-0.23214 foot=-0.72828 vx=1.76772 vz=1.22211 tilt_rate=0.97753 thigh_rate=1.38986 leg_rate=0.45962 foot_rate=4.35279 response=0\nheight=1.19126 body_tilt=0.11114 thigh=-0.47351 leg=-0.04151 foot=-0.08588 vx=1.39234 vz=2.17528 tilt_rate=-1.33992 thigh_rate=-0.17432 leg_rate=-1.87686 foot_rate=-8.71256 response=0\nheight=1.51745 body_tilt=0.03615 thigh=-0.25661 leg=-0.17082 foot=0.28347 vx=1.47765 vz=-0.15795 tilt_rate=-0.86334 thigh_rate=-0.18992 leg_rate=-0.59620 foot_rate=10.00000 response=0\nheight=1.17825 body_tilt=0.09017 thigh=-0.40543 leg=-0.00599 foot=0.01264 vx=1.72458 vz=1.84759 tilt_rate=0.82632 thigh_rate=0.50707 leg_rate=-0.78303 foot_rate=-5.68142 response=0\nheight=1.27423 body_tilt=0.08276 thigh=-0.25625 leg=-0.05049 foot=-0.16158 vx=1.12955 vz=1.26810 tilt_rate=-1.35323 thigh_rate=-0.77249 leg_rate=-2.01468 foot_rate=-4.56066 response=0\nheight=1.38730 body_tilt=0.00019 thigh=-0.23595 leg=-0.04609 foot=0.70032 vx=1.68319 vz=-1.62640 tilt_rate=0.66635 thigh_rate=0.69068 leg_rate=1.83248 foot_rate=2.26441 response=0\nheight=1.19806 body_tilt=-0.04203 thigh=-0.33626 leg=0.00390 foot=0.69819 vx=1.21153 vz=-0.86140 tilt_rate=0.80331 thigh_rate=-0.17233 leg_rate=-0.06486 foot_rate=-0.30859 response=0\nheight=1.51395 body_tilt=0.04475 thigh=-0.26456 leg=-0.16025 foot=0.20038 vx=1.56924 vz=-0.10966 tilt_rate=-0.19465 thigh_rate=0.31505 leg_rate=-0.15125 foot_rate=10.00000 response=0\nThe last column is one hidden response. Give a short physical rule for when it is larger or smaller. Use the actual field names and signs. Give exceptions and a prediction for a new observation. State 'no discernible pattern' when appropriate. Avoid causal claims and references to row numbers. Use at most 60 words total. State uncertainty about weak patterns. Return a JSON object with three short strings named rule, exceptions and prediction."
+      }
+    ],
+    "model": "ant-qwen",
+    "format": {
+      "type": "object",
+      "properties": {
+        "rule": {
+          "type": "string",
+          "minLength": 1
+        },
+        "exceptions": {
+          "type": "string",
+          "minLength": 1
+        },
+        "prediction": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "rule",
+        "exceptions",
+        "prediction"
+      ],
+      "additionalProperties": false
+    },
+    "stream": true,
+    "think": false,
+    "keep_alive": "5m",
+    "options": {
+      "temperature": 0,
+      "seed": 20261229,
+      "num_ctx": 8192,
+      "num_predict": 256
+    }
+  },
+  "text": "{\n\"exceptions\": \"High foot rates (±10) occur at specific joint angles regardless of velocity.\",\n\"prediction\": \"When foot_rate exceeds 9, response remains 0.\",\n\"rule\": \"Response is consistently 0 across all observed states; no discernible pattern links fields to response magnitude.\"\n}",
+  "finish": "stop",
+  "usage": {
+    "prompt_tokens": 1466,
+    "completion_tokens": 69
+  },
+  "seconds": 3.4219999999986612
+}

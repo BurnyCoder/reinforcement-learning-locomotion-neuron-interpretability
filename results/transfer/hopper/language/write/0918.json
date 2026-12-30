@@ -1,0 +1,50 @@
+{
+  "request": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "A one-legged hopper moves along the x axis. Height is vertical. The horizontal and vertical velocities are vx and vz. The body tilt and the three joint angles are in radians. Rates are angular velocities. The velocity and rate fields are clipped. Compare named fields directly.\nheight=1.14580 body_tilt=0.12992 thigh=-0.47594 leg=-0.00906 foot=0.08283 vx=1.60617 vz=1.72980 tilt_rate=-0.07967 thigh_rate=-0.08391 leg_rate=-1.01847 foot_rate=-6.86418 response=-0.204985\nheight=1.24525 body_tilt=-0.00290 thigh=-0.00206 leg=0.00141 foot=-0.00139 vx=-0.00164 vz=-0.00270 tilt_rate=-0.00185 thigh_rate=0.00398 leg_rate=-0.00246 foot_rate=0.00253 response=-0.204933\nheight=1.12918 body_tilt=0.02645 thigh=-0.36422 leg=0.00325 foot=0.32711 vx=1.87669 vz=-0.59879 tilt_rate=-0.79324 thigh_rate=-2.19034 leg_rate=-0.02756 foot_rate=-9.16472 response=-3.40583\nheight=1.52195 body_tilt=0.03396 thigh=-0.26022 leg=-0.17957 foot=0.36667 vx=1.46429 vz=-0.15922 tilt_rate=-1.26508 thigh_rate=-0.34479 leg_rate=-0.97899 foot_rate=9.33570 response=3.64738\nheight=1.47906 body_tilt=0.05291 thigh=-0.28907 leg=-0.14229 foot=0.42460 vx=1.46425 vz=-0.23892 tilt_rate=-1.22913 thigh_rate=-0.16928 leg_rate=-0.81746 foot_rate=10.00000 response=3.60402\nheight=1.13007 body_tilt=0.02640 thigh=-0.36217 leg=0.00325 foot=0.32641 vx=1.87878 vz=-0.59787 tilt_rate=-0.79448 thigh_rate=-2.19143 leg_rate=-0.02802 foot_rate=-9.18270 response=-3.3915\nheight=1.25517 body_tilt=0.10911 thigh=-0.23422 leg=-0.02679 foot=-0.05814 vx=1.41422 vz=0.85491 tilt_rate=0.12256 thigh_rate=-0.27434 leg_rate=-1.40415 foot_rate=-1.71917 response=15.0342\nheight=1.21422 body_tilt=0.00908 thigh=-0.21270 leg=0.00952 foot=0.64453 vx=2.65430 vz=-1.34097 tilt_rate=1.14613 thigh_rate=-0.30841 leg_rate=-0.25960 foot_rate=-4.96914 response=-10.6158\nheight=1.51195 body_tilt=0.00023 thigh=-0.30294 leg=-0.18349 foot=-0.23486 vx=1.77709 vz=0.32675 tilt_rate=1.77147 thigh_rate=1.78360 leg_rate=0.77622 foot_rate=10.00000 response=-0.20513\nheight=1.13625 body_tilt=0.01912 thigh=-0.35107 leg=0.00303 foot=0.30175 vx=1.87188 vz=-0.52190 tilt_rate=-0.75895 thigh_rate=-2.12542 leg_rate=-0.01843 foot_rate=-9.06969 response=-3.39368\nheight=1.51715 body_tilt=0.03511 thigh=-0.26108 leg=-0.17474 foot=0.36692 vx=1.45744 vz=-0.17441 tilt_rate=-1.23937 thigh_rate=-0.32569 leg_rate=-0.92694 foot_rate=9.59190 response=3.65132\nheight=1.49315 body_tilt=-0.00479 thigh=-0.28764 leg=-0.17607 foot=-0.16792 vx=1.63272 vz=0.15956 tilt_rate=1.43679 thigh_rate=1.38590 leg_rate=0.71197 foot_rate=9.34372 response=-0.204909\nThe last column is one hidden response. Give a short physical rule for when it is larger or smaller. Use the actual field names and signs. Give exceptions and a prediction for a new observation. State 'no discernible pattern' when appropriate. Avoid causal claims and references to row numbers. Use at most 60 words total. State uncertainty about weak patterns. Return a JSON object with three short strings named rule, exceptions and prediction."
+      }
+    ],
+    "model": "ant-qwen",
+    "format": {
+      "type": "object",
+      "properties": {
+        "rule": {
+          "type": "string",
+          "minLength": 1
+        },
+        "exceptions": {
+          "type": "string",
+          "minLength": 1
+        },
+        "prediction": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "rule",
+        "exceptions",
+        "prediction"
+      ],
+      "additionalProperties": false
+    },
+    "stream": true,
+    "think": false,
+    "keep_alive": "5m",
+    "options": {
+      "temperature": 0,
+      "seed": 20261229,
+      "num_ctx": 8192,
+      "num_predict": 256
+    }
+  },
+  "text": "{\n\"exceptions\": \"High foot rates (±9-10) correlate with extreme response magnitudes, but low foot rates show inconsistent responses.\",\n\"prediction\": \"When foot_rate exceeds 9.0 or drops below -9.0, response magnitude likely exceeds 3.0.\",\n\"rule\": \"Response magnitude increases with absolute foot_rate, especially when |foot_rate| > 9.0; otherwise it remains near zero.\"\n}",
+  "finish": "stop",
+  "usage": {
+    "prompt_tokens": 1540,
+    "completion_tokens": 96
+  },
+  "seconds": 3.4840000000040163
+}

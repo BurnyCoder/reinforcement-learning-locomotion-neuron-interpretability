@@ -1,0 +1,50 @@
+{
+  "request": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "A one-legged hopper moves along the x axis. Height is vertical. The horizontal and vertical velocities are vx and vz. The body tilt and the three joint angles are in radians. Rates are angular velocities. The velocity and rate fields are clipped. Compare named fields directly.\nheight=1.20832 body_tilt=-0.04563 thigh=-0.33348 leg=0.00488 foot=0.70459 vx=0.97508 vz=-1.15619 tilt_rate=0.26894 thigh_rate=-0.46496 leg_rate=-0.09267 foot_rate=0.60815 response=0\nheight=1.44779 body_tilt=-0.10478 thigh=-0.44282 leg=-0.23467 foot=-0.77220 vx=1.66806 vz=1.32467 tilt_rate=0.34948 thigh_rate=0.84507 leg_rate=0.21273 foot_rate=3.06569 response=0\nheight=1.42873 body_tilt=0.01808 thigh=-0.26001 leg=-0.13213 foot=0.21740 vx=1.38052 vz=-0.54135 tilt_rate=0.11446 thigh_rate=0.05583 leg_rate=0.30638 foot_rate=8.39385 response=0\nheight=1.42566 body_tilt=-0.09192 thigh=-0.35589 leg=-0.21124 foot=-0.59428 vx=1.37500 vz=0.83613 tilt_rate=0.26282 thigh_rate=0.38963 leg_rate=0.22377 foot_rate=3.06338 response=0\nheight=1.42281 body_tilt=-0.09192 thigh=-0.35694 leg=-0.21155 foot=-0.60291 vx=1.36681 vz=0.85624 tilt_rate=0.15633 thigh_rate=0.31266 leg_rate=0.14883 foot_rate=2.80286 response=0\nheight=1.20393 body_tilt=-0.04447 thigh=-0.33336 leg=0.00438 foot=0.70122 vx=1.12071 vz=-0.98421 tilt_rate=0.60944 thigh_rate=-0.27767 leg_rate=-0.07897 foot_rate=0.00549 response=0\nheight=1.25393 body_tilt=0.04192 thigh=-0.27359 leg=0.01465 foot=0.71386 vx=1.32920 vz=-1.86968 tilt_rate=-0.02314 thigh_rate=-0.01119 leg_rate=0.57888 foot_rate=3.23874 response=0\nheight=1.42621 body_tilt=-0.10052 thigh=-0.42795 leg=-0.22836 foot=-0.77968 vx=1.44213 vz=1.46552 tilt_rate=-0.75912 thigh_rate=0.07223 leg_rate=-0.54944 foot_rate=0.49390 response=0\nheight=1.15946 body_tilt=-0.03828 thigh=-0.31768 leg=0.00307 foot=0.14230 vx=1.82369 vz=-0.03000 tilt_rate=-0.19441 thigh_rate=-1.40880 leg_rate=0.00800 foot_rate=-6.92531 response=0\nheight=1.23696 body_tilt=0.08136 thigh=-0.30337 leg=-0.01561 foot=-0.09436 vx=1.50044 vz=1.51758 tilt_rate=0.71689 thigh_rate=0.62891 leg_rate=-1.09761 foot_rate=-3.98367 response=0\nheight=1.19310 body_tilt=0.10974 thigh=-0.48525 leg=-0.04521 foot=-0.11369 vx=1.40725 vz=2.27093 tilt_rate=-1.44723 thigh_rate=-0.11356 leg_rate=-1.93734 foot_rate=-9.15296 response=0\nheight=1.21053 body_tilt=0.09757 thigh=-0.47610 leg=-0.05836 foot=-0.16504 vx=1.31727 vz=2.32879 tilt_rate=-1.70418 thigh_rate=-0.08391 leg_rate=-2.07664 foot_rate=-9.49785 response=0\nThe last column is one hidden response. Give a short physical rule for when it is larger or smaller. Use the actual field names and signs. Give exceptions and a prediction for a new observation. State 'no discernible pattern' when appropriate. Avoid causal claims and references to row numbers. Use at most 60 words total. State uncertainty about weak patterns. Return a JSON object with three short strings named rule, exceptions and prediction."
+      }
+    ],
+    "model": "ant-qwen",
+    "format": {
+      "type": "object",
+      "properties": {
+        "rule": {
+          "type": "string",
+          "minLength": 1
+        },
+        "exceptions": {
+          "type": "string",
+          "minLength": 1
+        },
+        "prediction": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "rule",
+        "exceptions",
+        "prediction"
+      ],
+      "additionalProperties": false
+    },
+    "stream": true,
+    "think": false,
+    "keep_alive": "5m",
+    "options": {
+      "temperature": 0,
+      "seed": 20261229,
+      "num_ctx": 8192,
+      "num_predict": 256
+    }
+  },
+  "text": "{\n\"exceptions\": \"High foot rates occur when foot angle is near zero or extreme negative values, regardless of velocity direction.\",\n\"prediction\": \"When foot angle approaches zero and vertical velocity is negative, foot rate will likely be large and negative.\",\n\"rule\": \"Foot rate magnitude increases as foot angle approaches zero or extreme negatives, often coinciding with high vertical velocity magnitudes.\"\n}",
+  "finish": "stop",
+  "usage": {
+    "prompt_tokens": 1464,
+    "completion_tokens": 83
+  },
+  "seconds": 2.5160000000032596
+}

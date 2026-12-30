@@ -1,0 +1,50 @@
+{
+  "request": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "A one-legged hopper moves along the x axis. Height is vertical. The horizontal and vertical velocities are vx and vz. The body tilt and the three joint angles are in radians. Rates are angular velocities. The velocity and rate fields are clipped. Compare named fields directly.\nheight=1.39446 body_tilt=0.03081 thigh=-0.28061 leg=-0.12801 foot=0.23867 vx=1.39502 vz=-0.68071 tilt_rate=0.24358 thigh_rate=-0.10991 leg_rate=0.53936 foot_rate=8.37471 response=0\nheight=1.43779 body_tilt=-0.02450 thigh=-0.27797 leg=-0.11838 foot=0.52816 vx=1.59199 vz=-1.15300 tilt_rate=0.57502 thigh_rate=0.47754 leg_rate=1.59794 foot_rate=1.87796 response=0\nheight=1.25966 body_tilt=0.04184 thigh=-0.27330 leg=0.01304 foot=0.70299 vx=1.36642 vz=-1.84804 tilt_rate=0.17951 thigh_rate=0.00884 leg_rate=1.00107 foot_rate=3.32843 response=0\nheight=1.20773 body_tilt=-0.06283 thigh=-0.19177 leg=0.00100 foot=0.22500 vx=0.92568 vz=-0.15236 tilt_rate=0.72543 thigh_rate=-0.09945 leg_rate=-0.00504 foot_rate=0.55516 response=0\nheight=1.26228 body_tilt=0.04083 thigh=-0.37816 leg=-0.08706 foot=-0.18632 vx=0.73778 vz=1.57488 tilt_rate=-1.47635 thigh_rate=-0.18269 leg_rate=-1.82917 foot_rate=-6.04785 response=0\nheight=1.16216 body_tilt=-0.03843 thigh=-0.32075 leg=0.00305 foot=0.10525 vx=1.77211 vz=0.35162 tilt_rate=0.28175 thigh_rate=-0.87756 leg_rate=-0.00124 foot_rate=-5.40710 response=0\nheight=1.25478 body_tilt=0.09693 thigh=-0.23827 leg=-0.02114 foot=-0.08856 vx=1.52063 vz=0.99506 tilt_rate=0.81821 thigh_rate=0.29985 leg_rate=-1.15720 foot_rate=-1.43293 response=0\nheight=1.31528 body_tilt=-0.04518 thigh=-0.25256 leg=-0.14942 foot=-0.25091 vx=0.38309 vz=1.05322 tilt_rate=-1.06867 thigh_rate=-0.42916 leg_rate=-1.03738 foot_rate=-2.15854 response=0\nheight=1.40661 body_tilt=-0.00687 thigh=-0.30764 leg=-0.16931 foot=-0.19747 vx=1.53598 vz=-0.17359 tilt_rate=1.40415 thigh_rate=0.70952 leg_rate=1.02205 foot_rate=7.87118 response=0\nheight=1.48016 body_tilt=0.05310 thigh=-0.28866 leg=-0.14005 foot=0.40270 vx=1.47035 vz=-0.23884 tilt_rate=-1.14191 thigh_rate=-0.14658 leg_rate=-0.72904 foot_rate=10.00000 response=0\nheight=1.12834 body_tilt=0.03911 thigh=-0.41214 leg=0.00275 foot=0.18413 vx=1.86211 vz=0.95864 tilt_rate=0.97783 thigh_rate=-0.28093 leg_rate=-0.04080 foot_rate=-4.49912 response=0\nheight=1.25277 body_tilt=0.00147 thigh=0.00270 leg=-0.00236 foot=-0.00041 vx=-0.00268 vz=0.00141 tilt_rate=0.00401 thigh_rate=0.00208 leg_rate=-0.00136 foot_rate=0.00249 response=0\nThe last column is one hidden response. Give a short physical rule for when it is larger or smaller. Use the actual field names and signs. Give exceptions and a prediction for a new observation. State 'no discernible pattern' when appropriate. Avoid causal claims and references to row numbers. Use at most 60 words total. State uncertainty about weak patterns. Return a JSON object with three short strings named rule, exceptions and prediction."
+      }
+    ],
+    "model": "ant-qwen",
+    "format": {
+      "type": "object",
+      "properties": {
+        "rule": {
+          "type": "string",
+          "minLength": 1
+        },
+        "exceptions": {
+          "type": "string",
+          "minLength": 1
+        },
+        "prediction": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "rule",
+        "exceptions",
+        "prediction"
+      ],
+      "additionalProperties": false
+    },
+    "stream": true,
+    "think": false,
+    "keep_alive": "5m",
+    "options": {
+      "temperature": 0,
+      "seed": 20261229,
+      "num_ctx": 8192,
+      "num_predict": 256
+    }
+  },
+  "text": "{\n\"exceptions\": \"High foot rates occur when foot angle exceeds 0.5 rad or drops below -0.2 rad, regardless of height.\",\n\"prediction\": \"When foot angle approaches 0.7 rad and vz is negative, foot_rate will likely exceed 3.0.\",\n\"rule\": \"foot_rate increases as foot angle rises toward 0.7 rad or drops below -0.2 rad, while thigh_rate often opposes leg_rate during rapid transitions.\"\n}",
+  "finish": "stop",
+  "usage": {
+    "prompt_tokens": 1465,
+    "completion_tokens": 103
+  },
+  "seconds": 4.4689999999973224
+}

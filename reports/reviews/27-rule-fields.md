@@ -21,3 +21,7 @@ The [frozen field inventory](../../results/rule-fields/swimmer/freeze.json) reco
 ## Swimmer result
 
 The [designated comparison](../../results/rule-fields/swimmer/summary.json) failed. Using the names in each native rule scored slightly below reassignment. The point estimate contradicts the prediction but the interval includes zero. A uniform choice across all fields had higher observed accuracy than the assigned lists. The descriptive native minus rotated gain is negative, with an interval below zero. This says little about the truth of the written instructions because it uses fitted signs. Keep the [failed reader calibration](../../results/transfer/swimmer/language/calibrate/calibration.json) separate.
+
+## Hopper before test
+
+Freeze [Hopper’s literal field choices](../../results/rule-fields/hopper/freeze.json) for the complete [writer inventory](../../results/transfer/hopper/language/frozen.json), including constant targets. The [specified comparison](../field-protocol.md) keeps every target. Constant discovery responses have no usable covariance sign and receive half credit. Literal coverage alone cannot show whether a name helps prediction. Swimmer remains the sole designated test of the field-selection hypothesis.

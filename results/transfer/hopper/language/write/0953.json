@@ -1,0 +1,50 @@
+{
+  "request": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "A one-legged hopper moves along the x axis. Height is vertical. The horizontal and vertical velocities are vx and vz. The body tilt and the three joint angles are in radians. Rates are angular velocities. The velocity and rate fields are clipped. Compare named fields directly.\nheight=1.29231 body_tilt=0.04691 thigh=-0.38401 leg=-0.01384 foot=0.63732 vx=1.15091 vz=-1.25127 tilt_rate=0.38310 thigh_rate=-0.19853 leg_rate=1.51822 foot_rate=5.45449 response=0\nheight=1.41236 body_tilt=-0.00922 thigh=-0.24781 leg=-0.07603 foot=0.66172 vx=1.67735 vz=-1.45523 tilt_rate=0.59912 thigh_rate=0.65022 leg_rate=1.69841 foot_rate=1.96807 response=0\nheight=1.44045 body_tilt=0.01909 thigh=-0.25465 leg=-0.13620 foot=0.20029 vx=1.40615 vz=-0.47788 tilt_rate=0.13703 thigh_rate=0.15420 leg_rate=0.28725 foot_rate=8.86995 response=0\nheight=1.17683 body_tilt=0.10891 thigh=-0.43041 leg=-0.01191 foot=0.00167 vx=1.61620 vz=1.96129 tilt_rate=0.09363 thigh_rate=0.18796 leg_rate=-1.14618 foot_rate=-6.68746 response=0\nheight=1.44928 body_tilt=-0.10170 thigh=-0.44661 leg=-0.23588 foot=-0.76900 vx=1.70898 vz=1.34064 tilt_rate=0.50977 thigh_rate=1.03066 leg_rate=0.26800 foot_rate=3.38775 response=0\nheight=1.21876 body_tilt=0.07880 thigh=-0.33358 leg=-0.01060 foot=-0.04783 vx=1.51016 vz=1.55610 tilt_rate=0.83891 thigh_rate=0.66603 leg_rate=-0.93271 foot_rate=-4.23293 response=0\nheight=1.13018 body_tilt=0.01827 thigh=-0.37354 leg=0.00296 foot=0.24822 vx=1.83054 vz=0.02520 tilt_rate=-0.21129 thigh_rate=-1.54034 leg_rate=-0.00821 foot_rate=-7.02196 response=0\nheight=1.28564 body_tilt=0.07148 thigh=-0.25569 leg=-0.05952 foot=-0.21166 vx=1.08189 vz=1.42451 tilt_rate=-1.52150 thigh_rate=-0.68656 leg_rate=-2.11601 foot_rate=-5.26733 response=0\nheight=1.32159 body_tilt=-0.05488 thigh=-0.24290 leg=-0.15675 foot=-0.25400 vx=0.39487 vz=0.92749 tilt_rate=-0.91665 thigh_rate=-0.47837 leg_rate=-0.77497 foot_rate=-1.24547 response=0\nheight=1.51773 body_tilt=0.02088 thigh=-0.29167 leg=-0.17603 foot=-0.15501 vx=1.81905 vz=0.22979 tilt_rate=1.67825 thigh_rate=1.74668 leg_rate=0.71765 foot_rate=10.00000 response=0\nheight=1.21913 body_tilt=0.03635 thigh=-0.27962 leg=0.01582 foot=0.76081 vx=1.36934 vz=-1.91335 tilt_rate=-0.35330 thigh_rate=-0.40931 leg_rate=-0.20935 foot_rate=1.02607 response=0\nheight=1.25631 body_tilt=0.04833 thigh=-0.38401 leg=0.01189 foot=0.79029 vx=1.01340 vz=-1.44528 tilt_rate=-0.20062 thigh_rate=0.01436 leg_rate=0.04126 foot_rate=3.45503 response=0\nThe last column is one hidden response. Give a short physical rule for when it is larger or smaller. Use the actual field names and signs. Give exceptions and a prediction for a new observation. State 'no discernible pattern' when appropriate. Avoid causal claims and references to row numbers. Use at most 60 words total. State uncertainty about weak patterns. Return a JSON object with three short strings named rule, exceptions and prediction."
+      }
+    ],
+    "model": "ant-qwen",
+    "format": {
+      "type": "object",
+      "properties": {
+        "rule": {
+          "type": "string",
+          "minLength": 1
+        },
+        "exceptions": {
+          "type": "string",
+          "minLength": 1
+        },
+        "prediction": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "rule",
+        "exceptions",
+        "prediction"
+      ],
+      "additionalProperties": false
+    },
+    "stream": true,
+    "think": false,
+    "keep_alive": "5m",
+    "options": {
+      "temperature": 0,
+      "seed": 20261229,
+      "num_ctx": 8192,
+      "num_predict": 256
+    }
+  },
+  "text": "{\n\"exceptions\": \"High foot rates often coincide with rapid leg extension or landing impacts, regardless of height.\",\n\"prediction\": \"When foot_rate exceeds 8.0, leg_rate typically becomes positive and large, suggesting active push-off.\",\n\"rule\": \"foot_rate is larger when leg_rate is positive and high, or when vz is negative (downward), indicating active limb extension or impact.\"\n}",
+  "finish": "stop",
+  "usage": {
+    "prompt_tokens": 1465,
+    "completion_tokens": 87
+  },
+  "seconds": 3.1410000000032596
+}

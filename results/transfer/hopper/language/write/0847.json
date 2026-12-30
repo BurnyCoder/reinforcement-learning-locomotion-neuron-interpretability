@@ -1,0 +1,50 @@
+{
+  "request": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "A one-legged hopper moves along the x axis. Height is vertical. The horizontal and vertical velocities are vx and vz. The body tilt and the three joint angles are in radians. Rates are angular velocities. The velocity and rate fields are clipped. Compare named fields directly.\nheight=1.19377 body_tilt=0.09111 thigh=-0.40008 leg=-0.01330 foot=-0.03082 vx=1.61085 vz=1.98219 tilt_rate=0.23764 thigh_rate=0.31048 leg_rate=-1.13975 foot_rate=-6.41837 response=0\nheight=1.29197 body_tilt=0.04448 thigh=-0.36320 leg=-0.08646 foot=-0.33879 vx=1.03723 vz=2.22009 tilt_rate=-2.07136 thigh_rate=-0.20337 leg_rate=-2.39335 foot_rate=-8.54545 response=0\nheight=1.20928 body_tilt=-0.06857 thigh=-0.18773 leg=0.00103 foot=0.21904 vx=0.89961 vz=-0.14569 tilt_rate=0.65846 thigh_rate=-0.14921 leg_rate=-0.00483 foot_rate=0.50394 response=0\nheight=1.21171 body_tilt=-0.04568 thigh=-0.33170 leg=0.00506 foot=0.70275 vx=0.91183 vz=-1.22753 tilt_rate=0.10824 thigh_rate=-0.55039 leg_rate=-0.09745 foot_rate=0.86775 response=0\nheight=1.31572 body_tilt=-0.04368 thigh=-0.24632 leg=-0.15138 foot=-0.25706 vx=0.38064 vz=1.12659 tilt_rate=-1.10314 thigh_rate=-0.40809 leg_rate=-1.08143 foot_rate=-2.42320 response=0\nheight=1.14744 body_tilt=0.03057 thigh=-0.38805 leg=0.00236 foot=0.12197 vx=1.80776 vz=1.15022 tilt_rate=1.18960 thigh_rate=0.04562 leg_rate=-0.04219 foot_rate=-4.05032 response=0\nheight=1.46500 body_tilt=0.00594 thigh=-0.29348 leg=-0.16506 foot=0.69341 vx=1.42566 vz=-0.46581 tilt_rate=-1.16408 thigh_rate=-0.20615 leg_rate=-0.28329 foot_rate=3.96470 response=0\nheight=1.20154 body_tilt=-0.04284 thigh=-0.33461 leg=0.00417 foot=0.69908 vx=1.15857 vz=-0.92494 tilt_rate=0.70376 thigh_rate=-0.22462 leg_rate=-0.07356 foot_rate=-0.12436 response=0\nheight=1.48500 body_tilt=-0.03468 thigh=-0.28571 leg=-0.18645 foot=0.51089 vx=1.48216 vz=-0.61528 tilt_rate=-0.41646 thigh_rate=-0.22284 leg_rate=0.83249 foot_rate=-0.14038 response=0\nheight=1.40482 body_tilt=-0.08724 thigh=-0.35521 leg=-0.20964 foot=-0.63269 vx=1.21742 vz=1.03932 tilt_rate=-0.71362 thigh_rate=-0.20116 leg_rate=-0.47423 foot_rate=0.71897 response=0\nheight=1.26029 body_tilt=0.04213 thigh=-0.37856 leg=-0.08631 foot=-0.17915 vx=0.73436 vz=1.57425 tilt_rate=-1.46184 thigh_rate=-0.17795 leg_rate=-1.81813 foot_rate=-6.04533 response=0\nheight=1.16632 body_tilt=-0.03365 thigh=-0.32857 leg=0.00301 foot=0.06624 vx=1.72419 vz=0.75300 tilt_rate=0.84365 thigh_rate=-0.27464 leg_rate=-0.02232 foot_rate=-3.65097 response=0\nThe last column is one hidden response. Give a short physical rule for when it is larger or smaller. Use the actual field names and signs. Give exceptions and a prediction for a new observation. State 'no discernible pattern' when appropriate. Avoid causal claims and references to row numbers. Use at most 60 words total. State uncertainty about weak patterns. Return a JSON object with three short strings named rule, exceptions and prediction."
+      }
+    ],
+    "model": "ant-qwen",
+    "format": {
+      "type": "object",
+      "properties": {
+        "rule": {
+          "type": "string",
+          "minLength": 1
+        },
+        "exceptions": {
+          "type": "string",
+          "minLength": 1
+        },
+        "prediction": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "rule",
+        "exceptions",
+        "prediction"
+      ],
+      "additionalProperties": false
+    },
+    "stream": true,
+    "think": false,
+    "keep_alive": "5m",
+    "options": {
+      "temperature": 0,
+      "seed": 20261229,
+      "num_ctx": 8192,
+      "num_predict": 256
+    }
+  },
+  "text": "{\n\"exceptions\": \"High foot rates often correlate with large negative foot angles, but response remains zero across all samples.\",\n\"prediction\": \"When foot_rate exceeds 6.0 and foot angle is negative, response may increase, though current data shows no discernible pattern.\",\n\"rule\": \"Response is consistently zero regardless of velocity, tilt, or joint rate magnitudes; no discernible pattern exists.\"\n}",
+  "finish": "stop",
+  "usage": {
+    "prompt_tokens": 1464,
+    "completion_tokens": 88
+  },
+  "seconds": 3.2810000000026776
+}

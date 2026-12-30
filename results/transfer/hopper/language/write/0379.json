@@ -1,0 +1,50 @@
+{
+  "request": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "A one-legged hopper moves along the x axis. Height is vertical. The horizontal and vertical velocities are vx and vz. The body tilt and the three joint angles are in radians. Rates are angular velocities. The velocity and rate fields are clipped. Compare named fields directly.\nheight=1.21394 body_tilt=-0.04662 thigh=-0.32913 leg=0.00507 foot=0.70227 vx=0.85194 vz=-1.29525 tilt_rate=-0.06485 thigh_rate=-0.64583 leg_rate=-0.09539 foot_rate=1.11744 response=-0.179459\nheight=1.26428 body_tilt=-0.03438 thigh=-0.31134 leg=0.01087 foot=0.65485 vx=0.56490 vz=-1.44405 tilt_rate=-0.39861 thigh_rate=-0.18263 leg_rate=-0.23953 foot_rate=2.94963 response=-0.179459\nheight=1.30577 body_tilt=0.04184 thigh=-0.38081 leg=-0.02911 foot=0.56672 vx=1.13815 vz=-1.14779 tilt_rate=0.32364 thigh_rate=-0.23181 leg_rate=1.37885 foot_rate=5.80103 response=-0.179459\nheight=1.25449 body_tilt=0.00499 thigh=-0.00384 leg=0.00297 foot=0.00424 vx=0.00495 vz=-0.00246 tilt_rate=0.00131 thigh_rate=-0.00499 leg_rate=-0.00369 foot_rate=-0.00303 response=5.98236\nheight=1.16215 body_tilt=0.05557 thigh=-0.34679 leg=0.01296 foot=0.75036 vx=1.81685 vz=-1.59721 tilt_rate=0.16314 thigh_rate=-0.96469 leg_rate=-0.29076 foot_rate=-3.67526 response=-0.179459\nheight=1.21775 body_tilt=0.09266 thigh=-0.47404 leg=-0.06413 foot=-0.19100 vx=1.30136 vz=2.35952 tilt_rate=-1.81765 thigh_rate=-0.07748 leg_rate=-2.14050 foot_rate=-9.67553 response=-0.179459\nheight=1.14317 body_tilt=0.01920 thigh=-0.37866 leg=0.00258 foot=0.15117 vx=1.79391 vz=0.86742 tilt_rate=0.78076 thigh_rate=-0.41823 leg_rate=-0.03052 foot_rate=-4.53991 response=-0.179459\nheight=1.24825 body_tilt=0.00492 thigh=0.00463 leg=0.00109 foot=-0.00205 vx=-0.00191 vz=0.00425 tilt_rate=-0.00087 thigh_rate=-0.00050 leg_rate=-0.00335 foot_rate=0.00223 response=5.98613\nheight=1.28373 body_tilt=0.01863 thigh=-0.24645 leg=0.01603 foot=0.76219 vx=1.33002 vz=-1.98732 tilt_rate=-0.62064 thigh_rate=-0.01075 leg_rate=-0.18023 foot_rate=2.42002 response=-0.179459\nheight=1.21707 body_tilt=-0.04356 thigh=-0.33198 leg=0.00567 foot=0.70472 vx=0.76643 vz=-1.38819 tilt_rate=-0.16335 thigh_rate=-0.56774 leg_rate=-0.11393 foot_rate=1.39188 response=-0.179459\nheight=1.25232 body_tilt=0.00457 thigh=0.00405 leg=0.00419 foot=0.00402 vx=-0.00476 vz=-0.00404 tilt_rate=0.00157 thigh_rate=-0.00484 leg_rate=0.00211 foot_rate=0.00298 response=6.02104\nheight=1.25383 body_tilt=0.00430 thigh=0.00214 leg=0.00211 foot=-0.00162 vx=-0.00496 vz=-0.00363 tilt_rate=-0.00093 thigh_rate=-0.00325 leg_rate=0.00087 foot_rate=0.00345 response=5.97918\nThe last column is one hidden response. Give a short physical rule for when it is larger or smaller. Use the actual field names and signs. Give exceptions and a prediction for a new observation. State 'no discernible pattern' when appropriate. Avoid causal claims and references to row numbers. Use at most 60 words total. State uncertainty about weak patterns. Return a JSON object with three short strings named rule, exceptions and prediction."
+      }
+    ],
+    "model": "ant-qwen",
+    "format": {
+      "type": "object",
+      "properties": {
+        "rule": {
+          "type": "string",
+          "minLength": 1
+        },
+        "exceptions": {
+          "type": "string",
+          "minLength": 1
+        },
+        "prediction": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "rule",
+        "exceptions",
+        "prediction"
+      ],
+      "additionalProperties": false
+    },
+    "stream": true,
+    "think": false,
+    "keep_alive": "5m",
+    "options": {
+      "temperature": 0,
+      "seed": 20261229,
+      "num_ctx": 8192,
+      "num_predict": 256
+    }
+  },
+  "text": "{\n\"exceptions\": \"response spikes near zero velocities/heights; otherwise stable at -0.179459.\",\n\"prediction\": \"response remains -0.179459 unless vx, vz, or height approach zero.\",\n\"rule\": \"response is -0.179459 when motion is active; it increases to ~6.0 only when horizontal and vertical velocities are near zero.\"\n}",
+  "finish": "stop",
+  "usage": {
+    "prompt_tokens": 1544,
+    "completion_tokens": 96
+  },
+  "seconds": 3.875
+}
