@@ -452,6 +452,10 @@ Independent replay measured 721,920 positions, including any repeated endpoints,
 
 The foot-lift clip ends with orange still short of the goal. Across all 128 starts, 102 reached it with that edit. Half had arrived by 5.50 s, compared with 3.40 s without the edit. We chose the clip for a typical change in foot height. Its ending was less common.
 
+On the additional full-circle starts, the same intervention increased mean foot height on 29 trials and decreased it on 35. Both body pose and target bearing vary across trials. Comparing two such starts cannot determine the effect of target bearing in isolation.
+
+#link("https://burnycoder.github.io/reinforcement-learning-locomotion-neuron-interpretability/replay.html?clip=ant-foot")[Replay the recorded starts in 3D]
+
 #pagebreak()
 = Transfer to other policies
 
