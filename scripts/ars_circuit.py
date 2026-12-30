@@ -55,6 +55,12 @@ def fit_and_freeze(actor, jobs):
     configs = {"original": {}, **candidates(actor, d, rules)}
     save_json(ROOT / "rules.json", data)
     save_json(ROOT / "curve.json", {"impact": ranking(actor, d), "configs": configs})
+    # The initial replay failure concerned reset precision, after these outputs were computed.
+    # Bind this rerun to exactly the same selection inputs as the interrupted attempt.
+    retired = read(ROOT / "retired/reset-rounding/manifest.json")
+    for path, expected in retired["fitted_before_failure"].items():
+        if digest(ROOT / path) != expected:
+            raise ValueError(f"Restart changed an existing fit at {path}")
     rows = schedule("validation", actor, jobs, rules, configs)
     record = ledger(actor, rules, configs, rows, "validation")
     width = len(rules)
