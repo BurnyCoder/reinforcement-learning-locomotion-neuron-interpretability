@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Replay an Ant trial · Locomotion and neural computation</title>
   <link rel="stylesheet" href="replay.css">
-  <script defer src="replay-draw.js"></script>
-  <script defer src="replay.js"></script>
+  <script defer src="replay-draw.js?v=goal"></script>
+  <script defer src="replay.js?v=goal"></script>
 </head>
 <body>
   <main>
@@ -59,7 +59,7 @@
       <h2>What this replay shows</h2>
       <p id="method"></p>
       <p>The full-circle trials vary the starting pose as well as the goal.
-        <a href="https://github.com/BurnyCoder/reinforcement-learning-locomotion-neuron-interpretability/blob/main/reports/foot-goal-protocol.md">How to test the target alone ↗</a></p>
+        <a href="goal-switch.html">Watch the same body try both targets ↗</a></p>
       <p>These are 3D projections of recorded body positions. The gold arrow follows the torso’s X axis.
         All panels share the starting pose, target and simulation clock. Each freezes on arrival or at the time limit.
         Lowering the torso, shifting a path or changing a joint angle can happen together. An edit that moves a leg

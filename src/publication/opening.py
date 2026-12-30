@@ -202,6 +202,10 @@ def render(base, root, data):
             from .steering_gallery import ordered
 
             export(base, h, posture)
+            if switch := data.get("goal_switch"):
+                from .goal_pose import export as export_goal
+
+                export_goal(base, switch)
             (base / "docs/film-arrivals.svg").write_text(
                 figure(ordered(h, posture)), encoding="utf-8", newline="\n"
             )

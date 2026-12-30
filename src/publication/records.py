@@ -285,10 +285,18 @@ def notebooks(base, data):
         newer = posture if posture and posture.get("movies") and posture.get("bearings") else None
         insert(
             base / "README.md",
-            gallery(holds, newer, car, point),
+            gallery(holds, newer, car, point, data.get("goal_switch")),
             "**Short rules worked better",
             label="posture-films",
         )
+    if switch := data.get("goal_switch"):
+        from .goal_switch import finding as goal_finding
+        from .goal_switch import report as switch_report
+
+        r = Results()
+        switch_report(r, switch, details=True)
+        insert(notebook / "foot-goal/experiment.md", "\n\n".join(r.md))
+        insert(notebook / "foot-goal/learnings.md", goal_finding(switch))
     for row, detail in zip(data["ledger"]["transfer"], data["transfer"], strict=True):
         if not row["trials"]:
             continue

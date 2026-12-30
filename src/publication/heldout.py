@@ -130,6 +130,10 @@ def attach(root, data):
     """Keep the original discovery values visible alongside any held-out evidence."""
     from .activity_report import load_activity
     from .field_report import load_fields
+    from .goal_switch import load as load_goal
+
+    if switch := load_goal(root.parent / "foot-goal"):
+        data["goal_switch"] = switch
 
     if samples := load_activity(root.parent):
         data["activity_sampling"] = samples
@@ -701,6 +705,10 @@ def evidence(data):
                 "a target to the east with one to the south. The largest observed drop in the "
                 "earlier recordings informed this choice. We reserved new resets for the comparison."
             )
+    if switch := data.get("goal_switch"):
+        from .goal_switch import report as switch_report
+
+        switch_report(r, switch)
     if data.get("transfer"):
         from .transfer import sections
 

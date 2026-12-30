@@ -6,7 +6,7 @@ We test these possibilities in [Farama's GoalReachAnt](https://github.com/Farama
 
 The controllers have already learned from rewards. We keep their weights fixed. Across the [planned agents](reports/runs.md) we ask how much of a learned movement strategy can be described, predicted, changed and eventually reconstructed.
 
-The same foot can rise on one walk and fall on another. Our [follow-up test](reports/foot-goal-protocol.md) asks what happens when we put Ant back in exactly the same pose and move only the target.
+The same foot can rise on one walk and fall on another. [Watch the same body try both targets](https://burnycoder.github.io/reinforcement-learning-locomotion-neuron-interpretability/goal-switch.html). Holding one neuron high raised the marked foot on average when the goal was east. With the goal to the south the whole body crouched, bringing all four feet closer to the floor. [See the paired test and its limits](reports/experiments/foot-goal/experiment.md).
 
 **[Watch Ant change its gait](https://burnycoder.github.io/reinforcement-learning-locomotion-neuron-interpretability/ant-highlights.mp4).** Holding different neurons made Ant veer left, crouch or change the angle of a hip. A stronger intervention, twice the largest activation we saw while it was walking normally, raised a foot or tilted its torso. The foot rose while the rest of the body stayed close to the ground. Separate attempts to increase whole-body clearance or make Ant tip over [failed their tests](reports/experiments/ant-posture/experiment.md).
 
@@ -161,6 +161,16 @@ The ring tracks the tip of the same leg even when the torso hides it. That foot 
 **What if the goal moves?** With targets around the full circle, the same edit raised the marked foot on 29 starts and lowered it on 35. Compare the middle of the distribution with both extremes. The numbers are changes in mean foot height. These starts also differ in body pose.
 
 [Lowest (-0.360)](https://burnycoder.github.io/reinforcement-learning-locomotion-neuron-interpretability/replay.html?clip=ant-foot&set=bearings&start=55) · [Nearest the median (-0.037)](https://burnycoder.github.io/reinforcement-learning-locomotion-neuron-interpretability/replay.html?clip=ant-foot&set=bearings&start=8) · [Highest (+0.590)](https://burnycoder.github.io/reinforcement-learning-locomotion-neuron-interpretability/replay.html?clip=ant-foot&set=bearings&start=1)
+
+**Does changing only the target matter?** We restored the same starting state and switched the goal. The same hold raised the marked foot by 0.132 units for an eastern goal and lowered it by 0.127 for a southern one. The difference was 0.259 (95% interval 0.215 to 0.304). After averaging the two warm-ups, 56 of 64 bodies showed both signs. To the south, all four feet were lower on average and the torso dropped by 0.151. Relative to the torso the marked foot actually rose by 0.024 on average. The effect involves the whole gait.
+
+[**Play the four walks together**](https://burnycoder.github.io/reinforcement-learning-locomotion-neuron-interpretability/goal-switch.html) · [All controls](reports/experiments/foot-goal/experiment.md) · [Test specified before the new walks](reports/foot-goal-protocol.md)
+
+[![Four synchronized Ant walks. Compare original and held within each target row.](docs/goal-switch-screen.png)](https://burnycoder.github.io/reinforcement-learning-locomotion-neuron-interpretability/goal-switch.html)
+
+The two rows use different targets. Compare orange with teal **within each row**. The gold ring identifies foot 1. The tiny charts trace its height above the ground. The numbers beside the robots change as you play. The means use the whole hold. In the screenshot, body 017 shows a small mean rise (+0.016) in the top row even though the orange foot is lower at this instant. The bottom row shows a mean change of -0.150.
+
+With the first four actions toward the east, the average changes across bodies were +0.120 east and -0.147 south. [Switch the warm-up to south](https://burnycoder.github.io/reinforcement-learning-locomotion-neuron-interpretability/goal-switch.html?warm=south) to see the other starting gait (+0.143 east, -0.107 south). Use **Observed maximum** to try a weaker hold.
 
 ### Exploratory evidence from MountainCar
 
