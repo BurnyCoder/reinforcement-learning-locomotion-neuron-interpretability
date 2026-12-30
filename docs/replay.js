@@ -28,10 +28,32 @@ function show(node,tag,text) {
 function format(x,contrast=false) {
   const suffix=["lean","rotation","hip"].includes(kind())?"°":kind()==="inversion"?(contrast?" pp":"%"):"";
   const displayed=kind()==="inversion"?100*x:x;
-  return (contrast && x>0?"+":"")+displayed.toFixed(suffix?1:3)+suffix;
+  const digits=suffix?1:3;
+  const magnitude=displayed!==0 && Number(displayed.toFixed(digits))===0 ?
+    displayed.toPrecision(2) : displayed.toFixed(digits);
+  return (contrast && x>0?"+":"")+magnitude+suffix;
 }
 function kind(){return clip.name.slice(4);}
 function seconds(step){return (step*index.dt).toFixed(2)+" s";}
+
+function comparison(change) {
+  const [subject,up,down]={
+    crouch:["Mean torso height","lower","higher"],
+    hip:["The average hip angle","smaller","larger"],
+    delay:["Forward progress","smaller","larger"],
+    lean:["Mean torso elevation angle","larger","smaller"],
+    left:["The path at release","farther left","farther right"],
+    rotation:["The total turn","more counterclockwise","more clockwise"],
+    sideways:["The path at release","farther right","farther left"],
+    foot:["Mean foot height","higher","lower"],
+    spring:["Peak clearance","higher","lower"],
+    inversion:["The fraction of time inverted","higher","lower"]
+  }[kind()];
+  if (change===0) return subject+" was identical in the two runs.";
+  const unit=["hip","lean","rotation","inversion"].includes(kind())?"":" units";
+  const magnitude=format(Math.abs(change),true).slice(1)+unit;
+  return subject+" was "+magnitude+" "+(change>0?up:down)+" with the hold.";
+}
 
 // https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/DataView/getInt16
 // Read signed little-endian positions. Only the displayed geometry is rounded.
@@ -163,7 +185,7 @@ function scene(data) {
   $("metric").textContent="Held vs. original · start "+pad(start);
   $("delta").textContent=format(measured.change,true);
   $("delta").dataset.sign=measured.change<0?"negative":measured.change>0?"positive":"zero";
-  $("meaning").textContent=words+" Each dot compares the same two arms on another reset.";
+  $("meaning").textContent=comparison(measured.change)+" Each dot compares the two runs on one start.";
   const angle=Math.atan2(data.axis[1],data.axis[0])*180/Math.PI;
   $("heading").textContent="Initial bearing "+angle.toFixed(1)+"° in world coordinates. The map turns the goal direction to the right.";
   $("guide").textContent=words+" The numbers under the bodies summarize the whole hold or the change at release.";
@@ -179,7 +201,11 @@ function scene(data) {
   $("back").href="./?clip="+clip.name+"#"+clip.section;
   $("method-link").href=repo+"docs/replay.md";
   $("scenes").dataset.ready=[clip.name,phase,start].join("/");
-  $("player").hidden=$("outcome").hidden=false;
+  for (const id of ["player","outcome"]) {
+    $(id).hidden=false;
+    $(id).inert=false;
+    $(id).removeAttribute("aria-busy");
+  }
 }
 
 // Use a fixed catalog of public files and reject stale transfers during rapid changes.
@@ -189,7 +215,11 @@ async function load(choice,split,i) {
   clip=choice;
   phase=split==="bearings"?"bearings":"replicate";
   start=Number.isInteger(i) && i>=0 && i<clip[phase].length?i:0;
-  $("player").hidden=$("outcome").hidden=true;
+  // Keep the plot in place when a reader selects a point near the foot of the page.
+  for(const id of ["player","outcome"]){
+    $(id).setAttribute("aria-busy","true");
+    $(id).inert=true;
+  }
   delete $("scenes").dataset.ready;
   $("message").textContent="Reading recorded poses…";
   $("source").removeAttribute("href");
@@ -214,7 +244,10 @@ async function load(choice,split,i) {
     if(data.start!==start || data.study!==clip.study || data.phase!==phase)throw Error("Wrong start");
     scene(data);
   }catch(error){
-    if(token===request)$("message").textContent="Could not load these poses. "+error.message;
+    if(token===request){
+      $("message").textContent="Could not load these poses. "+error.message;
+      $("player").hidden=$("outcome").hidden=true;
+    }
   }
 }
 

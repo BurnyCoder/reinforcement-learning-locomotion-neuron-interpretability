@@ -70,6 +70,9 @@ def main(url):
             assert player.evaluate("v=>v.videoWidth") == clip["size"][0]
             assert player.evaluate("v=>v.paused")
             check_clocks(page, "film", clip, h["timing"][clip["name"]])
+            assert page.locator("#film-replay").get_attribute("href") == (
+                f"replay.html?clip={clip['name']}&set=replicate&start={clip['start']}"
+            )
             assert page.locator("#film-dots circle[data-reset]").count() == sum(
                 h[p]["n"] for p in ("replicate", "bearings")
             )
@@ -146,6 +149,9 @@ def main(url):
                     n = p[phase]["n"]
                     assert page.locator("#post-plot circle[data-reset]").count() == n
                     page.select_option("#post-id", str(n - 1))
+                    assert page.locator("#post-replay").get_attribute("href") == (
+                        f"replay.html?clip={clip['name']}&set={phase}&start={n - 1}"
+                    )
                     assert f"{phase}/{n - 1:03d}.npz" in page.locator("#post-record").get_attribute(
                         "href"
                     )

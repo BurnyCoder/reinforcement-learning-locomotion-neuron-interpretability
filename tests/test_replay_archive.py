@@ -4,10 +4,10 @@ from pathlib import Path
 
 import numpy as np
 import pytest
-from publication.replay_audit import analytic, verify_arm
 
 from locomotion.runtime import read
 from publication.clip_notes import foot_cases
+from publication.replay_audit import analytic, verify_arm
 
 
 def test_extremes_and_nearest_median_are_explicit():

@@ -40,7 +40,11 @@ def check(url):
         index = result.value.json()
         ready(page, "ant-foot", "bearings", 55)
         assert page.locator("#delta").get_attribute("data-sign") == "negative"
+        assert "lower" in page.locator("#meaning").inner_text()
         page.screenshot(path="artifacts/replay-wide.png", full_page=True)
+        page.locator('#cases circle[data-start="1"]').click()
+        ready(page, "ant-foot", "bearings", 1)
+        assert "higher" in page.locator("#meaning").inner_text()
         for clip in index["clips"]:
             name = clip["name"]
             page.select_option("#clip", name)

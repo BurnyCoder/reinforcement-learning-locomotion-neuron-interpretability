@@ -66,7 +66,7 @@ const drawing = (() => {
     for (const arm of arms) for (const pose of arm.poses) {
       for (let k=0;k<pose.length;k++) {
         const y=(pose[k][1]-pose[0][1])*s+pose[k][2]*c;
-        const margin=k===0?.30:.13;
+        const margin=k===0 ? .30 : .13;
         low=Math.min(low,y-margin);
         high=Math.max(high,y+margin);
       }
