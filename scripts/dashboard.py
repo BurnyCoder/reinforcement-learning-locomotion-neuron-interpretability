@@ -113,6 +113,7 @@ if __name__ == "__main__":
             "ars-replay.json": "application/json",
             "ars-replay.bin": "application/octet-stream",
             "ars-circuit.svg": "image/svg+xml",
+            "film-release.svg": "image/svg+xml",
             "hopper-activity.svg": "image/svg+xml",
         }
     )

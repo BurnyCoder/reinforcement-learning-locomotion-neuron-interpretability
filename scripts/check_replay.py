@@ -37,7 +37,9 @@ def check_chart(page, url, index):
                 if all(None not in pair for pair in (arms[0], arms[-1]))
             ]
     for name in data:
-        page.goto(url.rstrip("/") + "/film-release.svg", wait_until="domcontentloaded")
+        response = page.goto(url.rstrip("/") + "/film-release.svg", wait_until="domcontentloaded")
+        assert response.ok and response.headers["content-type"].startswith("image/svg+xml")
+        page.screenshot(path="artifacts/replay-release.png")
         links = page.locator("svg a")
         hrefs = links.evaluate_all("nodes=>nodes.map(e=>e.getAttribute('href'))")
         keys = [parse_qs(urlparse(href).query) for href in hrefs]
@@ -48,9 +50,7 @@ def check_chart(page, url, index):
         path = urlparse(anchor.get_attribute("href"))
         start = next(c["start"] for c in index["clips"] if c["name"] == name)
         assert int(parse_qs(path.query)["start"][0]) == start
-        # A local rehearsal keeps all navigation on the loopback dashboard.
-        if urlparse(url).hostname in ("127.0.0.1", "localhost"):
-            anchor.evaluate("(e,href)=>e.setAttribute('href',href)", "replay.html?" + path.query)
+        assert path.path == "replay.html" and not path.netloc
         anchor.locator("circle").click()
         ready(page, name, "replicate", start)
         page.locator("#after").click()

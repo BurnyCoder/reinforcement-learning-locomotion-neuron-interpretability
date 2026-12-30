@@ -8,7 +8,6 @@ from xml.etree import ElementTree as ET
 
 import numpy as np
 
-from .hold_gallery import SITE
 from .holds import unit
 
 
@@ -127,7 +126,7 @@ def figure(rows):
             a, b, inside = data[i]
             film = i == clip["start"]
             label = f"Start {i:03d} · {a:+.3f} to {b:+.3f}" + (" · filmed" if film else "")
-            target = f"{SITE}replay.html?clip={clip['name']}&set=replicate&start={i}"
+            target = f"replay.html?clip={clip['name']}&set=replicate&start={i}"
             link = ET.SubElement(page, "a", href=target, attrib={"aria-label": title + " · " + label})
             ET.SubElement(link, "title").text = label
             ET.SubElement(
