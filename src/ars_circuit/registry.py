@@ -62,6 +62,7 @@ def inputs():
     files.extend(
         [
             BASE / "edits/discovery/summary.json",
+            ROOT / "retired/reset-rounding/manifest.json",
             GYM / "envs/classic_control/continuous_mountain_car.py",
             GYM / "utils/seeding.py",
             GYM / "envs/__init__.py",

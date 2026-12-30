@@ -46,6 +46,7 @@ def test_restored_suffix_and_donor_signs():
     info, actions = run(env, a, 6, x, 0.0)
     assert actions.tolist() == [0.0, 0.0, 0.0]
     d = {"obs": np.array([[0.1, 0.5], [0.1, -0.5]]), "action": np.array([[0.5], [-0.5]])}
+    d["state"] = d["obs"].copy()
     p, traces = paired(env, a, d, [0, 1])
     assert p["projection"] == [1.0, 1.0] and p["delay"] == [0, 0]
     assert len(traces) == 4
@@ -69,3 +70,32 @@ def test_content_bindings_and_collision(tmp_path):
     with pytest.raises(ValueError):
         seed_check(lambda *args: 0)
     assert len(seed_check()) == 256
+
+
+def test_reset_preserves_physical_precision_but_observation_is_float32():
+    """Gym rounds the initial observation only. Copying that value into physics changes the trip."""
+    from ars_circuit.evaluation import measure
+
+    x = np.array([-0.533682019912, 0.0], float)
+    assert float(np.float32(x[0])) != x[0]
+
+    class ResetClock(Clock):
+        cap = 1
+
+        def step(self, a):
+            assert self.x.dtype == np.float64 and self.x[0] == x[0]
+            return super().step(a)
+
+    class Eye(Body):
+        def command(self, obs, edit=None):
+            assert obs.dtype == np.float32
+            return super().command(obs, edit)
+
+    d = {
+        "obs": x.astype(np.float32)[None, :],
+        "state": x[None, :],
+        "action": np.zeros((1, 1)),
+        "arrived": np.zeros(2, dtype=bool),
+        "reward": np.array([-1.0]),
+    }
+    measure(ResetClock(), Eye(), d, [], original=True, perturb=True)

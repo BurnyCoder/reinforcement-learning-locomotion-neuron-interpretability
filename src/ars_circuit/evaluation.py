@@ -6,11 +6,13 @@ from .model import UNIT
 
 
 def run(env, policy, t, x, edit=None):
-    """Continue at exactly this state. Gym keeps the initial observation in double precision."""
+    """Continue from the simulator state. Gym separately rounds the reset observation."""
     if not 0 <= t < env.cap:
         raise ValueError("Invalid remaining budget")
-    obs = np.asarray(x, np.float32 if t else np.float64).copy()
-    env.restore((t, obs.copy()))
+    # https://github.com/openai/gym/blob/v0.21.0/gym/envs/classic_control/continuous_mountain_car.py
+    state = np.asarray(x, np.float32 if t else np.float64).copy()
+    env.restore((t, state))
+    obs = state.astype(np.float32)
     actions = np.empty(env.cap - t, np.float32)
     score = 0.0
     for i in range(len(actions)):
@@ -35,11 +37,11 @@ def paired(env, policy, trip, times):
         raise ValueError("Expected two distinct decisions")
     for k, i in enumerate(times):
         j = times[1 - k]
-        x = trip["obs"][i]
+        x = trip["state"][i]
         normal, trace = run(env, policy, i, x)
         if policy.has_unit:
             donor = policy.responses(trip["obs"][j])[UNIT]
-            change = policy.command(x, donor) - float(trace[0])
+            change = policy.command(trip["obs"][i], donor) - float(trace[0])
             held, zero = run(env, policy, i, x, 0.0)
         else:
             change = 0.0
@@ -55,7 +57,7 @@ def paired(env, policy, trip, times):
 def measure(env, policy, trip, times, *, original=False, perturb=False):
     """Keep predictions on the reference path separate from movement driven by the new commands."""
     obs = trip["obs"]
-    row, actions = run(env, policy, 0, obs[0])
+    row, actions = run(env, policy, 0, trip["state"][0])
     shared = np.fromiter((policy.command(x) for x in obs), np.float32, len(obs))
     target = trip["action"][:, 0]
     row["error"] = float(np.mean(abs(shared.astype(float) - target)) / 2.0)
@@ -75,7 +77,7 @@ def measure(env, policy, trip, times, *, original=False, perturb=False):
     traces.update(shared=shared, actions=actions)
     if perturb:
         for name, dv in (("minus", -0.002), ("plus", 0.002)):
-            x = obs[0].copy()
+            x = trip["state"][0].copy()
             x[1] += dv
             row[name], traces[name] = run(env, policy, 0, x)
     return row, traces
