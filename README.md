@@ -36,7 +36,7 @@ Read each row of robots from left to right. All three start with the **same body
 
 [Inspect limb and posture trials](https://burnycoder.github.io/reinforcement-learning-locomotion-neuron-interpretability/#posture) · [Inspect path and turning trials](https://burnycoder.github.io/reinforcement-learning-locomotion-neuron-interpretability/#films) · [Compare all estimates](#ant-evidence-by-neuron)
 
-**[Replay any Ant start in 3D](https://burnycoder.github.io/reinforcement-learning-locomotion-neuron-interpretability/replay.html)** · [How typical was the ending?](#how-typical-was-the-ending) · [How the replays work](docs/replay.md)
+**[Replay any Ant start in 3D](https://burnycoder.github.io/reinforcement-learning-locomotion-neuron-interpretability/replay.html)** · [How typical was the first command?](#how-typical-was-the-first-command) · [How typical was the ending?](#how-typical-was-the-ending) · [How the replays work](docs/replay.md)
 
 Choose a movement and a start, or select a dot below the replay. The camera opens at release. Press **Play** to watch from the beginning. Try the side view for height and the overhead view for turning. The full-circle trials have two panels because they compared only the original and the held neuron.
 
@@ -48,7 +48,7 @@ Choose a movement and a start, or select a dot below the replay. The camera open
 
 Watch the orange legs spread as the torso settles close to the floor. Its mean height during the hold is 0.375, compared with 0.588 for teal and 0.555 for purple. Purple also makes little progress, yet its torso stays higher on average. The low stance and the delay are different effects.
 
-**First edited decision.** The neuron output changed from 0.00 to 26.18. The largest motor change was at hip 2. Its command was +0.98 in teal, -0.97 in purple and +0.21 in orange.
+**First edited decision.** The neuron output changed from 0.00 to 26.18. The largest motor change was at hip 2. Its command was +0.98 in teal, -0.97 in purple and +0.21 in orange. This motor changed most on 57 of 128 starts.
 
 **Time to goal** · teal 4.20 s · purple 5.60 s · orange 5.65 s
 
@@ -62,7 +62,7 @@ Watch the orange legs spread as the torso settles close to the floor. Its mean h
 
 Follow the ring at the base of the leg in the overhead view. The orange hip swings toward a negative angle and stays there for much of the hold. Its mean angle is -21.8° versus +23.5° for teal and -4.2° for purple. The positive 45.3° in the score counts how far the angle **decreases** relative to teal.
 
-**First edited decision.** The neuron output changed from 0.00 to 26.28. The largest motor change was at hip 1. Its command was +0.37 in teal, -0.92 in purple and -0.84 in orange.
+**First edited decision.** The neuron output changed from 0.00 to 26.28. The largest motor change was at hip 1. Its command was +0.37 in teal, -0.92 in purple and -0.84 in orange. This motor changed most on 56 of 128 starts.
 
 **Time to goal** · teal 3.20 s · purple 3.40 s · orange 4.80 s
 
@@ -78,7 +78,7 @@ Follow the ring at the base of the leg in the overhead view. The orange hip swin
 
 Watch the orange dot on the map. Its legs move and its body turns, but the dot barely leaves the start. By release, teal has advanced 6.17 units along the goal direction, purple 1.54 and orange just 0.003. When the hold ends, orange starts crossing the gap and reaches the goal after teal.
 
-**First edited decision.** The neuron output changed from 0.00 to 25.52. The largest motor change was at hip 3. Its command was -0.91 in teal, +0.50 in purple and +0.93 in orange.
+**First edited decision.** The neuron output changed from 0.00 to 25.52. The largest motor change was at hip 3. Its command was -0.91 in teal, +0.50 in purple and +0.93 in orange. This motor changed most on 16 of 128 starts.
 
 **Time to goal** · teal 3.30 s · purple 5.25 s · orange 5.05 s
 
@@ -92,7 +92,7 @@ Watch the orange dot on the map. Its legs move and its body turns, but the dot b
 
 Follow the gold arrow fixed to the torso. It tilts upward on the orange body and the orange line settles above the other two. The body’s X axis averages 17.2° above horizontal, versus 2.9° for teal and -2.0° for purple. This measures the tilt of the body while its legs can still touch the floor.
 
-**First edited decision.** The neuron output changed from 0.00 to 24.20. The largest motor change was at hip 2. Its command was +0.98 in teal, +1.00 in purple and -0.69 in orange.
+**First edited decision.** The neuron output changed from 0.00 to 24.20. The largest motor change was at hip 2. Its command was +0.98 in teal, +1.00 in purple and -0.69 in orange. This motor changed most on 79 of 128 starts.
 
 **Time to goal** · teal 2.90 s · purple 3.95 s · orange 4.65 s
 
@@ -136,7 +136,7 @@ Both panels start with the mass already inside the gold target. The teal dot sta
 
 Use the graph below the robots. Up on this graph means left of the original direction to the goal. The orange trace first dips with the others, then crosses above zero. At release orange is 0.63 units to the left of its starting line while teal is 0.76 to the right. The gap between them is 1.39 units. Orange turns back toward the same goal.
 
-**First edited decision.** The neuron output changed from 0.00 to 34.77. The largest motor change was at hip 3. Its command was -0.47 in teal, +0.86 in purple and +0.53 in orange.
+**First edited decision.** The neuron output changed from 0.00 to 34.77. The largest motor change was at hip 3. Its command was -0.47 in teal, +0.86 in purple and +0.53 in orange. This motor changed most on 55 of 128 starts.
 
 **Time to goal** · teal 3.65 s · purple no arrival by 6.20 s · orange 4.65 s
 
@@ -150,7 +150,7 @@ Use the graph below the robots. Up on this graph means left of the original dire
 
 Watch the gold arrows, then compare the paths below. From the start of the hold, teal turns 40.56° clockwise and purple turns 37.83° clockwise. Orange turns 13.79° counterclockwise. The displayed 54.3° is the **difference** between orange and teal. Orange travels less far toward the goal while turning.
 
-**First edited decision.** The neuron output changed from 3.31 to 20.38. The largest motor change was at hip 2. Its command was -0.59 in teal, +0.53 in purple and -1.00 in orange.
+**First edited decision.** The neuron output changed from 3.31 to 20.38. The largest motor change was at hip 2. Its command was -0.59 in teal, +0.53 in purple and -1.00 in orange. This motor changed most on 104 of 128 starts.
 
 **Time to goal** · teal 2.95 s · purple 4.05 s · orange 4.45 s
 
@@ -164,7 +164,7 @@ Watch the gold arrows, then compare the paths below. From the start of the hold,
 
 Imagine facing the gold circle to the right of the map. Your right is now **down** on the screen. Orange drifts 0.75 units to that side while teal ends the hold 0.23 units to the left. Purple also drifts right, by less. Watch orange curve back toward the circle after release.
 
-**First edited decision.** The neuron output changed from 2.54 to 5.53. The largest motor change was at hip 4. Its command was +0.50 in teal, +0.57 in purple and +0.89 in orange.
+**First edited decision.** The neuron output changed from 2.54 to 5.53. The largest motor change was at hip 4. Its command was +0.50 in teal, +0.57 in purple and +0.89 in orange. This motor changed most on 39 of 128 starts.
 
 **Time to goal** · teal 3.45 s · purple 3.35 s · orange 3.55 s
 
@@ -178,7 +178,7 @@ Imagine facing the gold circle to the right of the map. Your right is now **down
 
 The ring tracks the tip of the same leg even when the torso hides it. That foot rises and falls in each panel. Across the hold the marked foot averages 0.463 units above the floor for orange, 0.298 for teal and 0.275 for purple. Other legs remain available for support. Orange turns and misses the target within this clip.
 
-**First edited decision.** The neuron output changed from 6.48 to 24.62. The largest motor change was at ankle 4. Its command was +0.14 in teal, -0.82 in purple and -0.79 in orange.
+**First edited decision.** The neuron output changed from 6.48 to 24.62. The largest motor change was at ankle 4. Its command was +0.14 in teal, -0.82 in purple and -0.79 in orange. This motor changed most on 4 of 128 starts.
 
 **Time to goal** · teal 2.65 s · purple 4.45 s · orange no arrival by 6.20 s
 
@@ -237,7 +237,7 @@ Across 127 matched starts, the average delay was **41.3 decisions** (paired 95% 
 
 Watch the peaks inside the shaded band. The trace tracks the **lowest** part of the entire robot at each instant. The highest such gap is 0.179 for orange, 0.187 for teal and 0.247 for purple. Orange reaches the goal first in this clip, but that tells us about travel time. The test asked whether the whole body cleared the floor by more.
 
-**First edited decision.** The neuron output changed from 0.00 to 8.33. The largest motor change was at hip 1. Its command was +0.71 in teal, +0.01 in purple and +0.81 in orange.
+**First edited decision.** The neuron output changed from 0.00 to 8.33. The largest motor change was at hip 1. Its command was +0.71 in teal, +0.01 in purple and +0.81 in orange. This motor changed most on 62 of 128 starts.
 
 **Time to goal** · teal no arrival by 6.20 s · purple 4.00 s · orange 3.10 s
 
@@ -251,7 +251,7 @@ Watch the peaks inside the shaded band. The trace tracks the **lowest** part of 
 
 The bodies rock as the legs move. A line would jump from zero to one if the torso tipped far enough that its up axis pointed below horizontal. All three traces overlap at zero here. No robot flips in this example. The negative mean below the example reflects other starts where the original spent more time inverted.
 
-**First edited decision.** The neuron output changed from 0.00 to 2.60. The largest motor change was at hip 4. Its command was +0.25 in teal, +0.08 in purple and +0.42 in orange.
+**First edited decision.** The neuron output changed from 0.00 to 2.60. The largest motor change was at hip 4. Its command was +0.25 in teal, +0.08 in purple and +0.42 in orange. This motor changed most on 72 of 128 starts.
 
 **Time to goal** · teal 3.25 s · purple 3.10 s · orange 3.50 s
 
@@ -279,6 +279,14 @@ Paired means and descriptive 95% intervals follow the video order. Positive valu
 **Path and turning** · [Design](reports/ant-clamp-protocol.md) · [Controls and uncertainty](reports/experiments/ant-hold/experiment.md) · [Audit](reports/reviews/18-ant-holds.md) · [Reproduce the videos](docs/ant-holds.md#replay-the-films)
 
 **Posture and limbs** · [Design](reports/ant-posture-protocol.md) · [Cross-effects and controls](reports/experiments/ant-posture/experiment.md) · [Audit](reports/reviews/23-ant-posture.md) · [Reproduce the videos](docs/ant-posture.md)
+
+### How typical was the first command?
+
+We chose each film for a movement close to the median. The motor commands can still be unusual. In the foot-lift film, ankle 4 changed most on the first edited decision. That happened on 4 of 128 starts. The most frequent motor was hip 2 on 67 starts. The ring shows the foot being measured. A different leg can change how the body is supported.
+
+![Most changed motor at the first edited decision across starts. Outlines mark the motor in each film.](docs/film-commands.svg)
+
+Each number counts starts on which that motor had the largest absolute command change between the held and original controllers. Each start counts once per row. Orange outlines mark the motor in the filmed trial. Darker cells mean more starts. The counts do not measure the size of the change. [Calculation and checks](docs/video-evidence.md#what-changed-inside-the-controller)
 
 ### How typical was the ending?
 

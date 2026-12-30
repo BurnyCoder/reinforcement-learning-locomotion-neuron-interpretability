@@ -583,6 +583,31 @@ On the additional full-circle starts, the same intervention increased mean foot 
 
 [Replay the recorded starts](https://burnycoder.github.io/reinforcement-learning-locomotion-neuron-interpretability/replay.html?clip=ant-foot) · [Pose checks](reviews/31-ant-replay.md)
 
+## The first command in each filmed Ant trial
+
+Each row uses one illustrated start. Before and Held are the computed and forced outputs of the neuron. We show the motor with the largest absolute command difference between Held and Original at that decision, using the first motor in model order for ties. Random uses that same motor from the filmed random direction. Each command lies between −1 and +1. It is a drive signal and does not specify a joint angle.
+
+| Neuron | Before | Held | Motor | Original | Random | Edited |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| L1 U229 | 0.00 | 26.18 | hip 2 | +0.976 | -0.970 | +0.214 |
+| L2 U104 | 0.00 | 26.28 | hip 1 | +0.371 | -0.917 | -0.836 |
+| L1 U3 | 0.00 | 25.52 | hip 3 | -0.909 | +0.505 | +0.930 |
+| L2 U250 | 0.00 | 24.20 | hip 2 | +0.983 | +1.000 | -0.691 |
+| L2 U41 | 0.00 | 34.77 | hip 3 | -0.466 | +0.856 | +0.532 |
+| L3 U34 | 3.31 | 20.38 | hip 2 | -0.588 | +0.530 | -0.998 |
+| L0 U217 | 2.54 | 5.53 | hip 4 | +0.496 | +0.571 | +0.894 |
+| L1 U165 | 6.48 | 24.62 | ankle 4 | +0.135 | -0.823 | -0.790 |
+| L2 U182 | 0.00 | 8.33 | hip 1 | +0.715 | +0.012 | +0.811 |
+| L0 U21 | 0.00 | 2.60 | hip 4 | +0.247 | +0.079 | +0.422 |
+
+![Largest motor changes](../docs/film-commands.svg)
+
+Each number counts starts on which that motor had the largest absolute command change between the held and original controllers. Each start counts once per row. Orange outlines mark the motor in the filmed trial. Darker cells mean more starts. The counts do not measure the size of the change.
+
+We chose each film for a movement close to the median. The motor commands can still be unusual. In the foot-lift film, ankle 4 changed most on the first edited decision. That happened on 4 of 128 starts. The most frequent motor was hip 2 on 67 starts. The ring shows the foot being measured. A different leg can change how the body is supported.
+
+In 5 of 10 examples, the response computed on the edited trajectory was zero before every overwrite. This describes the feedback states reached under the hold. Only the first decision compares identical inputs. The largest initial change may occur on a different leg from the measured movement. The table is a post hoc description of filmed starts and does not identify a unique path.
+
 The supplementary goal-switch test holds the warmed body constant and compares a target to the east with one to the south. The largest observed drop in the earlier recordings informed this choice. We reserved new resets for the comparison.
 
 ## Does the goal change the effect of the same hold?
