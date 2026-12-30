@@ -69,8 +69,10 @@ def plan(results):
 def chapter(page, part, n, output):
     """Render each recorded pose once. Verify the displayed means and the simulation clock."""
     # https://playwright.dev/python/docs/screenshots
-    page.locator("#history").select_option(str(part["warm"]))
-    page.locator("#dose").select_option(str(part["dose"]))
+    # The export stylesheet hides the controls. Use the same change handlers
+    # as playback. https://playwright.dev/python/docs/api/class-locator#locator-select-option
+    page.locator("#history").select_option(str(part["warm"]), force=True)
+    page.locator("#dose").select_option(str(part["dose"]), force=True)
     key = "/".join(str(part[k]) for k in ("body", "warm", "dose"))
     page.wait_for_function("key=>document.querySelector('#player').dataset.ready===key", arg=key)
     for display, (base, edit) in zip(
