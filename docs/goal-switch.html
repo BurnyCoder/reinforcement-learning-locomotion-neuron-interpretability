@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>One pose, two targets · GoalReachAnt</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="replay.css">
+  <link rel="stylesheet" href="goal-switch.css">
+  <script defer src="replay-draw.js?v=goal"></script>
+  <script defer src="goal-switch.js"></script>
+</head>
+<body>
+<main>
+  <nav><span>HYPERCURIOUS LAB · GOALREACHANT</span>
+    <a href="replay.html?clip=ant-foot">Foot lift in the original study</a>
+    <a href="./?clip=ant-foot#posture">Watch the film</a>
+    <a href="https://github.com/BurnyCoder/reinforcement-learning-locomotion-neuron-interpretability/blob/main/reports/experiments/foot-goal/experiment.md">Methods and controls ↗</a>
+  </nav>
+  <header><div><p id="unit">L1 U165 · Foot 1</p><h1>One pose, two targets</h1></div>
+    <p id="verdict"></p>
+  </header>
+  <p id="guide">The four bodies start in exactly the same state. Compare the gold ring on the same foot across each row. Teal walks normally. Orange has one neuron held high. The horizontal comparison measures the edit. The vertical comparison changes the target.</p>
+  <div class="filters">
+    <label>First four decisions<select id="history"><option value="0">Walk east</option><option value="1">Walk south</option></select></label>
+    <label>Hold strength<select id="dose"><option value="1">Twice the observed maximum</option><option value="2">Observed maximum</option></select></label>
+    <label>Camera<select id="camera"><option value="side">Side</option><option value="angle">Oblique</option><option value="top">Above</option></select></label>
+    <label>Body<select id="start"></select></label>
+    <button id="typical">Median example</button>
+  </div>
+  <p id="message" role="status">Loading the recorded starts…</p>
+  <div id="player" aria-busy="true">
+    <div class="timeline">
+      <button id="play">Play</button>
+      <button id="rewind">Start</button>
+      <input id="track" type="range" min="0" max="40" value="0" aria-label="Simulation step during the hold">
+      <output id="time" for="track"></output>
+      <select aria-label="Playback speed" id="speed"><option value=".25">¼ speed</option><option value=".5" selected>½ speed</option><option value="1">Real time</option></select>
+    </div>
+    <div id="matches"></div>
+  </div>
+  <div class="row"><p id="result"></p><a id="raw">Raw poses ↗</a></div>
+  <footer>
+    <h2>Which movement to compare</h2>
+    <p>The switch occurs at zero on this clock. “East” and “south” mean +x and −y in world coordinates. Each target is nine units from the body at the switch. The camera follows the torso horizontally. The side view preserves height and hides travel along y. The gold arrow marks body orientation.</p>
+    <p>Each graph measures the bottom of the marked foot above the floor, on a common scale. The labeled change is orange minus teal averaged over all post-action poses during the hold. It need not agree with the difference at the paused frame. The first four decisions prepare the pose and are excluded from the average.</p>
+    <p>A different response can reflect changes in the normal gait, the size of the activation change or later feedback. This demonstration alone cannot tell us whether the neuron senses a goal or controls only one leg.</p>
+  </footer>
+</main>
+</body>
+</html>

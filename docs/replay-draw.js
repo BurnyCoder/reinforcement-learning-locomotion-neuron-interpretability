@@ -149,5 +149,16 @@ const drawing = (() => {
       }
     };
   }
-  return {camera,map,tones,xy};
+  // One quantized point cloud per decision. Keep the world frame for the goal switch.
+  function decode(arm,axis,index) {
+    const bytes=Uint8Array.from(atob(arm.points),c=>c.charCodeAt(0));
+    const view=new DataView(bytes.buffer);
+    if (!Number.isInteger(arm.end) || arm.end>index.limit || view.byteLength!==(arm.end+1)*90)
+      throw Error("Incomplete pose record");
+    let offset=0;
+    function number(){const x=view.getInt16(offset,true);offset+=2;return x/index.scale;}
+    return Array.from({length:arm.end+1},()=>
+      Array.from({length:15},()=>xy([number(),number(),number()],axis)));
+  }
+  return {camera,map,tones,xy,decode};
 })();

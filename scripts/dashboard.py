@@ -86,6 +86,7 @@ def current():
 
 
 if __name__ == "__main__":
+    from foot_goal.design import COUNT as MATCHED_BODIES
     from sustained.design import COUNTS
 
     load_dotenv(".env")
@@ -99,8 +100,14 @@ if __name__ == "__main__":
             "replay.js": "text/javascript",
             "replay-draw.js": "text/javascript",
             "poses/index.json": "application/json",
+            "goal-switch.html": "text/html",
+            "goal-switch.js": "text/javascript",
+            "goal-switch.css": "text/css",
+            "poses/switch.json": "application/json",
         }
     )
+    for start in range(MATCHED_BODIES):
+        dashboard.PUBLIC[f"poses/switch-{start:03d}.json"] = "application/json"
     for study in ("ant-posture", "ant-hold"):
         for phase in ("replicate", "bearings"):
             for start in range(COUNTS[phase]):

@@ -57,17 +57,6 @@ function comparison(change) {
 
 // https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/DataView/getInt16
 // Read signed little-endian positions. Only the displayed geometry is rounded.
-function decode(arm,axis) {
-  const bytes=Uint8Array.from(atob(arm.points),c=>c.charCodeAt(0));
-  const view=new DataView(bytes.buffer);
-  if (!Number.isInteger(arm.end) || arm.end>index.limit || view.byteLength!==(arm.end+1)*90)
-    throw Error("Incomplete pose record");
-  let offset=0;
-  function number(){const x=view.getInt16(offset,true);offset+=2;return x/index.scale;}
-  return Array.from({length:arm.end+1},()=>
-    Array.from({length:15},()=>drawing.xy([number(),number(),number()],axis)));
-}
-
 function stop() {
   cancelAnimationFrame(animation);
   animation=null;
@@ -170,7 +159,7 @@ function panel(data,key,label,value,axis,metric) {
   canvas.width=720;canvas.height=438;
   canvas.setAttribute("aria-label",label+" · "+metric+" "+format(value));
   show(show(card,"p",format(value)),"span",metric);
-  return {key,canvas,status,end:data.end,hit:data.hit,poses:decode(data,axis)};
+  return {key,canvas,status,end:data.end,hit:data.hit,poses:drawing.decode(data,axis,index)};
 }
 
 function scene(data) {

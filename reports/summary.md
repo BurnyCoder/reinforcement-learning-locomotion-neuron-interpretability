@@ -585,6 +585,35 @@ On the additional full-circle starts, the same intervention increased mean foot 
 
 The supplementary goal-switch test holds the warmed body constant and compares a target to the east with one to the south. The largest observed drop in the earlier recordings informed this choice. We reserved new resets for the comparison.
 
+## Does the goal change the effect of the same hold?
+
+The same hold raised the marked foot by 0.132 units for an eastern goal and lowered it by 0.127 for a southern one. The difference was 0.259 (95% interval 0.215 to 0.304). After averaging the two warm-ups, 56 of 64 bodies showed both signs. To the south, all four feet were lower on average and the torso dropped by 0.151. Relative to the torso the marked foot actually rose by 0.024 on average. The effect involves the whole gait.
+
+The original film used a hold at twice the sampled maximum of L1 U165. We ran the same intervention on fresh bodies, using four unedited decisions toward each direction to prepare two poses. For each pose we placed the goal nine units east or south. Each comparison subtracts its own unedited gait at the same target. We resampled whole bodies, keeping both histories and all controls together.
+
+| Foot 1 contrast | Mean | Low 95% | High 95% | Adj. low |
+| --- | ---: | ---: | ---: | ---: |
+| East minus south | +0.259 | +0.215 | +0.304 | +0.208 |
+| East lift | +0.132 | +0.104 | +0.160 | +0.099 |
+| South drop | +0.127 | +0.100 | +0.156 | +0.094 |
+| Beyond peers | +0.311 | +0.284 | +0.339 | +0.279 |
+| Beyond directions | +0.300 | +0.271 | +0.330 | +0.265 |
+
+South drop is positive when the foot descends. The last two rows compare the difference between directions with the corresponding difference for eight peer neurons and eight random directions matched to the delivered change. All five one-sided lower bounds exceed zero after dividing the error budget among five contrasts. The middle two columns show ordinary two-sided percentile intervals. The bounds are approximate for this fixed controller.
+
+| Hold | East | South | Difference | Stable |
+| --- | ---: | ---: | ---: | ---: |
+| Original | +0.000 | +0.000 | +0.000 | 85.5% |
+| Sham | +0.000 | +0.000 | +0.000 | 85.5% |
+| Twice maximum | +0.132 | -0.127 | +0.259 | 93.0% |
+| Maximum | +0.036 | -0.063 | +0.099 | 88.7% |
+| Peer holds | -0.038 | +0.014 | -0.052 | 74.9% |
+| Random | -0.070 | -0.028 | -0.042 | 82.4% |
+
+The second table uses the physical sign in both directions. Stability requires a healthy body with no inversion throughout the hold. All starts remain in the comparison. The lower dose is a descriptive check. The whole-body response and the greater-than-observed activation prevent a specific claim about the natural function of this neuron.
+
+[See both targets from each pose](https://burnycoder.github.io/reinforcement-learning-locomotion-neuron-interpretability/goal-switch.html)
+
 ## Transfer to other policies
 
 These are descriptive tests on different controllers and tasks. A transfer swap copies one response from another state of the same intact trip. The command projection measures movement toward that state's bounded motor command. The controller continues from the recipient's unchanged physical state. This quantity has different units from the Ant displacement. Intervals use whole starts.

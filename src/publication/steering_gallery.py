@@ -125,7 +125,7 @@ def support(row):
     return f"The effect had the predicted sign on {primary['positive']:.1%} of paired starts in the main test. {reason}"
 
 
-def gallery(holds, posture, car=None, point=None):
+def gallery(holds, posture, car=None, point=None, switch=None):
     """Keep the original videos, the precise estimates and links to both experiments."""
     rows = ordered(holds, posture)
     if not rows:
@@ -216,6 +216,10 @@ def gallery(holds, posture, car=None, point=None):
             )
             if row["name"] == "foot" and timing:
                 lines.append(foot_cases(posture["bearings"], row["slot"]))
+                if switch:
+                    from .goal_switch import gallery_note
+
+                    lines.append(gallery_note(switch))
             table.append(
                 f"| {row['title']} | {unit(c)} | {row['level']} | {interval(row['narrow'], c)} | "
                 f"{interval(row['broad'], c)} | {row['arrival']:.1%} / {row['baseline']:.1%} |"
