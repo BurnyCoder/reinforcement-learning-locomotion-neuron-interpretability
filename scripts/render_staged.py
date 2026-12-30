@@ -20,6 +20,7 @@ OUTPUTS = (
     "docs/paired-pilot.svg",
     "docs/first-hits.svg",
     "docs/film-arrivals.svg",
+    "docs/film-commands.svg",
     "docs/hopper-activity.svg",
     "docs/rule-effects.svg",
     "docs/policies.svg",
