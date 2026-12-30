@@ -10,6 +10,8 @@ Can a simple rule predict when a neuron responds, and does changing that neuron 
 
 ## In scope
 
+The [Hopper follow-up](hopper-hold-protocol.md) changes intervention timing and tests missing responses under the frozen PPO controller. It uses separate start streams and leaves the circuit split sealed.
+
 The [transfer protocol](transfer-protocol.md) adds the paired observation rules, simulator checks and reset budgets for the later agents. It was specified during the Ant run, before transfer inference. The initial [Ant protocol](preregistration.md) stays unchanged.
 
 - Start with Ant. Then study MountainCar, PointMass, Swimmer, Hopper and BipedalWalker in order of movement complexity. Together they cover variable destinations, fixed finishes and forward travel.

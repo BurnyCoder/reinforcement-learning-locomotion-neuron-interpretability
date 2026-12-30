@@ -438,6 +438,8 @@ Depth-three tree prediction skill for neurons minus random rotations. Each row u
 
 ## Prior work and replication
 
+The [complete-trip Hopper test](reports/hopper-hold-protocol.md) asks whether suppressing either of two neurons makes the robot travel farther in the same time. It compares with equally long edits of similar neurons and random directions. A separate check asks if [a brief response hidden by regular sampling](docs/activity-sampling.md) reaches the motors. [Run the comparison](docs/hopper-holds.md).
+
 The [Goodfire study](https://www.goodfire.com/research/neurons-as-an-interpretable-basis) and [companion essay](https://already-clean.goodfire.com/) motivate studying the network's own neurons. [Network Dissection](https://openaccess.thecvf.com/content_cvpr_2017/papers/Bau_Network_Dissection_Quantifying_CVPR_2017_paper.pdf#page=5) motivates rotations. [Wang et al.](https://proceedings.mlr.press/v229/wang23c/wang23c.pdf#page=18) and [Rush et al.](https://www.frontiersin.org/journals/robotics-and-ai/articles/10.3389/frobt.2024.1324404/full) provide precedents for interpretable rules and interventions in locomotion.
 
 Read the [literature review](reports/literature-review.md), [current methods](reports/state-of-the-art-review.md), [standardized methods](reports/standardized-methods-review.md) and [project plan](reports/plan.md).

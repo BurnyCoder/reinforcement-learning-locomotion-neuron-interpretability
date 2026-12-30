@@ -1,5 +1,7 @@
 # Planned runs and implementation sequence
 
+The [whole-trip Hopper follow-up](hopper-hold-protocol.md) uses the existing PPO actor and independent resets. It changes the intervention onset and matches the control durations. The [test of the missed opening response](reviews/34-hopper-holds.md) contrasts full suppression with sampling-time suppression. The [replay commands](../docs/hopper-holds.md) include CPU and system resource logging. There is no model training or paid inference.
+
 See the [current progress ledger](progress.md) for phase counts, measured hardware percentages and timing. This is the prospective run matrix. All forecast counts are derived from layer widths and design constants, subject to runtime verification.
 
 **Run record.** [Reference replays](../results/reference/), [corrected natural pilot](../results/ant-sb3/pilot/summary.json), [paired pilot](../results/ant-sb3/steering/pilot/summary.json) and [held-out competence comparison](../results/ant-sb3/test/summary.json) are complete. The [review](reviews/09-goal-use.md) covers the positive goal-use result and the misleading ordering by cumulative reward. [Generated estimates](summary.md) include timings and current coverage. The [previous discovery and local inference records](../results/ant/) were retired under [amendment 01](amendment-01.md). There is no hosted inference bill. For each later agent see [live study coverage](progress.md#study-coverage) and the [transfer results](summary.md#transfer-to-other-policies).
