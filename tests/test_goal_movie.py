@@ -5,6 +5,7 @@ from pathlib import Path
 
 import numpy as np
 import pytest
+
 from publication.goal_movie import plan, sequence
 
 

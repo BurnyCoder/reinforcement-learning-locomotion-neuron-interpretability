@@ -124,15 +124,13 @@ def inspect(path, parts):
     verify_frames(original, frames(path))
 
 
-def build(results):
+def concatenate(docs, parts, movie):
     """Concatenate compressed packets and attach chapters per the FFmpeg formats manual.
 
     https://ffmpeg.org/ffmpeg-formats.html#concat-1
     https://ffmpeg.org/ffmpeg-formats.html#Metadata-1
     """
-    parts = selection(results)
     timeline = chapters(parts)
-    docs = results.parent / "docs"
     with TemporaryDirectory(dir=docs) as tmp:
         folder = Path(tmp)
         # Input paths are relative to the concat list. Only checked, project-owned names enter it.
@@ -176,13 +174,19 @@ def build(results):
                 "copy",
                 "-movflags",
                 "+faststart",
-                MOVIE,
+                movie,
             ],
             cwd=folder,
             check=True,
         )
-        inspect(folder / MOVIE, parts)
-        (folder / MOVIE).replace(docs / MOVIE)
+        inspect(folder / movie, parts)
+        (folder / movie).replace(docs / movie)
+
+
+def build(results):
+    """Preserve the original chapter selection when reproducing the main gallery."""
+    parts = selection(results)
+    concatenate(results.parent / "docs", parts, MOVIE)
     result = receipt(results, parts)
     save_json(results / "ant-posture/highlights.json", result)
     return result
