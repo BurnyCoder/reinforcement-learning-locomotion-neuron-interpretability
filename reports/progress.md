@@ -3,7 +3,7 @@
 <!-- measured-progress -->
 ## Study coverage
 
-Rules cover 2,308 of the 2,436 planned neurons (94.7%). 5 of 7 policies have completed the neuron comparisons. These counts describe coverage. They do not measure elapsed or remaining compute.
+Rules cover 2,436 of the 2,436 planned neurons (100.0%). 5 of 7 policies have completed the neuron comparisons. These counts describe coverage. They do not measure elapsed or remaining compute.
 
 ### Sustained Ant follow-up
 
@@ -59,7 +59,7 @@ The remaining 1,280 Qwen targets and 1,280 Gemma panels would use about 1.79 hou
 | PointMass | Neuron study complete | 500/500 | 1000/1000 | 1000/1000 | 128/128 |
 | Swimmer | Neuron study complete | 128/128 | 256/256 | 256/256 | 128/128 |
 | Hopper | Rules fitted | 512/512 | 0/1024 | 0/1024 | — |
-| BipedalWalker | Controls complete | 0/128 | 0/256 | 0/256 | — |
+| BipedalWalker | Rules fitted | 128/128 | 0/256 | 0/256 | — |
 
 Rules count native neurons. Language counts include a second panel with rotated responses and constant placeholders. Matches refer to held-out interventions. A dash means the measurement is unavailable. See the [run matrix](runs.md) for phase order.
 
@@ -147,6 +147,10 @@ Whole-computer means by transfer phase include other programs and concurrent run
 | Hopper | steer-discovery | 7 | 90.3% | 81.1% | 82.1% | 56.1% | 20.89% | 3.67% |
 | BipedalWalker | pilot | 42 | 54.5% | 96.9% | 95.6% | 77.4% | 5.80% | 1.06% |
 | BipedalWalker | controls | 8 | 42.4% | 86.0% | 94.5% | 77.2% | 5.74% | 0.69% |
+| BipedalWalker | discovery | 101 | 56.3% | 96.8% | 96.4% | 76.9% | 5.82% | 0.87% |
+| BipedalWalker | validation | 54 | 66.7% | 90.5% | 95.9% | 76.7% | 5.85% | 0.85% |
+| BipedalWalker | fit | 8 | 69.5% | 77.4% | 97.9% | 77.1% | 13.24% | 0.76% |
+| BipedalWalker | steer-discovery | 19 | 80.1% | 85.0% | 97.6% | 76.9% | 17.01% | 3.71% |
 
 ## Ant snapshot from the archived records
 
@@ -266,6 +270,8 @@ With one pair, Gemma chose A on 54.7% of exact, 54.7% of reversed and 27.3% of u
 
 All checkpoints are pretrained. No hosted inference or GPU rental charges were incurred. Electricity is unmetered. The [run matrix](runs.md) lists the remaining models and circuits. See the [local monitor](http://127.0.0.1:18436/) for live progress.
 <!-- end-measured-progress -->
+
+2026-12-30 00:13:41 UTC · The [walker discovery and validation](experiments/walker/experiment.md) replays each included a fall. The mathematical inventory now covers all planned controllers. The [early-gait screen](../results/transfer/walker/edits/discovery/summary.json) selected candidates for later testing. Neither that screen nor fitting a rule is a held-out test. The next comparison needs the Hopper writer, reader calibration and frozen inputs. Both remaining test sets are unopened.
 
 2026-12-30 00:03:22 UTC · The [video guide](../README.md#how-typical-was-the-ending) now distinguishes the finishing time of the filmed robot from the distribution of finishing times on the paired replication starts. All matched random directions enter the aggregate. The [checks](reviews/30-film-arrivals.md) use the saved poses and the original time limit. There is no new policy evaluation or change to the movement criteria. Hopper descriptions and Walker discovery continue locally outside this snapshot.
 
