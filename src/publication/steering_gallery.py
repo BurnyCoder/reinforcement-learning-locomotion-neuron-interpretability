@@ -125,7 +125,7 @@ def support(row):
     return f"The effect had the predicted sign on {primary['positive']:.1%} of paired starts in the main test. {reason}"
 
 
-def gallery(holds, posture, car=None, point=None, switch=None):
+def gallery(holds, posture, car=None, point=None, switch=None, hopper=None):
     """Keep the original videos, the precise estimates and links to both experiments."""
     rows = ordered(holds, posture)
     if not rows:
@@ -176,6 +176,10 @@ def gallery(holds, posture, car=None, point=None, switch=None):
         "| --- | --- | ---: | ---: | ---: | ---: |",
     ]
     for tier, heading_text in enumerate(TIERS):
+        if hopper and tier == (2 if hopper["tests"][1]["pass"] else 4):
+            from .hopper_report import preview as hopper_preview
+
+            lines.append(hopper_preview(hopper))
         if point and tier == (2 if point.get("result", {}).get("pass") else 4):
             from .point_report import preview
 
