@@ -9,6 +9,8 @@ from gymnasium.envs.mujoco import ant_v4
 
 from locomotion.runtime import read
 from publication.film_signals import attach, first_command, signals
+from publication.command_strip import figure
+from publication.steering_gallery import ordered
 from sustained.design import HOLD, WARM
 
 
@@ -74,3 +76,32 @@ def test_mixed_arms_or_silent_clipping_fail(error):
         values[f"full{j}_actions"] = values[f"full{j}_actions"][: HOLD - 1]
     with pytest.raises(ValueError):
         signals(values, j, c)
+
+
+def test_film_highlight_is_not_assumed_to_be_the_most_frequent_motor():
+    """Reconstruct counts using a per-trial Python max and raw command pairs."""
+    studies = []
+    for key in ("ant-hold", "ant-posture"):
+        root = Path("results") / key
+        data = {split: read(root / split / "summary.json") for split in ("replicate", "bearings")}
+        data["movies"] = read(root / "movies.json")["clips"]
+        attach(data)
+        studies.append(data)
+        for j, clip in enumerate(data["movies"]):
+            s = clip["signals"]
+            counts = [0] * len(s["motors"])
+            for idx in range(data["replicate"]["n"]):
+                with np.load(root / f"replicate/{idx:03}.npz") as f:
+                    u, v = f["original_actions"][0], f[f"full{j}_actions"][0]
+                    counts[max(range(len(u)), key=lambda i: abs(float(u[i]) - float(v[i])))] += 1
+            assert s["counts"] == counts
+            if clip["name"] == "ant-foot":
+                assert counts[s["largest"]] < max(counts)
+            assert f"{counts[s['largest']]} of {sum(counts)}" in first_command(s)
+    rows = ordered(*studies)
+    picture = ElementTree.fromstring(figure(rows))
+    for row, group in zip(rows, picture.findall(".//{*}g[@data-clip]"), strict=True):
+        assert group.attrib["data-clip"] == row["name"]
+        s = row["clip"]["signals"]
+        assert [int(t.text) for t in group.findall(".//{*}text[@data-count]")] == s["counts"]
+        assert group.find(".//{*}rect[@data-example]").attrib["data-example"] == str(s["largest"])
