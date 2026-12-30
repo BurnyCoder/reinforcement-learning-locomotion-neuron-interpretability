@@ -37,6 +37,10 @@ def test_fully_missed_response_marks_time_and_preserves_late_events():
     assert "L1 U172" in before
     test["timing"][0]["hits"].append([999, 1])
     test["different"][0] += 1
+    # The final frame is always sampled. An undetected change there is impossible.
+    with pytest.raises(ValueError):
+        figure(row)
+    test["timing"][0]["hits"][-1] = [998, 1]
     after = figure(row)
     assert 'data-later="1"' in after and 'data-later="0"' in before
     assert ET.fromstring(after).tag.endswith("svg")
