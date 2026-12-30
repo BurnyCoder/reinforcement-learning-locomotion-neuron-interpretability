@@ -1482,6 +1482,50 @@ function plotTrials(h, j, clip, suffix) {
 }
 
 // The movie shows one recipient. The paired plot averages both visits per reset.
+function showHopper(d) {
+  const clip=d?.movie, player=$("hopper-video");
+  show("hopper-film",Boolean(clip));
+  if (!clip || player.dataset.digest===clip.digest) return;
+  player.dataset.digest=clip.digest;
+  player.poster="./hopper-speed.png";
+  player.src="./hopper-speed.mp4";
+  $("hopper-source").href="https://github.com/BurnyCoder/reinforcement-learning-locomotion-neuron-interpretability/blob/main/"+clip.path;
+  put("hopper-intro","Follow the white torso markers against the vertical lines. Teal is the trained policy. Purple spreads the change in one random direction. Orange holds L1 U233 at zero from the first decision. All three lanes show start "+clip.start+" for "+number(d.seconds,2)+" seconds.");
+  const unit=$("hopper-unit"), start=$("hopper-start");
+  unit.replaceChildren(); start.replaceChildren();
+  d.tests.forEach((v,k)=>{ node(unit,"option","L"+v.layer+" U"+v.unit).value=k; });
+  for (let i=0;i<d.n;i++) node(start,"option",String(i).padStart(3,"0")).value=i;
+  const speeds=Object.values(d.per_start).flat();
+  const low=Math.min(0,...speeds), span=Math.max(...speeds)-low;
+  function display() {
+    const k=unit.value, i=Number(start.value), test=d.tests[k], item=test.contrasts[0];
+    const table=$("hopper-table");
+    table.replaceChildren();
+    table.style.setProperty("--zero",-low/span*100+"%");
+    for (const [name,key] of [["Original","original"],["Peer mean","peer-"+k],["Random mean","dense-"+k],["Held at zero","target-"+k]]) {
+      const speed=d.per_start[key][i];
+      const row=node(table,"div");
+      node(row,"span",name);
+      const bar=node(node(row,"div"),"i");
+      bar.style.left=(Math.min(0,speed)-low)/span*100+"%";
+      bar.style.width=Math.abs(speed)/span*100+"%";
+      node(row,"strong",speed.toFixed(3));
+    }
+    put("hopper-single","Start "+i+" · speed change from the original "+signed(d.per_start["target-"+k][i]-d.per_start.original[i],3)+".");
+    const reasons=test.contrasts.filter(c=>!c.passed).map(c=>c.label);
+    if(test.new_falls) reasons.push("new falls");
+    const peers=d.peers[k].filter(p=>p.mean>d.table["target-"+k].speed);
+    put("hopper-pooled","All "+d.n+" starts · average change "+signed(item.mean,3)+" (95% interval "+signed(item.ci[0],3)+" to "+signed(item.ci[1],3)+"). "+
+      (test.pass?"Passed the speed and fall criteria.":"Did not pass. Unmet conditions include "+reasons.join(", ")+".")+
+      " The tests use control averages. "+(peers.length?"Silencing these peers individually gave a higher mean speed than silencing the selected neuron — "+peers.map(p=>"U"+p.unit).join(", ")+".":"No peer beat the selected neuron on average."));
+  }
+  function reset() { unit.value="1"; start.value=clip.start; display(); }
+  unit.onchange=start.onchange=display;
+  $("hopper-reset").onclick=reset;
+  reset();
+  put("hopper-burst","A separate test suppressed L1 U172, a neuron that appeared silent in the saved samples. Suppression at every decision changed a command on "+d.burst.all+" of "+d.n+" starts. Suppression only at the sampling times did so on "+d.burst.grid+".");
+}
+
 // The directions and median-nearest movie are fixed by the saved screen and paired test.
 function showPointMovie(study) {
   const clip=study?.clip, r=study?.result, player=$("point-video");
@@ -1707,6 +1751,7 @@ function render(data) {
   showFilms(data.ledger?.holds);
   showCarMovie(data.ledger?.car_hold);
   showPointMovie(data.ledger?.point_hold);
+  showHopper(data.hopper_hold);
 }
 
 // Private data stays in text nodes. No HTML rendering, clipboard writes or browser storage.

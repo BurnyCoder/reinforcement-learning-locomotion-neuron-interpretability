@@ -3,6 +3,7 @@
 - [Ant goal handling and the distinction between activity and control](ant/learnings.md)
 
 <!-- run-record -->
+- [Whole-trip Hopper controls](hopper-hold/learnings.md)
 - [Activity between sampled frames](activity-sampling/learnings.md)
 - [Predictive information in Qwen’s selected fields](rule-fields/learnings.md)
 - [PointMass direction tests](point-hold/learnings.md)

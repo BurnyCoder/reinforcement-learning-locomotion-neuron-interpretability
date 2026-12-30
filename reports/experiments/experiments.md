@@ -1,5 +1,7 @@
 # Experiment index
 
+- [Hopper speed from start to finish](hopper-hold/experiment.md) compares whole-trip suppression with the intact policy, individual peers and random directions. [Lessons](hopper-hold/learnings.md).
+
 - [Sustained Ant interventions](ant-hold/experiment.md) use new starts for a longer edit and separate control arms. [Lessons](ant-hold/learnings.md).
 
 - [GoalReachAnt](ant/experiment.md) is the first controller. The [workload and comparison table](../runs.md) covers the whole proposed roster. A checkpoint is a saved set of network weights. A reset is one fresh starting condition, and does not add a training seed.

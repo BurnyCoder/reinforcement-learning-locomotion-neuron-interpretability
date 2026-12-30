@@ -218,6 +218,26 @@ def notebooks(base, data):
     insert(reports / "runs.md", matrix(data, "experiments/"), "## Milestones and checks")
     insert(notebook / "experiments.md", matrix(data, ""))
     lessons = []
+    if h := data.get("hopper_hold"):
+        from .hopper_report import describe as describe_hopper
+        from .hopper_report import interpretation, pulse
+
+        r = Results()
+        describe_hopper(r, h)
+        intro = (
+            "# Hopper from reset to the end of the trip\n\n"
+            "[Protocol](../../hopper-hold-protocol.md) · [Raw records](../../../results/hopper-hold/) · "
+            "[Reproduction](../../../docs/hopper-holds.md) · [Review](../../reviews/34-hopper-holds.md)"
+        )
+        insert(
+            notebook / "hopper-hold/experiment.md",
+            "\n\n".join([intro, *r.md[1:], "![Hopper speed replay](../../../docs/hopper-speed.gif)"]),
+        )
+        insert(
+            notebook / "hopper-hold/learnings.md",
+            "\n\n".join([*(interpretation(t) for t in h["tests"]), pulse(h)]),
+        )
+        lessons.append("- [Whole-trip Hopper controls](hopper-hold/learnings.md)")
     if samples := data.get("activity_sampling"):
         from .activity_report import describe as describe_activity
 
@@ -296,7 +316,7 @@ def notebooks(base, data):
         newer = posture if posture and posture.get("movies") and posture.get("bearings") else None
         insert(
             base / "README.md",
-            gallery(holds, newer, car, point, data.get("goal_switch")),
+            gallery(holds, newer, car, point, data.get("goal_switch"), data.get("hopper_hold")),
             "**Short rules worked better",
             label="posture-films",
         )

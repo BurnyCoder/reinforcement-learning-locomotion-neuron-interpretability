@@ -131,6 +131,10 @@ def attach(root, data):
     from .activity_report import load_activity
     from .field_report import load_fields
     from .goal_switch import load as load_goal
+    from .hopper_report import load as load_hopper
+
+    if h := load_hopper(root.parent / "hopper-hold"):
+        data["hopper_hold"] = h
 
     if switch := load_goal(root.parent / "foot-goal"):
         data["goal_switch"] = switch
@@ -698,7 +702,9 @@ def evidence(data):
                 "determine the effect of target bearing in isolation."
             )
             replay = SITE + "replay.html?clip=ant-foot"
-            r.md.append(f"[Replay the recorded starts]({replay}) · [Pose checks](reviews/31-ant-replay.md)")
+            r.md.append(
+                f"[Replay the recorded starts]({replay}) · [Pose checks](reviews/31-ant-replay.md)"
+            )
             r.typ.append(f'#link("{replay}")[Replay the recorded starts in 3D]')
             r.text(
                 "The supplementary goal-switch test holds the warmed body constant and compares "
@@ -723,6 +729,10 @@ def evidence(data):
         from .point_report import describe as describe_point
 
         describe_point(r, point)
+    if h := data.get("hopper_hold"):
+        from .hopper_report import describe as describe_hopper
+
+        describe_hopper(r, h)
     if fields := data.get("field_checks"):
         from .field_report import describe as describe_fields
 
