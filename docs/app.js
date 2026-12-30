@@ -1514,8 +1514,10 @@ function showHopper(d) {
     put("hopper-single","Start "+i+" · speed change from the original "+signed(d.per_start["target-"+k][i]-d.per_start.original[i],3)+".");
     const reasons=test.contrasts.filter(c=>!c.passed).map(c=>c.label);
     if(test.new_falls) reasons.push("new falls");
+    const peers=d.peers[k].filter(p=>p.mean>d.table["target-"+k].speed);
     put("hopper-pooled","All "+d.n+" starts · average change "+signed(item.mean,3)+" (95% interval "+signed(item.ci[0],3)+" to "+signed(item.ci[1],3)+"). "+
-      (test.pass?"Passed the speed and fall criteria.":"Did not pass. Unmet conditions include "+reasons.join(", ")+"."));
+      (test.pass?"Passed the speed and fall criteria.":"Did not pass. Unmet conditions include "+reasons.join(", ")+".")+
+      " The tests use control averages. "+(peers.length?"Silencing these peers individually gave a higher mean speed than silencing the selected neuron — "+peers.map(p=>"U"+p.unit).join(", ")+".":"No peer beat the selected neuron on average."));
   }
   function reset() { unit.value="1"; start.value=clip.start; display(); }
   unit.onchange=start.onchange=display;

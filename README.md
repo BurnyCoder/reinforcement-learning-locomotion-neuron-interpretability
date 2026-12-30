@@ -90,6 +90,16 @@ Follow the gold arrow fixed to the torso. It tilts upward on the orange body and
 
 [MP4](https://burnycoder.github.io/reinforcement-learning-locomotion-neuron-interpretability/ant-lean.mp4) · [Inspect this trial](https://burnycoder.github.io/reinforcement-learning-locomotion-neuron-interpretability/?clip=ant-lean#posture) · [Replay other starts](https://burnycoder.github.io/reinforcement-learning-locomotion-neuron-interpretability/replay.html?clip=ant-lean) · [Qwen’s examples for L2 U250](https://burnycoder.github.io/reinforcement-learning-locomotion-neuron-interpretability/?example=ant-sb3.762#rule-fields) · [Recorded start 107](results/ant-posture/replicate/107.npz)
 
+### Hopper · Does silencing one neuron change the pace?
+
+**L1 U233 passed all three speed comparisons without a new fall.** The mean speed change from the original was +0.098 units per second (95% interval +0.096 to +0.100). Changes in mean speed relative to intact were L0 U77 +4.6% and L1 U233 +6.9%. The tests compare against control averages. Individual controls also improved speed. Suppressing any one of L0 U42, L1 U169, L1 U198 beat the selected neuron in the same layer on every start.
+
+Read from the top down. Teal uses the original policy. Purple adds a change in a fixed random direction. Orange holds L1 U233 at zero from the first decision. Each row has the same starting body, scale and clock. Follow the white torso markers against the vertical lines. By 8.00 seconds, teal had travelled 11.30 units, purple 11.30 and orange 12.08. All three finished upright. This is start 047, closest to the median change for this neuron. The bottom numbers compare speed across all 64 starts. Purple shows just one of the random controls.
+
+[![Hopper from the side in three synchronized lanes, original, random and held at zero.](docs/hopper-speed.gif)](https://burnycoder.github.io/reinforcement-learning-locomotion-neuron-interpretability/hopper-speed.mp4)
+
+[MP4](https://burnycoder.github.io/reinforcement-learning-locomotion-neuron-interpretability/hopper-speed.mp4) · [All starts](https://burnycoder.github.io/reinforcement-learning-locomotion-neuron-interpretability/#hopper-film) · [Qwen’s examples for L1 U233](https://burnycoder.github.io/reinforcement-learning-locomotion-neuron-interpretability/?example=hopper.489#rule-fields) · [Filmed trial](results/hopper-hold/trips/047.npz) · [Both neurons and controls](reports/experiments/hopper-hold/experiment.md)
+
 ### PointMass · Controlled test at one fixed target
 
 PointMass tries to stay at the center. We hold one neuron at a time and measure where the mass goes. Moving away can tell us how a motor command changes even when it costs reward.
@@ -438,7 +448,7 @@ Depth-three tree prediction skill for neurons minus random rotations. Each row u
 
 ## Prior work and replication
 
-The [complete-trip Hopper test](reports/hopper-hold-protocol.md) asks whether suppressing either of two neurons makes the robot travel farther in the same time. It compares with equally long edits of similar neurons and random directions. A separate check asks if [a brief response hidden by regular sampling](docs/activity-sampling.md) reaches the motors. [Run the comparison](docs/hopper-holds.md).
+The [complete-trip Hopper test](reports/hopper-hold-protocol.md) asks whether suppressing either of two neurons makes the robot travel farther in the same time. Both did. [The individual comparisons](reports/experiments/hopper-hold/experiment.md) show that some other neurons had even larger effects. A separate intervention found that [a brief response hidden by regular sampling](docs/activity-sampling.md) reached the motors. [Run the comparison](docs/hopper-holds.md).
 
 The [Goodfire study](https://www.goodfire.com/research/neurons-as-an-interpretable-basis) and [companion essay](https://already-clean.goodfire.com/) motivate studying the network's own neurons. [Network Dissection](https://openaccess.thecvf.com/content_cvpr_2017/papers/Bau_Network_Dissection_Quantifying_CVPR_2017_paper.pdf#page=5) motivates rotations. [Wang et al.](https://proceedings.mlr.press/v229/wang23c/wang23c.pdf#page=18) and [Rush et al.](https://www.frontiersin.org/journals/robotics-and-ai/articles/10.3389/frobt.2024.1324404/full) provide precedents for interpretable rules and interventions in locomotion.
 

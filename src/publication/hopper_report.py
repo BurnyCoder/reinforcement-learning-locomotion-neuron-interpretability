@@ -5,12 +5,50 @@ Use the same experiment record for the paper, video caption and explorer.
 
 from pathlib import Path
 
+import numpy as np
+
 from locomotion.freeze import fingerprint
 from locomotion.runtime import read
 
 from .blind import summary_hash
 from .hold_gallery import SITE
 from .ledger import machine, samples
+
+
+def peers(root, data):
+    """Unpack the averages so a fast peer or a damaging control remains visible."""
+    plan = read(root / "freeze.json")
+    values, falls = [], []
+    for path in sorted(data["files"]):
+        with np.load(root / "trips" / path, allow_pickle=False) as block:
+            names = block["names"].tolist()
+            ii = [
+                [names.index(f"peer-{k}-{j}") for j in range(len(units))]
+                for k, units in enumerate(plan["peers"])
+            ]
+            x = block["x"]
+            values.append((x[ii, -1] - x[ii, 0]) / data["seconds"])
+            falls.append(block["fell"][ii])
+    v = np.asarray(values)
+    result = []
+    counts = np.sum(falls, axis=0)
+    for k, units in enumerate(plan["peers"]):
+        selected = np.asarray(data["per_start"][f"target-{k}"])
+        np.testing.assert_allclose(
+            v[:, k].mean(axis=1), data["per_start"][f"peer-{k}"], atol=1e-12, rtol=0
+        )
+        result.append(
+            [
+                {
+                    "unit": unit,
+                    "mean": float(v[:, k, j].mean()),
+                    "falls": int(counts[k, j]),
+                    "faster": int(np.sum(v[:, k, j] > selected)),
+                }
+                for j, unit in enumerate(units)
+            ]
+        )
+    return result
 
 
 def load(root):
@@ -37,7 +75,36 @@ def load(root):
     for name, value in movie["sha256"].items():
         if fingerprint(root.parent.parent / "docs" / name) != value:
             raise ValueError("Film file changed")
-    return {**data, "movie": movie, "proof": proof, "resources": machine(samples(root))}
+    return {
+        **data,
+        "movie": movie,
+        "proof": proof,
+        "resources": machine(samples(root)),
+        "peers": peers(root, data),
+    }
+
+
+def relative(data):
+    """Express gains against intact speed and show when controls also did well."""
+    speed = data["table"]["original"]["speed"]
+    ratios = []
+    leads = []
+    for k, t in enumerate(data["tests"]):
+        ratios.append(f"L{k} U{t['unit']} {t['contrasts'][0]['mean'] / speed:+.1%}")
+        leads.extend(f"L{k} U{p['unit']}" for p in data["peers"][k] if p["faster"] == data["n"])
+    extra = (
+        "Individual controls also improved speed. Suppressing any one of "
+        + ", ".join(leads)
+        + " beat the selected neuron in the same layer on every start."
+        if leads
+        else "No individual peer beat the corresponding candidate on every start."
+    )
+    return (
+        "Changes in mean speed relative to intact were "
+        + " and ".join(ratios)
+        + ". The tests compare against control averages. "
+        + extra
+    )
 
 
 def interpretation(t):
@@ -98,8 +165,10 @@ def preview(data):
         "### Hopper · Does silencing one neuron change the pace?\n\n"
         f"**{interpretation(t)}** The mean speed change from the original was {c['mean']:+.3f} units per second "
         f"(95% interval {c['ci'][0]:+.3f} to {c['ci'][1]:+.3f}). "
-        "A gain had to clear the minimum size, beat equally long changes to similar neurons and random directions, "
-        "and avoid new falls.\n\n" + caption(data) + "\n\n"
+        + relative(data)
+        + "\n\n"
+        + caption(data)
+        + "\n\n"
         f"[![Hopper from the side in three synchronized lanes, original, random and held at zero.](docs/{name}.gif)]({link})\n\n"
         f"[MP4]({link}) · [All starts]({SITE}#hopper-film) · "
         f"[Qwen’s examples for L1 U233]({SITE}?example=hopper.{256 + t['unit']}#rule-fields) · "
@@ -159,7 +228,27 @@ def describe(r, data):
         "Low and high give the paired 95% interval. Lower is the simultaneous one-sided limit with Bonferroni correction across the six comparisons. Each limit must exceed its margin. "
         + " ".join(map(interpretation, data["tests"]))
     )
+    r.text(relative(data))
+    r.text(
+        "This breakdown was added after examining the registered comparisons. Faster counts the starts on which the individual control beat its layer's candidate. Falls reduce the distance estimate."
+    )
+    r.table(
+        ["Control", "Speed", "Faster", "Falls"],
+        [
+            [f"L{k} U{p['unit']}", f"{p['mean']:.4f}", str(p["faster"]), str(p["falls"])]
+            for k, group in enumerate(data["peers"])
+            for p in group
+        ],
+    )
     r.text(pulse(data))
+    when = [v[1] for v in data["burst"]["first"] if v[1] >= 0]
+    wins = sum(
+        v > o for v, o in zip(data["per_start"]["burst"], data["per_start"]["original"], strict=True)
+    )
+    if when:
+        r.text(
+            f"First differences occurred between decision indices {min(when)} and {max(when)}. Full suppression of the burst increased speed on {wins} of {data['n']} starts."
+        )
     r.text(caption(data))
     r.typ.append(
         f'#figure(image("../docs/hopper-speed.png",width:92%),caption:[Hopper at the end of the illustrated trial. #link("{SITE}hopper-speed.mp4")[Replay]])'
