@@ -552,6 +552,32 @@
             <p class="field-note">Half credit for an empty list, a tie or no direction. The dashed line marks half credit. Scores average over the fields used.</p>
           </div>
         </div>
+        <details id="field-evidence">
+          <summary>What did Qwen see? Inspect the discovery examples</summary>
+          <p id="evidence-status" role="status"></p>
+          <div class="grid" id="evidence-body" hidden>
+            <div>
+              <label>Compare input <select id="evidence-input"></select></label>
+              <table id="evidence-table">
+                <caption>Examples in the order shown to Qwen</caption>
+                <thead><tr><th scope="col">Row</th><th scope="col">Input</th><th scope="col">Response</th><th scope="col" id="tree-head">Tree</th></tr></thead>
+                <tbody></tbody>
+              </table>
+              <p class="field-note" id="evidence-scale"></p>
+            </div>
+            <div>
+              <h4>What Qwen predicted</h4>
+              <p id="evidence-prediction"></p>
+              <h4>Exceptions Qwen suggested</h4>
+              <p id="evidence-exceptions"></p>
+              <h4>How to read the rows</h4>
+              <p>We chose four low, four middle and four high responses, then shuffled the rows. The order is unrelated to movement over time. Switch inputs to check a different part of the rule.</p>
+              <p class="field-note" id="evidence-tree"></p>
+              <p class="field-note">These are the observations Qwen used to write its description. They cannot tell us how well the rule works on new trips.</p>
+              <a id="evidence-link">Link to this explanation</a>
+            </div>
+          </div>
+        </details>
         <div class="field-result" aria-live="polite">
           <strong id="field-aggregate"></strong>
           <p id="field-estimate"></p>

@@ -905,6 +905,77 @@ function showMotion(key, traces, decision, motors) {
      "Yellow marks the finish. A fall ends the trip.":"Forward movement has no fixed destination."));
 }
 
+// Keep the full set of discovery examples out of the landing-page download.
+// Result files are fixed by the policy inventory, never by an arbitrary URL.
+// https://developer.mozilla.org/en-US/docs/Web/API/HTMLDetailsElement/toggle_event
+const evidenceFiles=new Map();
+async function showExamples(s,i) {
+  const box=$("field-evidence"), table=$("evidence-table"), id=s.key+"."+i;
+  const generation=Symbol();
+  app.evidence=generation;
+  delete table.dataset.ready;
+  show("evidence-body",false);
+  if (!box.open) return;
+  $("evidence-status").className="";
+  put("evidence-status","Reading the recorded prompt…");
+  try {
+    if (!evidenceFiles.has(s.key)) {
+      evidenceFiles.set(s.key,fetch("./qwen-"+s.key+".json").then(r=>{
+        if (!r.ok) throw new Error("Missing discovery examples");
+        return r.json();
+      }).catch(e=>{evidenceFiles.delete(s.key); throw e;}));
+    }
+    const data=await evidenceFiles.get(s.key);
+    if (generation!==app.evidence || !box.open) return;
+    if (data.key!==s.key || data.items.length!==s.rules.length ||
+        data.names.join()!==s.names.join()) throw new Error("Inconsistent discovery panel");
+    const item=data.items[i], field=$("evidence-input"), tree=item.tree;
+    const peak=Math.max(...[...item.response,...(tree||[])].map(Math.abs));
+    field.replaceChildren();
+    s.names.forEach((v,j)=>{node(field,"option",v).value=j;});
+    field.value=s.fields[i][0]?.[0]??0;
+    const status=item.constant?
+      "The response was constant across the discovery sample. These rows offer no contrast to support a directional rule.":
+      item.distinct+" distinct printed responses in "+item.rows.length+" rows."+
+      (item.tied?" Some of the low, middle or high groups share a printed value.":"");
+    put("evidence-status",status);
+    $("evidence-status").classList.toggle("warning",item.tied||item.constant);
+    put("evidence-prediction",item.prediction||"No valid prediction was recorded.");
+    put("evidence-exceptions",item.exceptions||"No valid exceptions were recorded.");
+    put("evidence-tree",tree?
+      "The short decision tree predicts the same standardized response from all the original inputs, before prompt rounding. Qwen saw only the measured response.":
+      item.constant?"A constant slot has no fitted tree. A zero here is the placeholder used for the prompt.":
+      "The tree column is available for varying native neurons. We omit it for rotated coordinates.");
+    put("evidence-scale",peak?
+      "Negative values are below the discovery mean. Bars extend from zero to the left or right, in standard deviations. "+
+      (tree?"Green shows the measured response and purple the fitted tree on the same scale. ":"")+
+      "Full width on either side is "+peak+".":"All printed responses are zero.");
+    $("evidence-link").href="?example="+id+"#rule-fields";
+    show("tree-head",Boolean(tree));
+    function renderRows() {
+      const body=table.tBodies[0];
+      body.replaceChildren();
+      item.rows.forEach((row,n)=>{
+        const tr=node(body,"tr");
+        node(tr,"th",n+1).scope="row";
+        node(tr,"td",data.obs[row][Number(field.value)]);
+        for (const value of tree?[item.response[n],tree[n]]:[item.response[n]]) {
+          const out=node(tr,"td",value), half=peak?50*Number(value)/peak:0;
+          out.style.setProperty("--start",(50+Math.min(0,half))+"%");
+          out.style.setProperty("--span",Math.abs(half)+"%");
+        }
+      });
+    }
+    field.onchange=renderRows;
+    renderRows();
+    show("evidence-body",true);
+    table.dataset.ready=id;
+  } catch {
+    if (generation===app.evidence)
+      put("evidence-status","Examples unavailable. Follow the original Qwen exchange above or reopen to retry.");
+  }
+}
+
 // A hidden-unit command swap in one trip differs from changing Ant's target.
 // A field selection is not a prediction by Gemma. Keep this panel independent
 // of the reader accuracy, and keep native and rotated lookups in archive order.
@@ -916,12 +987,22 @@ function showFields(studies) {
   policy.replaceChildren();
   for (const s of studies) node(policy,"option",s.label).value=s.key;
   if (studies.some(s=>s.key===previous)) policy.value=previous;
+  const link=new URLSearchParams(location.search).get("example")?.match(/^([a-z-]+)\.([0-9]+)$/);
+  const target=!previous && link && studies.find(s=>s.key===link[1] && Number(link[2])<s.rules.length);
+  const details=$("field-evidence");
+  if (target) {
+    policy.value=target.key;
+    basis.value=Number(link[2])<target.estimates.native.targets?"native":"rotated";
+    details.open=true;
+  }
   const points=x=>signed(100*x,2)+" pp";
   function display() {
     const s=studies.find(x=>x.key===policy.value), column=basis.value;
     const estimate=s.estimates[column], rotated=column==="rotated";
     const i=Number(unit.value)+(rotated?estimate.targets:0);
     const names=s.fields[i], type=rotated?"Rotated coordinate":"Neuron";
+    details.ontoggle=()=>showExamples(s,i);
+    showExamples(s,i);
     put("field-header",type+" "+unit.selectedOptions[0].textContent+" · Qwen’s rule");
     put("field-quote",s.rules[i]||"No valid rule was recorded.");
     const list=$("field-directions");
@@ -964,6 +1045,7 @@ function showFields(studies) {
       }
     });
     if (initial && previous===policy.value && saved && Number(saved)<unit.length) unit.value=saved;
+    if (initial && target) unit.value=Number(link[2])%unit.length;
     display();
   }
   policy.onchange=()=>choose(false);
