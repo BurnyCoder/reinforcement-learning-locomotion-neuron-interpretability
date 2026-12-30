@@ -987,7 +987,7 @@ function showFields(studies) {
   policy.replaceChildren();
   for (const s of studies) node(policy,"option",s.label).value=s.key;
   if (studies.some(s=>s.key===previous)) policy.value=previous;
-  const link=new URLSearchParams(location.search).get("example")?.match(/^([a-z-]+)\.([0-9]+)$/);
+  const link=new URLSearchParams(location.search).get("example")?.match(/^([a-z0-9-]+)\.([0-9]+)$/);
   const target=!previous && link && studies.find(s=>s.key===link[1] && Number(link[2])<s.rules.length);
   const details=$("field-evidence");
   if (target) {
