@@ -3,7 +3,7 @@
 import numpy as np
 import pytest
 
-from publication.hopper_movie import indices, selection, segments
+from publication.hopper_movie import indices, segments, selection
 
 
 def test_timing_includes_final_and_initial_observation():
