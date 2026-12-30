@@ -271,6 +271,8 @@ With one pair, Gemma chose A on 54.7% of exact, 54.7% of reversed and 27.3% of u
 All checkpoints are pretrained. No hosted inference or GPU rental charges were incurred. Electricity is unmetered. The [run matrix](runs.md) lists the remaining models and circuits. See the [local monitor](http://127.0.0.1:18436/) for live progress.
 <!-- end-measured-progress -->
 
+2026-12-30 00:40:59 UTC · Specified the [matched target test](foot-goal-protocol.md) before generating any new rollouts. The previous all-angle starts motivated both the question and the two directions. Local Qwen writing for Hopper continues independently.
+
 2026-12-30 00:31:16 UTC · The [Ant replay viewer](../docs/replay.md) covers every recorded start in both movement studies. A [separate geometric calculation](../results/ant-replay/audit.json) checked the exported poses and the measured contrasts. Full-circle trials can reverse the foot effect seen in the selected video. These are new views of existing outcomes. Local Qwen writing for Hopper continues. No additional policy runs entered the gallery.
 
 2026-12-30 00:13:41 UTC · The [walker discovery and validation](experiments/walker/experiment.md) replays each included a fall. The mathematical inventory now covers all planned controllers. The [early-gait screen](../results/transfer/walker/edits/discovery/summary.json) selected candidates for later testing. Neither that screen nor fitting a rule is a held-out test. The next comparison needs the Hopper writer, reader calibration and frozen inputs. Both remaining test sets are unopened.

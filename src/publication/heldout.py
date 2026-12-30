@@ -696,6 +696,11 @@ def evidence(data):
             replay = SITE + "replay.html?clip=ant-foot"
             r.md.append(f"[Replay the recorded starts]({replay}) · [Pose checks](reviews/31-ant-replay.md)")
             r.typ.append(f'#link("{replay}")[Replay the recorded starts in 3D]')
+            r.text(
+                "The supplementary goal-switch test holds the warmed body constant and compares "
+                "a target to the east with one to the south. The largest observed drop in the "
+                "earlier recordings informed this choice. We reserved new resets for the comparison."
+            )
     if data.get("transfer"):
         from .transfer import sections
 

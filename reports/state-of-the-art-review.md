@@ -45,3 +45,7 @@ Each later actor needs its own provenance, preprocessing and replay checks. For 
 ## Selecting observations and explaining them
 
 [OpenAI’s simulator evaluation](https://openaipublic.blob.core.windows.net/neuron-explainer/paper/index.html) and [EleutherAI’s detection implementation](https://github.com/EleutherAI/sae-auto-interp) assess explanations using a model. Here each observation already has a short public vocabulary. We can check whether literal names convey target-specific predictive information to a simple statistical predictor, even if language comprehension remains unresolved. The [field protocol](field-protocol.md) grants the statistical predictor additional discovery labels and assigns no credit for correctly explaining the sign.
+
+## Changing one part of the task
+
+[Farama’s goal input](https://github.com/Farama-Foundation/Minari-Dataset-Generation-Scripts/blob/a8b7c7736451d422c46843876dccc0e078ec922b/scripts/D4RL/antmaze/reach_goal_ant.py) lets us intervene directly on the requested displacement without resetting the body. The earlier [one-step comparison](preregistration.md) used alternative targets to supply an activation. Here we manipulate the requested direction during a sustained hold, then compare the effect of the same imposed activation in each direction.

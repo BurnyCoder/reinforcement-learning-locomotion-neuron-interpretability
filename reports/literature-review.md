@@ -44,3 +44,7 @@ For Ant, the useful comparison starts from the same body state under two possibl
 ## What can be learned when a reader fails calibration?
 
 [Oikarinen et al.](https://proceedings.mlr.press/v267/oikarinen25a.html) report that some explanation metrics are insensitive to changing labels. [Goodfire](https://www.goodfire.com/research/neurons-as-an-interpretable-basis) evaluates whether a description lets a judge predict responses. Our [narrower diagnostic](field-protocol.md) keeps the named variables alone and fits a direction on discovery. It tests a different claim and leaves the original reader results intact.
+
+## Does a stimulation effect depend on the target?
+
+[Li et al.](https://proceedings.neurips.cc/paper_files/paper/2022/file/3a02da3fdfd592d9a5273101c3546611-Paper-Conference.pdf) manipulate hidden units in a learned policy to influence movement. A change in one pose and target context leaves open whether the same manipulation does the same thing elsewhere. The [full-circle Ant recordings](../docs/replay.md) vary the pose and the requested direction together. Replaying a second target from each identical pose makes the two effects separable.

@@ -69,3 +69,7 @@ Measure action error on shared observations and task performance under the repla
 ## Exact comparison for observation names
 
 For [field selection](field-protocol.md) the statistic is linear in a rule’s weights on observation names. Its expected value under uniform reassignment is computable by replacing each weight vector with the mean in its layer and basis. Test this identity by enumerating a small block. Resample whole pairs as in the [original reader](../src/locomotion/language.py). This reassignment control leaves observations intact. As with other [correlated-feature analyses](https://scikit-learn.org/stable/auto_examples/inspection/plot_permutation_importance_multicollinear.html), predictive information alone cannot establish that the policy relies uniquely on a field.
+
+## Interaction between a goal and a hold
+
+Cross both warm-up directions, both current goals and both hold conditions within each reset, following the [NIST full factorial design](https://www.itl.nist.gov/div898/handbook/pri/section3/pri3331.htm). Report an unscaled difference of paired differences in physical units. Use [paired percentile resampling](https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.bootstrap.html), resampling complete bodies so the two warm-ups and all branch comparisons stay together. The same [simultaneous bound convention](preregistration.md) applies with the family size fixed by this specific question.

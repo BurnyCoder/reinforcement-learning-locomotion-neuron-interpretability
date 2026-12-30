@@ -16,3 +16,5 @@
 - [Hopper](hopper/learnings.md)
 - [BipedalWalker](walker/learnings.md)
 <!-- end-run-record -->
+
+[Why the foot can move either way](foot-goal/learnings.md) discusses what changes between the full-circle examples and how to separate starting posture from the requested direction.

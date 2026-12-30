@@ -456,6 +456,8 @@ On the additional full-circle starts, the same intervention increased mean foot 
 
 #link("https://burnycoder.github.io/reinforcement-learning-locomotion-neuron-interpretability/replay.html?clip=ant-foot")[Replay the recorded starts in 3D]
 
+The supplementary goal-switch test holds the warmed body constant and compares a target to the east with one to the south. The largest observed drop in the earlier recordings informed this choice. We reserved new resets for the comparison.
+
 #pagebreak()
 = Transfer to other policies
 

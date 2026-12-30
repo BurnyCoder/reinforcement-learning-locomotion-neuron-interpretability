@@ -26,3 +26,5 @@ Depth-three tree prediction skill for neurons minus random rotations. Each row u
 
 **Which observations did Qwen pick?** On Swimmer, prediction accuracy was 65.58% with the observations named for each neuron and 66.02% with shuffled lists. The difference was −0.44 percentage points (95% interval −0.89 to +0.01). The point estimate goes against the prediction. The interval includes zero. Here a simple predictor learns the sign from recorded trips. This leaves the original language result unchanged. [Estimates and limitations](rule-fields/experiment.md) · [Inspect each rule and its fields](https://burnycoder.github.io/reinforcement-learning-locomotion-neuron-interpretability/#rule-fields)
 <!-- end-run-record -->
+
+The [matched goal-switch study](foot-goal/experiment.md) follows the earlier Ant foot example and uses distinct reset seeds.
