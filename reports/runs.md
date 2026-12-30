@@ -50,7 +50,7 @@ ARS stands for Augmented Random Search, which adjusts weights using returns. PPO
 | [MountainCar PPO](experiments/car-ppo/experiment.md) | Neuron study complete | 128 | 256 | 256 | -0.0079 | inconclusive |
 | [PointMass](experiments/pointmass/experiment.md) | Neuron study complete | 500 | 1,000 | 1,000 | +0.0038 | inconclusive |
 | [Swimmer](experiments/swimmer/experiment.md) | Neuron study complete | 128 | 256 | 256 | +0.0129 | inconclusive |
-| [Hopper](experiments/hopper/experiment.md) | Inputs frozen | 512 | 1,024 | 0 | — | inconclusive |
+| [Hopper](experiments/hopper/experiment.md) | Neuron study complete | 512 | 1,024 | 1,024 | +0.0792 | inconclusive |
 | [BipedalWalker](experiments/walker/experiment.md) | Rules fitted | 128 | 0 | 0 | — | — |
 
 Qwen counts saved descriptions and Gemma counts completed question panels, including the rotated controls and failed attempts. The tree gap is test prediction skill for neurons minus skill for rotations. A dash means no estimate. An inconclusive language result can follow from reader calibration alone. Completing a test does not imply support for its hypothesis.
@@ -60,6 +60,10 @@ Qwen counts saved descriptions and Gemma counts completed question panels, inclu
 Depth-three tree prediction skill for neurons minus random rotations. Each row uses a single pretrained controller. Car refers to MountainCar. Bars give pointwise 95% intervals over test starts and rotations. Positive values favor the original neurons. Different policies and tasks do not isolate the effect of a training algorithm.
 
 **Did we miss any activity?** 99 Ant neurons stayed constant in the discovery sample. 10 changed between sampled frames on those same trips. On new test trips we saw 7 change in the sample and 12 in the full recordings. Across discovery, validation and test, 16 distinct neurons changed from their sampled value. [All checked policies and recording counts](experiments/activity-sampling/experiment.md)
+
+**A burst that the sampling missed.** Hopper neuron L1 U172 fired on every one of 640 recorded discovery, validation and test trips. It fired only at decision indices 6 to 12. The sample went straight from index 0 to 32, so every recorded example sent to Qwen showed zero. [See the prompt](https://burnycoder.github.io/reinforcement-learning-locomotion-neuron-interpretability/?example=hopper.428#rule-fields).
+
+![Hopper activity by decision. Orange lines mark the observations kept for the rules.](../docs/hopper-activity.svg)
 
 **Which observations did Qwen pick?** On Swimmer, prediction accuracy was 65.58% with the observations named for each neuron and 66.02% with shuffled lists. The difference was −0.44 percentage points (95% interval −0.89 to +0.01). The point estimate goes against the prediction. The interval includes zero. Here a simple predictor learns the sign from recorded trips. This leaves the original language result unchanged. [Estimates and limitations](experiments/rule-fields/experiment.md) · [Inspect each rule and its fields](https://burnycoder.github.io/reinforcement-learning-locomotion-neuron-interpretability/#rule-fields)
 <!-- end-run-record -->

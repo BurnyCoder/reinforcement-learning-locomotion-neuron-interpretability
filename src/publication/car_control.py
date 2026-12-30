@@ -226,6 +226,7 @@ def showcase(data):
         "changes of the same size in random directions. All arms reached the flag. These additional "
         "controls were designed after seeing the original delay.\n\n"
         f"[MP4]({SITE}{v['name']}.mp4) · [Explore every matched start]({SITE}#car-movie) · "
+        f"[Qwen’s examples for the held neuron]({SITE}?example=car-ars.{n}#rule-fields) · "
         "[Control comparisons](reports/experiments/car-hold/experiment.md) · "
         "[Reproduce the film](docs/transfer.md#sustained-mountaincar-comparison)"
     )

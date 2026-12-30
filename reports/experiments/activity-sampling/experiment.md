@@ -14,6 +14,7 @@ Start with the neurons whose sampled discovery responses were exactly constant. 
 | Car PPO | 0 | 0 | 0 | 0 | 0 | 0 |
 | PointMass | 221 | 0 | 0 | 0 | 0 | 0 |
 | Swimmer | 0 | 0 | 0 | 0 | 0 | 0 |
+| Hopper | 100 | 4 | 4 | 0 | 4 | 4 |
 
 Each cell below gives sampled observations / all recorded observations. Trips ending at reset contribute their initial observation. Long trips contribute more to these counts.
 
@@ -24,6 +25,28 @@ Each cell below gives sampled observations / all recorded observations. Trips en
 | Car PPO | 8,192 / 77,511 | 4,096 / 38,060 | 8,192 / 76,906 |
 | PointMass | 8,192 / 256,000 | 4,096 / 128,000 | 8,192 / 256,000 |
 | Swimmer | 8,192 / 256,000 | 4,096 / 128,000 | 8,192 / 256,000 |
+| Hopper | 8,192 / 256,000 | 4,096 / 128,000 | 8,192 / 256,000 |
 
 This retrospective check leaves every original score and exclusion in place. A quiet sample cannot establish inactivity on other inputs. A single departure does not show that the neuron controls movement.
+
+## When did the grid miss activity?
+
+The first two columns count changes from the discovery reference across all frames and neurons, then only between the first two sampled frames on each trip. The remaining columns count neuron and trip pairs. Each pair counts once if any change was detected. Rows with no departures are omitted.
+
+| Split | Changes | First gap | Full | Grid | Random |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Ant discovery | 35 | 6 | 14 | 0 | 3.00 |
+| Ant validation | 4819 | 22 | 18 | 11 | 11.55 |
+| Ant test | 62 | 0 | 26 | 19 | 15.77 |
+| Hopper discovery | 9024 | 4416 | 958 | 0 | 229.81 |
+| Hopper validation | 4502 | 2197 | 474 | 0 | 114.65 |
+| Hopper test | 9009 | 4413 | 955 | 0 | 229.47 |
+
+Random is the expected count under uniform sampling without replacement from the interior of each saved trip, keeping both endpoints and the original budget. For M interior frames, d changes and k draws, the probability of missing every change is C(M−d, k) divided by C(M, k) unless an endpoint already shows a change. C counts subsets. The original grid necessarily misses these neurons on discovery by selection. Random timing can miss changes that the grid captured on new trips.
+
+Hopper neuron L1 U172 fired on every one of 640 recorded discovery, validation and test trips. It fired only at decision indices 6 to 12. The sample went straight from index 0 to 32, so every recorded example sent to Qwen showed zero.
+
+![Hopper on held-out trips. Each bar counts active trips at one decision. The last column counts later active frames.](../../../docs/hopper-activity.svg)
+
+The missed burst is a retrospective example of a sampling limitation. It does not establish a role in takeoff or any other movement.
 <!-- end-run-record -->

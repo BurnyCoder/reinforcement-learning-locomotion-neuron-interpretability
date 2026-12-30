@@ -915,6 +915,7 @@ async function showExamples(s,i) {
   app.evidence=generation;
   delete table.dataset.ready;
   show("evidence-body",false);
+  show("evidence-timing",false);
   if (!box.open) return;
   $("evidence-status").className="";
   put("evidence-status","Reading the recorded prompt…");
@@ -934,10 +935,29 @@ async function showExamples(s,i) {
     field.replaceChildren();
     s.names.forEach((v,j)=>{node(field,"option",v).value=j;});
     field.value=s.fields[i][0]?.[0]??0;
-    const status=item.constant?
+    let status=item.constant?
       "The response was constant across the discovery sample. These rows offer no contrast to support a directional rule.":
       item.distinct+" distinct printed responses in "+item.rows.length+" rows."+
       (item.tied?" Some of the low, middle or high groups share a printed value.":"");
+    // The rotated controls carry placeholders at excluded coordinates. Only
+    // the original neuron has a corresponding full-trajectory activity record.
+    if (item.constant && i<s.estimates.native.targets && app.sampling?.[s.key]) {
+      let layer=0, unit=i;
+      while (unit>=s.widths[layer]) unit-=s.widths[layer++];
+      const record=app.sampling[s.key];
+      const j=record.units.findIndex(([l,u])=>l===layer && u===unit);
+      if (j>=0) {
+        status=constantNote(s.key,{layer,unit})+" These prompt rows offer no contrast for a directional rule.";
+        const test=record.splits.test;
+        const timing=test.timing?.find(t=>t.index===j);
+        if (timing) {
+          status+=" In the full test, the response differed on "+test.trips[j]+" of "+test.starts+
+            " trips, at indices ranging from "+timing.hits[0][0]+" to "+timing.hits.at(-1)[0]+
+            ". The grid detected a difference on "+timing.grid+" trips.";
+          show("evidence-timing",s.key==="hopper");
+        }
+      }
+    }
     put("evidence-status",status);
     $("evidence-status").classList.toggle("warning",item.tied||item.constant);
     put("evidence-prediction",item.prediction||"No valid prediction was recorded.");

@@ -25,3 +25,7 @@ The [designated comparison](../../results/rule-fields/swimmer/summary.json) fail
 ## Hopper before test
 
 Freeze [Hopper’s literal field choices](../../results/rule-fields/hopper/freeze.json) for the complete [writer inventory](../../results/transfer/hopper/language/frozen.json), including constant targets. The [specified comparison](../field-protocol.md) keeps every target. Constant discovery responses have no usable covariance sign and receive half credit. Literal coverage alone cannot show whether a name helps prediction. Swimmer remains the sole designated test of the field-selection hypothesis.
+
+## Hopper held-out diagnostic
+
+On the [locked pairs](../../results/rule-fields/hopper/summary.json), the names in native rules gave greater accuracy than either reassigning lists or choosing uniformly from all inputs, using the direction estimated on discovery. The interval for the gain over reassignment excluded zero in native coordinates, and the interval for the native advantage in that gain also excluded zero. The rotated gain alone had an interval spanning zero. This is a descriptive result from [one checkpoint](../experiments/hopper/experiment.md) with many correlated features. It cannot repair the prespecified Swimmer result. [Gemma failed calibration](../../results/transfer/hopper/language/calibrate/calibration.json) and the language comparison remained inconclusive. The [full recordings](../experiments/activity-sampling/experiment.md) also show how Qwen could receive a constant panel for a varying unit.

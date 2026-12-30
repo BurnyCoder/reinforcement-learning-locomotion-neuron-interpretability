@@ -44,13 +44,22 @@ def check(url):
         page = browser.new_page(viewport={"width": 1200, "height": 1024})
         errors = []
         page.on("pageerror", lambda e: errors.append(str(e)))
-        for key, i, tree in [("ant-sb3", 421, True), ("pointmass", 3, False), ("car-ars", 8, True)]:
+        cases = [("ant-sb3", 421, True), ("pointmass", 3, False), ("car-ars", 8, True)]
+        if Path("docs/qwen-hopper.json").exists():
+            cases.insert(1, ("hopper", 428, False))
+        if Path("docs/qwen-walker.json").exists():
+            cases.insert(1, ("walker", 7, True))
+        for key, i, tree in cases:
             page.goto(
                 f"{url.rstrip('/')}/?example={key}.{i}#rule-fields", wait_until="domcontentloaded"
             )
             verify(page, key, i, tree)
             if not tree:
                 assert "constant" in page.locator("#evidence-status").inner_text().lower()
+                assert "full recordings" in page.locator("#evidence-status").inner_text()
+            if key == "hopper":
+                assert "6 to 12" in page.locator("#evidence-status").inner_text()
+                assert page.locator("#evidence-timing").is_visible()
             for width in [320, 375, 540, 768, 1200]:
                 page.set_viewport_size({"width": width, "height": 920})
                 assert page.locator("#field-evidence").evaluate(
@@ -66,7 +75,7 @@ def check(url):
         verify(page, "swimmer", 0, True)
         assert not errors, errors
         print(
-            "Verified 5 prompts, numeric precision, field changes, native and rotated targets, ties and five widths."
+            f"Verified {len(cases) + 2} prompts, numeric precision, field changes, native and rotated targets, ties and five widths."
         )
         browser.close()
 

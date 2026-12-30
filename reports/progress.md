@@ -3,7 +3,7 @@
 <!-- measured-progress -->
 ## Study coverage
 
-Rules cover 2,436 of the 2,436 planned neurons (100.0%). 5 of 7 policies have completed the neuron comparisons. These counts describe coverage. They do not measure elapsed or remaining compute.
+Rules cover 2,436 of the 2,436 planned neurons (100.0%). 6 of 7 policies have completed the neuron comparisons. These counts describe coverage. They do not measure elapsed or remaining compute.
 
 ### Sustained Ant follow-up
 
@@ -48,9 +48,9 @@ Verified stages include pilot, screen, replicate. See [results](experiments/poin
 
 [Supplementary results](experiments/car-hold/experiment.md) · Replay worker CPU 21.1% and RAM 2.2%. Machine CPU 42.8%, RAM 59.8%, GPU 20.9% and VRAM 22.0%. Controls worker CPU 20.6% and RAM 3.1%. Machine CPU 48.7%, RAM 59.6%, GPU 15.0% and VRAM 25.9%.
 
-The [plan](plan.md) has three stages for each controller, covering individual neurons, circuit analysis and reconstruction. Counting these equally gives 5 of 21 completed controller stages (23.8%). Circuit runs have yet to start. This coarse count assigns no partial credit to work underway.
+The [plan](plan.md) has three stages for each controller, covering individual neurons, circuit analysis and reconstruction. Counting these equally gives 6 of 21 completed controller stages (28.6%). Circuit runs have yet to start. This coarse count assigns no partial credit to work underway.
 
-The remaining 256 Qwen targets and 1,280 Gemma panels would use about 1.33 hours of local inference at the latest sampled rates (3.92 and 2.94 seconds per target). Prompt sizes differ by controller. Calibration, startup, simulation, estimates, reviews and publication take additional time. No fixed waiting period is scheduled between stages.
+The remaining 256 Qwen targets and 256 Gemma panels would use about 0.44 hours of local inference at the latest sampled rates (3.92 and 2.30 seconds per target). Prompt sizes differ by controller. Calibration, startup, simulation, estimates, reviews and publication take additional time. No fixed waiting period is scheduled between stages.
 
 | Later policy | Stage | Rules | Qwen | Gemma | Matched starts |
 | --- | --- | ---: | ---: | ---: | ---: |
@@ -58,7 +58,7 @@ The remaining 256 Qwen targets and 1,280 Gemma panels would use about 1.33 hours
 | MountainCar PPO | Neuron study complete | 128/128 | 256/256 | 256/256 | 128/128 |
 | PointMass | Neuron study complete | 500/500 | 1000/1000 | 1000/1000 | 128/128 |
 | Swimmer | Neuron study complete | 128/128 | 256/256 | 256/256 | 128/128 |
-| Hopper | Inputs frozen | 512/512 | 1024/1024 | 0/1024 | — |
+| Hopper | Neuron study complete | 512/512 | 1024/1024 | 1024/1024 | 128/128 |
 | BipedalWalker | Rules fitted | 128/128 | 0/256 | 0/256 | — |
 
 Rules count native neurons. Language counts include a second panel with rotated responses and constant placeholders. Matches refer to held-out interventions. A dash means the measurement is unavailable. See the [run matrix](runs.md) for phase order.
@@ -79,6 +79,8 @@ The Windows samples below isolate the dedicated model runner’s busiest GPU eng
 | Swimmer | judge | 2026-12-29T23:23:32 | 77.9 | invalid (1) | 21.9% | 6.7% | 11.5% |
 | Swimmer | judge | 2026-12-29T23:24:58 | 123.5 | 45.3% | 21.9% | 6.4% | 11.5% |
 | Hopper | write | 2026-12-29T23:51:53 | 93.0 | 45.4% | 39.6% | 6.2% | 6.4% |
+| Hopper | judge | 2026-12-30T01:08:31 | 93.3 | invalid (1) | 21.9% | 6.4% | 11.8% |
+| Hopper | judge | 2026-12-30T01:10:11 | 174.7 | 32.3% | 21.9% | 6.3% | 12.0% |
 
 Whole-computer means by transfer phase include other programs and concurrent runs. Worker means cover the stage process and its descendants. They exclude the separate inference server. Worker CPU samples require unchanged process membership. Working sets can include shared pages. A short phase can lack any eligible interval.
 
@@ -149,6 +151,11 @@ Whole-computer means by transfer phase include other programs and concurrent run
 | Hopper | llm-write | 398 | 53.2% | 83.6% | 95.4% | 74.3% | 0.25% | 1.21% |
 | Hopper | llm-calibrate | 7 | 68.0% | 91.9% | 96.0% | 62.0% | 1.18% | 0.78% |
 | Hopper | freeze | 8 | 51.2% | 92.7% | 81.9% | 59.3% | 5.68% | 0.72% |
+| Hopper | test | 86 | 59.7% | 84.7% | 70.1% | 44.0% | 5.76% | 0.92% |
+| Hopper | llm-judge | 255 | 50.3% | 84.6% | 53.3% | 43.3% | 0.49% | 1.19% |
+| Hopper | steer-test | 41 | 78.1% | 85.4% | 65.2% | 47.6% | 28.58% | 5.88% |
+| Hopper | score | 26 | 77.5% | 89.8% | 42.1% | 42.8% | 25.20% | 1.18% |
+| Hopper | llm-score | 3 | 38.6% | 55.4% | 26.3% | 38.6% | 5.37% | 0.82% |
 | BipedalWalker | pilot | 42 | 54.5% | 96.9% | 95.6% | 77.4% | 5.80% | 1.06% |
 | BipedalWalker | controls | 8 | 42.4% | 86.0% | 94.5% | 77.2% | 5.74% | 0.69% |
 | BipedalWalker | discovery | 101 | 56.3% | 96.8% | 96.4% | 76.9% | 5.82% | 0.87% |
@@ -274,6 +281,8 @@ With one pair, Gemma chose A on 54.7% of exact, 54.7% of reversed and 27.3% of u
 
 All checkpoints are pretrained. No hosted inference or GPU rental charges were incurred. Electricity is unmetered. The [run matrix](runs.md) lists the remaining models and circuits. See the [local monitor](http://127.0.0.1:18436/) for live progress.
 <!-- end-measured-progress -->
+
+2026-12-30 01:52:21 UTC · Hopper’s [held-out comparison](experiments/hopper/experiment.md) and [audit](reviews/24-forward-motion.md#hopper-held-out-checks) are complete. Trees favored native neurons. Neither single swap produced a clear gain in speed over the rest of the trip. Sustained suppression did increase speed on these selected trial segments. The language check was inconclusive. The [activity chart](../docs/hopper-activity.svg) shows why even a repeatable response can disappear from a prompt. Walker’s local writer, reader calibration and frozen selection come next, before its test. No policy was retrained.
 
 2026-12-30 01:28 UTC · The [discovery examples](../docs/writer-evidence.md) now let a reader check Qwen’s claims alongside the recorded responses. The Ant foot example contains a counterexample to a simple sign rule within the prompt itself. The [review](reviews/33-description-evidence.md) separates prompt inspection, prediction on new trips and intervention. Hopper’s local Gemma comparison is running. Walker is next. Policy weights remain frozen.
 

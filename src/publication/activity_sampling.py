@@ -10,6 +10,8 @@ from locomotion.freeze import fingerprint
 from locomotion.rollouts import sample_index
 from locomotion.runtime import COUNT, read
 
+from .sampling_times import timing
+
 SPLITS = ("discovery", "validation", "test")
 
 
@@ -144,6 +146,8 @@ def audit(root):
                 subsets.append(full_sample[select][:, ids])
                 indices.append(ix)
         proof = tally(paths, subsets, indices, reference)
+        if active := changed(proof):
+            proof["timing"] = [timing(paths, indices, reference, j) for j in active]
         proof["sample_digest"] = meta["sample_digest"]
         out["splits"][split] = proof
     return out

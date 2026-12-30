@@ -99,10 +99,10 @@ def matrix(data, prefix):
     r = Results()
     r.table(["Controller", "Stage", "Neurons", "Qwen", "Gemma", "Tree gap", "Language"], rows)
     panel = ""
+    link = {"": "../../", "experiments/": "../", "reports/experiments/": ""}[prefix]
     if any(item.get("primary") for item in data["transfer"]):
         from .compare_plot import CAPTION
 
-        link = {"": "../../", "experiments/": "../", "reports/experiments/": ""}[prefix]
         panel = f"\n\n![{CAPTION}]({link}docs/policies.svg)\n\n{CAPTION}"
     if ant := data.get("activity_sampling", {}).get("ant-sb3"):
         from .activity_report import finding as sampling
@@ -112,6 +112,17 @@ def matrix(data, prefix):
             + sampling(ant)
             + f" [All checked policies and recording counts]({prefix}activity-sampling/experiment.md)"
         )
+    hopper = data.get("activity_sampling", {}).get("hopper")
+    if hopper and "timing" in hopper["splits"]["test"]:
+        from .activity_plot import statement
+        from .hold_gallery import SITE
+
+        panel += "\n\n**A burst that the sampling missed.** " + statement(hopper)
+        if any(s["key"] == "hopper" for s in data.get("field_checks", [])):
+            panel += (
+                f" [See the prompt]({SITE}?example=hopper.{hopper['widths'][0] + 172}#rule-fields)."
+            )
+        panel += f"\n\n![Hopper activity by decision. Orange lines mark the observations kept for the rules.]({link}docs/hopper-activity.svg)"
     if fields := data.get("field_checks"):
         from .field_report import finding
 
@@ -211,7 +222,7 @@ def notebooks(base, data):
         from .activity_report import describe as describe_activity
 
         r = Results()
-        describe_activity(r, samples)
+        describe_activity(r, samples, "../../../docs")
         intro = (
             "# Activity between sampled frames\n\n"
             "[Interpretation](learnings.md) · [Audit](../../reviews/29-constant-responses.md) · "

@@ -95,7 +95,7 @@ def finding(ant):
     )
 
 
-def describe(r, items):
+def describe(r, items, assets="../docs"):
     """Preserve both denominators without pooling neurons across policies."""
     r.section("When can sampling miss a response?")
     if "ant-sb3" in items:
@@ -130,3 +130,58 @@ def describe(r, items):
         "This retrospective check leaves every original score and exclusion in place. "
         "A quiet sample cannot establish inactivity on other inputs. A single departure does not show that the neuron controls movement."
     )
+    timed = []
+    for key, row in items.items():
+        for split in SPLITS:
+            p = row["splits"][split]
+            if "timing" not in p:
+                continue
+            records = p["timing"]
+            if [x["index"] for x in records] != changed(p):
+                raise ValueError("Missing or repeated timing records")
+            for x in records:
+                j = x["index"]
+                if (
+                    bool(x["grid"]) != p["sample_changes"][j]
+                    or not 0 <= x["grid"] <= p["trips"][j]
+                    or not 0 <= x["random"] <= p["trips"][j]
+                    or not 0 <= x["first_gap"] <= p["different"][j]
+                    or sum(v for _, v in x["hits"]) != p["different"][j]
+                ):
+                    raise ValueError("Inconsistent detection counts")
+            timed.append(
+                [
+                    f"{NAMES[key]} {split}",
+                    str(sum(p["different"])),
+                    str(sum(x["first_gap"] for x in records)),
+                    str(sum(p["trips"])),
+                    str(sum(x["grid"] for x in records)),
+                    f"{sum(x['random'] for x in records):.2f}",
+                ]
+            )
+    if timed:
+        r.section("When did the grid miss activity?")
+        r.text(
+            "The first two columns count changes from the discovery reference across all frames and neurons, "
+            "then only between the first two sampled frames on each trip. The remaining columns count neuron and trip pairs. "
+            "Each pair counts once if any change was detected. Rows with no departures are omitted."
+        )
+        r.table(["Split", "Changes", "First gap", "Full", "Grid", "Random"], timed)
+        r.text(
+            "Random is the expected count under uniform sampling without replacement from the interior of each saved trip, "
+            "keeping both endpoints and the original budget. For M interior frames, d changes and k draws, "
+            "the probability of missing every change is C(M−d, k) divided by C(M, k) unless an endpoint already shows a change. "
+            "C counts subsets. The original grid necessarily misses these neurons on discovery by selection. "
+            "Random timing can miss changes that the grid captured on new trips."
+        )
+    if (hopper := items.get("hopper")) and "timing" in hopper["splits"]["test"]:
+        from .activity_plot import statement
+
+        r.text(statement(hopper))
+        caption = "Hopper on held-out trips. Each bar counts active trips at one decision. The last column counts later active frames."
+        r.md.append(f"![{caption}]({assets}/hopper-activity.svg)")
+        r.typ.append(f'#figure(image("../docs/hopper-activity.svg",width:100%),caption:[{caption}])')
+        r.text(
+            "The missed burst is a retrospective example of a sampling limitation. "
+            "It does not establish a role in takeoff or any other movement."
+        )

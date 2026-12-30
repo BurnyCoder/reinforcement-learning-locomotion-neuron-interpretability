@@ -187,6 +187,10 @@ def preview(data):
         )
         if clip := data.get("clip"):
             video = SITE + clip["name"] + ".mp4"
+            examples = " · ".join(
+                f"[Qwen’s examples for {unit(c)}]({SITE}?example=pointmass.{c['index']}#rule-fields)"
+                for c in choices
+            )
             lines.extend(
                 [
                     (
@@ -204,7 +208,7 @@ def preview(data):
                         "After release, both orange rings return to the same target. The numbers below the plots average many starts."
                     ),
                     f"[![Two PointMass trials. Orange goes up and right in the left plot and curves down in the right plot. Both return to the gold target.](docs/{clip['name']}.gif)]({video})",
-                    f"[MP4]({video}) · [Start {clip['start']:03d}]({clip['path']}) · [Explore individual starts and controls]({SITE}#point-movie)",
+                    f"[MP4]({video}) · [Start {clip['start']:03d}]({clip['path']}) · [Explore individual starts and controls]({SITE}#point-movie) · {examples}",
                 ]
             )
     else:
