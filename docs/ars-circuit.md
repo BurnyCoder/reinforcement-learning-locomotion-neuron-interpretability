@@ -56,3 +56,23 @@ The circuit check requires the assessment files. The [full curve](ars-circuit.sv
 ## How the illustration will be chosen
 
 For a reserved-start comparison, take the difference between the two suppression delays, replacement minus original, at each matched visit. Show the visit nearest the median of those differences, with ties resolved by ascending start and then visit. Include negative changes, ties, long delays and timeouts in the ordering. The timing starts at the same recorded recipient state in all four panels. Retain the original elapsed episode time. A frozen car must say whether it arrived or ran out of time. This is a choice of illustration only. The statistical comparisons weight each start equally and keep both visits together.
+
+## Watching and rebuilding the comparison
+
+[Play all matched visits](https://burnycoder.github.io/reinforcement-learning-locomotion-neuron-interpretability/ars-replay.html) · [Watch the film](https://burnycoder.github.io/reinforcement-learning-locomotion-neuron-interpretability/ars-suppression.mp4) · [Frozen input revision](https://github.com/BurnyCoder/reinforcement-learning-locomotion-neuron-interpretability/tree/e9624a1e) · [Assessment](../reports/experiments/ars-circuit/experiment.md)
+
+Read across each row. Same hill and state on both sides. One response is held at zero on the right, with all other computations left in place. The right column compares the two edited controllers. Purple in this comparison stands for the usual three-rule controller. Orange marks suppression. **Other visit** returns to the same original trip at a nearby position with the opposite velocity. **Reversed example** chooses the middle visit among the negative differences, sorted by difference then start then visit. **Time limit** opens the first recorded visit with a miss in at least one branch.
+
+Every pose comes from [replaying the raw motor sequence](../src/publication/circuit_checks.py) from a saved physical state in the original environment equations. The [film](../src/publication/circuit_movie.py) draws the car on the corresponding sinusoidal road. The [viewer export](../src/publication/circuit_replay.py) stores position, velocity and command as little-endian single-precision triples and two final state values. Every number must round-trip exactly. The [index](ars-replay.json) gives each trajectory's starting offset in floats and its number of decisions. The browser verifies the byte count and SHA-256 digest before playback. The displayed value of the silenced rule is calculated on the state of that orange car before zeroing. The next state follows from the actual edited motor command.
+
+```powershell
+uv run --frozen python -I scripts/circuit_movie.py
+uv run --frozen python -X utf8 run.py report
+uv run --frozen python scripts/dashboard.py
+```
+
+With the [local monitor](http://127.0.0.1:18436/ars-replay.html) running, open a separate terminal for the browser check. It requires Chrome and reads the saved results only.
+
+```powershell
+uv run --isolated --no-project --with playwright python scripts/check_circuit_viewer.py
+```

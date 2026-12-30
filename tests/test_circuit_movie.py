@@ -34,6 +34,7 @@ def test_a_miss_is_not_an_arrival_and_terminal_frame_has_no_motor_value():
 
 def test_explanation_uses_the_same_illustration_and_reports_them_all():
     from pathlib import Path
+
     from publication.ars_report import assemble, preview
 
     root = Path("results/ars-circuit")

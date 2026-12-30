@@ -6,7 +6,7 @@ We test these possibilities in [Farama's GoalReachAnt](https://github.com/Farama
 
 The controllers have already learned from rewards. We keep their weights fixed. Across the [planned agents](reports/runs.md) we ask how much of a learned movement strategy can be described, predicted, changed and eventually reconstructed.
 
-**Can a shorter calculation keep the same behavior?** The [first circuit test](reports/ars-circuit-protocol.md) starts with the smallest MountainCar controller. A replacement has to match its motor commands, get the car to the flag and preserve how the car responds when we change the same internal signal. A short rule can solve the hill climb while failing the last check. [Reproduce the comparison](docs/ars-circuit.md).
+**Can a shorter calculation keep the same behavior?** We replaced the smallest MountainCar controller with three rules. Both reached the flag on every new start. Silencing the corresponding signal delayed the climb much more in the smaller model. [Watch the four cars](#mountaincar--same-direction-different-delay) or [inspect the rules and controls](reports/experiments/ars-circuit/experiment.md).
 
 The same foot can rise on one walk and fall on another. [Watch the same body try both targets](https://burnycoder.github.io/reinforcement-learning-locomotion-neuron-interpretability/goal-switch.html). Holding one neuron high raised the marked foot on average when the goal was east. With the goal to the south the whole body crouched, bringing all four feet closer to the floor. [See the paired test and its limits](reports/experiments/foot-goal/experiment.md).
 
@@ -215,6 +215,20 @@ The third chapter shows a counterexample. At the observed maximum after an eastw
 
 **What made this neuron fire?** [Inspect Qwen’s examples](https://burnycoder.github.io/reinforcement-learning-locomotion-neuron-interpretability/?example=ant-sb3.421#rule-fields). In rows 4 and 5, the goal lies toward positive x (`goal_dx` above zero) and the torso is moving down (`vz` below zero). Yet the responses are +3.97 and -1.78 standard deviations from the mean. Those signs alone cannot predict the response. The rows are separate observations from discovery. The film asks a different question about what happens when we force the response high.
 
+### MountainCar · Same direction, different delay
+
+The original network and a smaller model made from three rules both push the car back and forth to build momentum. **Read across each row.** The left car uses its usual commands. On the right we set the response of neuron 8 in the top row, or its fitted velocity rule in the bottom row, to zero for the rest of the trip. The purple car here is the unchanged three-rule model.
+
+**Watch the push bar and the slope.** All four cars start partway through the same climb, moving right at +0.0189. At the first decision the edit changes the original push from +0.359 to +0.428 and the smaller model’s push from +0.399 to +0.573. A stronger push to the right on this pass does not guarantee an earlier finish.
+
+[![Four cars on the same hill. At decision 116, only the car with the velocity rule silenced is still moving.](docs/ars-suppression.gif)](https://burnycoder.github.io/reinforcement-learning-locomotion-neuron-interpretability/ars-suppression.mp4)
+
+**Pause at 4.64 seconds** (decision 116). The original cars reached the flag in 105 and 116 decisions. The lower-left car took 108. The lower-right car is rolling left at -0.0070 even as its next push points right (+0.646). It has to swing back again. It reaches the flag at decision 402. The extra delay is 11 decisions in the network and 294 in the smaller model. The numbers at the bottom compare the two cars in each row. A car that arrives freezes.
+
+Across 255 matched starts, the average delay was **35.0 versus 284.7 decisions**. The preselected test required the direction to match. The difference in size was +249.629 (+228.842 to +270.722) decisions, with a paired 95% interval. This film shows the visit nearest the median difference. The smaller model’s delay was larger on 396 visits, smaller on 40 and equal on 74. It ran out of time on 8 silenced visits. In the viewer, **Time limit** shows one of those misses.
+
+[Full MP4](https://burnycoder.github.io/reinforcement-learning-locomotion-neuron-interpretability/ars-suppression.mp4) · [Replay this visit and counterexamples](https://burnycoder.github.io/reinforcement-learning-locomotion-neuron-interpretability/ars-replay.html?start=170&visit=2) · [Exact rules and controls](reports/experiments/ars-circuit/experiment.md) · [How we chose the visit](docs/ars-circuit.md#how-the-illustration-will-be-chosen)
+
 ### Exploratory evidence from MountainCar
 
 The delay was seen before adding the matched controls. This comparison carries less weight than a fresh, planned replication.
@@ -307,7 +321,7 @@ Each curve shows the fraction of runs that reached the target by that point on t
 
 **No Ant candidate passed the original five-decision steering test.** Several rules predicted which target would make a neuron more active. Copying that activity changed the motor commands. The ant's path did not reliably shift toward the other target more than it did under the matched controls. [Compare the swaps](https://burnycoder.github.io/reinforcement-learning-locomotion-neuron-interpretability/#causal) with random changes of the same size, from the same pose.
 
-The [sustained intervention study](reports/ant-clamp-protocol.md) asks what happens when we hold one response across several strides and then release it. It tests sideways motion, torso rotation and reduced progress on new starts. Each film will compare the same body, target and simulation clock across the original and manipulated runs. [Reproduction guide](docs/ant-holds.md).
+The [sustained intervention study](reports/ant-clamp-protocol.md) asks what happens when we hold one response across several strides and then release it. It tested sideways motion, torso rotation and reduced progress on new starts. Each film compares the same starting body, target and simulation clock across the original and manipulated runs. [Reproduction guide](docs/ant-holds.md).
 
 **A hill-climbing neuron changed the push.** In the [smallest policy](reports/experiments/car-ars/experiment.md), a neuron responded more on the leftward pass. Swapping its value changed the command toward the one used on the opposite pass more than matched controls did. Holding that neuron at zero delayed arrival. The cars still reached the flag. The [review](reports/reviews/16-car-ars.md) also explains a case where Qwen got the direction backwards.
 
@@ -391,7 +405,7 @@ The [longer follow-up](reports/experiments/ant/recovery.md) checks whether an ed
 
 ## Reproduce the Ant pilot
 
-The [corrected pilot](reports/summary.md) is complete. Ant usually found the real destination and rarely found it after the goal was shuffled. The [paired replay](results/ant-sb3/steering/pilot/summary.json) recovered the expected next action after swapping the entire hidden layer. Initial movement did not consistently follow the donor, so no neuron has earned a steering label. [Raw trips](results/ant-sb3/pilot/trips/) include the missed target and the start already inside the goal.
+The [corrected pilot](reports/summary.md) is complete. Ant usually found the real destination and rarely found it after the goal was shuffled. The [paired replay](results/ant-sb3/steering/pilot/summary.json) recovered the expected next action after swapping the entire hidden layer. In the [single-decision test](reports/summary.md#h3--paired-intervention-test), none of the selected neurons reliably redirected the next few steps toward the other goal. The [steering films](#steering-videos-by-strength-of-evidence) show a different intervention that keeps changing the same response across many decisions. [Raw pilot trips](results/ant-sb3/pilot/trips/) include the missed target and the start already inside the goal.
 
 The [neuron explorer](https://burnycoder.github.io/reinforcement-learning-locomotion-neuron-interpretability/#inventory) combines fitted rules, discovery swaps, held-out effects and local language descriptions. A positive shift means the edited ant moved farther along the direction from the original target to the alternative than the original ant did. Selection used discovery only. The [held-out test](results/ant-sb3/steering/test/summary.json) used new starts and the frozen peer groups.
 
@@ -450,7 +464,7 @@ The [training code](https://github.com/Farama-Foundation/Minari-Dataset-Generati
 | Then | PointMass, Swimmer and Hopper | Reach a fixed point, swim forward and hop forward |
 | Last | BipedalWalker | Walk to a finish line |
 
-The [run matrix](reports/runs.md) links the weights and gives the layers, interventions, budgets and recovery checks. Begin circuit reconstruction after the neuron studies, starting with the smallest MountainCar controller. Results from one trained controller cannot measure variation across training seeds.
+The [run matrix](reports/runs.md) links the weights and gives the layers, interventions, budgets and recovery checks. The [first circuit study](reports/experiments/ars-circuit/experiment.md) uses the smallest MountainCar controller. Results from one trained controller cannot measure variation across training seeds.
 
 <!-- run-record -->
 | Controller | Stage | Neurons | Qwen | Gemma | Tree gap | Language |
@@ -487,7 +501,7 @@ Ant illustrates why the two questions differ. Its native tree score of 0.1759 ex
 
 ### Can three rules drive the car?
 
-The validation choice fit-03 passed on the selection data. Independent assessment is pending. It uses rules for units 4, 8, 11 and 26 numerical values compared with 65 in the original network. It reached the flag on 128 of 128 starts, compared with 128 for the original. The average difference in commands was 2.86% of the full motor range. Silencing unit 8 added 312.4 decisions in the replacement and 41.3 in the original. The test required the same direction of change. The magnitude differed substantially. [All versions, controls and interventions](reports/experiments/ars-circuit/experiment.md)
+On fresh starts the frozen replacement fit-03 passed the planned test. It uses rules for units 4, 8 and 11. It stores 26 numerical values compared with 65 in the original network. It reached the flag on 256 of 256 starts, compared with 256 for the original. The average difference in commands was 2.91% of the full motor range. Silencing unit 8 added 284.7 decisions in the replacement and 35.0 in the original. The test required the same direction of change. The magnitude differed substantially. [All versions, controls and interventions](reports/experiments/ars-circuit/experiment.md)
 
 ![Validation only. Teal replaces the least influential hidden functions first, keeping the original readout. Purple reconstructs with the most influential rules first and refits the readout. The horizontal axis counts substituted units for teal and retained rules for purple. Dashed lines mark acceptance thresholds. The outlined dot marks the frozen version. The last four panels use one-sided confidence limits, not averages.](docs/ars-circuit.svg)
 
@@ -520,5 +534,6 @@ The [implementation review](reports/reviews/02-code.md) records issues found bef
 - [x] Finish Qwen descriptions and test the independent local Gemma reader on known rules. Calibration failed.
 - [x] Freeze Ant discovery and verify the complete matched goal-use test.
 - [x] Complete the locked Ant neuron comparisons and sensitivity tests.
-- [ ] Evaluate the six remaining controllers individually.
-- [ ] Test interpretable circuit replacements, starting with MountainCar.
+- [x] Evaluate each of the remaining [pretrained controllers](reports/runs.md).
+- [x] Compare circuit replacements on fresh starts in the [shallow MountainCar](reports/experiments/ars-circuit/experiment.md).
+- [ ] Test paths between hidden layers in the deeper MountainCar, then continue through the remaining agents and return to Ant.

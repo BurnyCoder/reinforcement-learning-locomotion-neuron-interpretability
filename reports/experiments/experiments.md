@@ -42,7 +42,7 @@ Ant illustrates why the two questions differ. Its native tree score of 0.1759 ex
 
 ### Can three rules drive the car?
 
-The validation choice fit-03 passed on the selection data. Independent assessment is pending. It uses rules for units 4, 8, 11 and 26 numerical values compared with 65 in the original network. It reached the flag on 128 of 128 starts, compared with 128 for the original. The average difference in commands was 2.86% of the full motor range. Silencing unit 8 added 312.4 decisions in the replacement and 41.3 in the original. The test required the same direction of change. The magnitude differed substantially. [All versions, controls and interventions](ars-circuit/experiment.md)
+On fresh starts the frozen replacement fit-03 passed the planned test. It uses rules for units 4, 8 and 11. It stores 26 numerical values compared with 65 in the original network. It reached the flag on 256 of 256 starts, compared with 256 for the original. The average difference in commands was 2.91% of the full motor range. Silencing unit 8 added 284.7 decisions in the replacement and 35.0 in the original. The test required the same direction of change. The magnitude differed substantially. [All versions, controls and interventions](ars-circuit/experiment.md)
 
 ![Validation only. Teal replaces the least influential hidden functions first, keeping the original readout. Purple reconstructs with the most influential rules first and refits the readout. The horizontal axis counts substituted units for teal and retained rules for purple. Dashed lines mark acceptance thresholds. The outlined dot marks the frozen version. The last four panels use one-sided confidence limits, not averages.](../../docs/ars-circuit.svg)
 
