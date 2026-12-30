@@ -16,6 +16,7 @@ MOVIES = (
     "ant-rotation",
     "ant-delay",
     "car-ars",
+    "ars-suppression",
     "ant-left",
     "ant-foot",
     "ant-crouch",
@@ -106,6 +107,12 @@ if __name__ == "__main__":
             "goal-switch.js": "text/javascript",
             "goal-switch.css": "text/css",
             "poses/switch.json": "application/json",
+            "ars-replay.html": "text/html",
+            "ars-replay.css": "text/css",
+            "ars-replay.js": "text/javascript",
+            "ars-replay.json": "application/json",
+            "ars-replay.bin": "application/octet-stream",
+            "ars-circuit.svg": "image/svg+xml",
             "hopper-activity.svg": "image/svg+xml",
         }
     )
