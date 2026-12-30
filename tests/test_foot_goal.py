@@ -3,8 +3,8 @@
 import numpy as np
 import pytest
 
-from foot_goal.design import arms, resets, vectors
 from foot_goal.analysis import effects, estimate, summarize
+from foot_goal.design import arms, resets, vectors
 
 
 def fixture():
