@@ -195,6 +195,14 @@ def render(base, root, data):
         if switch := data.get("goal_switch"):
             switch["prompt_note"] = note
     notebooks(base, data)
+    if (hopper := data.get("activity_sampling", {}).get("hopper")) and "timing" in hopper["splits"][
+        "test"
+    ]:
+        from .activity_plot import figure as timing_plot
+
+        (base / "docs/hopper-activity.svg").write_text(
+            timing_plot(hopper), encoding="utf-8", newline="\n"
+        )
     if picture := policy_chart(data):
         (base / "docs/policies.svg").write_text(picture, encoding="utf-8", newline="\n")
     if (h := data.get("ledger", {}).get("holds")) and h.get("effects"):
