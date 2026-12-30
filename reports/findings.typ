@@ -940,6 +940,10 @@ In the intact pilot, 21.82% of motor values were exactly at a command limit. The
 
 Discovery yielded 128 varying and 0 constant responses. All retain individual records.
 
+Qwen provided 256 descriptions with all required fields in 256 requests, including the control panel. 76 exceeded the word limit. No entry is filtered on length.
+
+Gemma failed calibration. Accuracy was 52.3% for a known rule, 50.8% for its reversal and 53.1% without a description.
+
 #pagebreak()
 = Sustained MountainCar comparisons
 

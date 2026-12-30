@@ -50,7 +50,7 @@ Verified stages include pilot, screen, replicate. See [results](experiments/poin
 
 The [plan](plan.md) has three stages for each controller, covering individual neurons, circuit analysis and reconstruction. Counting these equally gives 6 of 21 completed controller stages (28.6%). Circuit runs have yet to start. This coarse count assigns no partial credit to work underway.
 
-The remaining 256 Qwen targets and 256 Gemma panels would use about 0.44 hours of local inference at the latest sampled rates (3.92 and 2.30 seconds per target). Prompt sizes differ by controller. Calibration, startup, simulation, estimates, reviews and publication take additional time. No fixed waiting period is scheduled between stages.
+The remaining 0 Qwen targets and 256 Gemma panels would use about 0.16 hours of local inference at the latest sampled rates (2.93 and 2.30 seconds per target). Prompt sizes differ by controller. Calibration, startup, simulation, estimates, reviews and publication take additional time. No fixed waiting period is scheduled between stages.
 
 | Later policy | Stage | Rules | Qwen | Gemma | Matched starts |
 | --- | --- | ---: | ---: | ---: | ---: |
@@ -59,7 +59,7 @@ The remaining 256 Qwen targets and 256 Gemma panels would use about 0.44 hours o
 | PointMass | Neuron study complete | 500/500 | 1000/1000 | 1000/1000 | 128/128 |
 | Swimmer | Neuron study complete | 128/128 | 256/256 | 256/256 | 128/128 |
 | Hopper | Neuron study complete | 512/512 | 1024/1024 | 1024/1024 | 128/128 |
-| BipedalWalker | Rules fitted | 128/128 | 0/256 | 0/256 | — |
+| BipedalWalker | Inputs frozen | 128/128 | 256/256 | 0/256 | — |
 
 Rules count native neurons. Language counts include a second panel with rotated responses and constant placeholders. Matches refer to held-out interventions. A dash means the measurement is unavailable. See the [run matrix](runs.md) for phase order.
 
@@ -81,6 +81,7 @@ The Windows samples below isolate the dedicated model runner’s busiest GPU eng
 | Hopper | write | 2026-12-29T23:51:53 | 93.0 | 45.4% | 39.6% | 6.2% | 6.4% |
 | Hopper | judge | 2026-12-30T01:08:31 | 93.3 | invalid (1) | 21.9% | 6.4% | 11.8% |
 | Hopper | judge | 2026-12-30T01:10:11 | 174.7 | 32.3% | 21.9% | 6.3% | 12.0% |
+| BipedalWalker | write | 2026-12-30T02:05:20 | 92.8 | 71.4% | 39.6% | 6.6% | 5.5% |
 
 Whole-computer means by transfer phase include other programs and concurrent runs. Worker means cover the stage process and its descendants. They exclude the separate inference server. Worker CPU samples require unchanged process membership. Working sets can include shared pages. A short phase can lack any eligible interval.
 
@@ -162,6 +163,9 @@ Whole-computer means by transfer phase include other programs and concurrent run
 | BipedalWalker | validation | 54 | 66.7% | 90.5% | 95.9% | 76.7% | 5.85% | 0.85% |
 | BipedalWalker | fit | 8 | 69.5% | 77.4% | 97.9% | 77.1% | 13.24% | 0.76% |
 | BipedalWalker | steer-discovery | 19 | 80.1% | 85.0% | 97.6% | 76.9% | 17.01% | 3.71% |
+| BipedalWalker | llm-write | 77 | 56.3% | 60.7% | 79.0% | 59.2% | 0.45% | 0.96% |
+| BipedalWalker | llm-calibrate | 6 | 62.4% | 65.5% | 48.8% | 40.5% | 1.46% | 0.75% |
+| BipedalWalker | freeze | 5 | 60.7% | 68.6% | 13.8% | 47.4% | 5.83% | 0.60% |
 
 ## Ant snapshot from the archived records
 
@@ -179,7 +183,7 @@ Whole-computer means by transfer phase include other programs and concurrent run
 | Paired steering test | 128 | 128 | Both directions per reset, with matched controls |
 | Sensitivity analysis | 1 | 1 | Alternative rules, inputs and random features |
 
-100.0% of Ant writer requests and 94.7% of projected study writer requests are archived.
+100.0% of Ant writer requests and 100.0% of projected study writer requests are archived.
 
 Latest resource sample at 2026-12-29T18:38:46.004568+00:00. Values below are sample means for the whole computer, including unrelated applications. Missing GPU samples are excluded.
 
@@ -281,6 +285,8 @@ With one pair, Gemma chose A on 54.7% of exact, 54.7% of reversed and 27.3% of u
 
 All checkpoints are pretrained. No hosted inference or GPU rental charges were incurred. Electricity is unmetered. The [run matrix](runs.md) lists the remaining models and circuits. See the [local monitor](http://127.0.0.1:18436/) for live progress.
 <!-- end-measured-progress -->
+
+2026-12-30 02:28:37 UTC · Walker’s [Qwen inventory](../results/transfer/walker/language/frozen.json), [intervention plan](../results/transfer/walker/freeze.json) and [field selections](../results/rule-fields/walker/freeze.json) were frozen before final evaluation. [Gemma failed calibration](../results/transfer/walker/language/calibrate/calibration.json). The held-out comparison remains descriptive. Next, check the two public manifests and test the untouched policy before intervention and scoring. [Run matrix](runs.md).
 
 2026-12-30 02:24:27 UTC · Both planned [Hopper speed tests](experiments/hopper-hold/experiment.md) passed. The [independent audit](../results/hopper-hold/audit.json) checked the displacement calculation. The [film](../docs/hopper-speed.mp4) shows a median-nearest trip. Some individual peers moved faster than the selected neurons on every start, so the control average conceals useful variation. See the [run matrix](runs.md) for active stages and hardware measurements. No policy was retrained.
 

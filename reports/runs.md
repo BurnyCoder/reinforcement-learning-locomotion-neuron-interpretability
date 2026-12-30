@@ -53,7 +53,7 @@ ARS stands for Augmented Random Search, which adjusts weights using returns. PPO
 | [PointMass](experiments/pointmass/experiment.md) | Neuron study complete | 500 | 1,000 | 1,000 | +0.0038 | inconclusive |
 | [Swimmer](experiments/swimmer/experiment.md) | Neuron study complete | 128 | 256 | 256 | +0.0129 | inconclusive |
 | [Hopper](experiments/hopper/experiment.md) | Neuron study complete | 512 | 1,024 | 1,024 | +0.0792 | inconclusive |
-| [BipedalWalker](experiments/walker/experiment.md) | Rules fitted | 128 | 0 | 0 | — | — |
+| [BipedalWalker](experiments/walker/experiment.md) | Inputs frozen | 128 | 256 | 0 | — | inconclusive |
 
 Qwen counts saved descriptions and Gemma counts completed question panels, including the rotated controls and failed attempts. The tree gap is test prediction skill for neurons minus skill for rotations. A dash means no estimate. An inconclusive language result can follow from reader calibration alone. Completing a test does not imply support for its hypothesis.
 
