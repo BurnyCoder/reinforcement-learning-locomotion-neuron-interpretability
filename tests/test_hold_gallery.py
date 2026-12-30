@@ -28,6 +28,7 @@ def test_published_films():
     d = read_study(root)
     assert len(d["movies"]) == len(d["replicate"]["outcomes"]) == 3
     block = gallery(d, None)
+    assert "After release." in block and "hip angle difference" not in block
     for clip in d["movies"]:
         assert clip["name"] + ".gif" in block
         assert clip["name"] + ".mp4" in block

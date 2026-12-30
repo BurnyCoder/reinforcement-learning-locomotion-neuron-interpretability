@@ -711,6 +711,10 @@ def evidence(data):
                 from .film_signals import describe
 
                 describe(r, film_rows)
+            if all("release" in row["clip"] for row in film_rows):
+                from .release_notes import paper as release_comparison
+
+                release_comparison(r, film_rows)
             r.text(
                 "The supplementary goal-switch test holds the warmed body constant and compares "
                 "a target to the east with one to the south. The largest observed drop in the "

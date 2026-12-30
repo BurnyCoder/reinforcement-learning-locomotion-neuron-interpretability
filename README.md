@@ -38,6 +38,8 @@ Read each row of robots from left to right. All three start with the **same body
 
 [Inspect limb and posture trials](https://burnycoder.github.io/reinforcement-learning-locomotion-neuron-interpretability/#posture) · [Inspect path and turning trials](https://burnycoder.github.io/reinforcement-learning-locomotion-neuron-interpretability/#films) · [Compare all estimates](#ant-evidence-by-neuron)
 
+**After release** compares two snapshots. Pause an individual MP4 at **4.40 s** and **4.90 s**. Its clock shows 2.20 and 2.45 seconds. Between them the original controller makes 5 decisions from each body’s new pose. Or select **Replay other starts** and switch between **Release** and **+0.25 s**. The numbers for those two instants are separate from the average or peak during the hold. [Compare all starts](#what-happens-when-the-edit-ends)
+
 **[Replay any Ant start in 3D](https://burnycoder.github.io/reinforcement-learning-locomotion-neuron-interpretability/replay.html)** · [How typical was the first command?](#how-typical-was-the-first-command) · [How typical was the ending?](#how-typical-was-the-ending) · [How the replays work](docs/replay.md)
 
 Choose a movement and a start, or select a dot below the replay. The camera opens at release. Press **Play** to watch from the beginning. Try the side view for height and the overhead view for turning. The full-circle trials have two panels because they compared only the original and the held neuron.
@@ -52,6 +54,8 @@ Watch the orange legs spread as the torso settles close to the floor. Its mean h
 
 **First edited decision.** The neuron output changed from 0.00 to 26.18. The largest motor change was at hip 2. Its command was +0.98 in teal, -0.97 in purple and +0.21 in orange. This motor changed most on 57 of 128 starts.
 
+**After release.** Orange rises from 0.371 to 0.468. Its torso is still 0.193 units below teal’s, down from a gap of 0.247.
+
 **Time to goal** · teal 4.20 s · purple 5.60 s · orange 5.65 s
 
 [![L1 U229 · Lower torso. Original, matched random change and held neuron on the same Ant start.](docs/ant-crouch.gif)](https://burnycoder.github.io/reinforcement-learning-locomotion-neuron-interpretability/ant-crouch.mp4)
@@ -65,6 +69,8 @@ Watch the orange legs spread as the torso settles close to the floor. Its mean h
 Follow the ring at the base of the leg in the overhead view. The orange hip swings toward a negative angle and stays there for much of the hold. Its mean angle is -21.8° versus +23.5° for teal and -4.2° for purple. The positive 45.3° in the score counts how far the angle **decreases** relative to teal.
 
 **First edited decision.** The neuron output changed from 0.00 to 26.28. The largest motor change was at hip 1. Its command was +0.37 in teal, -0.92 in purple and -0.84 in orange. This motor changed most on 56 of 128 starts.
+
+**After release.** The angles reverse order. Orange swings from −30.1° to +11.2° as teal swings from +30.1° to −14.7°. The orange joint goes from 60.3° below teal to 25.8° above it.
 
 **Time to goal** · teal 3.20 s · purple 3.40 s · orange 4.80 s
 
@@ -82,6 +88,8 @@ Watch the orange dot on the map. Its legs move and its body turns, but the dot b
 
 **First edited decision.** The neuron output changed from 0.00 to 25.52. The largest motor change was at hip 3. Its command was -0.91 in teal, +0.50 in purple and +0.93 in orange. This motor changed most on 16 of 128 starts.
 
+**After release.** Orange moves forward by 0.225 units, but teal covers 0.822. The gap initially grows from 6.17 to 6.76 units.
+
 **Time to goal** · teal 3.30 s · purple 5.25 s · orange 5.05 s
 
 [![L1 U3 · Less forward progress. Original, matched random change and held neuron on the same Ant start.](docs/ant-delay.gif)](https://burnycoder.github.io/reinforcement-learning-locomotion-neuron-interpretability/ant-delay.mp4)
@@ -95,6 +103,8 @@ Watch the orange dot on the map. Its legs move and its body turns, but the dot b
 Follow the gold arrow fixed to the torso. It tilts upward on the orange body and the orange line settles above the other two. The body’s X axis averages 17.2° above horizontal, versus 2.9° for teal and -2.0° for purple. This measures the tilt of the body while its legs can still touch the floor.
 
 **First edited decision.** The neuron output changed from 0.00 to 24.20. The largest motor change was at hip 2. Its command was +0.98 in teal, +1.00 in purple and -0.69 in orange. This motor changed most on 79 of 128 starts.
+
+**After release.** The orange arrow drops from 18.3° to 8.8° above horizontal. Teal’s arrow is still pointing slightly down at −1.1°.
 
 **Time to goal** · teal 2.90 s · purple 3.95 s · orange 4.65 s
 
@@ -140,6 +150,8 @@ Use the graph below the robots. Up on this graph means left of the original dire
 
 **First edited decision.** The neuron output changed from 0.00 to 34.77. The largest motor change was at hip 3. Its command was -0.47 in teal, +0.86 in purple and +0.53 in orange. This motor changed most on 55 of 128 starts.
 
+**After release.** The sideways gap in this clip narrows from 1.39 to 1.00 units. Across the matched starts it widens on average.
+
 **Time to goal** · teal 3.65 s · purple no arrival by 6.20 s · orange 4.65 s
 
 [![L2 U41 · Leftward shift. Original, matched random change and held neuron on the same Ant start.](docs/ant-left.gif)](https://burnycoder.github.io/reinforcement-learning-locomotion-neuron-interpretability/ant-left.mp4)
@@ -153,6 +165,8 @@ Use the graph below the robots. Up on this graph means left of the original dire
 Watch the gold arrows, then compare the paths below. From the start of the hold, teal turns 40.56° clockwise and purple turns 37.83° clockwise. Orange turns 13.79° counterclockwise. The displayed 54.3° is the **difference** between orange and teal. Orange travels less far toward the goal while turning.
 
 **First edited decision.** The neuron output changed from 3.31 to 20.38. The largest motor change was at hip 2. Its command was -0.59 in teal, +0.53 in purple and -1.00 in orange. This motor changed most on 104 of 128 starts.
+
+**After release.** The orange arrow swings back past its initial heading to 6.1° clockwise. Teal is 28.5° clockwise, so the two headings are still 22.4° apart.
 
 **Time to goal** · teal 2.95 s · purple 4.05 s · orange 4.45 s
 
@@ -168,6 +182,8 @@ Imagine facing the gold circle to the right of the map. Your right is now **down
 
 **First edited decision.** The neuron output changed from 2.54 to 5.53. The largest motor change was at hip 4. Its command was +0.50 in teal, +0.57 in purple and +0.89 in orange. This motor changed most on 39 of 128 starts.
 
+**After release.** The return is gradual. Orange stays to the right of teal and the gap first grows from 0.99 to 1.02 units.
+
 **Time to goal** · teal 3.45 s · purple 3.35 s · orange 3.55 s
 
 [![L0 U217 · Rightward shift. Original, matched random change and held neuron on the same Ant start.](docs/ant-sideways.gif)](https://burnycoder.github.io/reinforcement-learning-locomotion-neuron-interpretability/ant-sideways.mp4)
@@ -181,6 +197,8 @@ Imagine facing the gold circle to the right of the map. Your right is now **down
 The ring tracks the tip of the same leg even when the torso hides it. That foot rises and falls in each panel. Across the hold the marked foot averages 0.463 units above the floor for orange, 0.298 for teal and 0.275 for purple. Other legs remain available for support. Orange turns and misses the target within this clip.
 
 **First edited decision.** The neuron output changed from 6.48 to 24.62. The largest motor change was at ankle 4. Its command was +0.14 in teal, -0.82 in purple and -0.79 in orange. This motor changed most on 4 of 128 starts.
+
+**After release.** Orange and purple look similar at release. The orange tip rises from 0.629 to 0.699, while purple’s drops from 0.603 to 0.223. The teal tip is at 0.315 at the second instant.
 
 **Time to goal** · teal 2.65 s · purple 4.45 s · orange no arrival by 6.20 s
 
@@ -255,6 +273,8 @@ Watch the peaks inside the shaded band. The trace tracks the **lowest** part of 
 
 **First edited decision.** The neuron output changed from 0.00 to 8.33. The largest motor change was at hip 1. Its command was +0.71 in teal, +0.01 in purple and +0.81 in orange. This motor changed most on 62 of 128 starts.
 
+**After release.** The lowest orange surface moves from −0.023 to 0.173. A negative value means slight overlap with the simulated floor. Purple is higher at the later instant (0.250).
+
 **Time to goal** · teal no arrival by 6.20 s · purple 4.00 s · orange 3.10 s
 
 [![L2 U182 · Peak clearance. Original, matched random change and held neuron on the same Ant start.](docs/ant-spring.gif)](https://burnycoder.github.io/reinforcement-learning-locomotion-neuron-interpretability/ant-spring.mp4)
@@ -268,6 +288,8 @@ Watch the peaks inside the shaded band. The trace tracks the **lowest** part of 
 The bodies rock as the legs move. A line would jump from zero to one if the torso tipped far enough that its up axis pointed below horizontal. All three traces overlap at zero here. No robot flips in this example. The negative mean below the example reflects other starts where the original spent more time inverted.
 
 **First edited decision.** The neuron output changed from 0.00 to 2.60. The largest motor change was at hip 4. Its command was +0.25 in teal, +0.08 in purple and +0.42 in orange. This motor changed most on 72 of 128 starts.
+
+**After release.** All three bodies remain right side up at both snapshots. The tilted legs do not indicate a flip.
 
 **Time to goal** · teal 3.25 s · purple 3.10 s · orange 3.50 s
 
@@ -303,6 +325,33 @@ We chose each film for a movement close to the median. The motor commands can st
 ![Most changed motor at the first edited decision across starts. Outlines mark the motor in each film.](docs/film-commands.svg)
 
 Each number counts starts on which that motor had the largest absolute command change between the held and original controllers. Each start counts once per row. Orange outlines mark the motor in the filmed trial. Darker cells mean more starts. The counts do not measure the size of the change. [Calculation and checks](docs/video-evidence.md#what-changed-inside-the-controller)
+
+### What happens when the edit ends?
+
+Each entry compares orange with teal on the same starts. Release and Later give mean orange minus teal, at release and a quarter-second later in the main test. A negative gap means lower, less forward, farther right or more clockwise for the corresponding measurement. Height and travel use simulator units. Inversion uses percentage points (pp). Change is the later gap minus the gap at release.
+
+[![Each dot is a paired start. Gold marks the hip reversal and leftward path shown in the films.](docs/film-release.svg)](https://burnycoder.github.io/reinforcement-learning-locomotion-neuron-interpretability/film-release.svg)
+
+The green area on the left marks starts where the orange hip angle went from smaller than teal’s to larger. On the right it marks an increase in orange’s leftward position relative to teal. The filmed hip is inside the shaded region. The filmed leftward shift is outside it. We chose these two contrasts after inspecting the recordings. [Open the chart and select a dot to replay its start.](https://burnycoder.github.io/reinforcement-learning-locomotion-neuron-interpretability/film-release.svg)
+
+| Neuron and measure | Pairs | Release | Later | Change | 95% interval |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| L1 U229 · Torso height | 127/128 | −0.213 | −0.087 | +0.126 | +0.102 to +0.149 |
+| L2 U104 · Hip 1 angle | 127/128 | −47.0° | +6.4° | +53.5° | +49.4° to +57.6° |
+| L1 U3 · Forward travel | 128/128 | −5.984 | −6.559 | −0.575 | −0.622 to −0.526 |
+| L2 U250 · Torso tilt | 127/128 | +16.0° | +12.1° | −3.9° | −6.9° to −0.9° |
+| L2 U41 · Leftward travel | 127/128 | +1.434 | +1.564 | +0.131 | +0.095 to +0.166 |
+| L3 U34 · Turn since hold began | 128/128 | +55.5° | +39.2° | −16.3° | −18.9° to −13.7° |
+| L0 U217 · Leftward travel | 128/128 | −0.958 | −1.030 | −0.072 | −0.110 to −0.035 |
+| L1 U165 · Foot 1 height | 127/128 | +0.133 | +0.206 | +0.072 | +0.002 to +0.142 |
+| L2 U182 · Lowest surface | 127/128 | +0.016 | +0.004 | −0.012 | −0.043 to +0.020 |
+| L0 U21 · Inverted | 127/128 | −3.15 pp | −3.15 pp | 0 | No variation |
+
+The average hip angle difference changes sign, while the forward distance gap grows. Once the hold ends, the same controller sees different poses, speeds and distances to the goal. These two frames cannot tell us how long a difference lasts or what caused it to persist.
+
+Only pairs recorded at both times enter either column. A frozen arrival frame supplies no later observation. The intervals use 10,000 paired bootstrap resamples and describe each change separately. The comparison was chosen after viewing the films. It leaves the original tests and ranking unchanged.
+
+[How the snapshots were measured](docs/video-evidence.md#what-happens-after-release)
 
 ### How typical was the ending?
 

@@ -11,6 +11,7 @@ from sustained.design import HOLD, WARM
 
 from .film_signals import first_command
 from .hold_gallery import SITE
+from .release_notes import caption as after_release
 
 
 def foot_cases(bearings, slot):
@@ -156,4 +157,6 @@ def describe_clip(row):
     ]
     if "signals" in clip:
         story += "\n\n" + first_command(clip["signals"])
+    if "release" in clip:
+        story += "\n\n" + after_release(clip)
     return story + "\n\n**Time to goal** · " + " · ".join(results)

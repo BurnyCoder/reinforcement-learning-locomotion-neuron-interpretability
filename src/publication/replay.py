@@ -19,7 +19,9 @@ from locomotion.runtime import log
 from sustained.design import FREE, HOLD, WARM
 
 from .clip_notes import seconds
+from .film_release import AFTER
 from .holds import unit
+from .release_notes import LABELS
 from .steering_gallery import ordered
 
 SCALE = 1000
@@ -119,6 +121,7 @@ def make_index(rows, env):
         "dt": dt,
         "warm": WARM,
         "release": WARM + HOLD,
+        "after": AFTER,
         "limit": WARM + HOLD + FREE,
         "torso": float(env.model.geom_size[1, 0]),
         "limb": float(env.model.geom_size[2, 0]),
@@ -135,6 +138,8 @@ def make_index(rows, env):
                 "section": r["source"],
                 "slot": r["slot"],
                 "start": r["clip"]["start"],
+                "coordinate": LABELS[r["name"]],
+                "snapshots": {p: r["clip"]["release"][p] for p in PHASES},
                 "replicate": [],
                 "bearings": [],
             }

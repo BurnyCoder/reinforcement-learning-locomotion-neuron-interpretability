@@ -74,6 +74,7 @@ def read_posture(root):
             result.setdefault("audit", {})[phase] = record
     if (root / "movies.json").is_file():
         from .film_arrivals import first_hits
+        from .film_release import attach as attach_release
         from .film_signals import attach
         from .posture_film import validate_clips
 
@@ -82,6 +83,7 @@ def read_posture(root):
         result["movies"] = validate_clips(root, result["replicate"])
         result["timing"] = first_hits(root, result["replicate"], result["movies"])
         attach(result)
+        attach_release(root, result)
         if (root / "highlights.json").exists():
             from .highlights import validate
 

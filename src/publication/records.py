@@ -348,9 +348,22 @@ def notebooks(base, data):
         insert(notebook / "ant-posture/experiment.md", "\n\n".join([intro, *r.md[1:]]))
         lessons.append("- [Ant posture and leg motion](ant-posture/learnings.md)")
     if holds and holds.get("movies") and holds.get("bearings"):
-        from .steering_gallery import gallery
+        from .steering_gallery import gallery, ordered
 
         newer = posture if posture and posture.get("movies") and posture.get("bearings") else None
+        if newer and all("release" in c for c in holds["movies"] + newer["movies"]):
+            from .release_notes import paper as compare_release
+
+            r = Results()
+            compare_release(r, ordered(holds, newer), "../../../docs")
+            intro = (
+                "# What happens after the Ant edit ends?\n\n"
+                "[Video guide](../../../README.md#how-to-watch-the-ant-clips) · [Path records](../../../results/ant-hold/replicate/) · "
+                "[Posture records](../../../results/ant-posture/replicate/) · [Independent check](../../reviews/38-ant-release.md) · "
+                "[Lessons](learnings.md)"
+            )
+            insert(notebook / "film-release/experiment.md", "\n\n".join([intro, *r.md[1:]]))
+            lessons.append("- [Ant poses after release](film-release/learnings.md)")
         insert(
             base / "README.md",
             gallery(
