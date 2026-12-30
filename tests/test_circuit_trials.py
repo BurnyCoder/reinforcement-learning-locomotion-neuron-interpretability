@@ -1,12 +1,12 @@
 """Confirm that a suffix retains the recipient clock and that changes invalidate the lock."""
 
-from types import SimpleNamespace
 import hashlib
+from types import SimpleNamespace
 
 import numpy as np
 import pytest
 
-from ars_circuit.evaluation import run, paired
+from ars_circuit.evaluation import paired, run
 from ars_circuit.registry import digest, seed_check, verify_files
 
 
