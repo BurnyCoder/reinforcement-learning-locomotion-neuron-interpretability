@@ -10,6 +10,45 @@ from locomotion.runtime import read
 from .circuit_movie import choose, paths, verified
 
 
+def turns(positions):
+    """Last recorded pose before a reversal. Ignore pauses until motion resumes."""
+    dx = np.diff(positions)
+    if not np.isfinite(dx).all():
+        raise ValueError("Invalid recorded MountainCar position")
+    moving = np.flatnonzero(dx)
+    right = dx[moving] > 0
+    return moving[1:][right[1:] != right[:-1]].tolist()
+
+
+def describe_turns(m, tracks):
+    """Check that the pictured cars descend toward the low point before moving uphill."""
+    # Gym 0.21 draws h(x) = .45 sin(3x) + .55 with a minimum at -pi/6.
+    # https://github.com/openai/gym/blob/v0.21.0/gym/envs/classic_control/continuous_mountain_car.py
+    bottom = -np.pi / 6
+    x = [p["states"][:, 0] for p in tracks]
+    if not all(q[0] == m["initial"][0] < bottom < q.max() for q in x):
+        raise ValueError("Revisit the opening slope of the four-car example")
+    (crossing,) = {int(np.flatnonzero(q >= bottom)[0]) for q in x}
+    if not all(np.all(np.diff(q[: crossing + 1]) > 0) for q in x):
+        raise ValueError("The opening direction changed")
+    marks = [turns(q) for q in x]
+    a, b, c, d = map(len, marks)
+    if not (a == b == c >= 2 and d > a):
+        raise ValueError("Revisit the description of the return trips")
+    peaks = [float(q[t[0]]) for q, t in zip(x, marks, strict=True)]
+    lows = [float(q[t[1]]) for q, t in zip(x, marks, strict=True)]
+    if not (max(peaks[:3]) < peaks[3] < 0 and lows[3] > lows[2]):
+        raise ValueError("Wrong order of the illustrated turning points")
+    m.update(turns=marks, crossed=crossing)
+    return (
+        f"On its first swing the lower-right car gets farthest to the right. "
+        f"It turns back at position {peaks[3]:+.3f}, compared with {peaks[2]:+.3f} for purple. "
+        f"On the return it only gets back to {lows[3]:+.3f}, while purple reaches {lows[2]:+.3f}. "
+        f"The lower-right car reverses direction {d} times before finishing. "
+        f"Each other car reverses {a} times. These counts describe the filmed visit."
+    )
+
+
 def pack(panel):
     """Three little-endian floats per action. The last pose has only position and velocity."""
     states, actions = panel["states"], panel["commands"]
@@ -72,7 +111,12 @@ def export(root, folder):
         tracks = []
         for panel in paths(root, key, trial, item):
             tracks.append(
-                {"offset": len(binary) // 4, "n": len(panel["commands"]), "hit": panel["hit"]}
+                {
+                    "offset": len(binary) // 4,
+                    "n": len(panel["commands"]),
+                    "hit": panel["hit"],
+                    "turns": turns(panel["states"][:, 0]),
+                }
             )
             binary.extend(pack(panel))
         result["cases"].append({**item, "tracks": tracks})

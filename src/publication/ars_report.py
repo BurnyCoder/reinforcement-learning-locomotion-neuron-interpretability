@@ -137,6 +137,7 @@ def explain_controls(r, d, assets):
         r.md.append(f"[![{caption}]({assets}/{m['name']}.png)]({SITE}ars-replay.html)")
         r.md.append(caption)
         r.typ.append(f'#figure(image("../docs/{m["name"]}.png",width:94%),caption:[{caption}])')
+        r.text(m["swing_note"])
         r.text(
             f"The example was chosen by the median difference in delay across {m['visits']} visits. "
             f"The delay was greater for the smaller controller on {m['positive']} visits, "
@@ -396,7 +397,7 @@ def describe(r, d, assets="../docs"):
 def film_record(root, d):
     """Tie each caption to its source trajectory, including the observation at the chosen still."""
     from .circuit_movie import choose, paths, visits
-    from .circuit_replay import summary
+    from .circuit_replay import describe_turns, summary
 
     m = read(root / "movie.json")
     folder = root.parent.parent / "docs"
@@ -420,6 +421,7 @@ def film_record(root, d):
     ):
         raise ValueError("Explanation and film disagree")
     m["velocity_at_still"] = float(tracks[3]["states"][m["still"], 1])
+    m["swing_note"] = describe_turns(m, tracks)
     m["push_at_still"] = float(tracks[3]["commands"][m["still"]])
     if not (m["velocity_at_still"] < 0 < m["push_at_still"] and m["initial"][1] > 0):
         raise ValueError("The direction of motion requires a new explanation")
@@ -448,12 +450,15 @@ def preview(d):
         "On the right we set the response of neuron 8 in the top row, or its fitted velocity rule in the bottom row, "
         "to zero for the rest of the trip. The purple car here is the "
         "unchanged three-rule model.\n\n"
-        f"**Watch the push bar and the slope.** All four cars start partway through the same climb, "
-        f"moving right at {m['initial'][1]:+.4f}. At the first decision the edit changes the original push from "
+        f"**Watch the push bar and the slope.** All four cars start just left of the valley floor, "
+        f"rolling downhill to the right at {m['initial'][1]:+.4f}. They pass the bottom on decision {m['crossed']}. "
+        f"At the first decision the edit changes the original push from "
         f"{a:+.3f} to {b:+.3f} and the smaller model’s push from {u:+.3f} to {v:+.3f}. "
         "A stronger push to the right on this pass does not guarantee an earlier finish.\n\n"
         f"[![Four cars on the same hill. At decision {right}, only the car with the velocity rule silenced "
         f"is still moving.](docs/{name}.gif)]({movie})\n\n"
+        f"**Follow the two bottom cars.** Position increases to the right. {m['swing_note']} "
+        "Use **Jump to a turnaround** in the replay to compare them.\n\n"
         f"**Pause at {m['still'] / (m['fps'] / 2):.2f} seconds** (decision {m['still']}). "
         f"The original cars reached the flag in {left} and {right} decisions. The lower-left car took {small}. "
         f"The lower-right car is rolling left at {m['velocity_at_still']:+.4f} even as its next push points right "

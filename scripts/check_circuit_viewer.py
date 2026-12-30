@@ -23,6 +23,14 @@ def verify(url):
         assert int(page.locator("#pick").input_value()) == data["selected"]
         for cmd, panel in zip(movie["commands"], page.locator(".tile").all(), strict=True):
             assert f"{cmd:+.3f}" in panel.inner_text()
+        # Compare every filmed jump with the indexed pose. Moving away clears the selection.
+        for car, track in enumerate(data["cases"][data["selected"]]["tracks"]):
+            for step in track["turns"]:
+                page.select_option("#turn", f"{car}/{step}")
+                assert int(page.locator("#track").input_value()) == step
+                assert page.locator("#turn").input_value() == f"{car}/{step}"
+        page.locator("#rewind").click()
+        assert page.locator("#turn").input_value() == ""
         # The link between the two visits must be reversible.
         page.locator("#other").click()
         assert int(page.locator("#pick").input_value()) == data["selected"] ^ 1
@@ -60,9 +68,18 @@ def verify(url):
         # The displayed action is always the next one, never an action after arrival.
         assert page.evaluate("""() => meta.cases.every((a,k)=>{
           selected=k;
-          return a.tracks.every((tr,i)=>frame(i,tr.n).u===null &&
+          return a.tracks.every((tr,i)=>{
+            const reversals=[];
+            let last=0;
+            for(let t=0;t<tr.n;t++){
+              const dir=Math.sign(frame(i,t+1).x-frame(i,t).x);
+              if(dir && last && dir!==last)reversals.push(t);
+              if(dir)last=dir;
+            }
+            return reversals.join()===tr.turns.join() && frame(i,tr.n).u===null &&
             (frame(i,tr.n).stop==="Arrived")===tr.hit &&
-            frame(i,0).x===frame(0,0).x && frame(i,0).v===frame(0,0).v);
+            frame(i,0).x===frame(0,0).x && frame(i,0).v===frame(0,0).v;
+          });
         })""")
         assert not errors, errors
         print("Verified", data["visits"], "four-car comparisons, six widths and linked controls")
