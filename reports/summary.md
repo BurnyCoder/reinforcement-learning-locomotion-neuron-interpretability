@@ -1281,7 +1281,7 @@ For the full remaining trip, paired changes in mean x speed from the original we
 
 Changes in remaining decisions relative to the original, with paired 95% intervals, were swap +0 (+0 to +0), held zero +0 (+0 to +0), held mean +0 (+0 to +0). A short trip can also reflect an early fall. The fraction with any activation outside that layer’s discovery ranges was 1.95% for a swap and 93.75% for a matched random perturbation.
 
-[BipedalWalker](https://huggingface.co/sb3/ppo-BipedalWalker-v3/tree/6f273ce3c816ae9331520c2eb2590e486f2bf7a3) · Rules fitted
+[BipedalWalker](https://huggingface.co/sb3/ppo-BipedalWalker-v3/tree/6f273ce3c816ae9331520c2eb2590e486f2bf7a3) · Inputs frozen
 
 ## BipedalWalker
 
@@ -1306,6 +1306,10 @@ The offline trajectory audit covered 525,783 commands across the following phase
 In the intact pilot, 21.82% of motor values were exactly at a command limit. The maximum discrepancy from computing the output constraint in double precision was 0.
 
 Discovery yielded 128 varying and 0 constant responses. All retain individual records.
+
+Qwen provided 256 descriptions with all required fields in 256 requests, including the control panel. 76 exceeded the word limit. No entry is filtered on length.
+
+Gemma failed calibration. Accuracy was 52.3% for a known rule, 50.8% for its reversal and 53.1% without a description.
 
 ## Sustained MountainCar comparisons
 
