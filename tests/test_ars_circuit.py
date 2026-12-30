@@ -28,21 +28,21 @@ def toy():
     actor = tiny_actor()
     x = np.random.default_rng(42).normal(size=(120, 2))
     t = [actor.trace(row) for row in x]
-    sample = dict(
-        obs=x,
-        start=np.arange(120) // 6,
-        h0=np.stack([r.hidden[0] for r in t]),
-        raw=np.stack([r.raw for r in t]),
-        action=np.stack([r.action for r in t]),
-    )
+    sample = {
+        "obs": x,
+        "start": np.arange(120) // 6,
+        "h0": np.stack([r.hidden[0] for r in t]),
+        "raw": np.stack([r.raw for r in t]),
+        "action": np.stack([r.action for r in t]),
+    }
     rules = [
-        dict(
-            family="affine",
-            terms=[["x", 0], ["x", 1]],
-            coef=[i / 10, i / 11, -i / 9],
-            nodes=11,
-            scalars=3,
-        )
+        {
+            "family": "affine",
+            "terms": [["x", 0], ["x", 1]],
+            "coef": [i / 10, i / 11, -i / 9],
+            "nodes": 11,
+            "scalars": 3,
+        }
         for i in range(1, 11)
     ]
     return actor, sample, rules
@@ -135,10 +135,10 @@ def test_off_diagonals_not_ordinary_independent_intervals():
 
 
 def test_candidate_choice_and_failures():
-    size = dict(original=0, total=6)
+    size = {"original": 0, "total": 6}
 
     def row(failed, error, scalars):
-        return dict(failed=failed, error={"mean": error}, cost={**size, "total": scalars})
+        return {"failed": failed, "error": {"mean": error}, "cost": {**size, "total": scalars}}
 
     records = {
         "partial-01": row([], 0.01, 20),
@@ -157,7 +157,14 @@ def test_candidate_choice_and_failures():
 
 def test_repeated_recipients_do_not_count_as_extra_starts():
     rows = [
-        dict(hit=True, steps=110, score=89.0, error=0.004, projection=[0.0, 0.5], delay=[3, 7])
+        {
+            "hit": True,
+            "steps": 110,
+            "score": 89.0,
+            "error": 0.004,
+            "projection": [0.0, 0.5],
+            "delay": [3, 7],
+        }
         for _ in range(128)
     ]
     rows[0] = {**rows[0], "projection": [], "delay": []}
