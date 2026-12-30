@@ -1,0 +1,50 @@
+{
+  "request": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "A one-legged hopper moves along the x axis. Height is vertical. The horizontal and vertical velocities are vx and vz. The body tilt and the three joint angles are in radians. Rates are angular velocities. The velocity and rate fields are clipped. Compare named fields directly.\nheight=1.31991 body_tilt=-0.05348 thigh=-0.24962 leg=-0.15377 foot=-0.25008 vx=0.39769 vz=0.91678 tilt_rate=-0.92626 thigh_rate=-0.47621 leg_rate=-0.80462 foot_rate=-1.30685 response=0\nheight=1.23838 body_tilt=0.06341 thigh=-0.36976 leg=-0.05714 foot=-0.09035 vx=0.81184 vz=1.46537 tilt_rate=-1.24014 thigh_rate=-0.27456 leg_rate=-1.71210 foot_rate=-5.64472 response=0\nheight=1.24708 body_tilt=0.07872 thigh=-0.40965 leg=-0.06010 foot=-0.23182 vx=1.27314 vz=2.42467 tilt_rate=-1.68961 thigh_rate=-0.07798 leg_rate=-2.23876 foot_rate=-9.09081 response=0\nheight=1.20361 body_tilt=0.10252 thigh=-0.47641 leg=-0.05130 foot=-0.13805 vx=1.35052 vz=2.29112 tilt_rate=-1.57232 thigh_rate=-0.10591 leg_rate=-2.00526 foot_rate=-9.28633 response=0\nheight=1.16636 body_tilt=-0.02354 thigh=-0.33965 leg=0.00285 foot=0.06030 vx=1.72857 vz=0.95628 tilt_rate=1.21263 thigh_rate=0.10771 leg_rate=-0.03132 foot_rate=-3.05010 response=0\nheight=1.21988 body_tilt=0.06233 thigh=-0.29383 leg=-0.00287 foot=-0.04432 vx=1.70515 vz=1.28009 tilt_rate=2.25333 thigh_rate=1.55168 leg_rate=-0.47609 foot_rate=-1.81794 response=0\nheight=1.18784 body_tilt=0.11373 thigh=-0.47279 leg=-0.03822 foot=-0.07207 vx=1.40394 vz=2.14089 tilt_rate=-1.27429 thigh_rate=-0.19293 leg_rate=-1.83962 foot_rate=-8.54556 response=0\nheight=1.45958 body_tilt=-0.01098 thigh=-0.29512 leg=-0.16863 foot=0.74651 vx=1.46878 vz=-0.54375 tilt_rate=-0.89382 thigh_rate=-0.18390 leg_rate=0.36986 foot_rate=1.12039 response=0\nheight=1.17617 body_tilt=0.09220 thigh=-0.40933 leg=-0.00519 foot=0.01953 vx=1.74119 vz=1.81864 tilt_rate=0.88300 thigh_rate=0.52579 leg_rate=-0.73921 foot_rate=-5.64921 response=0\nheight=1.14028 body_tilt=0.00947 thigh=-0.36296 leg=0.00276 foot=0.18341 vx=1.80885 vz=0.43293 tilt_rate=0.23405 thigh_rate=-1.01769 leg_rate=-0.01148 foot_rate=-5.81259 response=0\nheight=1.32996 body_tilt=0.00159 thigh=-0.39856 leg=-0.13656 foot=-0.53304 vx=1.04975 vz=2.19789 tilt_rate=-2.57936 thigh_rate=-0.38593 leg_rate=-2.50216 foot_rate=-8.72271 response=0\nheight=1.38492 body_tilt=-0.06999 thigh=-0.33124 leg=-0.20410 foot=-0.60863 vx=1.10502 vz=1.07199 tilt_rate=-1.27438 thigh_rate=-0.54522 leg_rate=-1.02013 foot_rate=-1.40050 response=0\nThe last column is one hidden response. Give a short physical rule for when it is larger or smaller. Use the actual field names and signs. Give exceptions and a prediction for a new observation. State 'no discernible pattern' when appropriate. Avoid causal claims and references to row numbers. Use at most 60 words total. State uncertainty about weak patterns. Return a JSON object with three short strings named rule, exceptions and prediction."
+      }
+    ],
+    "model": "ant-qwen",
+    "format": {
+      "type": "object",
+      "properties": {
+        "rule": {
+          "type": "string",
+          "minLength": 1
+        },
+        "exceptions": {
+          "type": "string",
+          "minLength": 1
+        },
+        "prediction": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "rule",
+        "exceptions",
+        "prediction"
+      ],
+      "additionalProperties": false
+    },
+    "stream": true,
+    "think": false,
+    "keep_alive": "5m",
+    "options": {
+      "temperature": 0,
+      "seed": 20261229,
+      "num_ctx": 8192,
+      "num_predict": 256
+    }
+  },
+  "text": "{\n\"exceptions\": \"High foot rates often exceed body tilt rates, but low foot rates occur with moderate tilts. Vertical velocity direction reverses without consistent joint rate correlation.\",\n\"prediction\": \"When foot_rate is negative and large, thigh_rate typically follows suit, but leg_rate may remain near zero if foot_rate is extreme.\",\n\"rule\": \"Negative foot_rate correlates with negative thigh_rate and negative body_tilt_rate, while positive foot_rate often pairs with positive thigh_rate and positive body_tilt_rate.\"\n}",
+  "finish": "stop",
+  "usage": {
+    "prompt_tokens": 1464,
+    "completion_tokens": 109
+  },
+  "seconds": 4.764999999999418
+}

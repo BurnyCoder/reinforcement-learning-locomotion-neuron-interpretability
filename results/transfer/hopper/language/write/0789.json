@@ -1,0 +1,50 @@
+{
+  "request": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "A one-legged hopper moves along the x axis. Height is vertical. The horizontal and vertical velocities are vx and vz. The body tilt and the three joint angles are in radians. Rates are angular velocities. The velocity and rate fields are clipped. Compare named fields directly.\nheight=1.17967 body_tilt=0.11711 thigh=-0.47046 leg=-0.03096 foot=-0.03453 vx=1.42927 vz=2.03643 tilt_rate=-1.05960 thigh_rate=-0.21482 leg_rate=-1.69140 foot_rate=-8.12540 response=0\nheight=1.40916 body_tilt=-0.08773 thigh=-0.41011 leg=-0.21640 foot=-0.74188 vx=1.29267 vz=1.51459 tilt_rate=-1.23911 thigh_rate=-0.17476 leg_rate=-0.98929 foot_rate=-1.00194 response=0\nheight=1.31814 body_tilt=-0.05212 thigh=-0.25292 leg=-0.15200 foot=-0.24562 vx=0.39716 vz=0.90814 tilt_rate=-0.93270 thigh_rate=-0.47544 leg_rate=-0.82735 foot_rate=-1.37476 response=0\nheight=1.41455 body_tilt=-0.03486 thigh=-0.31810 leg=-0.18709 foot=-0.33148 vx=1.52675 vz=0.08307 tilt_rate=1.39599 thigh_rate=0.79384 leg_rate=0.97304 foot_rate=6.65109 response=0\nheight=1.16227 body_tilt=-0.03011 thigh=-0.33814 leg=0.00298 foot=0.07896 vx=1.74293 vz=0.73690 tilt_rate=0.88198 thigh_rate=-0.26490 leg_rate=-0.01972 foot_rate=-3.58037 response=0\nheight=1.33254 body_tilt=0.01441 thigh=-0.27944 leg=-0.07591 foot=0.58715 vx=1.40210 vz=-1.35551 tilt_rate=0.48415 thigh_rate=0.05619 leg_rate=1.47940 foot_rate=1.95269 response=0\nheight=1.46313 body_tilt=-0.03394 thigh=-0.27543 leg=-0.14519 foot=0.63720 vx=1.63846 vz=-0.94010 tilt_rate=0.39690 thigh_rate=0.59187 leg_rate=1.52674 foot_rate=0.17778 response=0\nheight=1.34734 body_tilt=0.00261 thigh=-0.26912 leg=-0.06361 foot=0.57807 vx=1.44928 vz=-1.41281 tilt_rate=0.61652 thigh_rate=0.25013 leg_rate=1.76713 foot_rate=2.23212 response=0\nheight=1.30029 body_tilt=0.04359 thigh=-0.38137 leg=-0.02217 foot=0.60609 vx=1.14150 vz=-1.19691 tilt_rate=0.34639 thigh_rate=-0.19250 leg_rate=1.42297 foot_rate=5.56597 response=0\nheight=1.13425 body_tilt=0.04862 thigh=-0.41452 leg=0.00244 foot=0.15317 vx=1.88235 vz=1.20009 tilt_rate=1.25825 thigh_rate=0.05782 leg_rate=-0.04669 foot_rate=-4.36613 response=0\nheight=1.26337 body_tilt=0.09024 thigh=-0.27230 leg=-0.04191 foot=-0.14024 vx=1.18210 vz=1.33068 tilt_rate=-1.17267 thigh_rate=-0.66187 leg_rate=-1.91015 foot_rate=-4.67456 response=0\nheight=1.46526 body_tilt=0.02152 thigh=-0.29390 leg=-0.15204 foot=0.61623 vx=1.40205 vz=-0.41854 tilt_rate=-1.20524 thigh_rate=-0.13857 leg_rate=-0.61019 foot_rate=6.28907 response=0\nThe last column is one hidden response. Give a short physical rule for when it is larger or smaller. Use the actual field names and signs. Give exceptions and a prediction for a new observation. State 'no discernible pattern' when appropriate. Avoid causal claims and references to row numbers. Use at most 60 words total. State uncertainty about weak patterns. Return a JSON object with three short strings named rule, exceptions and prediction."
+      }
+    ],
+    "model": "ant-qwen",
+    "format": {
+      "type": "object",
+      "properties": {
+        "rule": {
+          "type": "string",
+          "minLength": 1
+        },
+        "exceptions": {
+          "type": "string",
+          "minLength": 1
+        },
+        "prediction": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "rule",
+        "exceptions",
+        "prediction"
+      ],
+      "additionalProperties": false
+    },
+    "stream": true,
+    "think": false,
+    "keep_alive": "5m",
+    "options": {
+      "temperature": 0,
+      "seed": 20261229,
+      "num_ctx": 8192,
+      "num_predict": 256
+    }
+  },
+  "text": "{\n\"exceptions\": \"High foot rates occur when foot angle is positive; low rates occur when foot angle is negative.\",\n\"prediction\": \"When foot angle is positive, foot_rate will be large positive; when negative, large negative.\",\n\"rule\": \"foot_rate magnitude correlates with foot angle sign: positive angle yields positive rate, negative angle yields negative rate.\"\n}",
+  "finish": "stop",
+  "usage": {
+    "prompt_tokens": 1464,
+    "completion_tokens": 79
+  },
+  "seconds": 3.6090000000040163
+}

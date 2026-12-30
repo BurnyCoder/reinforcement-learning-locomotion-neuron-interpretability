@@ -1,0 +1,50 @@
+{
+  "request": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "A one-legged hopper moves along the x axis. Height is vertical. The horizontal and vertical velocities are vx and vz. The body tilt and the three joint angles are in radians. Rates are angular velocities. The velocity and rate fields are clipped. Compare named fields directly.\nheight=1.41704 body_tilt=-0.05349 thigh=-0.32422 leg=-0.19608 foot=-0.40553 vx=1.48238 vz=0.25818 tilt_rate=1.19108 thigh_rate=0.71391 leg_rate=0.81898 foot_rate=5.64109 response=0\nheight=1.29169 body_tilt=0.00767 thigh=-0.38691 leg=-0.12849 foot=-0.30130 vx=0.67721 vz=1.43299 tilt_rate=-1.61333 thigh_rate=-0.22973 leg_rate=-1.81171 foot_rate=-5.47775 response=0\nheight=1.24751 body_tilt=0.00175 thigh=-0.00206 leg=-0.00476 foot=-0.00480 vx=0.00161 vz=0.00454 tilt_rate=0.00494 thigh_rate=-0.00424 leg_rate=0.00387 foot_rate=-0.00382 response=0\nheight=1.20381 body_tilt=-0.01161 thigh=-0.25072 leg=0.00495 foot=0.58520 vx=2.14155 vz=-1.40900 tilt_rate=-0.25916 thigh_rate=-1.36055 leg_rate=-0.12431 foot_rate=-9.77976 response=0\nheight=1.25334 body_tilt=0.00375 thigh=0.00148 leg=-0.00330 foot=-0.00121 vx=-0.00375 vz=0.00372 tilt_rate=0.00190 thigh_rate=0.00410 leg_rate=0.00495 foot_rate=0.00104 response=0\nheight=1.21046 body_tilt=0.09801 thigh=-0.41442 leg=-0.02961 foot=-0.10533 vx=1.48483 vz=2.22493 tilt_rate=-0.73386 thigh_rate=0.05109 leg_rate=-1.75407 foot_rate=-7.76048 response=0\nheight=1.23877 body_tilt=0.05820 thigh=-0.30499 leg=0.00752 foot=0.72307 vx=1.38810 vz=-1.83159 tilt_rate=0.26400 thigh_rate=-0.29350 leg_rate=1.42819 foot_rate=2.47289 response=0\nheight=1.13700 body_tilt=0.01909 thigh=-0.38322 leg=0.00272 foot=0.16550 vx=1.81412 vz=0.75730 tilt_rate=0.62227 thigh_rate=-0.61817 leg_rate=-0.02641 foot_rate=-4.84246 response=0\nheight=1.25995 body_tilt=0.04187 thigh=-0.37797 leg=-0.08714 foot=-0.17673 vx=0.72726 vz=1.55971 tilt_rate=-1.45148 thigh_rate=-0.17880 leg_rate=-1.80573 foot_rate=-5.99131 response=0\nheight=1.43956 body_tilt=-0.02615 thigh=-0.28247 leg=-0.12597 foot=0.50945 vx=1.56796 vz=-1.09161 tilt_rate=0.52122 thigh_rate=0.41395 leg_rate=1.53888 foot_rate=1.72195 response=0\nheight=1.26082 body_tilt=0.04365 thigh=-0.27880 leg=0.01005 foot=0.70077 vx=1.38560 vz=-1.83000 tilt_rate=0.30411 thigh_rate=-0.02546 leg_rate=1.28621 foot_rate=3.22549 response=0\nheight=1.19240 body_tilt=0.10483 thigh=-0.42223 leg=-0.01945 foot=-0.04540 vx=1.53387 vz=2.07455 tilt_rate=-0.33269 thigh_rate=0.09310 leg_rate=-1.45249 foot_rate=-7.13008 response=0\nThe last column is one hidden response. Give a short physical rule for when it is larger or smaller. Use the actual field names and signs. Give exceptions and a prediction for a new observation. State 'no discernible pattern' when appropriate. Avoid causal claims and references to row numbers. Use at most 60 words total. State uncertainty about weak patterns. Return a JSON object with three short strings named rule, exceptions and prediction."
+      }
+    ],
+    "model": "ant-qwen",
+    "format": {
+      "type": "object",
+      "properties": {
+        "rule": {
+          "type": "string",
+          "minLength": 1
+        },
+        "exceptions": {
+          "type": "string",
+          "minLength": 1
+        },
+        "prediction": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "rule",
+        "exceptions",
+        "prediction"
+      ],
+      "additionalProperties": false
+    },
+    "stream": true,
+    "think": false,
+    "keep_alive": "5m",
+    "options": {
+      "temperature": 0,
+      "seed": 20261229,
+      "num_ctx": 8192,
+      "num_predict": 256
+    }
+  },
+  "text": "{\n\"exceptions\": \"High foot rates occur when foot angle changes rapidly, often with large vertical velocities. Low rates appear near zero joint angles.\",\n\"prediction\": \"When foot angle is near zero and vertical velocity is high, foot rate will be large negative.\",\n\"rule\": \"Foot rate magnitude increases with rapid changes in foot angle and high vertical velocity; it is small when joint angles are near zero.\"\n}",
+  "finish": "stop",
+  "usage": {
+    "prompt_tokens": 1464,
+    "completion_tokens": 88
+  },
+  "seconds": 4.030999999995402
+}

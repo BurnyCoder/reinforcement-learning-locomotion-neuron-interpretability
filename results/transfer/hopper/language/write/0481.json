@@ -1,0 +1,50 @@
+{
+  "request": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "A one-legged hopper moves along the x axis. Height is vertical. The horizontal and vertical velocities are vx and vz. The body tilt and the three joint angles are in radians. Rates are angular velocities. The velocity and rate fields are clipped. Compare named fields directly.\nheight=1.51209 body_tilt=0.03515 thigh=-0.26469 leg=-0.16711 foot=0.36063 vx=1.44037 vz=-0.19610 tilt_rate=-1.16699 thigh_rate=-0.29251 leg_rate=-0.82293 foot_rate=9.66806 response=0\nheight=1.20460 body_tilt=0.10236 thigh=-0.47215 leg=-0.05167 foot=-0.13509 vx=1.33680 vz=2.26883 tilt_rate=-1.57197 thigh_rate=-0.12454 leg_rate=-2.00691 foot_rate=-9.18174 response=0\nheight=1.32352 body_tilt=-0.05725 thigh=-0.24338 leg=-0.15758 foot=-0.25524 vx=0.40078 vz=0.89883 tilt_rate=-0.87468 thigh_rate=-0.47398 leg_rate=-0.70873 foot_rate=-1.00003 response=0\nheight=1.18020 body_tilt=0.10337 thigh=-0.42066 leg=-0.01057 foot=-0.00496 vx=1.66269 vz=1.95556 tilt_rate=0.30215 thigh_rate=0.29239 leg_rate=-1.06507 foot_rate=-6.46699 response=0\nheight=1.17571 body_tilt=0.05479 thigh=-0.32801 leg=0.01453 foot=0.76158 vx=1.74384 vz=-1.64050 tilt_rate=0.19218 thigh_rate=-0.81743 leg_rate=-0.28803 foot_rate=-2.38438 response=0\nheight=1.17185 body_tilt=0.12101 thigh=-0.46449 leg=-0.02285 foot=0.00348 vx=1.46467 vz=1.92368 tilt_rate=-0.79190 thigh_rate=-0.21615 leg_rate=-1.52522 foot_rate=-7.61042 response=0\nheight=1.21017 body_tilt=-0.07182 thigh=-0.19161 leg=0.00108 foot=0.22620 vx=0.90050 vz=-0.15261 tilt_rate=0.64831 thigh_rate=-0.15791 leg_rate=-0.00474 foot_rate=0.45147 response=0\nheight=1.25109 body_tilt=0.09215 thigh=-0.24778 leg=-0.01940 foot=-0.08646 vx=1.49962 vz=1.02944 tilt_rate=0.78154 thigh_rate=0.34365 leg_rate=-1.11094 foot_rate=-1.91215 response=0\nheight=1.25652 body_tilt=0.00596 thigh=-0.24177 leg=0.01209 foot=0.79459 vx=1.32163 vz=-2.13122 tilt_rate=-0.85701 thigh_rate=-0.21421 leg_rate=-0.25302 foot_rate=-0.06172 response=0\nheight=1.15627 body_tilt=0.09628 thigh=-0.43155 leg=-0.00135 foot=0.06668 vx=1.82715 vz=1.73664 tilt_rate=1.17175 thigh_rate=0.55715 leg_rate=-0.48161 foot_rate=-5.48641 response=0\nheight=1.20946 body_tilt=-0.06714 thigh=-0.18189 leg=0.00098 foot=0.21279 vx=0.89420 vz=-0.13701 tilt_rate=0.65884 thigh_rate=-0.14434 leg_rate=-0.00460 foot_rate=0.52008 response=0\nheight=1.44045 body_tilt=0.01909 thigh=-0.25465 leg=-0.13620 foot=0.20029 vx=1.40615 vz=-0.47788 tilt_rate=0.13703 thigh_rate=0.15420 leg_rate=0.28725 foot_rate=8.86995 response=0\nThe last column is one hidden response. Give a short physical rule for when it is larger or smaller. Use the actual field names and signs. Give exceptions and a prediction for a new observation. State 'no discernible pattern' when appropriate. Avoid causal claims and references to row numbers. Use at most 60 words total. State uncertainty about weak patterns. Return a JSON object with three short strings named rule, exceptions and prediction."
+      }
+    ],
+    "model": "ant-qwen",
+    "format": {
+      "type": "object",
+      "properties": {
+        "rule": {
+          "type": "string",
+          "minLength": 1
+        },
+        "exceptions": {
+          "type": "string",
+          "minLength": 1
+        },
+        "prediction": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "rule",
+        "exceptions",
+        "prediction"
+      ],
+      "additionalProperties": false
+    },
+    "stream": true,
+    "think": false,
+    "keep_alive": "5m",
+    "options": {
+      "temperature": 0,
+      "seed": 20261229,
+      "num_ctx": 8192,
+      "num_predict": 256
+    }
+  },
+  "text": "{\n\"exceptions\": \"High foot rates often coincide with rapid vertical acceleration or large foot angles, suggesting a kinematic coupling rather than a direct causal rule.\",\n\"prediction\": \"When foot_rate is positive and large, response tends to be positive; when foot_rate is negative and large, response tends to be negative.\",\n\"rule\": \"Response magnitude correlates with the absolute value of foot_rate, likely reflecting the intensity of the foot's angular velocity relative to the body's current state.\"\n}",
+  "finish": "stop",
+  "usage": {
+    "prompt_tokens": 1464,
+    "completion_tokens": 103
+  },
+  "seconds": 4.422000000005937
+}

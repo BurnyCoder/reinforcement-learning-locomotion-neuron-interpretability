@@ -1,0 +1,50 @@
+{
+  "request": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "A one-legged hopper moves along the x axis. Height is vertical. The horizontal and vertical velocities are vx and vz. The body tilt and the three joint angles are in radians. Rates are angular velocities. The velocity and rate fields are clipped. Compare named fields directly.\nheight=1.13879 body_tilt=0.09238 thigh=-0.44251 leg=0.00127 foot=0.12478 vx=1.82461 vz=1.54578 tilt_rate=1.44258 thigh_rate=0.56338 leg_rate=-0.19237 foot_rate=-4.89063 response=2.86244\nheight=1.05595 body_tilt=0.16446 thigh=-0.54404 leg=0.00128 foot=0.31376 vx=1.76591 vz=1.08149 tilt_rate=0.71192 thigh_rate=-0.29189 leg_rate=-0.19649 foot_rate=-5.50268 response=4.1096\nheight=1.13202 body_tilt=0.12727 thigh=-0.47561 leg=-0.00231 foot=0.13955 vx=1.69384 vz=1.53967 tilt_rate=0.53658 thigh_rate=0.08577 leg_rate=-0.58477 foot_rate=-6.16017 response=3.07483\nheight=1.41908 body_tilt=-0.08218 thigh=-0.33434 leg=-0.21091 foot=-0.54301 vx=1.40920 vz=0.59645 tilt_rate=0.58594 thigh_rate=0.42562 leg_rate=0.46405 foot_rate=3.78726 response=-0.767952\nheight=1.40940 body_tilt=-0.05717 thigh=-0.33440 leg=-0.20345 foot=-0.43551 vx=1.47411 vz=0.30586 tilt_rate=1.10122 thigh_rate=0.61452 leg_rate=0.78903 foot_rate=5.11044 response=-0.705589\nheight=1.14085 body_tilt=0.12722 thigh=-0.46976 leg=-0.00471 foot=0.11471 vx=1.63157 vz=1.59181 tilt_rate=0.26799 thigh_rate=0.00301 leg_rate=-0.76453 foot_rate=-6.33877 response=2.88853\nheight=1.22528 body_tilt=-0.04433 thigh=-0.32399 leg=0.00594 foot=0.69546 vx=0.61075 vz=-1.52766 tilt_rate=-0.35372 thigh_rate=-0.41476 leg_rate=-0.11502 foot_rate=1.88596 response=-0.767952\nheight=1.41606 body_tilt=-0.07541 thigh=-0.32871 leg=-0.20870 foot=-0.50992 vx=1.42882 vz=0.48544 tilt_rate=0.75244 thigh_rate=0.45813 leg_rate=0.56911 foot_rate=4.18538 response=-0.767952\nheight=1.25645 body_tilt=0.04304 thigh=-0.27515 leg=0.01431 foot=0.70856 vx=1.35530 vz=-1.85557 tilt_rate=0.12530 thigh_rate=-0.01710 leg_rate=0.90373 foot_rate=3.31349 response=-0.705636\nheight=1.21585 body_tilt=-0.04880 thigh=-0.32511 leg=0.00508 foot=0.69877 vx=0.84450 vz=-1.29253 tilt_rate=-0.07424 thigh_rate=-0.64737 leg_rate=-0.09574 foot_rate=1.13196 response=-0.704695\nheight=1.22492 body_tilt=-0.04474 thigh=-0.32419 leg=0.00606 foot=0.69593 vx=0.60835 vz=-1.52842 tilt_rate=-0.35955 thigh_rate=-0.41900 leg_rate=-0.11880 foot_rate=1.86037 response=-0.767952\nheight=1.40918 body_tilt=-0.06225 thigh=-0.33766 leg=-0.20626 foot=-0.45975 vx=1.46431 vz=0.36191 tilt_rate=1.00213 thigh_rate=0.55747 leg_rate=0.73182 foot_rate=4.76407 response=-0.705411\nThe last column is one hidden response. Give a short physical rule for when it is larger or smaller. Use the actual field names and signs. Give exceptions and a prediction for a new observation. State 'no discernible pattern' when appropriate. Avoid causal claims and references to row numbers. Use at most 60 words total. State uncertainty about weak patterns. Return a JSON object with three short strings named rule, exceptions and prediction."
+      }
+    ],
+    "model": "ant-qwen",
+    "format": {
+      "type": "object",
+      "properties": {
+        "rule": {
+          "type": "string",
+          "minLength": 1
+        },
+        "exceptions": {
+          "type": "string",
+          "minLength": 1
+        },
+        "prediction": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "rule",
+        "exceptions",
+        "prediction"
+      ],
+      "additionalProperties": false
+    },
+    "stream": true,
+    "think": false,
+    "keep_alive": "5m",
+    "options": {
+      "temperature": 0,
+      "seed": 20261229,
+      "num_ctx": 8192,
+      "num_predict": 256
+    }
+  },
+  "text": "{\n\"exceptions\": \"High negative response occurs when foot angle is negative and leg angle is negative, suggesting a landing or impact phase. High positive response appears when foot angle is positive and leg angle is near zero, indicating a push-off or mid-air phase.\",\n\"prediction\": \"A new observation with positive foot angle and near-zero leg angle should yield a large positive response.\",\n\"rule\": \"Response is larger when foot angle is positive and leg angle is near zero (push-off). It is smaller (negative) when foot angle is negative and leg angle is negative (impact).\"\n}",
+  "finish": "stop",
+  "usage": {
+    "prompt_tokens": 1543,
+    "completion_tokens": 123
+  },
+  "seconds": 5.188000000001921
+}

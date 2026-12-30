@@ -1,0 +1,50 @@
+{
+  "request": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "A one-legged hopper moves along the x axis. Height is vertical. The horizontal and vertical velocities are vx and vz. The body tilt and the three joint angles are in radians. Rates are angular velocities. The velocity and rate fields are clipped. Compare named fields directly.\nheight=1.18797 body_tilt=0.09385 thigh=-0.40227 leg=-0.01083 foot=-0.01654 vx=1.64085 vz=1.93619 tilt_rate=0.42552 thigh_rate=0.37702 leg_rate=-1.03481 foot_rate=-6.12411 response=-0.306542\nheight=1.41518 body_tilt=-0.06063 thigh=-0.33202 leg=-0.20341 foot=-0.44819 vx=1.47825 vz=0.34634 tilt_rate=1.08021 thigh_rate=0.64855 leg_rate=0.75160 foot_rate=5.09480 response=-0.306542\nheight=1.24510 body_tilt=0.00486 thigh=-0.00285 leg=0.00364 foot=0.00050 vx=-0.00044 vz=0.00359 tilt_rate=0.00014 thigh_rate=0.00465 leg_rate=-0.00196 foot_rate=0.00172 response=5.13871\nheight=1.25232 body_tilt=0.00457 thigh=0.00405 leg=0.00419 foot=0.00402 vx=-0.00476 vz=-0.00404 tilt_rate=0.00157 thigh_rate=-0.00484 leg_rate=0.00211 foot_rate=0.00298 response=5.11745\nheight=1.38308 body_tilt=0.02205 thigh=-0.26468 leg=-0.11820 foot=0.41957 vx=1.33566 vz=-0.87698 tilt_rate=-0.07986 thigh_rate=-0.24131 leg_rate=0.36084 foot_rate=5.48193 response=-0.306542\nheight=1.28177 body_tilt=0.07556 thigh=-0.26185 leg=-0.06945 foot=-0.17936 vx=1.02691 vz=1.25506 tilt_rate=-1.80815 thigh_rate=-0.94184 leg_rate=-2.20224 foot_rate=-5.18027 response=-0.306542\nheight=1.24534 body_tilt=0.00222 thigh=0.00472 leg=0.00329 foot=0.00062 vx=-0.00451 vz=-0.00390 tilt_rate=0.00066 thigh_rate=-0.00004 leg_rate=0.00494 foot_rate=0.00406 response=5.13086\nheight=1.24924 body_tilt=0.00423 thigh=0.00288 leg=0.00388 foot=-0.00261 vx=-0.00022 vz=0.00377 tilt_rate=-0.00381 thigh_rate=0.00453 leg_rate=0.00236 foot_rate=0.00133 response=5.12974\nheight=1.41659 body_tilt=0.02178 thigh=-0.26559 leg=-0.13213 foot=0.21349 vx=1.38229 vz=-0.58331 tilt_rate=0.18368 thigh_rate=0.00275 leg_rate=0.38541 foot_rate=8.39972 response=-0.306542\nheight=1.38120 body_tilt=-0.06459 thigh=-0.43546 leg=-0.20218 foot=-0.74438 vx=1.22273 vz=1.80563 tilt_rate=-1.97022 thigh_rate=-0.31165 leg_rate=-1.63967 foot_rate=-4.24530 response=-0.306542\nheight=1.51546 body_tilt=0.01703 thigh=-0.28987 leg=-0.17684 foot=-0.15329 vx=1.78752 vz=0.21962 tilt_rate=1.63259 thigh_rate=1.68673 leg_rate=0.71333 foot_rate=10.00000 response=-0.306542\nheight=1.16646 body_tilt=0.08845 thigh=-0.41270 leg=-0.00190 foot=0.04645 vx=1.79416 vz=1.72507 tilt_rate=1.20257 thigh_rate=0.61109 leg_rate=-0.51066 foot_rate=-5.17580 response=-0.306542\nThe last column is one hidden response. Give a short physical rule for when it is larger or smaller. Use the actual field names and signs. Give exceptions and a prediction for a new observation. State 'no discernible pattern' when appropriate. Avoid causal claims and references to row numbers. Use at most 60 words total. State uncertainty about weak patterns. Return a JSON object with three short strings named rule, exceptions and prediction."
+      }
+    ],
+    "model": "ant-qwen",
+    "format": {
+      "type": "object",
+      "properties": {
+        "rule": {
+          "type": "string",
+          "minLength": 1
+        },
+        "exceptions": {
+          "type": "string",
+          "minLength": 1
+        },
+        "prediction": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "rule",
+        "exceptions",
+        "prediction"
+      ],
+      "additionalProperties": false
+    },
+    "stream": true,
+    "think": false,
+    "keep_alive": "5m",
+    "options": {
+      "temperature": 0,
+      "seed": 20261229,
+      "num_ctx": 8192,
+      "num_predict": 256
+    }
+  },
+  "text": "{\n\"exceptions\": \"Response is consistently -0.306542 during high-velocity hops and 5.1+ during near-zero velocity states.\",\n\"prediction\": \"Response remains 5.13 when velocities approach zero; drops to -0.31 when velocities exceed 1.0.\",\n\"rule\": \"Response is large (5.1+) when horizontal and vertical velocities are near zero, and small (-0.3) when velocities are high.\"\n}",
+  "finish": "stop",
+  "usage": {
+    "prompt_tokens": 1545,
+    "completion_tokens": 105
+  },
+  "seconds": 4.578000000001339
+}

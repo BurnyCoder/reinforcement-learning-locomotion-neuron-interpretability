@@ -1,0 +1,50 @@
+{
+  "request": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "A one-legged hopper moves along the x axis. Height is vertical. The horizontal and vertical velocities are vx and vz. The body tilt and the three joint angles are in radians. Rates are angular velocities. The velocity and rate fields are clipped. Compare named fields directly.\nheight=1.47157 body_tilt=0.02780 thigh=-0.28983 leg=-0.15072 foot=0.58094 vx=1.41082 vz=-0.36774 tilt_rate=-1.18038 thigh_rate=-0.03285 leg_rate=-0.76968 foot_rate=7.57905 response=0\nheight=1.20797 body_tilt=-0.06329 thigh=-0.19129 leg=0.00100 foot=0.22476 vx=0.92187 vz=-0.15619 tilt_rate=0.71007 thigh_rate=-0.11182 leg_rate=-0.00523 foot_rate=0.52853 response=0\nheight=1.25026 body_tilt=0.04943 thigh=-0.28963 leg=0.00939 foot=0.70918 vx=1.37572 vz=-1.83510 tilt_rate=0.24831 thigh_rate=-0.15463 leg_rate=1.26942 foot_rate=2.98944 response=0\nheight=1.37855 body_tilt=-0.05754 thigh=-0.40239 leg=-0.18834 foot=-0.68200 vx=1.13405 vz=1.75193 tilt_rate=-1.98460 thigh_rate=-0.40996 leg_rate=-1.72531 foot_rate=-4.30663 response=0\nheight=1.26971 body_tilt=0.03475 thigh=-0.38441 leg=-0.09731 foot=-0.22292 vx=0.72923 vz=1.61321 tilt_rate=-1.58310 thigh_rate=-0.16983 leg_rate=-1.88716 foot_rate=-6.21854 response=0\nheight=1.20081 body_tilt=0.03154 thigh=-0.31883 leg=0.00113 foot=-0.01904 vx=1.75662 vz=1.40472 tilt_rate=2.34184 thigh_rate=1.44955 leg_rate=-0.15474 foot_rate=-2.18842 response=0\nheight=1.15836 body_tilt=-0.03861 thigh=-0.32022 leg=0.00305 foot=0.15123 vx=1.82226 vz=-0.14773 tilt_rate=-0.30599 thigh_rate=-1.53451 leg_rate=0.00911 foot_rate=-7.07855 response=0\nheight=1.47224 body_tilt=-0.08892 thigh=-0.41903 leg=-0.22753 foot=-0.69409 vx=1.77503 vz=1.12758 tilt_rate=1.18826 thigh_rate=1.50550 leg_rate=0.54068 foot_rate=4.96334 response=0\nheight=1.16614 body_tilt=-0.03371 thigh=-0.32749 leg=0.00300 foot=0.06422 vx=1.72489 vz=0.73601 tilt_rate=0.79365 thigh_rate=-0.32426 leg_rate=-0.02064 foot_rate=-3.74717 response=0\nheight=1.45227 body_tilt=-0.02829 thigh=-0.25872 leg=-0.12692 foot=0.65638 vx=1.68519 vz=-1.09679 tilt_rate=0.50622 thigh_rate=0.75088 leg_rate=1.58543 foot_rate=0.49130 response=0\nheight=1.34831 body_tilt=0.02519 thigh=-0.28257 leg=-0.10073 foot=0.55427 vx=1.34219 vz=-1.12008 tilt_rate=0.05414 thigh_rate=-0.24210 leg_rate=0.76103 foot_rate=2.78014 response=0\nheight=1.41549 body_tilt=-0.01438 thigh=-0.26271 leg=-0.08512 foot=0.59351 vx=1.61551 vz=-1.36021 tilt_rate=0.63900 thigh_rate=0.55699 leg_rate=1.73855 foot_rate=2.28017 response=0\nThe last column is one hidden response. Give a short physical rule for when it is larger or smaller. Use the actual field names and signs. Give exceptions and a prediction for a new observation. State 'no discernible pattern' when appropriate. Avoid causal claims and references to row numbers. Use at most 60 words total. State uncertainty about weak patterns. Return a JSON object with three short strings named rule, exceptions and prediction."
+      }
+    ],
+    "model": "ant-qwen",
+    "format": {
+      "type": "object",
+      "properties": {
+        "rule": {
+          "type": "string",
+          "minLength": 1
+        },
+        "exceptions": {
+          "type": "string",
+          "minLength": 1
+        },
+        "prediction": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "rule",
+        "exceptions",
+        "prediction"
+      ],
+      "additionalProperties": false
+    },
+    "stream": true,
+    "think": false,
+    "keep_alive": "5m",
+    "options": {
+      "temperature": 0,
+      "seed": 20261229,
+      "num_ctx": 8192,
+      "num_predict": 256
+    }
+  },
+  "text": "{\n\"exceptions\": \"High foot rates often coincide with rapid vertical ascent or descent, but low foot rates occur during stable hovering or slow transitions.\",\n\"prediction\": \"When foot_rate exceeds 3.0 and vz is negative, foot_rate will likely decrease as the hopper prepares for landing.\",\n\"rule\": \"foot_rate increases when vz is negative (downward motion) and decreases when vz is positive (upward motion), reflecting the transition between landing and takeoff phases.\"\n}",
+  "finish": "stop",
+  "usage": {
+    "prompt_tokens": 1464,
+    "completion_tokens": 103
+  },
+  "seconds": 4.389999999999418
+}

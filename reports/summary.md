@@ -1163,7 +1163,7 @@ For the full remaining trip, paired changes in mean x speed from the original we
 
 Changes in remaining decisions relative to the original, with paired 95% intervals, were swap +0 (+0 to +0), held zero +0 (+0 to +0), held mean +0 (+0 to +0). The fraction with any activation outside that layer’s discovery ranges was 0.39% for a swap and 96.78% for a matched random perturbation.
 
-[Hopper](https://huggingface.co/sb3/ppo-Hopper-v3/tree/b29cb577cb3a22dd876300081851d47806b24cfa) · Rules fitted
+[Hopper](https://huggingface.co/sb3/ppo-Hopper-v3/tree/b29cb577cb3a22dd876300081851d47806b24cfa) · Inputs frozen
 
 ## Hopper
 
@@ -1186,6 +1186,10 @@ The offline trajectory audit covered 421,349 commands across the following phase
 In the intact pilot, 4.56% of motor values were exactly at a command limit. The maximum discrepancy from computing the output constraint in double precision was 0.
 
 Discovery yielded 412 varying and 100 constant responses. All retain individual records.
+
+Qwen provided 1024 descriptions with all required fields in 1024 requests, including the control panel. 394 exceeded the word limit. No entry is filtered on length.
+
+Gemma failed calibration. Accuracy was 49.2% for a known rule, 44.5% for its reversal and 50.8% without a description.
 
 [BipedalWalker](https://huggingface.co/sb3/ppo-BipedalWalker-v3/tree/6f273ce3c816ae9331520c2eb2590e486f2bf7a3) · Rules fitted
 

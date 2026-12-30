@@ -1,0 +1,50 @@
+{
+  "request": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "A one-legged hopper moves along the x axis. Height is vertical. The horizontal and vertical velocities are vx and vz. The body tilt and the three joint angles are in radians. Rates are angular velocities. The velocity and rate fields are clipped. Compare named fields directly.\nheight=1.30284 body_tilt=0.04344 thigh=-0.37753 leg=-0.02550 foot=0.61284 vx=1.14585 vz=-1.19130 tilt_rate=0.33100 thigh_rate=-0.15282 leg_rate=1.35566 foot_rate=5.41804 response=0.19472\nheight=1.30459 body_tilt=0.04273 thigh=-0.37592 leg=-0.02719 foot=0.60960 vx=1.14498 vz=-1.18165 tilt_rate=0.32225 thigh_rate=-0.14092 leg_rate=1.33046 foot_rate=5.40831 response=0.195099\nheight=1.24591 body_tilt=-0.00360 thigh=0.00343 leg=0.00096 foot=-0.00013 vx=-0.00134 vz=0.00174 tilt_rate=0.00466 thigh_rate=0.00158 leg_rate=0.00158 foot_rate=0.00167 response=2.05091\nheight=1.48999 body_tilt=0.01507 thigh=-0.27751 leg=-0.18487 foot=0.63951 vx=1.41922 vz=-0.29950 tilt_rate=-1.36782 thigh_rate=-0.13884 leg_rate=-0.81113 foot_rate=6.24459 response=-2.83225\nheight=1.35279 body_tilt=0.02398 thigh=-0.27840 leg=-0.10298 foot=0.53703 vx=1.33646 vz=-1.09352 tilt_rate=0.04240 thigh_rate=-0.24641 leg_rate=0.70397 foot_rate=3.11167 response=0.194947\nheight=1.51126 body_tilt=0.01954 thigh=-0.26837 leg=-0.18548 foot=0.49293 vx=1.41397 vz=-0.24511 tilt_rate=-1.35544 thigh_rate=-0.27891 leg_rate=-1.02060 foot_rate=7.26541 response=-2.82878\nheight=1.24584 body_tilt=-0.00425 thigh=0.00451 leg=-0.00003 foot=-0.00220 vx=0.00087 vz=0.00343 tilt_rate=0.00298 thigh_rate=-0.00207 leg_rate=-0.00356 foot_rate=-0.00143 response=2.06608\nheight=1.48985 body_tilt=0.00358 thigh=-0.27732 leg=-0.16946 foot=-0.10165 vx=1.61232 vz=0.04863 tilt_rate=1.27784 thigh_rate=1.22979 leg_rate=0.67400 foot_rate=9.67396 response=0.194851\nheight=1.51737 body_tilt=0.01281 thigh=-0.26590 leg=-0.19359 foot=0.48732 vx=1.41653 vz=-0.25243 tilt_rate=-1.40208 thigh_rate=-0.39958 leg_rate=-0.97723 foot_rate=6.37883 response=-2.86967\nheight=1.24522 body_tilt=-0.00460 thigh=0.00004 leg=-0.00109 foot=0.00461 vx=-0.00378 vz=-0.00018 tilt_rate=-0.00403 thigh_rate=0.00206 leg_rate=0.00167 foot_rate=-0.00310 response=2.0508\nheight=1.24639 body_tilt=-0.00317 thigh=0.00235 leg=0.00043 foot=-0.00051 vx=-0.00459 vz=-0.00379 tilt_rate=0.00157 thigh_rate=0.00394 leg_rate=0.00488 foot_rate=0.00338 response=2.05088\nheight=1.51259 body_tilt=0.01807 thigh=-0.26775 leg=-0.18619 foot=0.49098 vx=1.41038 vz=-0.24757 tilt_rate=-1.36377 thigh_rate=-0.30215 leg_rate=-1.00796 foot_rate=7.10382 response=-2.83728\nThe last column is one hidden response. Give a short physical rule for when it is larger or smaller. Use the actual field names and signs. Give exceptions and a prediction for a new observation. State 'no discernible pattern' when appropriate. Avoid causal claims and references to row numbers. Use at most 60 words total. State uncertainty about weak patterns. Return a JSON object with three short strings named rule, exceptions and prediction."
+      }
+    ],
+    "model": "ant-qwen",
+    "format": {
+      "type": "object",
+      "properties": {
+        "rule": {
+          "type": "string",
+          "minLength": 1
+        },
+        "exceptions": {
+          "type": "string",
+          "minLength": 1
+        },
+        "prediction": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "rule",
+        "exceptions",
+        "prediction"
+      ],
+      "additionalProperties": false
+    },
+    "stream": true,
+    "think": false,
+    "keep_alive": "5m",
+    "options": {
+      "temperature": 0,
+      "seed": 20261229,
+      "num_ctx": 8192,
+      "num_predict": 256
+    }
+  },
+  "text": "{\n\"exceptions\": \"High response occurs when body_tilt is near zero and joint angles are close to zero, indicating a flat, stationary state.\",\n\"prediction\": \"When body_tilt is near zero and joint angles are near zero, response will be large positive.\",\n\"rule\": \"Response is large positive when body_tilt and joint angles are near zero (flat/stop). It is large negative when body_tilt is positive and joint angles are negative (leaning forward/moving). Uncertain for mixed states.\"\n}",
+  "finish": "stop",
+  "usage": {
+    "prompt_tokens": 1538,
+    "completion_tokens": 111
+  },
+  "seconds": 4.031999999999243
+}

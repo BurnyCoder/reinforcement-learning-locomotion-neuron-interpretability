@@ -1,0 +1,50 @@
+{
+  "request": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "A one-legged hopper moves along the x axis. Height is vertical. The horizontal and vertical velocities are vx and vz. The body tilt and the three joint angles are in radians. Rates are angular velocities. The velocity and rate fields are clipped. Compare named fields directly.\nheight=1.48224 body_tilt=-0.04075 thigh=-0.28521 leg=-0.17229 foot=0.55793 vx=1.57228 vz=-0.76055 tilt_rate=0.04763 thigh_rate=0.16564 leg_rate=1.28919 foot_rate=0.06720 response=0\nheight=1.31781 body_tilt=0.01669 thigh=-0.26574 leg=-0.02891 foot=0.62932 vx=1.46648 vz=-1.60345 tilt_rate=0.78336 thigh_rate=0.24660 leg_rate=2.11059 foot_rate=2.76035 response=0\nheight=1.21450 body_tilt=0.09530 thigh=-0.41390 leg=-0.03267 foot=-0.11695 vx=1.45605 vz=2.24776 tilt_rate=-0.85808 thigh_rate=0.02523 leg_rate=-1.81826 foot_rate=-7.93734 response=0\nheight=1.19193 body_tilt=-0.03350 thigh=-0.34087 leg=0.00346 foot=0.69292 vx=1.32008 vz=-0.72691 tilt_rate=1.02157 thigh_rate=-0.03617 leg_rate=-0.05415 foot_rate=-0.77133 response=0\nheight=1.21390 body_tilt=0.07484 thigh=-0.33161 leg=-0.00641 foot=-0.04021 vx=1.61488 vz=1.53736 tilt_rate=1.34166 thigh_rate=0.95642 leg_rate=-0.73026 foot_rate=-3.72061 response=0\nheight=1.43711 body_tilt=-0.02277 thigh=-0.26838 leg=-0.10933 foot=0.57953 vx=1.62539 vz=-1.21390 tilt_rate=0.59560 thigh_rate=0.58639 leg_rate=1.62711 foot_rate=1.77343 response=0\nheight=1.27486 body_tilt=0.05879 thigh=-0.36433 leg=-0.06908 foot=-0.27743 vx=1.11618 vz=2.24018 tilt_rate=-1.77206 thigh_rate=-0.14139 leg_rate=-2.28105 foot_rate=-8.34677 response=0\nheight=1.29799 body_tilt=0.00279 thigh=-0.39384 leg=-0.13405 foot=-0.33625 vx=0.70583 vz=1.44032 tilt_rate=-1.69797 thigh_rate=-0.26586 leg_rate=-1.84170 foot_rate=-5.52687 response=0\nheight=1.44272 body_tilt=-0.02321 thigh=-0.26082 leg=-0.11201 foot=0.62443 vx=1.66525 vz=-1.21124 tilt_rate=0.56838 thigh_rate=0.67946 leg_rate=1.60094 foot_rate=1.31770 response=0\nheight=1.19478 body_tilt=0.02177 thigh=-0.32379 leg=0.00175 foot=-0.00518 vx=1.75509 vz=1.36329 tilt_rate=2.32033 thigh_rate=1.35263 leg_rate=-0.05958 foot_rate=-2.09030 response=0\nheight=1.44112 body_tilt=-0.10548 thigh=-0.42436 leg=-0.23176 foot=-0.76037 vx=1.53071 vz=1.33823 tilt_rate=-0.11834 thigh_rate=0.44798 leg_rate=-0.07551 foot_rate=2.09357 response=0\nheight=1.22662 body_tilt=-0.04262 thigh=-0.32597 leg=0.00617 foot=0.69480 vx=0.53888 vz=-1.58188 tilt_rate=-0.44708 thigh_rate=-0.34047 leg_rate=-0.11716 foot_rate=2.12130 response=0\nThe last column is one hidden response. Give a short physical rule for when it is larger or smaller. Use the actual field names and signs. Give exceptions and a prediction for a new observation. State 'no discernible pattern' when appropriate. Avoid causal claims and references to row numbers. Use at most 60 words total. State uncertainty about weak patterns. Return a JSON object with three short strings named rule, exceptions and prediction."
+      }
+    ],
+    "model": "ant-qwen",
+    "format": {
+      "type": "object",
+      "properties": {
+        "rule": {
+          "type": "string",
+          "minLength": 1
+        },
+        "exceptions": {
+          "type": "string",
+          "minLength": 1
+        },
+        "prediction": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "rule",
+        "exceptions",
+        "prediction"
+      ],
+      "additionalProperties": false
+    },
+    "stream": true,
+    "think": false,
+    "keep_alive": "5m",
+    "options": {
+      "temperature": 0,
+      "seed": 20261229,
+      "num_ctx": 8192,
+      "num_predict": 256
+    }
+  },
+  "text": "{\n\"exceptions\": \"High vertical velocity often correlates with large negative foot rates, but exceptions occur when foot angles are near zero or body tilt is minimal.\",\n\"prediction\": \"When vz is large positive and foot angle is negative, foot_rate will likely be large negative.\",\n\"rule\": \"Large negative vz typically yields large negative foot_rate; large positive vz often yields large positive foot_rate, except when foot angle is near zero.\"\n}",
+  "finish": "stop",
+  "usage": {
+    "prompt_tokens": 1464,
+    "completion_tokens": 93
+  },
+  "seconds": 4.062999999994645
+}

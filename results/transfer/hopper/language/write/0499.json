@@ -1,0 +1,50 @@
+{
+  "request": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "A one-legged hopper moves along the x axis. Height is vertical. The horizontal and vertical velocities are vx and vz. The body tilt and the three joint angles are in radians. Rates are angular velocities. The velocity and rate fields are clipped. Compare named fields directly.\nheight=1.51909 body_tilt=0.04960 thigh=-0.26689 leg=-0.16532 foot=0.08489 vx=1.71333 vz=0.01382 tilt_rate=0.57360 thigh_rate=0.95033 leg_rate=0.15869 foot_rate=10.00000 response=2.64636\nheight=1.52084 body_tilt=0.05026 thigh=-0.26470 leg=-0.16599 foot=0.10611 vx=1.69873 vz=0.00358 tilt_rate=0.42382 thigh_rate=0.83293 leg_rate=0.08108 foot_rate=10.00000 response=2.66818\nheight=1.41194 body_tilt=-0.08576 thigh=-0.33667 leg=-0.21289 foot=-0.57200 vx=1.34587 vz=0.70427 tilt_rate=0.21520 thigh_rate=0.17662 leg_rate=0.20149 foot_rate=2.80427 response=-0.0110847\nheight=1.45295 body_tilt=0.11003 thigh=-0.30594 leg=-0.14581 foot=0.19492 vx=1.81465 vz=-0.00089 tilt_rate=-0.07088 thigh_rate=0.79969 leg_rate=-0.09325 foot_rate=10.00000 response=3.00432\nheight=1.23753 body_tilt=-0.04395 thigh=-0.31597 leg=0.00704 foot=0.68086 vx=0.53194 vz=-1.55447 tilt_rate=-0.46154 thigh_rate=-0.32133 leg_rate=-0.14629 foot_rate=2.22872 response=-1.42565\nheight=1.10622 body_tilt=0.03669 thigh=-0.40823 leg=0.00384 foot=0.34871 vx=1.88708 vz=-0.40715 tilt_rate=-0.50362 thigh_rate=-2.00343 leg_rate=-0.03314 foot_rate=-7.63658 response=-1.42565\nheight=1.41288 body_tilt=-0.08988 thigh=-0.38638 leg=-0.21237 foot=-0.68910 vx=1.26694 vz=1.33255 tilt_rate=-0.91118 thigh_rate=-0.12733 leg_rate=-0.73411 foot_rate=0.08065 response=-0.0114181\nheight=1.09493 body_tilt=0.03602 thigh=-0.43355 leg=0.00418 foot=0.35618 vx=1.87620 vz=-0.30194 tilt_rate=-0.18111 thigh_rate=-1.67761 leg_rate=-0.03462 foot_rate=-6.71555 response=-1.42565\nheight=1.52265 body_tilt=0.04391 thigh=-0.26198 leg=-0.16870 foot=0.08198 vx=1.69742 vz=-0.00221 tilt_rate=0.55188 thigh_rate=0.88077 leg_rate=0.15786 foot_rate=10.00000 response=2.59085\nheight=1.40579 body_tilt=-0.08539 thigh=-0.33227 leg=-0.21365 foot=-0.58255 vx=1.30152 vz=0.74717 tilt_rate=-0.04919 thigh_rate=-0.01019 leg_rate=0.01876 foot_rate=2.13076 response=-0.0119118\nheight=1.40748 body_tilt=-0.08592 thigh=-0.33557 leg=-0.21489 foot=-0.58904 vx=1.31938 vz=0.75245 tilt_rate=-0.01738 thigh_rate=0.02185 leg_rate=0.04438 foot_rate=2.22257 response=-0.0119088\nheight=1.20819 body_tilt=-0.06219 thigh=-0.18467 leg=0.00096 foot=0.21656 vx=0.91637 vz=-0.15070 tilt_rate=0.70166 thigh_rate=-0.11656 leg_rate=-0.00511 foot_rate=0.53426 response=-1.42565\nThe last column is one hidden response. Give a short physical rule for when it is larger or smaller. Use the actual field names and signs. Give exceptions and a prediction for a new observation. State 'no discernible pattern' when appropriate. Avoid causal claims and references to row numbers. Use at most 60 words total. State uncertainty about weak patterns. Return a JSON object with three short strings named rule, exceptions and prediction."
+      }
+    ],
+    "model": "ant-qwen",
+    "format": {
+      "type": "object",
+      "properties": {
+        "rule": {
+          "type": "string",
+          "minLength": 1
+        },
+        "exceptions": {
+          "type": "string",
+          "minLength": 1
+        },
+        "prediction": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "rule",
+        "exceptions",
+        "prediction"
+      ],
+      "additionalProperties": false
+    },
+    "stream": true,
+    "think": false,
+    "keep_alive": "5m",
+    "options": {
+      "temperature": 0,
+      "seed": 20261229,
+      "num_ctx": 8192,
+      "num_predict": 256
+    }
+  },
+  "text": "{\n\"exceptions\": \"High foot rates (10.0) correlate with positive response; negative foot rates correlate with negative response. Exceptions occur when foot rate is low but response remains negative.\",\n\"prediction\": \"When foot_rate is 10.0 and body_tilt is positive, response will be positive. If foot_rate drops below 3.0, response likely becomes negative.\",\n\"rule\": \"Response is positive when foot_rate is 10.0 and body_tilt is positive. Response is negative when foot_rate is low (below 3.0) or body_tilt is negative.\"\n}",
+  "finish": "stop",
+  "usage": {
+    "prompt_tokens": 1548,
+    "completion_tokens": 131
+  },
+  "seconds": 5.140999999995984
+}

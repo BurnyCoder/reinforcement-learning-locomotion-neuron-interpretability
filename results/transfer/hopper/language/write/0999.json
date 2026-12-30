@@ -1,0 +1,50 @@
+{
+  "request": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "A one-legged hopper moves along the x axis. Height is vertical. The horizontal and vertical velocities are vx and vz. The body tilt and the three joint angles are in radians. Rates are angular velocities. The velocity and rate fields are clipped. Compare named fields directly.\nheight=1.23068 body_tilt=-0.04651 thigh=-0.31722 leg=0.00659 foot=0.68820 vx=0.52476 vz=-1.58613 tilt_rate=-0.47054 thigh_rate=-0.34641 leg_rate=-0.13067 foot_rate=2.13447 response=0\nheight=1.20441 body_tilt=-0.04518 thigh=-0.33420 leg=0.00452 foot=0.70229 vx=1.08358 vz=-1.03425 tilt_rate=0.52609 thigh_rate=-0.32431 leg_rate=-0.08190 foot_rate=0.18698 response=0\nheight=1.43400 body_tilt=-0.10147 thigh=-0.41133 leg=-0.22677 foot=-0.73644 vx=1.45647 vz=1.32678 tilt_rate=-0.32318 thigh_rate=0.26729 leg_rate=-0.25682 foot_rate=1.59014 response=0\nheight=1.20674 body_tilt=-0.05667 thigh=-0.18854 leg=0.00092 foot=0.22279 vx=0.93783 vz=-0.15565 tilt_rate=0.76031 thigh_rate=-0.07218 leg_rate=-0.00510 foot_rate=0.58353 response=0\nheight=1.41415 body_tilt=-0.03006 thigh=-0.31612 leg=-0.18370 foot=-0.30686 vx=1.52402 vz=0.04498 tilt_rate=1.41396 thigh_rate=0.79459 leg_rate=0.97013 foot_rate=6.83336 response=0\nheight=1.43401 body_tilt=0.01735 thigh=-0.25907 leg=-0.13419 foot=0.32455 vx=1.33746 vz=-0.58047 tilt_rate=-0.34254 thigh_rate=-0.14254 leg_rate=-0.01525 foot_rate=7.10011 response=0\nheight=1.51610 body_tilt=0.02760 thigh=-0.26258 leg=-0.17840 foot=0.39032 vx=1.42725 vz=-0.20731 tilt_rate=-1.21976 thigh_rate=-0.30073 leg_rate=-0.94513 foot_rate=8.39072 response=0\nheight=1.46656 body_tilt=0.02465 thigh=-0.29475 leg=-0.15538 foot=0.62828 vx=1.42031 vz=-0.39161 tilt_rate=-1.21295 thigh_rate=-0.09203 leg_rate=-0.66803 foot_rate=6.69976 response=0\nheight=1.33841 body_tilt=-0.00618 thigh=-0.35134 leg=-0.13744 foot=-0.49588 vx=0.91791 vz=1.84580 tilt_rate=-2.39664 thigh_rate=-0.54841 leg_rate=-2.29684 foot_rate=-7.21590 response=0\nheight=1.41245 body_tilt=-0.08733 thigh=-0.33516 leg=-0.21369 foot=-0.58222 vx=1.34016 vz=0.73151 tilt_rate=0.14060 thigh_rate=0.14771 leg_rate=0.15883 foot_rate=2.65440 response=0\nheight=1.14669 body_tilt=0.03269 thigh=-0.39083 leg=0.00234 foot=0.12555 vx=1.81468 vz=1.16322 tilt_rate=1.19973 thigh_rate=0.05461 leg_rate=-0.04274 foot_rate=-4.11624 response=0\nheight=1.51572 body_tilt=0.04644 thigh=-0.26309 leg=-0.16337 foot=0.24308 vx=1.54912 vz=-0.12240 tilt_rate=-0.54977 thigh_rate=0.06866 leg_rate=-0.39169 foot_rate=10.00000 response=0\nThe last column is one hidden response. Give a short physical rule for when it is larger or smaller. Use the actual field names and signs. Give exceptions and a prediction for a new observation. State 'no discernible pattern' when appropriate. Avoid causal claims and references to row numbers. Use at most 60 words total. State uncertainty about weak patterns. Return a JSON object with three short strings named rule, exceptions and prediction."
+      }
+    ],
+    "model": "ant-qwen",
+    "format": {
+      "type": "object",
+      "properties": {
+        "rule": {
+          "type": "string",
+          "minLength": 1
+        },
+        "exceptions": {
+          "type": "string",
+          "minLength": 1
+        },
+        "prediction": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "rule",
+        "exceptions",
+        "prediction"
+      ],
+      "additionalProperties": false
+    },
+    "stream": true,
+    "think": false,
+    "keep_alive": "5m",
+    "options": {
+      "temperature": 0,
+      "seed": 20261229,
+      "num_ctx": 8192,
+      "num_predict": 256
+    }
+  },
+  "text": "{\n\"exceptions\": \"High foot rates occur when foot angle exceeds 0.7 rad or drops below -0.7 rad, regardless of velocity direction.\",\n\"prediction\": \"When foot angle approaches 0.7 rad and vz is negative, foot_rate will likely exceed 7.0.\",\n\"rule\": \"foot_rate increases as foot angle approaches ±0.7 rad, peaking near these limits, while remaining low near 0 rad.\"\n}",
+  "finish": "stop",
+  "usage": {
+    "prompt_tokens": 1465,
+    "completion_tokens": 98
+  },
+  "seconds": 4.01600000000326
+}

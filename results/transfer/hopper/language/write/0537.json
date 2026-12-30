@@ -1,0 +1,50 @@
+{
+  "request": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "A one-legged hopper moves along the x axis. Height is vertical. The horizontal and vertical velocities are vx and vz. The body tilt and the three joint angles are in radians. Rates are angular velocities. The velocity and rate fields are clipped. Compare named fields directly.\nheight=1.23162 body_tilt=0.04747 thigh=-0.28785 leg=0.01667 foot=0.73693 vx=1.28246 vz=-1.91586 tilt_rate=-0.31567 thigh_rate=-0.24508 leg_rate=0.21808 foot_rate=2.73659 response=0\nheight=1.26343 body_tilt=0.05194 thigh=-0.47659 leg=-0.10671 foot=-0.38538 vx=1.15550 vz=2.43522 tilt_rate=-2.45628 thigh_rate=0.00727 leg_rate=-2.44251 foot_rate=-10.00000 response=0\nheight=1.24580 body_tilt=0.00459 thigh=-0.00302 leg=-0.00453 foot=-0.00493 vx=0.00230 vz=0.00139 tilt_rate=-0.00319 thigh_rate=0.00339 leg_rate=-0.00433 foot_rate=0.00018 response=0\nheight=1.24631 body_tilt=-0.00054 thigh=-0.00145 leg=0.00045 foot=-0.00457 vx=0.00094 vz=0.00413 tilt_rate=0.00375 thigh_rate=-0.00419 leg_rate=-0.00490 foot_rate=0.00002 response=0\nheight=1.28646 body_tilt=0.06551 thigh=-0.28136 leg=-0.07568 foot=-0.22646 vx=0.98648 vz=1.52653 tilt_rate=-1.89753 thigh_rate=-0.70525 leg_rate=-2.23815 foot_rate=-6.33791 response=0\nheight=1.15953 body_tilt=-0.03824 thigh=-0.31679 leg=0.00299 foot=0.15569 vx=1.83407 vz=-0.20367 tilt_rate=-0.37884 thigh_rate=-1.61407 leg_rate=0.01078 foot_rate=-7.35537 response=0\nheight=1.24738 body_tilt=0.00188 thigh=-0.00376 leg=0.00313 foot=0.00259 vx=-0.00220 vz=-0.00024 tilt_rate=0.00195 thigh_rate=0.00438 leg_rate=-0.00388 foot_rate=-0.00074 response=0\nheight=1.24648 body_tilt=-0.00017 thigh=0.00280 leg=0.00343 foot=0.00466 vx=-0.00441 vz=0.00422 tilt_rate=0.00085 thigh_rate=-0.00163 leg_rate=-0.00235 foot_rate=0.00097 response=0\nheight=1.40148 body_tilt=-0.08170 thigh=-0.42051 leg=-0.21156 foot=-0.75170 vx=1.28165 vz=1.63717 tilt_rate=-1.50552 thigh_rate=-0.23793 leg_rate=-1.23884 foot_rate=-2.15411 response=0\nheight=1.30267 body_tilt=0.03057 thigh=-0.40664 leg=-0.11182 foot=-0.44075 vx=1.08004 vz=2.38086 tilt_rate=-2.49695 thigh_rate=-0.19965 leg_rate=-2.56287 foot_rate=-9.63286 response=0\nheight=1.26019 body_tilt=0.04208 thigh=-0.37614 leg=-0.08623 foot=-0.17598 vx=0.72870 vz=1.55769 tilt_rate=-1.45300 thigh_rate=-0.18588 leg_rate=-1.80932 foot_rate=-5.98363 response=0\nheight=1.25854 body_tilt=0.00934 thigh=-0.24802 leg=0.01248 foot=0.78500 vx=1.30597 vz=-2.09902 tilt_rate=-0.78971 thigh_rate=-0.18753 leg_rate=-0.25150 foot_rate=0.49114 response=0\nThe last column is one hidden response. Give a short physical rule for when it is larger or smaller. Use the actual field names and signs. Give exceptions and a prediction for a new observation. State 'no discernible pattern' when appropriate. Avoid causal claims and references to row numbers. Use at most 60 words total. State uncertainty about weak patterns. Return a JSON object with three short strings named rule, exceptions and prediction."
+      }
+    ],
+    "model": "ant-qwen",
+    "format": {
+      "type": "object",
+      "properties": {
+        "rule": {
+          "type": "string",
+          "minLength": 1
+        },
+        "exceptions": {
+          "type": "string",
+          "minLength": 1
+        },
+        "prediction": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "rule",
+        "exceptions",
+        "prediction"
+      ],
+      "additionalProperties": false
+    },
+    "stream": true,
+    "think": false,
+    "keep_alive": "5m",
+    "options": {
+      "temperature": 0,
+      "seed": 20261229,
+      "num_ctx": 8192,
+      "num_predict": 256
+    }
+  },
+  "text": "{\n\"exceptions\": \"High foot rates often coincide with large negative foot angles, but response remains zero.\",\n\"prediction\": \"When foot_rate exceeds 2.0 and foot angle is negative, response likely stays zero.\",\n\"rule\": \"Response is consistently zero across all observations regardless of velocity, tilt, or joint rate magnitudes.\"\n}",
+  "finish": "stop",
+  "usage": {
+    "prompt_tokens": 1465,
+    "completion_tokens": 74
+  },
+  "seconds": 3.6710000000020955
+}

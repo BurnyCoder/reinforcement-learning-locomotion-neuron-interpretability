@@ -1,0 +1,50 @@
+{
+  "request": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "A one-legged hopper moves along the x axis. Height is vertical. The horizontal and vertical velocities are vx and vz. The body tilt and the three joint angles are in radians. Rates are angular velocities. The velocity and rate fields are clipped. Compare named fields directly.\nheight=1.47061 body_tilt=0.01968 thigh=-0.29165 leg=-0.16333 foot=0.65187 vx=1.42492 vz=-0.38286 tilt_rate=-1.24901 thigh_rate=-0.11280 leg_rate=-0.64776 foot_rate=6.12704 response=0\nheight=1.40479 body_tilt=-0.04885 thigh=-0.33280 leg=-0.20064 foot=-0.40693 vx=1.50199 vz=0.20824 tilt_rate=1.21428 thigh_rate=0.62684 leg_rate=0.87662 foot_rate=5.48950 response=0\nheight=1.47959 body_tilt=-0.03959 thigh=-0.28612 leg=-0.16842 foot=0.57154 vx=1.58575 vz=-0.78923 tilt_rate=0.12130 thigh_rate=0.23887 leg_rate=1.34710 foot_rate=0.10259 response=0\nheight=1.43584 body_tilt=-0.02072 thigh=-0.24871 leg=-0.10159 foot=0.64985 vx=1.68679 vz=-1.28785 tilt_rate=0.54020 thigh_rate=0.72135 leg_rate=1.61462 foot_rate=1.29047 response=0\nheight=1.20711 body_tilt=0.03858 thigh=-0.30887 leg=0.00055 foot=-0.02829 vx=1.74826 vz=1.37078 tilt_rate=2.44000 thigh_rate=1.59195 leg_rate=-0.22391 foot_rate=-1.94385 response=0\nheight=1.21966 body_tilt=0.00552 thigh=-0.25676 leg=0.00958 foot=0.74865 vx=1.86884 vz=-1.60075 tilt_rate=0.38512 thigh_rate=-0.45893 leg_rate=-0.24705 foot_rate=-3.31699 response=0\nheight=1.12224 body_tilt=0.05479 thigh=-0.39154 leg=0.00727 foot=0.62016 vx=1.92358 vz=-1.52948 tilt_rate=-0.40498 thigh_rate=-1.78381 leg_rate=-0.17953 foot_rate=-7.98575 response=0\nheight=1.20459 body_tilt=0.06778 thigh=-0.34135 leg=-0.00335 foot=-0.01478 vx=1.64144 vz=1.50613 tilt_rate=1.54014 thigh_rate=1.01551 leg_rate=-0.54941 foot_rate=-3.56373 response=0\nheight=1.14793 body_tilt=0.05547 thigh=-0.35391 leg=0.00939 foot=0.69778 vx=1.94789 vz=-1.45654 tilt_rate=0.03407 thigh_rate=-1.29636 leg_rate=-0.23745 foot_rate=-5.87916 response=0\nheight=1.16561 body_tilt=-0.02568 thigh=-0.33872 leg=0.00285 foot=0.06252 vx=1.72209 vz=0.89953 tilt_rate=1.13072 thigh_rate=0.01949 leg_rate=-0.02747 foot_rate=-3.08637 response=0\nheight=1.14823 body_tilt=0.02672 thigh=-0.38276 leg=0.00239 foot=0.12403 vx=1.80167 vz=1.10011 tilt_rate=1.07639 thigh_rate=-0.07367 leg_rate=-0.04097 foot_rate=-4.19182 response=0\nheight=1.48775 body_tilt=-0.07029 thigh=-0.39276 leg=-0.21758 foot=-0.61034 vx=1.82286 vz=0.93539 tilt_rate=1.61418 thigh_rate=1.78315 leg_rate=0.74192 foot_rate=6.45036 response=0\nThe last column is one hidden response. Give a short physical rule for when it is larger or smaller. Use the actual field names and signs. Give exceptions and a prediction for a new observation. State 'no discernible pattern' when appropriate. Avoid causal claims and references to row numbers. Use at most 60 words total. State uncertainty about weak patterns. Return a JSON object with three short strings named rule, exceptions and prediction."
+      }
+    ],
+    "model": "ant-qwen",
+    "format": {
+      "type": "object",
+      "properties": {
+        "rule": {
+          "type": "string",
+          "minLength": 1
+        },
+        "exceptions": {
+          "type": "string",
+          "minLength": 1
+        },
+        "prediction": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "rule",
+        "exceptions",
+        "prediction"
+      ],
+      "additionalProperties": false
+    },
+    "stream": true,
+    "think": false,
+    "keep_alive": "5m",
+    "options": {
+      "temperature": 0,
+      "seed": 20261229,
+      "num_ctx": 8192,
+      "num_predict": 256
+    }
+  },
+  "text": "{\n\"exceptions\": \"High foot rates occur when foot angle reverses direction or approaches clipping limits, regardless of height.\",\n\"prediction\": \"When foot_rate is negative and large, leg_rate typically becomes negative while thigh_rate remains positive.\",\n\"rule\": \"foot_rate magnitude increases when foot angle changes sign or approaches ±1.0 radian, often coinciding with rapid height changes.\"\n}",
+  "finish": "stop",
+  "usage": {
+    "prompt_tokens": 1464,
+    "completion_tokens": 84
+  },
+  "seconds": 4.156999999999243
+}

@@ -1,0 +1,50 @@
+{
+  "request": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "A one-legged hopper moves along the x axis. Height is vertical. The horizontal and vertical velocities are vx and vz. The body tilt and the three joint angles are in radians. Rates are angular velocities. The velocity and rate fields are clipped. Compare named fields directly.\nheight=1.24669 body_tilt=-0.00224 thigh=-0.00346 leg=0.00033 foot=0.00401 vx=0.00003 vz=-0.00065 tilt_rate=0.00313 thigh_rate=0.00194 leg_rate=-0.00077 foot_rate=-0.00177 response=0\nheight=1.30364 body_tilt=0.04419 thigh=-0.37430 leg=-0.02619 foot=0.63148 vx=1.15581 vz=-1.19634 tilt_rate=0.32064 thigh_rate=-0.09067 leg_rate=1.30281 foot_rate=5.22564 response=0\nheight=1.32578 body_tilt=0.01204 thigh=-0.26728 leg=-0.04085 foot=0.61190 vx=1.46096 vz=-1.54207 tilt_rate=0.72237 thigh_rate=0.24409 leg_rate=1.99987 foot_rate=2.53306 response=0\nheight=1.40919 body_tilt=-0.08943 thigh=-0.35955 leg=-0.20998 foot=-0.63126 vx=1.25326 vz=1.02116 tilt_rate=-0.54050 thigh_rate=-0.10037 leg_rate=-0.34742 foot_rate=1.15171 response=0\nheight=1.25051 body_tilt=-0.00272 thigh=-0.00481 leg=-0.00176 foot=-0.00203 vx=0.00121 vz=0.00201 tilt_rate=-0.00251 thigh_rate=-0.00382 leg_rate=0.00457 foot_rate=-0.00107 response=0\nheight=1.27041 body_tilt=0.01147 thigh=-0.23717 leg=0.01331 foot=0.79711 vx=1.35771 vz=-2.10337 tilt_rate=-0.79581 thigh_rate=-0.12752 leg_rate=-0.24887 foot_rate=0.63279 response=0\nheight=1.19994 body_tilt=-0.00550 thigh=-0.25889 leg=0.00486 foot=0.59888 vx=2.14638 vz=-1.39149 tilt_rate=-0.19032 thigh_rate=-1.33703 leg_rate=-0.12254 foot_rate=-9.47377 response=0\nheight=1.20950 body_tilt=0.09583 thigh=-0.40413 leg=-0.02450 foot=-0.09127 vx=1.51793 vz=2.14637 tilt_rate=-0.44180 thigh_rate=0.13333 leg_rate=-1.58926 foot_rate=-7.29076 response=0\nheight=1.35959 body_tilt=-0.00265 thigh=-0.27082 leg=-0.07642 foot=0.55994 vx=1.43434 vz=-1.32919 tilt_rate=0.53483 thigh_rate=0.23611 leg_rate=1.62367 foot_rate=2.04896 response=0\nheight=1.25003 body_tilt=-0.00125 thigh=0.00138 leg=-0.00184 foot=-0.00476 vx=0.00375 vz=0.00245 tilt_rate=0.00035 thigh_rate=-0.00139 leg_rate=0.00353 foot_rate=0.00340 response=0\nheight=1.41864 body_tilt=-0.02209 thigh=-0.28254 leg=-0.12829 foot=0.48431 vx=1.39374 vz=-0.93469 tilt_rate=0.11394 thigh_rate=0.07409 leg_rate=1.12588 foot_rate=1.14503 response=0\nheight=1.29297 body_tilt=0.06007 thigh=-0.26934 leg=-0.08953 foot=-0.22572 vx=0.95311 vz=1.35509 tilt_rate=-1.96104 thigh_rate=-0.80806 leg_rate=-2.18510 foot_rate=-6.13001 response=0\nThe last column is one hidden response. Give a short physical rule for when it is larger or smaller. Use the actual field names and signs. Give exceptions and a prediction for a new observation. State 'no discernible pattern' when appropriate. Avoid causal claims and references to row numbers. Use at most 60 words total. State uncertainty about weak patterns. Return a JSON object with three short strings named rule, exceptions and prediction."
+      }
+    ],
+    "model": "ant-qwen",
+    "format": {
+      "type": "object",
+      "properties": {
+        "rule": {
+          "type": "string",
+          "minLength": 1
+        },
+        "exceptions": {
+          "type": "string",
+          "minLength": 1
+        },
+        "prediction": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "rule",
+        "exceptions",
+        "prediction"
+      ],
+      "additionalProperties": false
+    },
+    "stream": true,
+    "think": false,
+    "keep_alive": "5m",
+    "options": {
+      "temperature": 0,
+      "seed": 20261229,
+      "num_ctx": 8192,
+      "num_predict": 256
+    }
+  },
+  "text": "{\n\"exceptions\": \"High vertical velocity often correlates with large negative foot rates, but exceptions occur when the hopper lands gently with minimal foot rate despite high vertical speed.\",\n\"prediction\": \"When vertical velocity is high and negative, the foot rate will likely be large and negative, indicating rapid foot extension during landing.\",\n\"rule\": \"Large negative vertical velocity typically coincides with large negative foot rates, suggesting rapid foot extension during impact. High positive vertical velocity often pairs with large positive foot rates during takeoff.\"\n}",
+  "finish": "stop",
+  "usage": {
+    "prompt_tokens": 1464,
+    "completion_tokens": 109
+  },
+  "seconds": 3.7190000000045984
+}

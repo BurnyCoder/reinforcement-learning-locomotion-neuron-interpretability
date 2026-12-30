@@ -855,6 +855,10 @@ In the intact pilot, 4.56% of motor values were exactly at a command limit. The 
 
 Discovery yielded 412 varying and 100 constant responses. All retain individual records.
 
+Qwen provided 1024 descriptions with all required fields in 1024 requests, including the control panel. 394 exceeded the word limit. No entry is filtered on length.
+
+Gemma failed calibration. Accuracy was 49.2% for a known rule, 44.5% for its reversal and 50.8% without a description.
+
 == BipedalWalker
 
 The released PPO controller has widths 24 → 64 → 64 → 4 from input to motor. The archive records 5,046,272 training steps and seed 0. The policy remains fixed.

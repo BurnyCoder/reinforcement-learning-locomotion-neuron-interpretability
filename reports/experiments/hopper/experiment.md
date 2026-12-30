@@ -1,5 +1,5 @@
 <!-- run-record -->
-# Hopper · Rules fitted
+# Hopper · Inputs frozen
 
 [Checkpoint](https://huggingface.co/sb3/ppo-Hopper-v3/tree/b29cb577cb3a22dd876300081851d47806b24cfa) · [Raw records](../../../results/transfer/hopper/) · [Protocol and design choices](../../transfer-protocol.md) · [Resource use](../../progress.md) · [Interpretation](learnings.md)
 
@@ -22,4 +22,8 @@ The offline trajectory audit covered 421,349 commands across the following phase
 In the intact pilot, 4.56% of motor values were exactly at a command limit. The maximum discrepancy from computing the output constraint in double precision was 0.
 
 Discovery yielded 412 varying and 100 constant responses. All retain individual records.
+
+Qwen provided 1024 descriptions with all required fields in 1024 requests, including the control panel. 394 exceeded the word limit. No entry is filtered on length.
+
+Gemma failed calibration. Accuracy was 49.2% for a known rule, 44.5% for its reversal and 50.8% without a description.
 <!-- end-run-record -->

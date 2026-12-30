@@ -1,0 +1,50 @@
+{
+  "request": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "A one-legged hopper moves along the x axis. Height is vertical. The horizontal and vertical velocities are vx and vz. The body tilt and the three joint angles are in radians. Rates are angular velocities. The velocity and rate fields are clipped. Compare named fields directly.\nheight=1.14628 body_tilt=0.09140 thigh=-0.43668 leg=0.00084 foot=0.09878 vx=1.86098 vz=1.62931 tilt_rate=1.41133 thigh_rate=0.58805 leg_rate=-0.26844 foot_rate=-5.11339 response=0\nheight=1.26234 body_tilt=0.04285 thigh=-0.27795 leg=0.00872 foot=0.69760 vx=1.39040 vz=-1.82495 tilt_rate=0.31938 thigh_rate=-0.01066 leg_rate=1.30804 foot_rate=3.20750 response=0\nheight=1.26301 body_tilt=0.03979 thigh=-0.38080 leg=-0.08912 foot=-0.19170 vx=0.73551 vz=1.58153 tilt_rate=-1.48520 thigh_rate=-0.17214 leg_rate=-1.83164 foot_rate=-6.07333 response=0\nheight=1.42807 body_tilt=-0.10444 thigh=-0.45363 leg=-0.23507 foot=-0.80496 vx=1.55276 vz=1.46100 tilt_rate=-0.41288 thigh_rate=0.35187 leg_rate=-0.23855 foot_rate=1.50636 response=0\nheight=1.40773 body_tilt=-0.05149 thigh=-0.33189 leg=-0.20111 foot=-0.41434 vx=1.49216 vz=0.24235 tilt_rate=1.18576 thigh_rate=0.63078 leg_rate=0.83723 foot_rate=5.39277 response=0\nheight=1.21005 body_tilt=-0.07242 thigh=-0.18961 leg=0.00108 foot=0.22120 vx=0.89581 vz=-0.14626 tilt_rate=0.64048 thigh_rate=-0.16417 leg_rate=-0.00483 foot_rate=0.47241 response=0\nheight=1.32168 body_tilt=-0.05294 thigh=-0.24208 leg=-0.15725 foot=-0.25982 vx=0.39076 vz=0.98930 tilt_rate=-0.97608 thigh_rate=-0.47324 leg_rate=-0.85089 foot_rate=-1.51824 response=0\nheight=1.46769 body_tilt=0.01753 thigh=-0.29211 leg=-0.15622 foot=0.63817 vx=1.40362 vz=-0.41830 tilt_rate=-1.22134 thigh_rate=-0.14623 leg_rate=-0.58049 foot_rate=5.87692 response=0\nheight=1.51985 body_tilt=0.03503 thigh=-0.25810 leg=-0.17583 foot=0.32136 vx=1.47160 vz=-0.16896 tilt_rate=-1.09891 thigh_rate=-0.33387 leg_rate=-0.78661 foot_rate=9.63366 response=0\nheight=1.40468 body_tilt=-0.08641 thigh=-0.35040 leg=-0.20906 foot=-0.63378 vx=1.21585 vz=1.03045 tilt_rate=-0.74706 thigh_rate=-0.23557 leg_rate=-0.51102 foot_rate=0.62037 response=0\nheight=1.46296 body_tilt=-0.09787 thigh=-0.42940 leg=-0.23070 foot=-0.72970 vx=1.72850 vz=1.20325 tilt_rate=0.88402 thigh_rate=1.25359 leg_rate=0.42901 foot_rate=4.16285 response=0\nheight=1.22220 body_tilt=-0.04678 thigh=-0.32227 leg=0.00575 foot=0.69362 vx=0.70606 vz=-1.43023 tilt_rate=-0.22987 thigh_rate=-0.52713 leg_rate=-0.11421 foot_rate=1.60191 response=0\nThe last column is one hidden response. Give a short physical rule for when it is larger or smaller. Use the actual field names and signs. Give exceptions and a prediction for a new observation. State 'no discernible pattern' when appropriate. Avoid causal claims and references to row numbers. Use at most 60 words total. State uncertainty about weak patterns. Return a JSON object with three short strings named rule, exceptions and prediction."
+      }
+    ],
+    "model": "ant-qwen",
+    "format": {
+      "type": "object",
+      "properties": {
+        "rule": {
+          "type": "string",
+          "minLength": 1
+        },
+        "exceptions": {
+          "type": "string",
+          "minLength": 1
+        },
+        "prediction": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "rule",
+        "exceptions",
+        "prediction"
+      ],
+      "additionalProperties": false
+    },
+    "stream": true,
+    "think": false,
+    "keep_alive": "5m",
+    "options": {
+      "temperature": 0,
+      "seed": 20261229,
+      "num_ctx": 8192,
+      "num_predict": 256
+    }
+  },
+  "text": "{\n\"exceptions\": \"High foot rates often coincide with large negative foot angles, but exceptions occur when foot angles are positive yet rates remain high.\",\n\"prediction\": \"When foot angle is positive and foot rate is high, response will likely be 0.\",\n\"rule\": \"Response is 0 when foot rate is high and foot angle is positive; otherwise it is 0. No discernible pattern exists for response magnitude.\"\n}",
+  "finish": "stop",
+  "usage": {
+    "prompt_tokens": 1464,
+    "completion_tokens": 92
+  },
+  "seconds": 4.343000000000757
+}

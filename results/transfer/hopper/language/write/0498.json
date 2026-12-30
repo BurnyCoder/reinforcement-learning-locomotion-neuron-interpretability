@@ -1,0 +1,50 @@
+{
+  "request": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "A one-legged hopper moves along the x axis. Height is vertical. The horizontal and vertical velocities are vx and vz. The body tilt and the three joint angles are in radians. Rates are angular velocities. The velocity and rate fields are clipped. Compare named fields directly.\nheight=1.49842 body_tilt=-0.00747 thigh=-0.29341 leg=-0.18061 foot=-0.20887 vx=1.67677 vz=0.23365 tilt_rate=1.55893 thigh_rate=1.52283 leg_rate=0.73576 foot_rate=9.40311 response=-0.179569\nheight=1.15725 body_tilt=-0.03605 thigh=-0.33125 leg=0.00314 foot=0.11823 vx=1.78956 vz=0.25343 tilt_rate=0.22761 thigh_rate=-0.95963 leg_rate=0.00062 foot_rate=-5.49419 response=-0.179569\nheight=1.34670 body_tilt=0.00710 thigh=-0.27697 leg=-0.08522 foot=0.56912 vx=1.39328 vz=-1.28110 tilt_rate=0.42163 thigh_rate=0.08234 leg_rate=1.37412 foot_rate=1.85016 response=-0.179569\nheight=1.46656 body_tilt=0.02465 thigh=-0.29475 leg=-0.15538 foot=0.62828 vx=1.42031 vz=-0.39161 tilt_rate=-1.21295 thigh_rate=-0.09203 leg_rate=-0.66803 foot_rate=6.69976 response=-0.179569\nheight=1.25265 body_tilt=0.00415 thigh=-0.00463 leg=-0.00444 foot=0.00321 vx=-0.00302 vz=-0.00364 tilt_rate=-0.00410 thigh_rate=-0.00423 leg_rate=0.00429 foot_rate=0.00282 response=5.83131\nheight=1.30678 body_tilt=0.04336 thigh=-0.37613 leg=-0.03027 foot=0.60108 vx=1.15090 vz=-1.16323 tilt_rate=0.30847 thigh_rate=-0.13714 leg_rate=1.28158 foot_rate=5.45937 response=-0.179569\nheight=1.42649 body_tilt=0.01776 thigh=-0.26112 leg=-0.13397 foot=0.17309 vx=1.39607 vz=-0.51777 tilt_rate=0.27221 thigh_rate=0.12029 leg_rate=0.40715 foot_rate=8.68608 response=-0.179569\nheight=1.25031 body_tilt=0.00378 thigh=0.00245 leg=-0.00256 foot=0.00352 vx=-0.00429 vz=0.00020 tilt_rate=-0.00312 thigh_rate=0.00039 leg_rate=0.00026 foot_rate=-0.00464 response=5.81251\nheight=1.25232 body_tilt=0.00457 thigh=0.00405 leg=0.00419 foot=0.00402 vx=-0.00476 vz=-0.00404 tilt_rate=0.00157 thigh_rate=-0.00484 leg_rate=0.00211 foot_rate=0.00298 response=5.84973\nheight=1.25033 body_tilt=0.04238 thigh=-0.27315 leg=0.01661 foot=0.72055 vx=1.31386 vz=-1.87945 tilt_rate=-0.08155 thigh_rate=-0.03820 leg_rate=0.48656 foot_rate=3.18803 response=-0.179569\nheight=1.16429 body_tilt=-0.03450 thigh=-0.32814 leg=0.00297 foot=0.06749 vx=1.73157 vz=0.70495 tilt_rate=0.73061 thigh_rate=-0.39734 leg_rate=-0.01631 foot_rate=-3.91644 response=-0.179569\nheight=1.24994 body_tilt=0.00473 thigh=-0.00272 leg=-0.00191 foot=-0.00004 vx=-0.00350 vz=0.00353 tilt_rate=0.00384 thigh_rate=-0.00259 leg_rate=0.00453 foot_rate=-0.00029 response=5.80696\nThe last column is one hidden response. Give a short physical rule for when it is larger or smaller. Use the actual field names and signs. Give exceptions and a prediction for a new observation. State 'no discernible pattern' when appropriate. Avoid causal claims and references to row numbers. Use at most 60 words total. State uncertainty about weak patterns. Return a JSON object with three short strings named rule, exceptions and prediction."
+      }
+    ],
+    "model": "ant-qwen",
+    "format": {
+      "type": "object",
+      "properties": {
+        "rule": {
+          "type": "string",
+          "minLength": 1
+        },
+        "exceptions": {
+          "type": "string",
+          "minLength": 1
+        },
+        "prediction": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "rule",
+        "exceptions",
+        "prediction"
+      ],
+      "additionalProperties": false
+    },
+    "stream": true,
+    "think": false,
+    "keep_alive": "5m",
+    "options": {
+      "temperature": 0,
+      "seed": 20261229,
+      "num_ctx": 8192,
+      "num_predict": 256
+    }
+  },
+  "text": "{\n\"exceptions\": \"response is large (5.8) when velocities and rates are near zero; otherwise it is small (-0.18).\",\n\"prediction\": \"New observation with low velocities and rates will likely have response ~5.8.\",\n\"rule\": \"response is large when kinematic fields are near zero; otherwise it is small.\"\n}",
+  "finish": "stop",
+  "usage": {
+    "prompt_tokens": 1544,
+    "completion_tokens": 79
+  },
+  "seconds": 3.061999999998079
+}

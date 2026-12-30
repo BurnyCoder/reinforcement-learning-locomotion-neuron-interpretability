@@ -1,0 +1,50 @@
+{
+  "request": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "A one-legged hopper moves along the x axis. Height is vertical. The horizontal and vertical velocities are vx and vz. The body tilt and the three joint angles are in radians. Rates are angular velocities. The velocity and rate fields are clipped. Compare named fields directly.\nheight=1.40601 body_tilt=-0.08984 thigh=-0.44117 leg=-0.22218 foot=-0.78586 vx=1.33985 vz=1.60662 tilt_rate=-1.34078 thigh_rate=-0.13204 leg_rate=-0.99985 foot_rate=-1.46567 response=0\nheight=1.46580 body_tilt=0.01350 thigh=-0.29425 leg=-0.16412 foot=0.67881 vx=1.42725 vz=-0.43136 tilt_rate=-1.19307 thigh_rate=-0.15500 leg_rate=-0.45615 foot_rate=5.04714 response=0\nheight=1.34464 body_tilt=-0.01530 thigh=-0.36346 leg=-0.14814 foot=-0.53206 vx=0.93667 vz=1.82275 tilt_rate=-2.39933 thigh_rate=-0.56484 leg_rate=-2.22680 foot_rate=-6.89880 response=0\nheight=1.31781 body_tilt=0.01669 thigh=-0.26574 leg=-0.02891 foot=0.62932 vx=1.46648 vz=-1.60345 tilt_rate=0.78336 thigh_rate=0.24660 leg_rate=2.11059 foot_rate=2.76035 response=0\nheight=1.41353 body_tilt=-0.08017 thigh=-0.33428 leg=-0.21215 foot=-0.53714 vx=1.39810 vz=0.57747 tilt_rate=0.54980 thigh_rate=0.34509 leg_rate=0.44481 foot_rate=3.60613 response=0\nheight=1.19531 body_tilt=0.10924 thigh=-0.47414 leg=-0.04557 foot=-0.10365 vx=1.38312 vz=2.21233 tilt_rate=-1.43536 thigh_rate=-0.16648 leg_rate=-1.93377 foot_rate=-8.90057 response=0\nheight=1.40101 body_tilt=-0.05068 thigh=-0.33491 leg=-0.20368 foot=-0.41899 vx=1.49673 vz=0.22077 tilt_rate=1.16100 thigh_rate=0.55966 leg_rate=0.85017 foot_rate=5.20714 response=0\nheight=1.43480 body_tilt=-0.02598 thigh=-0.27978 leg=-0.14347 foot=0.46652 vx=1.38903 vz=-0.83643 tilt_rate=-0.08365 thigh_rate=-0.07314 leg_rate=0.98482 foot_rate=0.80486 response=0\nheight=1.22296 body_tilt=-0.04549 thigh=-0.32484 leg=0.00572 foot=0.69699 vx=0.63719 vz=-1.50626 tilt_rate=-0.32051 thigh_rate=-0.44975 leg_rate=-0.10876 foot_rate=1.78678 response=0\nheight=1.44893 body_tilt=-0.02654 thigh=-0.27002 leg=-0.12157 foot=0.57545 vx=1.64232 vz=-1.15300 tilt_rate=0.58196 thigh_rate=0.59497 leg_rate=1.59376 foot_rate=1.49443 response=0\nheight=1.13744 body_tilt=0.02680 thigh=-0.34571 leg=0.00330 foot=0.37340 vx=1.93730 vz=-1.17675 tilt_rate=-0.87636 thigh_rate=-2.21316 leg_rate=-0.06021 foot_rate=-10.00000 response=0\nheight=1.51522 body_tilt=-0.00047 thigh=-0.30605 leg=-0.18529 foot=-0.25981 vx=1.81646 vz=0.36877 tilt_rate=1.87209 thigh_rate=1.88875 leg_rate=0.81829 foot_rate=10.00000 response=0\nThe last column is one hidden response. Give a short physical rule for when it is larger or smaller. Use the actual field names and signs. Give exceptions and a prediction for a new observation. State 'no discernible pattern' when appropriate. Avoid causal claims and references to row numbers. Use at most 60 words total. State uncertainty about weak patterns. Return a JSON object with three short strings named rule, exceptions and prediction."
+      }
+    ],
+    "model": "ant-qwen",
+    "format": {
+      "type": "object",
+      "properties": {
+        "rule": {
+          "type": "string",
+          "minLength": 1
+        },
+        "exceptions": {
+          "type": "string",
+          "minLength": 1
+        },
+        "prediction": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "rule",
+        "exceptions",
+        "prediction"
+      ],
+      "additionalProperties": false
+    },
+    "stream": true,
+    "think": false,
+    "keep_alive": "5m",
+    "options": {
+      "temperature": 0,
+      "seed": 20261229,
+      "num_ctx": 8192,
+      "num_predict": 256
+    }
+  },
+  "text": "{\n\"exceptions\": \"High foot rates (±10) occur at extreme angles or rapid transitions, likely clipping limits.\",\n\"prediction\": \"When foot angle approaches ±1.0 rad, foot_rate magnitude increases sharply, possibly hitting ±10.\",\n\"rule\": \"foot_rate magnitude grows with |foot| and |tilt|, peaking near ±1.0 rad; vx and vz drive height changes.\"\n}",
+  "finish": "stop",
+  "usage": {
+    "prompt_tokens": 1466,
+    "completion_tokens": 92
+  },
+  "seconds": 3.875
+}

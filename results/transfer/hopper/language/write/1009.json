@@ -1,0 +1,50 @@
+{
+  "request": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "A one-legged hopper moves along the x axis. Height is vertical. The horizontal and vertical velocities are vx and vz. The body tilt and the three joint angles are in radians. Rates are angular velocities. The velocity and rate fields are clipped. Compare named fields directly.\nheight=1.20119 body_tilt=0.10439 thigh=-0.48036 leg=-0.05090 foot=-0.13617 vx=1.36534 vz=2.29725 tilt_rate=-1.57176 thigh_rate=-0.10705 leg_rate=-2.00460 foot_rate=-9.31949 response=0\nheight=1.41835 body_tilt=-0.08206 thigh=-0.33073 leg=-0.20922 foot=-0.53902 vx=1.39648 vz=0.59274 tilt_rate=0.55894 thigh_rate=0.38867 leg_rate=0.42528 foot_rate=3.69937 response=0\nheight=1.18634 body_tilt=0.01849 thigh=-0.25768 leg=0.00454 foot=0.55613 vx=2.31626 vz=-1.35762 tilt_rate=-0.19474 thigh_rate=-1.60708 leg_rate=-0.12160 foot_rate=-9.65324 response=0\nheight=1.23404 body_tilt=0.08456 thigh=-0.26941 leg=-0.00900 foot=-0.05378 vx=1.61768 vz=1.06532 tilt_rate=1.65904 thigh_rate=1.03066 leg_rate=-0.76051 foot_rate=-1.52631 response=0\nheight=1.41199 body_tilt=-0.01008 thigh=-0.24679 leg=-0.07494 foot=0.66379 vx=1.66916 vz=-1.45074 tilt_rate=0.59539 thigh_rate=0.66229 leg_rate=1.70148 foot_rate=1.93628 response=0\nheight=1.44626 body_tilt=-0.10511 thigh=-0.44490 leg=-0.23520 foot=-0.77104 vx=1.65714 vz=1.31430 tilt_rate=0.35634 thigh_rate=0.85249 leg_rate=0.25705 foot_rate=3.12902 response=0\nheight=1.12836 body_tilt=0.02459 thigh=-0.39174 leg=0.00293 foot=0.21228 vx=1.83231 vz=0.52548 tilt_rate=0.36583 thigh_rate=-0.93440 leg_rate=-0.02265 foot_rate=-5.51155 response=0\nheight=1.29346 body_tilt=0.06260 thigh=-0.26246 leg=-0.07629 foot=-0.23784 vx=0.99079 vz=1.45248 tilt_rate=-1.85869 thigh_rate=-0.74526 leg_rate=-2.23380 foot_rate=-5.96140 response=0\nheight=1.41374 body_tilt=-0.02164 thigh=-0.28170 leg=-0.11901 foot=0.49445 vx=1.43351 vz=-1.03296 tilt_rate=0.31244 thigh_rate=0.21587 leg_rate=1.32126 foot_rate=1.45525 response=0\nheight=1.16455 body_tilt=0.12452 thigh=-0.46944 leg=-0.01972 foot=0.02333 vx=1.50156 vz=1.88192 tilt_rate=-0.66467 thigh_rate=-0.21055 leg_rate=-1.43051 foot_rate=-7.48636 response=0\nheight=1.13944 body_tilt=0.07427 thigh=-0.43048 leg=0.00205 foot=0.12368 vx=1.89077 vz=1.47782 tilt_rate=1.56801 thigh_rate=0.50419 leg_rate=-0.05994 foot_rate=-4.56090 response=0\nheight=1.42846 body_tilt=-0.10160 thigh=-0.42741 leg=-0.22806 foot=-0.77361 vx=1.45124 vz=1.45826 tilt_rate=-0.66579 thigh_rate=0.12929 leg_rate=-0.48787 foot_rate=0.72841 response=0\nThe last column is one hidden response. Give a short physical rule for when it is larger or smaller. Use the actual field names and signs. Give exceptions and a prediction for a new observation. State 'no discernible pattern' when appropriate. Avoid causal claims and references to row numbers. Use at most 60 words total. State uncertainty about weak patterns. Return a JSON object with three short strings named rule, exceptions and prediction."
+      }
+    ],
+    "model": "ant-qwen",
+    "format": {
+      "type": "object",
+      "properties": {
+        "rule": {
+          "type": "string",
+          "minLength": 1
+        },
+        "exceptions": {
+          "type": "string",
+          "minLength": 1
+        },
+        "prediction": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "rule",
+        "exceptions",
+        "prediction"
+      ],
+      "additionalProperties": false
+    },
+    "stream": true,
+    "think": false,
+    "keep_alive": "5m",
+    "options": {
+      "temperature": 0,
+      "seed": 20261229,
+      "num_ctx": 8192,
+      "num_predict": 256
+    }
+  },
+  "text": "{\n\"exceptions\": \"High foot rates often coincide with large negative foot angles, but tilt rates vary independently.\",\n\"prediction\": \"When foot angle is large negative and foot rate is high negative, response likely increases.\",\n\"rule\": \"Response increases when foot angle is large negative and foot rate is large negative, suggesting a correlation between extreme joint extension and the hidden metric.\"\n}",
+  "finish": "stop",
+  "usage": {
+    "prompt_tokens": 1464,
+    "completion_tokens": 81
+  },
+  "seconds": 3.875
+}

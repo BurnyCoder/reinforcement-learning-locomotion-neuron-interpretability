@@ -1,0 +1,50 @@
+{
+  "request": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "A one-legged hopper moves along the x axis. Height is vertical. The horizontal and vertical velocities are vx and vz. The body tilt and the three joint angles are in radians. Rates are angular velocities. The velocity and rate fields are clipped. Compare named fields directly.\nheight=1.18196 body_tilt=-0.01399 thigh=-0.32321 leg=0.00243 foot=0.00740 vx=1.71182 vz=1.24091 tilt_rate=1.71630 thigh_rate=0.69726 leg_rate=-0.04258 foot_rate=-2.42583 response=0\nheight=1.40411 body_tilt=0.02289 thigh=-0.26805 leg=-0.12665 foot=0.35344 vx=1.33079 vz=-0.71745 tilt_rate=-0.16418 thigh_rate=-0.20108 leg_rate=0.21369 foot_rate=6.73582 response=0\nheight=1.51218 body_tilt=0.03727 thigh=-0.25712 leg=-0.16779 foot=0.20518 vx=1.53002 vz=-0.14730 tilt_rate=-0.30023 thigh_rate=0.13383 leg_rate=-0.21611 foot_rate=10.00000 response=0\nheight=1.31411 body_tilt=-0.01816 thigh=-0.40009 leg=-0.15779 foot=-0.39646 vx=0.73582 vz=1.25781 tilt_rate=-1.57840 thigh_rate=-0.38514 leg_rate=-1.61152 foot_rate=-4.23903 response=0\nheight=1.37370 body_tilt=0.03356 thigh=-0.28370 leg=-0.11482 foot=0.39859 vx=1.35784 vz=-0.87025 tilt_rate=0.07607 thigh_rate=-0.22389 leg_rate=0.51242 foot_rate=6.51223 response=0\nheight=1.25966 body_tilt=0.04184 thigh=-0.27330 leg=0.01304 foot=0.70299 vx=1.36642 vz=-1.84804 tilt_rate=0.17951 thigh_rate=0.00884 leg_rate=1.00107 foot_rate=3.32843 response=0\nheight=1.46832 body_tilt=-0.09132 thigh=-0.42508 leg=-0.22768 foot=-0.70328 vx=1.76493 vz=1.14476 tilt_rate=1.13103 thigh_rate=1.47068 leg_rate=0.54401 foot_rate=4.80240 response=0\nheight=1.41801 body_tilt=0.02172 thigh=-0.26267 leg=-0.13213 foot=0.21781 vx=1.38689 vz=-0.58200 tilt_rate=0.16859 thigh_rate=0.01961 leg_rate=0.37293 foot_rate=8.45568 response=0\nheight=1.31913 body_tilt=-0.04856 thigh=-0.24534 leg=-0.15482 foot=-0.26045 vx=0.38638 vz=1.05564 tilt_rate=-1.05174 thigh_rate=-0.45050 leg_rate=-0.97345 foot_rate=-1.96581 response=0\nheight=1.12853 body_tilt=0.02294 thigh=-0.37185 leg=0.00311 foot=0.27930 vx=1.85262 vz=-0.11274 tilt_rate=-0.40994 thigh_rate=-1.78065 leg_rate=-0.01741 foot_rate=-7.71359 response=0\nheight=1.24802 body_tilt=0.00013 thigh=-0.00113 leg=0.00252 foot=0.00480 vx=-0.00132 vz=-0.00375 tilt_rate=0.00230 thigh_rate=-0.00086 leg_rate=0.00477 foot_rate=-0.00404 response=0\nheight=1.41688 body_tilt=-0.02056 thigh=-0.28125 leg=-0.12937 foot=0.48064 vx=1.37088 vz=-0.91395 tilt_rate=0.04845 thigh_rate=0.01112 leg_rate=1.04733 foot_rate=1.16682 response=0\nThe last column is one hidden response. Give a short physical rule for when it is larger or smaller. Use the actual field names and signs. Give exceptions and a prediction for a new observation. State 'no discernible pattern' when appropriate. Avoid causal claims and references to row numbers. Use at most 60 words total. State uncertainty about weak patterns. Return a JSON object with three short strings named rule, exceptions and prediction."
+      }
+    ],
+    "model": "ant-qwen",
+    "format": {
+      "type": "object",
+      "properties": {
+        "rule": {
+          "type": "string",
+          "minLength": 1
+        },
+        "exceptions": {
+          "type": "string",
+          "minLength": 1
+        },
+        "prediction": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "rule",
+        "exceptions",
+        "prediction"
+      ],
+      "additionalProperties": false
+    },
+    "stream": true,
+    "think": false,
+    "keep_alive": "5m",
+    "options": {
+      "temperature": 0,
+      "seed": 20261229,
+      "num_ctx": 8192,
+      "num_predict": 256
+    }
+  },
+  "text": "{\n\"exceptions\": \"High foot rates often coincide with large negative thigh rates, suggesting a rapid leg extension phase.\",\n\"prediction\": \"When foot_rate exceeds 6.0 and thigh_rate is positive, response likely remains 0.\",\n\"rule\": \"response=0 when foot_rate is large positive or negative; no discernible pattern when foot_rate is near zero.\"\n}",
+  "finish": "stop",
+  "usage": {
+    "prompt_tokens": 1465,
+    "completion_tokens": 81
+  },
+  "seconds": 3.7340000000040163
+}

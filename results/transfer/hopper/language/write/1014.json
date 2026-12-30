@@ -1,0 +1,50 @@
+{
+  "request": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "A one-legged hopper moves along the x axis. Height is vertical. The horizontal and vertical velocities are vx and vz. The body tilt and the three joint angles are in radians. Rates are angular velocities. The velocity and rate fields are clipped. Compare named fields directly.\nheight=1.24822 body_tilt=-0.00136 thigh=0.00047 leg=-0.00093 foot=-0.00169 vx=-0.00433 vz=-0.00256 tilt_rate=-0.00419 thigh_rate=0.00427 leg_rate=0.00288 foot_rate=0.00314 response=0\nheight=1.30267 body_tilt=0.03057 thigh=-0.40664 leg=-0.11182 foot=-0.44075 vx=1.08004 vz=2.38086 tilt_rate=-2.49695 thigh_rate=-0.19965 leg_rate=-2.56287 foot_rate=-9.63286 response=0\nheight=1.24639 body_tilt=-0.00317 thigh=0.00235 leg=0.00043 foot=-0.00051 vx=-0.00459 vz=-0.00379 tilt_rate=0.00157 thigh_rate=0.00394 leg_rate=0.00488 foot_rate=0.00338 response=0\nheight=1.26495 body_tilt=0.04761 thigh=-0.29488 leg=-0.01342 foot=0.68839 vx=1.44431 vz=-1.73008 tilt_rate=0.68689 thigh_rate=-0.16219 leg_rate=2.14624 foot_rate=2.51532 response=0\nheight=1.47301 body_tilt=-0.03765 thigh=-0.28060 leg=-0.15707 foot=0.60329 vx=1.62141 vz=-0.87256 tilt_rate=0.29712 thigh_rate=0.43719 leg_rate=1.45748 foot_rate=0.17147 response=0\nheight=1.25476 body_tilt=0.00205 thigh=-0.00231 leg=-0.00391 foot=0.00221 vx=0.00192 vz=0.00115 tilt_rate=0.00201 thigh_rate=-0.00308 leg_rate=0.00334 foot_rate=-0.00245 response=0\nheight=1.51937 body_tilt=0.03481 thigh=-0.25321 leg=-0.17223 foot=0.18625 vx=1.52913 vz=-0.10729 tilt_rate=-0.22777 thigh_rate=0.19284 leg_rate=-0.17852 foot_rate=10.00000 response=0\nheight=1.22640 body_tilt=0.07747 thigh=-0.29132 leg=-0.00653 foot=-0.05473 vx=1.65327 vz=1.27505 tilt_rate=1.82326 thigh_rate=1.26573 leg_rate=-0.67814 foot_rate=-2.24208 response=0\nheight=1.39662 body_tilt=-0.08139 thigh=-0.33330 leg=-0.21595 foot=-0.58519 vx=1.26741 vz=0.76459 tilt_rate=-0.30969 thigh_rate=-0.21490 leg_rate=-0.16007 foot_rate=1.39815 response=0\nheight=1.18523 body_tilt=0.05728 thigh=-0.33516 leg=0.01580 foot=0.77383 vx=1.40550 vz=-1.89350 tilt_rate=-0.38268 thigh_rate=-0.77866 leg_rate=-0.19301 foot_rate=-0.30571 response=0\nheight=1.19081 body_tilt=0.10400 thigh=-0.42258 leg=-0.01804 foot=-0.04166 vx=1.57127 vz=2.08267 tilt_rate=-0.23332 thigh_rate=0.12981 leg_rate=-1.40001 foot_rate=-7.13166 response=0\nheight=1.14086 body_tilt=0.07306 thigh=-0.42682 leg=0.00196 foot=0.12280 vx=1.87321 vz=1.48444 tilt_rate=1.49585 thigh_rate=0.45645 leg_rate=-0.08256 foot_rate=-4.64294 response=0\nThe last column is one hidden response. Give a short physical rule for when it is larger or smaller. Use the actual field names and signs. Give exceptions and a prediction for a new observation. State 'no discernible pattern' when appropriate. Avoid causal claims and references to row numbers. Use at most 60 words total. State uncertainty about weak patterns. Return a JSON object with three short strings named rule, exceptions and prediction."
+      }
+    ],
+    "model": "ant-qwen",
+    "format": {
+      "type": "object",
+      "properties": {
+        "rule": {
+          "type": "string",
+          "minLength": 1
+        },
+        "exceptions": {
+          "type": "string",
+          "minLength": 1
+        },
+        "prediction": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "rule",
+        "exceptions",
+        "prediction"
+      ],
+      "additionalProperties": false
+    },
+    "stream": true,
+    "think": false,
+    "keep_alive": "5m",
+    "options": {
+      "temperature": 0,
+      "seed": 20261229,
+      "num_ctx": 8192,
+      "num_predict": 256
+    }
+  },
+  "text": "{\n\"exceptions\": \"High foot rates occur when foot angle exceeds 0.6 rad, regardless of velocity direction.\",\n\"prediction\": \"When foot angle approaches 0.7 rad, response likely increases sharply.\",\n\"rule\": \"Response grows when foot angle is large positive or negative, especially if foot rate exceeds 2.0 rad/s, indicating rapid limb extension or retraction.\"\n}",
+  "finish": "stop",
+  "usage": {
+    "prompt_tokens": 1465,
+    "completion_tokens": 85
+  },
+  "seconds": 3.485000000000582
+}

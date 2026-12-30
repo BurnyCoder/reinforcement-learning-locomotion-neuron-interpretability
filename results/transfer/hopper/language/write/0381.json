@@ -1,0 +1,50 @@
+{
+  "request": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "A one-legged hopper moves along the x axis. Height is vertical. The horizontal and vertical velocities are vx and vz. The body tilt and the three joint angles are in radians. Rates are angular velocities. The velocity and rate fields are clipped. Compare named fields directly.\nheight=1.23416 body_tilt=-0.04166 thigh=-0.32124 leg=0.00663 foot=0.68654 vx=0.54199 vz=-1.55742 tilt_rate=-0.44185 thigh_rate=-0.31595 leg_rate=-0.13288 foot_rate=2.22611 response=0\nheight=1.31205 body_tilt=0.04082 thigh=-0.37667 leg=-0.03635 foot=0.56294 vx=1.13753 vz=-1.11674 tilt_rate=0.28569 thigh_rate=-0.18768 leg_rate=1.26106 foot_rate=5.70540 response=0\nheight=1.33445 body_tilt=-0.00329 thigh=-0.35975 leg=-0.13485 foot=-0.48835 vx=0.92433 vz=1.87088 tilt_rate=-2.39127 thigh_rate=-0.51170 leg_rate=-2.31708 foot_rate=-7.36581 response=0\nheight=1.41007 body_tilt=-0.08984 thigh=-0.42543 leg=-0.21945 foot=-0.76884 vx=1.33329 vz=1.57070 tilt_rate=-1.26325 thigh_rate=-0.14189 leg_rate=-0.99052 foot_rate=-1.18093 response=0\nheight=1.41643 body_tilt=0.02317 thigh=-0.26730 leg=-0.13336 foot=0.20398 vx=1.39240 vz=-0.57503 tilt_rate=0.21747 thigh_rate=0.01480 leg_rate=0.40052 foot_rate=8.53947 response=0\nheight=1.38623 body_tilt=0.03148 thigh=-0.27982 leg=-0.12348 foot=0.28661 vx=1.38639 vz=-0.75978 tilt_rate=0.20260 thigh_rate=-0.18993 leg_rate=0.55677 foot_rate=7.82230 response=0\nheight=1.21667 body_tilt=0.09404 thigh=-0.40712 leg=-0.03165 foot=-0.11967 vx=1.46107 vz=2.23619 tilt_rate=-0.77782 thigh_rate=0.06015 leg_rate=-1.79087 foot_rate=-7.78197 response=0\nheight=1.44678 body_tilt=-0.02598 thigh=-0.26848 leg=-0.11785 foot=0.60804 vx=1.64165 vz=-1.14854 tilt_rate=0.56908 thigh_rate=0.65529 leg_rate=1.58633 foot_rate=1.26404 response=0\nheight=1.35965 body_tilt=-0.03408 thigh=-0.36494 leg=-0.16546 foot=-0.58321 vx=0.97112 vz=1.68748 tilt_rate=-2.24465 thigh_rate=-0.59224 leg_rate=-1.98944 foot_rate=-5.58227 response=0\nheight=1.47207 body_tilt=0.03428 thigh=-0.29263 leg=-0.15081 foot=0.55960 vx=1.42929 vz=-0.33319 tilt_rate=-1.15505 thigh_rate=0.01848 leg_rate=-0.84094 foot_rate=8.28922 response=0\nheight=1.40540 body_tilt=-0.08690 thigh=-0.43425 leg=-0.21966 foot=-0.78517 vx=1.32897 vz=1.64513 tilt_rate=-1.45290 thigh_rate=-0.17774 leg_rate=-1.12311 foot_rate=-1.89651 response=0\nheight=1.24206 body_tilt=0.09202 thigh=-0.29347 leg=-0.01985 foot=-0.10104 vx=1.44219 vz=1.44369 tilt_rate=0.31780 thigh_rate=0.32096 leg_rate=-1.25916 foot_rate=-4.00795 response=0\nThe last column is one hidden response. Give a short physical rule for when it is larger or smaller. Use the actual field names and signs. Give exceptions and a prediction for a new observation. State 'no discernible pattern' when appropriate. Avoid causal claims and references to row numbers. Use at most 60 words total. State uncertainty about weak patterns. Return a JSON object with three short strings named rule, exceptions and prediction."
+      }
+    ],
+    "model": "ant-qwen",
+    "format": {
+      "type": "object",
+      "properties": {
+        "rule": {
+          "type": "string",
+          "minLength": 1
+        },
+        "exceptions": {
+          "type": "string",
+          "minLength": 1
+        },
+        "prediction": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "rule",
+        "exceptions",
+        "prediction"
+      ],
+      "additionalProperties": false
+    },
+    "stream": true,
+    "think": false,
+    "keep_alive": "5m",
+    "options": {
+      "temperature": 0,
+      "seed": 20261229,
+      "num_ctx": 8192,
+      "num_predict": 256
+    }
+  },
+  "text": "{\n\"exceptions\": \"High foot rates often coincide with rapid vertical ascent or descent, but low foot rates occur during stable hovering or slow transitions.\",\n\"prediction\": \"When vz is positive and foot_rate is negative, the hopper likely prepares for landing or impact absorption.\",\n\"rule\": \"Negative foot_rate correlates with positive vz (ascent) and negative vz (descent), suggesting foot extension during takeoff and flexion during landing.\"\n}",
+  "finish": "stop",
+  "usage": {
+    "prompt_tokens": 1464,
+    "completion_tokens": 95
+  },
+  "seconds": 4.297000000005937
+}

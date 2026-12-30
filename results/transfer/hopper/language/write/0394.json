@@ -1,0 +1,50 @@
+{
+  "request": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "A one-legged hopper moves along the x axis. Height is vertical. The horizontal and vertical velocities are vx and vz. The body tilt and the three joint angles are in radians. Rates are angular velocities. The velocity and rate fields are clipped. Compare named fields directly.\nheight=1.42632 body_tilt=-0.02469 thigh=-0.28204 leg=-0.13456 foot=0.47534 vx=1.39032 vz=-0.89301 tilt_rate=0.04946 thigh_rate=0.02786 leg_rate=1.08871 foot_rate=1.03047 response=0\nheight=1.18104 body_tilt=-0.02468 thigh=-0.27353 leg=0.00350 foot=0.37046 vx=2.13079 vz=-1.49018 tilt_rate=-0.66505 thigh_rate=-1.84008 leg_rate=-0.06866 foot_rate=-10.00000 response=0\nheight=1.34145 body_tilt=0.00473 thigh=-0.26861 leg=-0.06017 foot=0.58650 vx=1.43952 vz=-1.43001 tilt_rate=0.62837 thigh_rate=0.24121 leg_rate=1.78938 foot_rate=2.24608 response=0\nheight=1.41617 body_tilt=0.02195 thigh=-0.27226 leg=-0.13844 foot=0.10834 vx=1.44323 vz=-0.50117 tilt_rate=0.56017 thigh_rate=0.22177 leg_rate=0.57616 foot_rate=9.09528 response=0\nheight=1.20977 body_tilt=-0.07177 thigh=-0.19373 leg=0.00109 foot=0.22652 vx=0.89638 vz=-0.15385 tilt_rate=0.63932 thigh_rate=-0.16552 leg_rate=-0.00491 foot_rate=0.46238 response=0\nheight=1.40981 body_tilt=-0.00834 thigh=-0.30626 leg=-0.16948 foot=-0.20106 vx=1.53687 vz=-0.15570 tilt_rate=1.40829 thigh_rate=0.74039 leg_rate=1.02178 foot_rate=7.89692 response=0\nheight=1.48551 body_tilt=0.00106 thigh=-0.28000 leg=-0.16803 foot=-0.10473 vx=1.59008 vz=0.04200 tilt_rate=1.26403 thigh_rate=1.19747 leg_rate=0.68338 foot_rate=9.42689 response=0\nheight=1.41215 body_tilt=-0.04206 thigh=-0.32124 leg=-0.19103 foot=-0.36149 vx=1.50657 vz=0.13461 tilt_rate=1.31467 thigh_rate=0.72254 leg_rate=0.92080 foot_rate=6.18007 response=0\nheight=1.15596 body_tilt=0.05701 thigh=-0.35169 leg=0.01156 foot=0.73298 vx=1.88127 vz=-1.55339 tilt_rate=0.16948 thigh_rate=-1.06744 leg_rate=-0.27201 foot_rate=-4.41728 response=0\nheight=1.20544 body_tilt=0.10153 thigh=-0.47917 leg=-0.05377 foot=-0.15116 vx=1.35388 vz=2.32987 tilt_rate=-1.63672 thigh_rate=-0.09207 leg_rate=-2.04300 foot_rate=-9.47069 response=0\nheight=1.37543 body_tilt=0.03678 thigh=-0.28824 leg=-0.11809 foot=0.36021 vx=1.37694 vz=-0.83448 tilt_rate=0.13499 thigh_rate=-0.22979 leg_rate=0.55634 foot_rate=7.20024 response=0\nheight=1.46025 body_tilt=-0.09877 thigh=-0.43462 leg=-0.23150 foot=-0.73741 vx=1.72869 vz=1.23502 tilt_rate=0.83558 thigh_rate=1.24485 leg_rate=0.41622 foot_rate=4.05182 response=0\nThe last column is one hidden response. Give a short physical rule for when it is larger or smaller. Use the actual field names and signs. Give exceptions and a prediction for a new observation. State 'no discernible pattern' when appropriate. Avoid causal claims and references to row numbers. Use at most 60 words total. State uncertainty about weak patterns. Return a JSON object with three short strings named rule, exceptions and prediction."
+      }
+    ],
+    "model": "ant-qwen",
+    "format": {
+      "type": "object",
+      "properties": {
+        "rule": {
+          "type": "string",
+          "minLength": 1
+        },
+        "exceptions": {
+          "type": "string",
+          "minLength": 1
+        },
+        "prediction": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "rule",
+        "exceptions",
+        "prediction"
+      ],
+      "additionalProperties": false
+    },
+    "stream": true,
+    "think": false,
+    "keep_alive": "5m",
+    "options": {
+      "temperature": 0,
+      "seed": 20261229,
+      "num_ctx": 8192,
+      "num_predict": 256
+    }
+  },
+  "text": "{\n\"exceptions\": \"High foot rates often coincide with large negative foot angles or rapid vertical drops, suggesting clipping limits the observable relationship.\",\n\"prediction\": \"When foot angle approaches -0.8 and vz is positive, foot_rate will likely be clipped near -10.0.\",\n\"rule\": \"foot_rate increases as foot angle becomes more positive and vz decreases, but saturates at extremes due to clipping.\"\n}",
+  "finish": "stop",
+  "usage": {
+    "prompt_tokens": 1465,
+    "completion_tokens": 90
+  },
+  "seconds": 3.625
+}
