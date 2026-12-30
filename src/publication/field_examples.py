@@ -5,6 +5,7 @@ evaluating prediction accuracy. Keep the separately scored new pairs intact.
 """
 
 import json
+from itertools import pairwise
 from pathlib import Path
 
 import numpy as np
@@ -121,7 +122,7 @@ def foot_contrast(data, site):
         x, v = (float(data["obs"][row][j]) for j in cols)
         if x > 0 and v < 0:
             pairs.append((k, float(item["response"][k - 1])))
-    for (a, high), (b, low) in zip(pairs, pairs[1:]):
+    for (a, high), (b, low) in pairwise(pairs):
         if b == a + 1 and high > 0 > low:
             return (
                 f"**What made this neuron fire?** [Inspect Qwen’s examples]({site}?example=ant-sb3.{i}#rule-fields). "
