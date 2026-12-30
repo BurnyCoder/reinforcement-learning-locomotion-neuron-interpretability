@@ -11,6 +11,7 @@ from PIL import Image, ImageDraw
 from locomotion.freeze import fingerprint
 from locomotion.runtime import read
 
+from .blind import summary_hash
 from .hold_layout import BG, GRID, LIGHT, PANEL, SIZE, dot, text
 from .hold_scene import COLORS
 
@@ -41,7 +42,10 @@ def selection(result):
 def segments(q):
     """Return torso, thigh, shin and foot capsule endpoints in the sagittal plane."""
     theta = q[..., 2]
-    down = lambda a: np.stack([-np.sin(a), -np.cos(a)], axis=-1)
+
+    def down(a):
+        return np.stack([-np.sin(a), -np.cos(a)], axis=-1)
+
     torso = q[..., :2]
     hip = torso + 0.20 * down(theta)
     theta = theta - q[..., 3]
@@ -111,7 +115,7 @@ def evidence(root):
             "durations": (rec["length"][ids] * dt).tolist(),
             "falls": rec["fell"][ids].tolist(),
             "distance": distances.tolist(),
-            "source": fingerprint(root / "summary.json"),
+            "source": summary_hash(root / "summary.json"),
         }
         return q[:, steps], data, meta
 
