@@ -56,6 +56,7 @@ def main():
                     raise ValueError(f"Unstaged notes in {path}, preserve them before rendering")
         # A start groups all interventions from its study and shares one original path.
         poses = [p.relative_to(target) for p in (target / "docs/poses").glob("*.json")]
+        poses.extend(p.relative_to(target) for p in (target / "docs").glob("qwen-*.json"))
         for file in (*OUTPUTS, *notebooks, *poses):
             if (target / file).exists():
                 if (

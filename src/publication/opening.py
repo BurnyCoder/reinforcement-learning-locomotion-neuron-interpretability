@@ -189,6 +189,10 @@ def render(base, root, data):
     from .records import notebooks
 
     notebooks(base, data)
+    if studies := data.get("field_checks"):
+        from .field_examples import export as export_examples
+
+        export_examples(base, studies)
     if picture := policy_chart(data):
         (base / "docs/policies.svg").write_text(picture, encoding="utf-8", newline="\n")
     if (h := data.get("ledger", {}).get("holds")) and h.get("effects"):

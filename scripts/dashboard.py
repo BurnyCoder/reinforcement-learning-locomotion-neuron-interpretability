@@ -87,6 +87,7 @@ def current():
 
 if __name__ == "__main__":
     from foot_goal.design import COUNT as MATCHED_BODIES
+    from publication.field_report import NAMES
     from sustained.design import COUNTS
 
     load_dotenv(".env")
@@ -108,6 +109,8 @@ if __name__ == "__main__":
     )
     for start in range(MATCHED_BODIES):
         dashboard.PUBLIC[f"poses/switch-{start:03d}.json"] = "application/json"
+    for policy in NAMES:
+        dashboard.PUBLIC[f"qwen-{policy}.json"] = "application/json"
     for study in ("ant-posture", "ant-hold"):
         for phase in ("replicate", "bearings"):
             for start in range(COUNTS[phase]):
