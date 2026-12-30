@@ -42,6 +42,41 @@ def test_a_miss_is_not_an_arrival_and_terminal_frame_has_no_motor_value():
     assert frame_data({**p, "hit": True}, 2)[-1] == "Arrived"
 
 
+def test_published_turnarounds_agree_with_velocity_before_wall_contact():
+    """The left wall resets velocity to zero after a displacement to the left.
+
+    Use the intended direction before that reset, keeping only actual displacements.
+    https://github.com/openai/gym/blob/v0.21.0/gym/envs/classic_control/continuous_mountain_car.py
+    """
+    from pathlib import Path
+
+    from locomotion.runtime import read
+
+    if not Path("docs/ars-replay.json").is_file():
+        pytest.skip("No circuit replay")
+    meta = read("docs/ars-replay.json")
+    raw = np.fromfile("docs/ars-replay.bin", dtype="<f4")
+    walls = 0
+    for row in meta["cases"]:
+        for panel in row["tracks"]:
+            i, n = panel["offset"], panel["n"]
+            x = raw[i : i + 3 * n + 1 : 3].astype(float)
+            v = raw[i + 1 : i + 3 * n + 2 : 3].astype(float)
+            command = raw[i + 2 : i + 3 * n : 3].astype(float)
+            velocity = v[:-1] + 0.0015 * command - 0.0025 * np.cos(3 * x[:-1])
+            moving = np.flatnonzero(x[1:] != x[:-1])
+            wall = moving[v[moving + 1] == 0]
+            assert np.all(x[wall + 1] == np.float32(-1.2)) and np.all(velocity[wall] < 0)
+            walls += len(wall)
+            expected = [
+                int(j)
+                for h, j in zip(moving[:-1], moving[1:], strict=True)
+                if (velocity[j] < 0) != (velocity[h] < 0)
+            ]
+            assert panel["turns"] == expected
+    assert walls > 0
+
+
 def test_explanation_uses_the_same_illustration_and_reports_them_all():
     from pathlib import Path
 
