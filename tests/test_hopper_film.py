@@ -32,3 +32,24 @@ def test_upright_segments_and_ground_contact():
     np.testing.assert_allclose(y[0, 0], [[0.0, 1.45], [0.0, 1.05]])
     np.testing.assert_allclose(y[0, -1], [[-0.13, 0.1], [0.26, 0.1]], atol=1e-8)
     np.testing.assert_allclose(y[1] - y[0], np.broadcast_to([1.0, 0.0], y[0].shape))
+
+
+def test_a_positive_difference_is_not_a_pass_without_the_gate():
+    from publication.hopper_report import interpretation
+
+    r = {
+        "layer": 1,
+        "unit": 233,
+        "pass": False,
+        "new_falls": 1,
+        "contrasts": [
+            {"label": "original", "mean": 0.08, "threshold": 0.03, "passed": True},
+            {"label": "peers", "mean": 0.03, "threshold": 0, "passed": False},
+            {"label": "dense", "mean": 0.08, "threshold": 0, "passed": True},
+        ],
+    }
+    text = interpretation(r)
+    assert "did not pass" in text and "peers" in text and "fall" in text
+    r["pass"] = True
+    with pytest.raises(ValueError):
+        interpretation(r)
