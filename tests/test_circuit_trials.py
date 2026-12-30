@@ -46,6 +46,7 @@ def test_restored_suffix_and_donor_signs():
     info, actions = run(env, a, 6, x, 0.0)
     assert actions.tolist() == [0.0, 0.0, 0.0]
     d = {"obs": np.array([[0.1, 0.5], [0.1, -0.5]]), "action": np.array([[0.5], [-0.5]])}
+    d["state"] = d["obs"].copy()
     p, traces = paired(env, a, d, [0, 1])
     assert p["projection"] == [1.0, 1.0] and p["delay"] == [0, 0]
     assert len(traces) == 4
