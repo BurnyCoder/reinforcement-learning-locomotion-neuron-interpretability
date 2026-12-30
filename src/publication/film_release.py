@@ -53,7 +53,13 @@ def summarize(arms, index):
         rng = np.random.default_rng([20261230, 38, index])
         means = rng.choice(change, (10000, n), replace=True).mean(axis=1)
         ci = np.quantile(means, [0.025, 0.975]).tolist()
-    return dict(n=n, total=len(arms), gap=gap.mean(axis=0).tolist(), change=float(change.mean()), ci=ci)
+    return {
+        "n": n,
+        "total": len(arms),
+        "gap": gap.mean(axis=0).tolist(),
+        "change": float(change.mean()),
+        "ci": ci,
+    }
 
 
 def read_start(path, candidates, replicate):

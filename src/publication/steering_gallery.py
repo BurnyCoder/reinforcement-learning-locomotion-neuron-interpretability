@@ -6,7 +6,7 @@ the published raw results. See docs/video-evidence.md for tie breaking.
 """
 
 from .car_control import showcase as car_showcase
-from .clip_notes import describe_clip, foot_cases, guide
+from .clip_notes import describe_clip, foot_cases, guide, seconds
 from .hold_gallery import SITE
 from .holds import heading, unit
 from .posture import label, level
@@ -165,6 +165,12 @@ def gallery(holds, posture, car=None, point=None, switch=None, hopper=None, circ
     )
     timing = holds and posture and holds.get("timing") and posture.get("timing")
     commands = timing and all("signals" in row["clip"] for row in rows)
+    release = all("release" in row["clip"] for row in rows)
+    if release:
+        from .release_notes import clocks
+
+        (markers,) = {clocks(seconds(r["clip"]), r["clip"]) for r in rows}
+        lines.append(markers + " [Compare all starts](#what-happens-when-the-edit-ends)")
     if timing:
         motor_link = (
             "[How typical was the first command?](#how-typical-was-the-first-command) · "
@@ -273,6 +279,15 @@ def gallery(holds, posture, car=None, point=None, switch=None, hopper=None, circ
                 + " [Calculation and checks](docs/video-evidence.md#what-changed-inside-the-controller)",
             ]
         )
+    if release:
+        from .heldout import Results
+        from .release_notes import paper
+
+        report = Results()
+        paper(report, rows)
+        report.md[0] = "#" + report.md[0]
+        report.md[-1] = report.md[-1].replace("../docs/", "docs/")
+        lines.extend(report.md)
     if timing:
         from .film_arrivals import caption, interpretation
 

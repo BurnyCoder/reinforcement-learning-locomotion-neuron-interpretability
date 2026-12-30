@@ -36,6 +36,41 @@ function format(x,contrast=false) {
 function kind(){return clip.name.slice(4);}
 function seconds(step){return (step*index.dt).toFixed(2)+" s";}
 
+// These numbers use the saved states before the 3D geometry is rounded.
+// A frozen robot has no observation beyond its own terminal state.
+function snapshots(arms) {
+  const table=$("snapshots"), body=table.tBodies[0], example=clip.snapshots[phase][start];
+  if(arms.length!==example.length)throw Error("Wrong number of recorded panels");
+  $("snap-title").textContent=clip.coordinate+" at two instants";
+  $("after").textContent="+"+seconds(index.after-index.release);
+  const note={
+    inversion:"Yes means the torso’s up axis points below horizontal.",
+    spring:"A negative value means slight overlap with the simulated floor.",
+    rotation:"A positive turn is counterclockwise from the start of the hold.",
+    left:"Negative positions lie to the right of the original path.",
+    sideways:"Negative positions lie to the right of the original path."
+  }[kind()]||"";
+  $("snap-caption").textContent="Switch between Release and "+$("after").textContent+
+    " to see the last edited pose and the pose after "+(index.after-index.release)+
+    " ordinary decisions. "+note;
+  for(const key of ["release","after"]){
+    table.querySelector("th."+key).textContent=seconds(index[key]);
+  }
+  body.replaceChildren();
+  arms.forEach((arm,j)=>{
+    const row=body.insertRow(), head=show(row,"th",{original:"Original",random:"Random",full:"Held neuron"}[arm.key]);
+    head.scope="row";
+    head.style.color=drawing.tones[arm.key][0];
+    for(const [k,key] of ["release","after"].entries()){
+      const value=example[j][k];
+      if((value===null)!==(arm.end<index[key]))throw Error("Time outside the recorded trajectory");
+      const shown=value===null?"Ended":kind()==="inversion"?(value?"Yes":"No"):format(value);
+      show(row,"td",shown).className=key;
+    }
+  });
+  if(example.flat().includes(null))$("snap-caption").textContent+=" Ended means this panel had already stopped.";
+}
+
 function comparison(change) {
   const [subject,up,down]={
     crouch:["Mean torso height","lower","higher"],
@@ -69,10 +104,14 @@ function controls(arms,record) {
   const range=$("step"), last=Math.max(...arms.map(a=>a.end));
   const map=drawing.map($("map"),arms,drawing.xy(record.goal,record.axis),index.threshold);
   let draw=drawing.camera(arms,$("camera").value), initial=true;
+  snapshots(arms);
+  $("after").disabled=last<index.after;
+  $("release").disabled=last<index.release;
   range.max=last;
   tick=i=>{
     frame=i;
     range.value=i;
+    $("snapshots").dataset.now=i===index.release?"release":i===index.after?"after":"";
     const event=i<index.warm?"Before":i<index.release?"Hold":"Released";
     $("time").textContent=seconds(i)+" · "+event;
     range.setAttribute("aria-valuetext",$("time").textContent);
@@ -86,6 +125,7 @@ function controls(arms,record) {
   range.oninput=()=>seek(+range.value);
   $("hold").onclick=()=>seek(index.warm);
   $("release").onclick=()=>seek(index.release);
+  $("after").onclick=()=>seek(index.after);
   $("end").onclick=()=>seek(last);
   $("camera").onchange=()=>{
     draw=drawing.camera(arms,$("camera").value);
@@ -241,7 +281,7 @@ async function load(choice,split,i) {
 }
 
 async function setup() {
-  const response=await fetch("poses/index.json");
+  const response=await fetch("poses/index.json?v=release");
   if(!response.ok)throw Error("Missing motion index");
   index=await response.json();
   const find=name=>index.clips.find(c=>c.name===name) || index.clips[0];

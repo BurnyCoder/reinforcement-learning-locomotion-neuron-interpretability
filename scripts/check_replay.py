@@ -54,6 +54,22 @@ def check(url):
             page.wait_for_function("()=>Number(document.querySelector('#step').value)>3")
             page.locator("#release").click()
             assert int(page.locator("#step").input_value()) == index["release"]
+            snapshot = clip["snapshots"]["replicate"][clip["start"]]
+            for col, key in enumerate(("release", "after")):
+                page.locator("#" + key).click()
+                step = index[key]
+                assert int(page.locator("#step").input_value()) == step
+                assert page.locator("#snapshots").get_attribute("data-now") == key
+                assert page.locator("#time").inner_text().startswith(f"{step * index['dt']:.2f} s")
+                cells = page.locator(f"#snapshots td.{key}")
+                assert cells.count() == len(snapshot)
+                for j, pair in enumerate(snapshot):
+                    shown = cells.nth(j).inner_text()
+                    if name == "ant-inversion":
+                        assert shown == ("Yes" if pair[col] else "No")
+                    else:
+                        digits = 1 if shown.endswith("°") else 3
+                        assert abs(float(shown.rstrip("°")) - pair[col]) <= 0.51 * 10**-digits
             page.locator("#end").click()
             assert page.locator("#step").input_value() == page.locator("#step").get_attribute("max")
             assert "Moving" not in page.locator("#scenes").inner_text()
@@ -66,16 +82,28 @@ def check(url):
             print(name, "both sets and film checked", flush=True)
         page.select_option("#clip", "ant-crouch")
         ready(page, "ant-crouch", "replicate", index["clips"][0]["start"])
+        early = next(
+            i
+            for i, arms in enumerate(index["clips"][0]["snapshots"]["replicate"])
+            if arms[0][1] is None
+        )
+        page.select_option("#start", str(early))
+        ready(page, "ant-crouch", "replicate", early)
+        page.locator("#after").click()
+        assert page.locator("#snapshots td.after").first.inner_text() == "Ended"
+        assert "Arrived" in page.locator("#scenes h2").first.inner_text()
+        page.locator("#as-filmed").click()
+        ready(page, "ant-crouch", "replicate", index["clips"][0]["start"])
         page.locator("#release").click()
         for camera in ("top", "side", "angle"):
             page.select_option("#camera", camera)
             page.locator("#scenes").screenshot(path=f"artifacts/replay-{camera}.png")
-        for w in (1380, 768, 390, 320):
+        for w in (1380, 1101, 960, 768, 390, 320):
             page.set_viewport_size({"width": w, "height": 920})
             assert page.evaluate("document.documentElement.scrollWidth") == w
             page.screenshot(path=f"artifacts/replay-{w}.png", full_page=True)
         assert not errors, errors
-        print("Verified cameras, clocks, four layouts and deep links.")
+        print("Verified cameras, both release snapshots, early arrival, six layouts and deep links.")
         browser.close()
 
 

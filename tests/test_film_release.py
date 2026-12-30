@@ -7,6 +7,7 @@ import pytest
 
 from locomotion.runtime import read
 from publication.film_release import AFTER, RELEASE, attach, snapshots, summarize
+from publication.release_notes import caption, clocks
 from sustained.design import HOLD, WARM
 
 
@@ -62,6 +63,9 @@ def test_snapshots_align_with_every_original_film_and_its_release_time(name):
         assert len(entry["bearings"]) == study["bearings"]["n"]
         assert len(entry["bearings"][0]) == 2
         sample = entry["replicate"][clip["start"]]
+        assert caption(clip).startswith("**After release.**")
+        for marker in ("4.40 s", "4.90 s", "2.20", "2.45", "+0.25 s"):
+            assert marker in clocks(0.05, clip)
         with np.load(clip["path"]) as raw:
             for j, key in enumerate(("original", f"random{slot}", f"full{slot}")):
                 q = raw[key + "_state"]
