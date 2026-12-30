@@ -571,6 +571,14 @@ Independent replay measured 721,920 positions, including any repeated endpoints,
 
 [Movie](https://burnycoder.github.io/reinforcement-learning-locomotion-neuron-interpretability/ant-inversion.mp4) · [Poses](https://github.com/BurnyCoder/reinforcement-learning-locomotion-neuron-interpretability/blob/main/results/ant-posture/replicate/000.npz)
 
+## When did the filmed interventions reach the goal?
+
+![Time to reach the goal](../docs/film-arrivals.svg)
+
+Each curve shows the fraction of runs that reached the target by that point on the simulation clock. Purple averages all 8 random directions per start. Each video shows just one. The times at right mark the first moment at which at least half had arrived. The two studies used different sets of starts near the same goal direction. These descriptive comparisons do not affect the movement tests.
+
+The foot-lift clip ends with orange still short of the goal. Across all 128 starts, 102 reached it with that edit. Half had arrived by 5.50 s, compared with 3.40 s without the edit. We chose the clip for a typical change in foot height. Its ending was less common.
+
 ## Transfer to other policies
 
 These are descriptive tests on different controllers and tasks. A transfer swap copies one response from another state of the same intact trip. The command projection measures movement toward that state's bounded motor command. The controller continues from the recipient's unchanged physical state. This quantity has different units from the Ant displacement. Intervals use whole starts.

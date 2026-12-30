@@ -677,11 +677,12 @@ def evidence(data):
             from .film_arrivals import caption, interpretation
             from .steering_gallery import ordered
 
-            r.text(interpretation(ordered(holds, posture)))
+            r.section("When did the filmed interventions reach the goal?")
             r.md.extend(["![Time to reach the goal](../docs/film-arrivals.svg)", caption()])
             r.typ.append(
                 f'#figure(image("../docs/film-arrivals.svg", width: 100%), caption: [{caption()}])'
             )
+            r.text(interpretation(ordered(holds, posture)))
     if data.get("transfer"):
         from .transfer import sections
 

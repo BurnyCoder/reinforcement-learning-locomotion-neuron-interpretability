@@ -113,6 +113,21 @@ section { margin: clamp(26px, 3.5vw, 44px) 0 }
 .trial-clocks button:nth-of-type(3) { border-top-color:#c25e28 }
 .trial-clocks span { color:var(--muted); font-size:.9rem }
 .trial-clocks b { margin-left:auto; font:600 1rem/1.5 var(--mono) }
+.trial-pace:not([hidden]) { display:grid; grid-template-columns:1.24fr 1fr; gap:.75rem 1.5rem;
+  align-items:center; padding:1.1rem; margin-block:1.2rem; background:#fff; border:1px solid var(--rule); border-radius:14px }
+.trial-pace > * { min-width:0 }
+.trial-pace h3, .trial-pace p { grid-column:1/-1; margin:0 }
+.trial-pace p { color:var(--muted); font-size:.92rem }
+.trial-pace svg { display:block; width:100%; font:16px var(--mono); fill:var(--ink) }
+.trial-pace table { width:100%; border-collapse:collapse; text-align:right; font-size:.93rem; font-variant-numeric:tabular-nums }
+.trial-pace td, .trial-pace th { padding:.48rem .24rem; border-bottom:1px solid var(--rule) }
+.trial-pace th:first-child { text-align:left }
+.trial-pace thead { color:var(--muted) }
+.trial-pace tr > :nth-child(2) { background:#e9f4f0; font-weight:650; width:27% }
+@media(max-width:930px){
+  .trial-pace:not([hidden]) { grid-template-columns:minmax(0,1fr); padding:.75rem }
+  .trial-pace table { font-size:clamp(.72rem,3.3vw,.93rem) }
+}
 @media(max-width:720px) {
   .trial-clocks { grid-template-columns:1fr; gap:.4rem }
   .trial-clocks button { border-top-width:1px; border-left:4px solid var(--teal); padding:.4rem .55rem }
