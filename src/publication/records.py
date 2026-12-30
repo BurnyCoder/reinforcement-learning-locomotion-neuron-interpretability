@@ -353,7 +353,15 @@ def notebooks(base, data):
         newer = posture if posture and posture.get("movies") and posture.get("bearings") else None
         insert(
             base / "README.md",
-            gallery(holds, newer, car, point, data.get("goal_switch"), data.get("hopper_hold")),
+            gallery(
+                holds,
+                newer,
+                car,
+                point,
+                data.get("goal_switch"),
+                data.get("hopper_hold"),
+                data["ledger"].get("ars_circuit"),
+            ),
             "**Short rules worked better",
             label="posture-films",
         )

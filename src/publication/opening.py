@@ -201,6 +201,10 @@ def render(base, root, data):
         (base / "docs/ars-circuit.svg").write_text(
             circuit_plot(circuit), encoding="utf-8", newline="\n"
         )
+        if circuit.get("movie"):
+            from .circuit_replay import export as export_circuit
+
+            export_circuit(root.parent / "ars-circuit", base / "docs")
     if (hopper := data.get("activity_sampling", {}).get("hopper")) and "timing" in hopper["splits"][
         "test"
     ]:

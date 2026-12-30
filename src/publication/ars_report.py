@@ -72,6 +72,8 @@ def assemble(root):
         for s in ("fit", "assess")
         if any(r.get("run") == s for r in data)
     }
+    if "circuit" in d and (root / "movie.json").is_file():
+        d["movie"] = film_record(root, d)
     return d
 
 
@@ -81,7 +83,8 @@ def brief(d):
     s = "circuit" if "circuit" in d else "validation"
     a = d[s]["original"]
     b = d[s][name]
-    wires = ", ".join(str(i) for i in d["configs"][name]["wire"])
+    wires = d["configs"][name]["wire"]
+    labels = ", ".join(map(str, wires[:-1])) + " and " + str(wires[-1])
     if s == "circuit":
         status = "passed" if d["passed"] else "failed"
         first = f"On fresh starts the frozen replacement {name} {status} the planned test."
@@ -89,7 +92,7 @@ def brief(d):
         status = "passed" if not b["failed"] else "failed"
         first = f"The validation choice {name} {status} on the selection data. Independent assessment is pending."
     return (
-        first + f" It uses rules for units {wires} and {b['cost']['total']} numerical values "
+        first + f" It uses rules for units {labels}. It stores {b['cost']['total']} numerical values "
         f"compared with {a['cost']['total']} in the original network. It reached the flag on "
         f"{b['hits']} of {b['starts']} starts, compared with {a['hits']} for the original. "
         f"The average difference in commands was {b['error']['mean']:.2%} of the full motor range. "
@@ -97,6 +100,50 @@ def brief(d):
         f"{a['delay']['mean']:.1f} in the original. The test required the same direction of change. "
         "The magnitude differed substantially."
     )
+
+
+def explain_controls(r, d, assets):
+    """Distinguish mean imitation, task completion and the size of the intervention."""
+    from .hold_gallery import SITE
+
+    rows = d["circuit"]
+    action, shuffle, random = (rows[k] for k in ("direct", "shuffled", "random"))
+    selected = rows[d["choice"]]
+    r.text(
+        f"The direct tree reproduces the reference commands with {action['error']['mean']:.2%} "
+        f"mean error on the original trips but arrives in only {action['hits']} of "
+        f"{action['starts']} resets when it drives. Shuffling the selected outputs gives "
+        f"{shuffle['hits']} arrivals despite {shuffle['error']['mean']:.2%} error. "
+        f"The random choice gives {random['hits']} arrivals and uses {random['cost']['total']} "
+        f"scalars, compared with {selected['cost']['total']} in the frozen reconstruction. "
+        "It matches the number of rules. The two sets of rules need different numbers of constants. "
+        "One draw cannot characterize all random assignments."
+    )
+    r.text(
+        f"The chosen controller averaged {abs(selected['steps_diff']['mean']):.1f} fewer decisions "
+        f"to arrival but its return was {abs(selected['score_diff']['mean']):.3f} lower. "
+        "The environment charges for squared motor commands. Faster arrival need not mean a higher return. "
+        "These are descriptive comparisons after selection. The engineering pass allows the replacement "
+        "to amplify the intervention and therefore cannot establish a matching mechanism."
+    )
+    if m := d.get("movie"):
+        example = m["selected"]
+        caption = (
+            f"Reserved start {example['start']}, visit {example['visit'] + 1}, at decision "
+            f"{m['still']} after the restart. The top row is the original controller. "
+            "The bottom row is its replacement. The right column suppresses the aligned response. "
+            "Only the edited replacement has yet to reach the flag."
+        )
+        r.md.append(f"[![{caption}]({assets}/{m['name']}.png)]({SITE}ars-replay.html)")
+        r.md.append(caption)
+        r.typ.append(f'#figure(image("../docs/{m["name"]}.png",width:94%),caption:[{caption}])')
+        r.text(
+            f"The example was chosen by the median difference in delay across {m['visits']} visits. "
+            f"The delay was greater for the smaller controller on {m['positive']} visits, "
+            f"equal on {m['tied']} and smaller on {m['negative']}. "
+            "Both the first and the second visit contribute to a single paired start. "
+            "The overall estimate averages these paired starts."
+        )
 
 
 def mechanism(d):
@@ -319,9 +366,10 @@ def describe(r, d, assets="../docs"):
     r.text(lesson(d))
     r.md.append(f"![{CAPTION}]({assets}/ars-circuit.svg)")
     r.typ.append(f'#figure(image("../docs/ars-circuit.svg",width:100%),caption:[{CAPTION}])')
-    r.text(CAPTION)
+    r.md.append(CAPTION)
     if "circuit" in d:
         detailed(r, d, "circuit")
+        explain_controls(r, d, assets)
     detailed(r, d, "validation")
     r.section("Predicting hidden responses before closing the feedback loop")
     r.text(
@@ -343,3 +391,83 @@ def describe(r, d, assets="../docs"):
             ]
         )
     r.table(["Target", "Selected", "Mean", "Linear", "Tree", "Formula", "Error", "Scalars"], rows)
+
+
+def film_record(root, d):
+    """Tie each caption to its source trajectory, including the observation at the chosen still."""
+    from .circuit_movie import choose, paths, visits
+    from .circuit_replay import summary
+
+    m = read(root / "movie.json")
+    folder = root.parent.parent / "docs"
+    if any(content(folder / f) != sha for f, sha in m["sha256"].items()):
+        raise ValueError("Circuit film no longer matches the release")
+    key = d["choice"]
+    rows = read(root / "circuit/trials.json")
+    items = visits(rows, key)
+    chosen = choose(items)
+    tracks = paths(root, key, rows[chosen["start"]], chosen)
+    totals = summary(items)
+    if not (
+        chosen == m["selected"]
+        and all(totals[k] == m[k] for k in ("visits", "median", "positive", "negative", "tied"))
+        and [len(a["commands"]) for a in tracks] == m["steps"]
+        and all(m["hits"])
+        and [float(a["commands"][0]) for a in tracks] == m["commands"]
+        and [a["hit"] for a in tracks] == m["hits"]
+        and m["still"] == m["steps"][1]
+        and m["steps"][3] > m["still"] >= max(m["steps"][:3])
+    ):
+        raise ValueError("Explanation and film disagree")
+    m["velocity_at_still"] = float(tracks[3]["states"][m["still"], 1])
+    m["push_at_still"] = float(tracks[3]["commands"][m["still"]])
+    if not (m["velocity_at_still"] < 0 < m["push_at_still"] and m["initial"][1] > 0):
+        raise ValueError("The direction of motion requires a new explanation")
+    return m
+
+
+def preview(d):
+    """Explain controls, the common first action, subsequent feedback and visit-level exceptions."""
+    from .hold_gallery import SITE
+
+    m = d["movie"]
+    row = m["selected"]
+    left, right, small, held = m["steps"]
+    a, b, u, v = m["commands"]
+    chosen = d["choice"]
+    n = d["circuit"]["original"]
+    c = d["circuit"][chosen]
+    visits = d["suffix"]["circuit"][chosen]
+    name = m["name"]
+    movie = f"{SITE}{name}.mp4"
+    url = f"{SITE}ars-replay.html?start={row['start']}&visit={row['visit'] + 1}"
+    return (
+        "### MountainCar · Same direction, different delay\n\n"
+        "The original network and a smaller model made from three rules both push the car "
+        "back and forth to build momentum. **Read across each row.** The left car uses its usual commands. "
+        "On the right we set the response of neuron 8 in the top row, or its fitted velocity rule in the bottom row, "
+        "to zero for the rest of the trip. The purple car here is the "
+        "unchanged three-rule model.\n\n"
+        f"**Watch the push bar and the slope.** All four cars start partway through the same climb, "
+        f"moving right at {m['initial'][1]:+.4f}. At the first decision the edit changes the original push from "
+        f"{a:+.3f} to {b:+.3f} and the smaller model’s push from {u:+.3f} to {v:+.3f}. "
+        "A stronger push to the right on this pass does not guarantee an earlier finish.\n\n"
+        f"[![Four cars on the same hill. At decision {right}, only the car with the velocity rule silenced "
+        f"is still moving.](docs/{name}.gif)]({movie})\n\n"
+        f"**Pause at {m['still'] / (m['fps'] / 2):.2f} seconds** (decision {m['still']}). "
+        f"The original cars reached the flag in {left} and {right} decisions. The lower-left car took {small}. "
+        f"The lower-right car is rolling left at {m['velocity_at_still']:+.4f} even as its next push points right "
+        f"({m['push_at_still']:+.3f}). It has to swing back again. It reaches the flag at decision {held}. "
+        f"The extra delay is {row['original']} decisions in the network and {row['new']} in the smaller model. "
+        "The numbers at the bottom compare the two cars in each row. A car that arrives freezes.\n\n"
+        f"Across {n['matches']} matched starts, the average delay was **{n['delay']['mean']:.1f} versus "
+        f"{c['delay']['mean']:.1f} decisions**. The preselected test required the direction to match. "
+        f"The difference in size was {interval(c['delay_diff'])} decisions, with a paired 95% interval. "
+        f"This film shows the visit nearest the median difference. The smaller model’s delay was larger on "
+        f"{m['positive']} visits, smaller on {m['negative']} and equal on {m['tied']}. "
+        f"It ran out of time on {visits['n'] - visits['held']} silenced visits. In the viewer, **Time limit** "
+        "shows one of those misses.\n\n"
+        f"[Full MP4]({movie}) · [Replay this visit and counterexamples]({url}) · "
+        "[Exact rules and controls](reports/experiments/ars-circuit/experiment.md) · "
+        "[How we chose the visit](docs/ars-circuit.md#how-the-illustration-will-be-chosen)"
+    )
