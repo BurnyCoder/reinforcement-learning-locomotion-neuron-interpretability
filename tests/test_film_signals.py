@@ -8,8 +8,8 @@ import pytest
 from gymnasium.envs.mujoco import ant_v4
 
 from locomotion.runtime import read
-from publication.film_signals import attach, first_command, signals
 from publication.command_strip import figure
+from publication.film_signals import attach, first_command, signals
 from publication.steering_gallery import ordered
 from sustained.design import HOLD, WARM
 

@@ -250,6 +250,19 @@ def gallery(holds, posture, car=None, point=None, switch=None, hopper=None):
             ),
         ]
     )
+    if rows and all("signals" in row["clip"] for row in rows):
+        from .command_strip import caption as motor_caption
+        from .command_strip import interpretation as explain_motors
+
+        lines.extend(
+            [
+                "### How typical was the first command?",
+                explain_motors(rows),
+                "![Most changed motor at the first edited decision across starts. Outlines mark the motor in each film.](docs/film-commands.svg)",
+                motor_caption()
+                + " [Calculation and checks](docs/video-evidence.md#what-changed-inside-the-controller)",
+            ]
+        )
     if timing:
         from .film_arrivals import caption, interpretation
 

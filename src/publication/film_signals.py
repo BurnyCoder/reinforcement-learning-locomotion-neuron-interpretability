@@ -53,8 +53,32 @@ def signals(trace, slot, candidate):
     }
 
 
+def biggest_changes(root, report):
+    """Count first-command changes on every matched start, independent of clip choice."""
+    changes = []
+    for i in range(report["n"]):
+        path = root / f"{i:03}.npz"
+        if fingerprint(path) != report["hashes"][path.name]:
+            raise ValueError("First decision source changed")
+        with np.load(path, allow_pickle=False) as t:
+            ref = t["original_actions"][0].astype(float)
+            directions = []
+            for j in range(len(report["outcomes"])):
+                if not np.array_equal(t[f"full{j}_state"][0], t["original_state"][0]):
+                    raise ValueError("Cannot compare unequal starting poses")
+                directions.append(t[f"full{j}_actions"][0] - ref)
+            changes.append(directions)
+    magnitude = np.abs(np.stack(changes))
+    if not np.isfinite(magnitude).all() or np.any(magnitude.max(axis=2) == 0):
+        raise ValueError("No unique motor signal to report for a zero or invalid edit")
+    # Equal nonzero shifts use actuator order. Do not assign zero changes a winner.
+    return magnitude.argmax(axis=2)
+
+
 def attach(study):
     """Verify source bytes before adding the readout to an in-memory copy of each clip."""
+    folder = Path(study["movies"][0]["path"]).parent
+    largest = biggest_changes(folder, study["replicate"])
     for slot, (row, clip) in enumerate(
         zip(study["replicate"]["outcomes"], study["movies"], strict=True)
     ):
@@ -67,7 +91,11 @@ def attach(study):
         ):
             raise ValueError("Wrong filmed neuron or starting state")
         with np.load(path, allow_pickle=False) as trace:
-            clip["signals"] = signals(trace, slot, c)
+            record = signals(trace, slot, c)
+        if path.parent != folder or largest[clip["start"], slot] != record["largest"]:
+            raise ValueError("Filmed motor and full panel disagree")
+        record["counts"] = np.bincount(largest[:, slot], minlength=len(ACTION_NAMES)).tolist()
+        clip["signals"] = record
 
 
 def first_command(record):
@@ -75,10 +103,12 @@ def first_command(record):
     m = record["largest"]
     name = record["motors"][m].replace("_", " ")
     ref, control, edit = [arm[0][m] for arm in record["commands"]]
+    counts = record["counts"]
     return (
         f"**First edited decision.** The neuron output changed from {record['before'][0]:.2f} to {record['level']:.2f}. "
         f"The largest motor change was at {name}. Its command was {ref:+.2f} in teal, "
-        f"{control:+.2f} in purple and {edit:+.2f} in orange."
+        f"{control:+.2f} in purple and {edit:+.2f} in orange. "
+        f"This motor changed most on {counts[m]} of {sum(counts)} starts."
     )
 
 
@@ -108,6 +138,11 @@ def describe(r, rows):
         "Each command lies between −1 and +1. It is a drive signal and does not specify a joint angle."
     )
     r.table(["Neuron", "Before", "Held", "Motor", "Original", "Random", "Edited"], table)
+    from .command_strip import caption, interpretation
+
+    r.md.append("![Largest motor changes](../docs/film-commands.svg)\n\n" + caption())
+    r.typ.append(f'#figure(image("../docs/film-commands.svg",width:100%),caption:[{caption()}])')
+    r.text(interpretation(rows))
     r.text(
         f"In {zeros} of {len(rows)} examples, the response computed on the edited trajectory was zero "
         "before every overwrite. This describes the feedback states reached under the hold. "

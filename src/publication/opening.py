@@ -220,9 +220,11 @@ def render(base, root, data):
                 from .goal_pose import export as export_goal
 
                 export_goal(base, switch)
-            (base / "docs/film-arrivals.svg").write_text(
-                figure(ordered(h, posture)), encoding="utf-8", newline="\n"
-            )
+            from .command_strip import figure as commands
+
+            rows = ordered(h, posture)
+            (base / "docs/film-arrivals.svg").write_text(figure(rows), encoding="utf-8", newline="\n")
+            (base / "docs/film-commands.svg").write_text(commands(rows), encoding="utf-8", newline="\n")
     if panel := data.get("language", {}).get("panel"):
         from .reader_display import pattern_chart
 

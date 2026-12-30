@@ -1282,6 +1282,9 @@ function motorReadout(prefix,clip,dt,jump) {
   const cursor=line(fig,0,29,0,160,"#192e33",1.5);
   const dots=["#255667",colors[2]].map(fill=>svg(fig,"circle",{r:5,fill,stroke:"white","stroke-width":1.4}));
   const read=node(stack,"p");
+  const counts=data.counts;
+  if(counts) node(stack,"small","The highlighted motor changed most on "+counts[largest]+" of "+
+    counts.reduce((a,b)=>a+b,0)+" starts at the first edited decision.");
   const controls=node(stack,"div");
   controls.className="decision-controls";
   const buttons=["Previous","First","Next"].map(text=>{
