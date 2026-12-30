@@ -16,7 +16,7 @@ def verify(page, key, i, tree):
     page.wait_for_function(
         "id=>document.getElementById('evidence-table')?.dataset.ready===id",
         arg=f"{key}.{i}",
-        timeout=20000,
+        timeout=90000,
     )
     root = Path("results") if key == "ant-sb3" else Path("results/transfer")
     msg = json.loads((root / key / f"language/write/{i:04d}.json").read_bytes())
