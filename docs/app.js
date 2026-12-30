@@ -1121,7 +1121,7 @@ function initialMovie(movies, fallback) {
 // Each simulation pose occupies two video frames. A finished panel stays on
 // its last pose while the others continue. Use each arm's own stop decision.
 // https://developer.mozilla.org/en-US/docs/Web/API/HTMLMediaElement/currentTime
-function movieClocks(prefix, clip) {
+function movieClocks(prefix, clip, curves) {
   const video=$(prefix+"-video"), clocks=$(prefix+"-clocks");
   const dt=clip.seconds_per_pose ?? clip.bare_seconds_per_pose;
   const pauseAt=step=>{
@@ -1141,6 +1141,68 @@ function movieClocks(prefix, clip) {
     node(button,"b",(step*dt).toFixed(2)+" s");
     button.onclick=()=>pauseAt(step);
   });
+  arrivalTiming(prefix,clip,curves,dt);
+}
+
+// Step curves use every start through the common time limit. A movie can end earlier.
+// https://developer.mozilla.org/en-US/docs/Web/API/HTMLMediaElement/timeupdate_event
+function arrivalTiming(prefix,clip,curves,dt) {
+  const box=$(prefix+"-timing"), video=$(prefix+"-video");
+  video.ontimeupdate=video.onseeked=null;
+  box.replaceChildren();
+  box.hidden=!curves;
+  if (!curves) return;
+  box.dataset.clip=clip.name;
+  const end=curves.original.counts.length-1, n=curves.original.total;
+  const t=step=>(step*dt).toFixed(2)+" s";
+  node(box,"h3","How many reached the goal? · "+n+" paired starts");
+  const panel=node(box,"div");
+  panel.id=prefix+"-arrival-lines";
+  const plot=chart(panel.id,480,172,"Fraction reaching the goal by each simulation time");
+  const x=i=>52+392*i/end, y=f=>138-122*f;
+  svg(plot,"rect",{x:x(4),y:y(1),height:122,width:x(clip.still)-x(4),fill:"#fae8c5"});
+  for (const f of [0,.5,1]) {
+    line(plot,x(0),y(f),x(end),y(f),"#b5c8c0");
+    svg(plot,"text",{x:45,y:y(f)+5,"text-anchor":"end"},percent(f));
+  }
+  for (const i of [0,clip.still,Math.round(4/dt),end])
+    svg(plot,"text",{x:x(i),y:162,"text-anchor":"middle"},number(dt*i,2)+" s");
+  const table=node(box,"table"), head=node(node(table,"thead"),"tr");
+  node(head,"th","Reached");
+  const clock=node(head,"th");
+  node(head,"th","By "+t(end));
+  node(head,"th","Half by");
+  const body=node(table,"tbody"), live=[];
+  for (const [key,label,color] of [["original","Original","#007465"],["random","Random","#7056a1"],["full","Held","#bd4709"]]) {
+    const {counts,total,half}=curves[key];
+    let d="M"+x(0)+" "+y(0);
+    for (let i=1;i<=end;i++) if (counts[i]!==counts[i-1])
+      d+="H"+x(i)+"V"+y(counts[i]/total);
+    svg(plot,"path",{d:d+"H"+x(end),stroke:color,fill:"none","stroke-width":3,
+      "stroke-dasharray":key==="random"?"7 4":"none","data-arm":key});
+    const row=node(body,"tr");
+    row.dataset.arm=key;
+    node(row,"th",label).style.color=color;
+    const current=node(row,"td");
+    node(row,"td",percent(counts[end]/total)).dataset.count=counts[end];
+    node(row,"td",half===null?"—":t(half));
+    live.push(i=>{
+      current.textContent=percent(counts[i]/total);
+      current.dataset.count=counts[i];
+    });
+  }
+  node(box,"p","Gold marks the hold. The vertical line follows the video clock. Purple averages all "+
+    curves.random.total/n+" directions per start. The video shows one. Misses stay in the totals even when the film ends early.");
+  const marker=line(plot,x(0),8,x(0),144,"#102f35",2);
+  // Two encoded frames share a pose. Read the actual ratio for each recording.
+  video.ontimeupdate=video.onseeked=()=>{
+    const i=Math.min(clip.poses-1,Math.floor(video.currentTime*clip.fps*clip.poses/clip.frames+1e-6));
+    for (const side of ["x1","x2"]) marker.setAttribute(side,x(i));
+    clock.textContent="At "+t(i);
+    for (const update of live) update(i);
+    box.dataset.step=i;
+  };
+  video.ontimeupdate();
 }
 
 // The labels reflect signed differences fixed in the prospective intervention study.
@@ -1187,7 +1249,7 @@ function showPosture(h) {
     $("post-path").href=raw+"replicate/"+String(clip.start).padStart(3,"0")+".npz";
     put("post-unit","Inspect "+tag+" →");
     $("post-unit").onclick=()=>{app.layer=c.layer; selectUnit(c.unit);};
-    movieClocks("post",clip);
+    movieClocks("post",clip,h.timing?.[clip.name]);
     put("post-title",clip.title+" · "+(row.passed?"Met the criteria":"Did not meet the criteria"));
     function refresh() {
       const k=Number(compare.value), phase=k===3?"bearings":"replicate";
@@ -1466,7 +1528,7 @@ function showFilms(h) {
     $("film-raw").href="https://github.com/BurnyCoder/reinforcement-learning-locomotion-neuron-interpretability/blob/main/"+clip.path;
     put("film-neuron","Inspect "+tag+" →");
     $("film-neuron").onclick=()=>{app.layer=c.layer; selectUnit(c.unit);};
-    movieClocks("film",clip);
+    movieClocks("film",clip,h.timing?.[clip.name]);
     const seen=["Right relative to the goal direction appears downward on the map.",
       "The arrow tracks the projected torso axis, even when the Ant moves sideways.",
       "The edited Ant stays near the start, then reaches the goal after release."];

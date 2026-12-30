@@ -73,11 +73,13 @@ def read_posture(root):
                 raise ValueError(f"Stale posture audit for {phase}")
             result.setdefault("audit", {})[phase] = record
     if (root / "movies.json").is_file():
+        from .film_arrivals import first_hits
         from .posture_film import validate_clips
 
         if "replicate" not in result.get("audit", {}):
             raise ValueError("Check independent posture evidence before releasing movies")
         result["movies"] = validate_clips(root, result["replicate"])
+        result["timing"] = first_hits(root, result["replicate"], result["movies"])
         if (root / "highlights.json").exists():
             from .highlights import validate
 

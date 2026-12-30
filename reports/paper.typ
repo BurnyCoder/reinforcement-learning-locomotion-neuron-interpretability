@@ -3,6 +3,7 @@
 #let title = "Which neurons steer a walking agent?"
 #let project = "https://github.com/BurnyCoder/reinforcement-learning-locomotion-neuron-interpretability/blob/main/"
 #let author = "Libor “Burny” Burian"
+#let revision = "30 December 2026"
 #let farama = "https://github.com/Farama-Foundation/Minari-Dataset-Generation-Scripts/blob/a8b7c7736451d422c46843876dccc0e078ec922b/scripts/D4RL/antmaze/"
 #let ink = rgb("#172c40")
 #let teal = rgb("#00655d")
@@ -17,7 +18,7 @@
   },
   footer: context [
     #line(length: 100%, stroke: 0.45pt + rule)
-    #text(size: 8pt, fill: ink)[Locomotion and neural computation #h(1fr) 29 December 2026 #h(1fr) #counter(page).display("1")]
+    #text(size: 8pt, fill: ink)[Locomotion and neural computation #h(1fr) #revision #h(1fr) #counter(page).display("1")]
   ],
 )
 #set text(size: 10.5pt, fill: ink, lang: "en")
@@ -46,7 +47,7 @@
   #text(size: 12pt, fill: teal)[A preregistered study of a goal-directed locomotion policy] \
   #v(7pt)
   #strong(author) #h(9pt) Hypercurious Lab \
-  #link("mailto:burian.lib@gmail.com")[#text("burian.lib@gmail.com")] #h(9pt) 29 December 2026
+  #link("mailto:burian.lib@gmail.com")[#text("burian.lib@gmail.com")] #h(9pt) #revision
 ]
 #line(length: 100%, stroke: 0.7pt + ink)
 #block(inset: (x: 18pt, y: 3pt))[

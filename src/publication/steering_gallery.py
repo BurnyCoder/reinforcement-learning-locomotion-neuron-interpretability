@@ -69,6 +69,7 @@ def ordered(holds, posture):
                 "candidate": c,
                 "name": c["name"],
                 "clip": clip,
+                "timing": study.get("timing", {}).get(clip["name"]),
                 "passed": rep["passed"],
                 "title": TITLES.get(c["name"], heading(c) if old else label(c)),
                 "source": "films" if old else "posture",
@@ -162,6 +163,11 @@ def gallery(holds, posture, car=None, point=None):
             ),
         ]
     )
+    timing = holds and posture and holds.get("timing") and posture.get("timing")
+    if timing:
+        lines.append(
+            "[How typical was the ending?](#how-typical-was-the-ending) Compare arrival times across all starts."
+        )
     table = [
         "| Movement | Neuron | Hold level | Narrow sector | Full circle | Arrived with edit / original |",
         "| --- | --- | ---: | ---: | ---: | ---: |",
@@ -228,4 +234,15 @@ def gallery(holds, posture, car=None, point=None):
             ),
         ]
     )
+    if timing:
+        from .film_arrivals import caption, interpretation
+
+        lines.extend(
+            [
+                "### How typical was the ending?",
+                interpretation(rows),
+                "![Cumulative goal arrivals for every Ant film in evidence order, with time to 50% arrival](docs/film-arrivals.svg)",
+                caption() + " [Calculation and checks](docs/video-evidence.md#time-to-goal)",
+            ]
+        )
     return "\n\n".join(lines)

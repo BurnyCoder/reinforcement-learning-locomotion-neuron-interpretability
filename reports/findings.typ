@@ -446,6 +446,12 @@ Independent replay measured 721,920 positions, including any repeated endpoints,
 
 #figure(image("../docs/ant-inversion.png", width: 90%), caption: [L0 U21 · Time inverted · Did not pass. Start 000, at release. Left to right, original, first matched direction and edit at 2.601. The trace equals one only when the torso points its local up axis below horizontal. This is a test of loss of balance. #link("https://burnycoder.github.io/reinforcement-learning-locomotion-neuron-interpretability/ant-inversion.mp4")[Movie] · #link("https://github.com/BurnyCoder/reinforcement-learning-locomotion-neuron-interpretability/blob/main/results/ant-posture/replicate/000.npz")[Poses]])
 
+== When did the filmed interventions reach the goal?
+
+#figure(image("../docs/film-arrivals.svg", width: 100%), caption: [Each curve shows the fraction of runs that reached the target by that point on the simulation clock. Purple averages all 8 random directions per start. Each video shows just one. The times at right mark the first moment at which at least half had arrived. The two studies used different sets of starts near the same goal direction. These descriptive comparisons do not affect the movement tests.])
+
+The foot-lift clip ends with orange still short of the goal. Across all 128 starts, 102 reached it with that edit. Half had arrived by 5.50 s, compared with 3.40 s without the edit. We chose the clip for a typical change in foot height. Its ending was less common.
+
 #pagebreak()
 = Transfer to other policies
 

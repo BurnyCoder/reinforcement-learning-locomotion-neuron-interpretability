@@ -6,12 +6,16 @@ from pathlib import Path
 from playwright.sync_api import sync_playwright
 
 
-def check_clocks(page, prefix, clip):
+def check_clocks(page, prefix, clip, timing):
     """Seek each arm independently, including panels that stop without arrival."""
     dt = clip.get("seconds_per_pose") or clip["bare_seconds_per_pose"]
     buttons = page.locator(f"#{prefix}-clocks button")
     assert buttons.count() == len(clip["decisions"]) == len(clip["arrived"])
     assert int(page.locator(f"#{prefix}-id").input_value()) == clip["start"]
+    # Each example must load its own distributions, even when two films end together.
+    panel = page.locator(f"#{prefix}-timing")
+    assert panel.locator("svg path[data-arm]").count() == len(timing)
+    assert panel.get_attribute("data-clip") == clip["name"]
     for i, step in enumerate(clip["decisions"]):
         button = buttons.nth(i)
         outcome = "Arrived" if clip["arrived"][i] else "Window ended"
@@ -26,6 +30,16 @@ def check_clocks(page, prefix, clip):
             }""",
             arg=[prefix + "-video", 2 * step * dt],
         )
+        page.wait_for_function(
+            "([id,step])=>Number(document.getElementById(id).dataset.step)===step",
+            arg=[prefix + "-timing", step],
+        )
+        for arm, curve in timing.items():
+            cells = panel.locator(f'tr[data-arm="{arm}"] td')
+            # Use underlying integer counts to avoid browser-specific percentage rounding.
+            assert int(cells.nth(0).get_attribute("data-count")) == curve["counts"][step]
+            assert int(cells.nth(1).get_attribute("data-count")) == curve["counts"][-1]
+            assert cells.nth(2).inner_text() == f"{curve['half'] * dt:.2f} s"
 
 
 def main(url):
@@ -55,7 +69,7 @@ def main(url):
             assert abs(player.evaluate("v=>v.duration") - clip["seconds"]) < 0.002
             assert player.evaluate("v=>v.videoWidth") == clip["size"][0]
             assert player.evaluate("v=>v.paused")
-            check_clocks(page, "film", clip)
+            check_clocks(page, "film", clip, h["timing"][clip["name"]])
             assert page.locator("#film-dots circle[data-reset]").count() == sum(
                 h[p]["n"] for p in ("replicate", "bearings")
             )
@@ -109,7 +123,7 @@ def main(url):
                 assert abs(player.evaluate("v=>v.duration") - clip["seconds"]) < 0.002
                 assert player.evaluate("v=>v.videoWidth") == clip["size"][0]
                 assert clip["path"] in page.locator("#post-path").get_attribute("href")
-                check_clocks(page, "post", clip)
+                check_clocks(page, "post", clip, p["timing"][clip["name"]])
                 assert clip["name"] + ".mp4" in page.locator("#post-mp4").get_attribute("href")
                 assert ("artificial" in page.locator("#post-brief").inner_text()) == row["candidate"][
                     "above"

@@ -267,6 +267,8 @@ With one pair, Gemma chose A on 54.7% of exact, 54.7% of reversed and 27.3% of u
 All checkpoints are pretrained. No hosted inference or GPU rental charges were incurred. Electricity is unmetered. The [run matrix](runs.md) lists the remaining models and circuits. See the [local monitor](http://127.0.0.1:18436/) for live progress.
 <!-- end-measured-progress -->
 
+2026-12-30 00:03:22 UTC · The [video guide](../README.md#how-typical-was-the-ending) now distinguishes the finishing time of the filmed robot from the distribution of finishing times on the paired replication starts. All matched random directions enter the aggregate. The [checks](reviews/30-film-arrivals.md) use the saved poses and the original time limit. There is no new policy evaluation or change to the movement criteria. Hopper descriptions and Walker discovery continue locally outside this snapshot.
+
 2026-12-29 23:57:02 UTC · BipedalWalker finished every pilot while [both controls](experiments/walker/experiment.md) failed on those same terrains. Discovery and validation use new terrain seeds. The intervention screen will match early gait states on torso and joint angles and require a contact change. Independent Hopper writing continues.
 
 2026-12-29 23:53:44 UTC · The [BipedalWalker pilot](experiments/walker/experiment.md) passed both the library comparison and the independent physical checks. Next replay those same starts with passive and random controls. The Hopper writer is running locally on the GPU. Its partial prompts and responses stay out of this snapshot until the batch is complete.

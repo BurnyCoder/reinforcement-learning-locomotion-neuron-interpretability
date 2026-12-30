@@ -32,6 +32,8 @@ Read each row of robots from left to right. All three start with the **same body
 
 [Inspect limb and posture trials](https://burnycoder.github.io/reinforcement-learning-locomotion-neuron-interpretability/#posture) · [Inspect path and turning trials](https://burnycoder.github.io/reinforcement-learning-locomotion-neuron-interpretability/#films) · [Compare all estimates](#ant-evidence-by-neuron)
 
+[How typical was the ending?](#how-typical-was-the-ending) Compare arrival times across all starts.
+
 ### Strongest support across target directions
 
 #### L1 U229 · Lower torso
@@ -214,6 +216,14 @@ Paired means and descriptive 95% intervals follow the video order. Positive valu
 **Path and turning** · [Design](reports/ant-clamp-protocol.md) · [Controls and uncertainty](reports/experiments/ant-hold/experiment.md) · [Audit](reports/reviews/18-ant-holds.md) · [Reproduce the videos](docs/ant-holds.md#replay-the-films)
 
 **Posture and limbs** · [Design](reports/ant-posture-protocol.md) · [Cross-effects and controls](reports/experiments/ant-posture/experiment.md) · [Audit](reports/reviews/23-ant-posture.md) · [Reproduce the videos](docs/ant-posture.md)
+
+### How typical was the ending?
+
+The foot-lift clip ends with orange still short of the goal. Across all 128 starts, 102 reached it with that edit. Half had arrived by 5.50 s, compared with 3.40 s without the edit. We chose the clip for a typical change in foot height. Its ending was less common.
+
+![Cumulative goal arrivals for every Ant film in evidence order, with time to 50% arrival](docs/film-arrivals.svg)
+
+Each curve shows the fraction of runs that reached the target by that point on the simulation clock. Purple averages all 8 random directions per start. Each video shows just one. The times at right mark the first moment at which at least half had arrived. The two studies used different sets of starts near the same goal direction. These descriptive comparisons do not affect the movement tests. [Calculation and checks](docs/video-evidence.md#time-to-goal)
 <!-- end-posture-films -->
 
 **Short rules worked better on the original neurons.** On trips the rules had never seen, a small decision tree predicted a neuron's response better on average than it predicted a random mixture of responses from the same layer. The [primary result](reports/summary.md#h1--individual-neurons-versus-rotations) cleared the threshold we set before running the study. The advantage was largest near the inputs. In the final layer, even the original neurons were difficult to predict. The [independent review](reports/reviews/11-neuron-prediction.md) explains how one missed trip affected that score.
