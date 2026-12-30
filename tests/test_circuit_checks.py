@@ -3,7 +3,7 @@
 import numpy as np
 import pytest
 
-from publication.circuit_checks import check_success, trajectory, confirm_selection
+from publication.circuit_checks import check_success, confirm_selection, trajectory
 
 
 def test_goal_ascent_requires_the_right_direction():
