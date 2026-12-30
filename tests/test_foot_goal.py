@@ -52,7 +52,7 @@ def test_same_body_is_the_sampling_unit():
 
 
 def test_inputs_are_separate_and_paired():
-    assert len(set(r[0] for r in resets())) == 64
+    assert len({r[0] for r in resets()}) == 64
     assert len(arms()) == len(set(arms())) == 20
     assert arms()[2:4] == ["full", "maximum"]
     v = vectors(3)
@@ -60,3 +60,45 @@ def test_inputs_are_separate_and_paired():
     np.testing.assert_allclose(np.linalg.norm(v, axis=1), 1)
     np.testing.assert_array_equal(v, vectors(3))
     assert not np.array_equal(v, vectors(4))
+
+
+def test_goal_change_preserves_all_other_inputs():
+    from types import SimpleNamespace
+
+    from foot_goal.trials import redirect
+
+    obs = np.arange(29, dtype=float)
+
+    def replace(goal):
+        return np.r_[obs[:-2], goal - env.xy]
+
+    point = SimpleNamespace(
+        integration=obs[:12].copy(), torso_position=obs[12:15], body_rng={}, goal_rng={}, elapsed=4
+    )
+    env = SimpleNamespace(
+        xy=np.array([0.123, 0.111]),
+        restore=lambda snapshot: obs,
+        snapshot=lambda: point,
+        set_goal=replace,
+    )
+    _, x = redirect(env, point, np.array([0.0, -1.0]))
+    np.testing.assert_array_equal(x[:-2], obs[:-2])
+    np.testing.assert_allclose(x[-2:], [0, -9])
+    env.set_goal = lambda goal: np.r_[1 + obs[:-2], goal - env.xy]
+    with pytest.raises(AssertionError):
+        redirect(env, point, np.array([1.0, 0.0]))
+
+
+def test_record_replay_detects_copied_controls():
+    from foot_goal.audit import check_doses
+
+    x = np.zeros((2, 2, 20, 40))
+    x[:, :, 2] = 3
+    x[:, :, 12:] = 3
+    steps = np.full((2, 2, 20), 40)
+    steps[0, 1, -1] = 34
+    x[0, 1, -1, 34:] = 0
+    check_doses(x, x, steps)
+    x[0, 1, -1, 33] = 4
+    with pytest.raises(AssertionError):
+        check_doses(x, x, steps)

@@ -38,7 +38,7 @@ def estimate(rows):
     draw = rng.integers(COUNT, size=(10000, COUNT))
     low, left, right = np.quantile(rows[draw].mean(axis=1), [0.05 / len(KEYS), 0.025, 0.975], axis=0)
     return {
-        k: dict(mean=rows[:, i].mean(), ci=[left[i], right[i]], lower=low[i])
+        k: {"mean": rows[:, i].mean(), "ci": [left[i], right[i]], "lower": low[i]}
         for i, k in enumerate(KEYS)
     }
 
@@ -75,8 +75,8 @@ def describe(block):
     }
     for name, ids in groups.items():
 
-        def average(key):
-            return block[key][:, :, :, ids].mean(axis=(0, 3))
+        def average(key, selected=ids):
+            return block[key][:, :, :, selected].mean(axis=(0, 3))
 
         motion = average("motion")
         cells[name] = {
