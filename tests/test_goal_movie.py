@@ -31,3 +31,18 @@ def test_every_history_and_dose_uses_the_median_body():
             real = y[p["warm"]]
             np.testing.assert_allclose(p["means"], real[:, [0, p["dose"] + 1]])
             assert p["frames"] == len(sequence()) and p["fps"] == 20
+
+
+def test_verified_film_and_chapter_links():
+    from publication.goal_movie import checked
+    from publication.goal_switch import chapters_note
+
+    if not Path("results/foot-goal/film.json").exists():
+        pytest.skip("Optional Ant film not yet exported")
+    info = checked(Path("results"))
+    text = chapters_note(info)
+    assert info["frames"] == 480
+    assert [entry["start"] for entry in info["chapters"]] == [0, 6000, 12000, 18000]
+    assert all(f"#t={second}" in text for second in (0, 6, 12, 18))
+    assert "both" in text.lower() and "Observed maximum" in text
+    assert "ant-goal-switch.mp4" in text
