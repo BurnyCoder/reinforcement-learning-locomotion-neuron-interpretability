@@ -34,14 +34,14 @@ def compare(target, source, peer, dense, new_fall, draws):
         d = target - control
         low, lo, hi = np.quantile(d[draws].mean(1), [0.05 / 6, 0.025, 0.975])
         stats.append(
-            dict(
-                label=label,
-                mean=float(d.mean()),
-                ci=[float(lo), float(hi)],
-                lower=float(low),
-                threshold=threshold,
-                passed=bool(low > threshold),
-            )
+            {
+                "label": label,
+                "mean": float(d.mean()),
+                "ci": [float(lo), float(hi)],
+                "lower": float(low),
+                "threshold": threshold,
+                "passed": bool(low > threshold),
+            }
         )
     return {"contrasts": stats, "pass": not new_fall and all(r["passed"] for r in stats)}
 
@@ -87,17 +87,17 @@ def verify(f, index, plan):
     # https://github.com/openai/gym/blob/v0.21.0/gym/envs/mujoco/hopper_v3.py
     expected = np.diff(x, axis=1) / f["dt"] + 1 - 0.001 * np.square(a.astype(float)).sum(2)
     np.testing.assert_allclose(r[~after], expected[~after], atol=1e-7, rtol=0)
-    return dict(
-        speed=speed(x, f["dt"], STEPS),
-        returns=r.sum(1),
-        fell=f["fell"],
-        steps=steps,
-        outside=f["outside"],
-        dose=f["dose"],
-        first=[changes(a[0], a[j]) for j in (2, 3)],
-        active=np.count_nonzero(f["burst"]),
-        dt=float(f["dt"]),
-    )
+    return {
+        "speed": speed(x, f["dt"], STEPS),
+        "returns": r.sum(1),
+        "fell": f["fell"],
+        "steps": steps,
+        "outside": f["outside"],
+        "dose": f["dose"],
+        "first": [changes(a[0], a[j]) for j in (2, 3)],
+        "active": np.count_nonzero(f["burst"]),
+        "dt": float(f["dt"]),
+    }
 
 
 def summarize(plan):
@@ -161,19 +161,19 @@ def summarize(plan):
         "pass": bool(changed[0] == 0 and changed[1] >= 0.9 * COUNT),
         "active": raw["active"].tolist(),
     }
-    return dict(
-        complete=True,
-        files=files,
-        n=COUNT,
-        branches=len(names),
-        decisions=int(raw["steps"].sum()),
-        seconds=float(raw["dt"][0] * STEPS),
-        table=table,
-        per_start={k: v.tolist() for k, v in avg.items()},
-        tests=tests,
-        burst=burst,
-        example=int(np.argmin(abs(d - np.median(d)))),
-    )
+    return {
+        "complete": True,
+        "files": files,
+        "n": COUNT,
+        "branches": len(names),
+        "decisions": int(raw["steps"].sum()),
+        "seconds": float(raw["dt"][0] * STEPS),
+        "table": table,
+        "per_start": {k: v.tolist() for k, v in avg.items()},
+        "tests": tests,
+        "burst": burst,
+        "example": int(np.argmin(abs(d - np.median(d)))),
+    }
 
 
 def score():

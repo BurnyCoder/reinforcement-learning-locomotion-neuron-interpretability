@@ -116,21 +116,21 @@ def rollout(env, actor, seed, branches, directions):
                 if view is not None:
                     positions[view, t + 2 :] = step.state[:6]
                 break
-    return dict(
-        seed=seed,
-        names=np.array(names),
-        positions=positions,
-        x=x,
-        action=commands,
-        reward=reward,
-        length=length,
-        fell=fell,
-        outside=outside,
-        dose=dose,
-        burst=burst,
-        residual=residual,
-        dt=env.dt,
-    )
+    return {
+        "seed": seed,
+        "names": np.array(names),
+        "positions": positions,
+        "x": x,
+        "action": commands,
+        "reward": reward,
+        "length": length,
+        "fell": fell,
+        "outside": outside,
+        "dose": dose,
+        "burst": burst,
+        "residual": residual,
+        "dt": env.dt,
+    }
 
 
 def setup(plan):
