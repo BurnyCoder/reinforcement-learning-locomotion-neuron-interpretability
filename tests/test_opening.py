@@ -52,3 +52,30 @@ def test_opening_separates_pilot_and_locked_conclusions(tmp_path):
     outcome["ci"] = [-0.053, -0.002]
     outcome["delta"] = -0.021
     assert "contradicted" in summary({"pilot": pilot, "rules": outcome})
+
+
+def test_suppression_delay_is_capped():
+    """Unedited successes do not imply that suppressed trials always reach the flag."""
+    comparison = {
+        "choice": "rules",
+        "circuit": {
+            "rules": {"cost": {"paths": 2}, "hits": 3, "starts": 3, "delay": {"mean": 12}},
+            "original": {"delay": {"mean": 4}},
+        },
+    }
+    abstract = summary({"ledger": {"ars_circuit": comparison}})
+    assert "time limit" in abstract and "12.0" in abstract
+
+
+def test_control_and_goal_conclusions_follow_data():
+    """Reversing the contrast or crossing zero must change the abstract."""
+    feature = {"delta": -0.07}
+    delay = {"candidate": {"name": "delay"}, "arms": {"full": {"effect": {"ci": [1, 2]}}}}
+    holds = {"replicate": {"n": 2, "outcomes": []}, "bearings": {"outcomes": [delay]}}
+    data = {"secondary": {"first_layer_random_relu": feature}, "ledger": {"holds": holds}}
+    text = summary(data)
+    assert "more accurately" in text and "mean loss of progress" in text
+    feature["delta"] = 0.07
+    delay["arms"]["full"]["effect"]["ci"] = [-1, 2]
+    changed = summary(data)
+    assert "less accurately" in changed and "mean loss of progress" not in changed

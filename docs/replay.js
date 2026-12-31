@@ -254,7 +254,7 @@ async function load(choice,split,i) {
   $("source").removeAttribute("href");
   $("movie").removeAttribute("href");
   $("title").textContent=clip.title;
-  $("unit").textContent=clip.neuron+"  /  held at "+parseFloat(clip.level).toFixed(3)+(clip.artificial?"  /  twice the observed maximum":"");
+  $("unit").textContent=clip.neuron+"  /  held at "+parseFloat(clip.level).toFixed(3)+(clip.artificial?"  /  twice the discovery sample maximum":"");
   $("verdict").textContent=clip.passed?"Passed the main movement test":"Did not pass the main movement test";
   $("verdict").classList.toggle("warn",!clip.passed);
   $("clip").value=clip.name;

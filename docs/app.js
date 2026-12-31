@@ -1179,7 +1179,7 @@ function showTransfer(data) {
       if (finite(u?.skill)) note.push("Held-out tree skill "+number(u.skill,5)+".");
       if (u?.swap) note.push("The command moved "+signed(u.swap.swap_projection,6)+" along the donor direction. "+
         "Relative to matched peers "+signed(u.swap.over_peers,6)+", relative to random directions "+signed(u.swap.over_random,6)+
-        ". Positive means toward the donor command. This does not measure reaching the goal.");
+        ". A positive projection can still leave the command farther from the donor. It does not measure arrival.");
       put("transfer-effect",note.join(" "));
       put("transfer-reader",u?.language?"Gemma accuracy "+percent(u.language.accuracy)+" versus "+percent(u.language.shuffled_accuracy)+
         " with reassigned descriptions. "+(r.calibration.passed?"":"Reader calibration failed."):"");
@@ -1421,8 +1421,8 @@ function showPosture(h) {
     player.poster="./"+clip.name+".png";
     player.src="./"+clip.name+".mp4";
     player.setAttribute("aria-label",tag+" · "+clip.title+" · original, control and held neuron");
-    const high=c.above?"Twice the observed maximum. This value is artificial. ":c.below?
-      "Below the measured range. ":"Within the observed scalar range. ";
+    const high=c.above?"Twice the sampled discovery maximum. This value is artificial. ":c.below?
+      "Below the sampled discovery range. ":"Within the sampled discovery range. ";
     put("post-brief",tag+" held at "+number(c.value,3)+". "+high+notes[key]+
       " Start "+String(clip.start).padStart(3,"0")+" changed by "+format(clip.effect)+".");
     $("post-mp4").href=player.src;

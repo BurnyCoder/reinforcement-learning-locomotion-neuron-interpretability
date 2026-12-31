@@ -1,5 +1,7 @@
 # Neuron interpretability in locomotion agents, starting with Ant
 
+The [independent CPU review](reviews/independent-review.md) checked the existing evidence and selected controller replays. The original research sequence below gives the intended order. See [progress](progress.md) for completed stages. The audit did not start the planned deeper MountainCar circuit experiment, resume language inference or retrain any checkpoint.
+
 The [sustained Ant follow-up](ant-clamp-protocol.md) prioritizes a visible test of distinct single-unit effects with side-by-side video after the first MountainCar. Preserve the earlier one-step test and its negative outcome. Resume the remaining roster in the order below.
 
 **Implementation update.** [Reference checks](../docs/reference.md) now precede discovery under [amendment 01](amendment-01.md). The corrected actor uses the source policy's PyTorch operations. Follow the [progress record](progress.md) and [generated results](summary.md) for what has actually been run.

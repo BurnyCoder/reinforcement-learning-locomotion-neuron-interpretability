@@ -105,7 +105,8 @@
       </div>
       <p>These neurons differ from the ones in the <a href="#films">path and turning study</a>. Watch the original in teal, the first matched
         random change in purple and a held neuron in orange. The trace shows each movement as it happens.
-        Each example is the start nearest the median change.</p>
+        Each example is the start nearest the median change. The hold levels use maxima from sampled
+        discovery frames. <a href="https://github.com/BurnyCoder/reinforcement-learning-locomotion-neuron-interpretability/blob/main/reports/reviews/independent-film-levels.md">Compare the full recordings</a>.</p>
       <div id="post-options" role="group" aria-label="Choose a movement"></div>
       <p id="post-brief" aria-live="polite"></p>
       <video id="post-video" aria-describedby="post-brief" controls muted loop playsinline preload="metadata"></video>
@@ -156,7 +157,7 @@
         <span class="mono">MuJoCo · half speed</span>
       </div>
       <p>Each row of cameras starts with the same body and goal. Watch the original policy in teal,
-        a random change of the same size in purple, and a single neuron held at its discovery maximum in orange.
+        a random change of the same size in purple, and a single neuron held at its sampled discovery maximum in orange.
         The arrow tracks the torso. The map shows where the body travels.</p>
       <div id="film-options" role="group" aria-label="Choose an intervention"></div>
       <video id="film-video" aria-describedby="film-example" controls muted loop playsinline preload="metadata"></video>
@@ -507,6 +508,7 @@
         <p>Each panel uses the same scale. The teal diamond marks the native neurons. The gray points show all random rotations. Move the slider to inspect one rotation in orange.</p>
         <div id="basis-grid"></div>
         <p>Prediction skill measures the fraction of squared error avoided compared with always predicting the discovery mean. Zero matches that baseline. A negative value means the rule did worse. The primary comparison averages layers equally and includes every rotation.</p>
+        <p>One trip supplied over half of the last layer’s baseline error. The overall advantage stayed positive after dropping any one trip or layer. The interval describes this trained controller. <a href="https://github.com/BurnyCoder/reinforcement-learning-locomotion-neuron-interpretability/blob/main/reports/reviews/independent-neuron-claims.md">Inspect the sensitivity checks</a>.</p>
       </article>
       <article class="card" id="sensitivity" hidden>
         <div class="row">
@@ -523,6 +525,7 @@
         <div class="row"><span class="eyebrow">Blind comparison · H2</span><a id="reader-raw">Open the original request ↗</a></div>
         <h3>Which observation produced the larger response?</h3>
         <p id="reader-gate"></p>
+        <p>Several choices shared one reply. The intervals resample pairs, so they can miss dependence among choices in that reply. Treat them as descriptive.</p>
         <div class="row" id="reader-select">
           <label>Target <select id="reader-basis">
             <option value="native">Neuron</option><option value="rotated">Rotation panel</option>

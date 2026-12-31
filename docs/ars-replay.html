@@ -7,7 +7,7 @@
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="replay.css">
   <link rel="stylesheet" href="ars-replay.css?v=turns">
-  <script defer src="ars-replay.js?v=turns"></script>
+  <script defer src="ars-replay.js?v=capped-delay"></script>
 </head>
 <body>
 <main>
@@ -50,6 +50,7 @@
   <section class="spread">
     <div class="row"><h2>How unusual is this visit?</h2><a id="raw">Recorded motor commands ↗</a></div>
     <p id="distribution"></p>
+    <p>Delay counts extra decisions until arrival or the original time limit. A timeout leaves the actual time to arrival unknown. Both visits from a start stay together in the interval calculation.</p>
     <canvas id="dots" width="1300" height="215" aria-label="Select a ranked difference between the two delays"></canvas>
     <p class="note">Select any bar to load its visit. The marker follows the selected pair. A value above zero means silencing the rule delayed the smaller car more than silencing the original neuron delayed the trained car. Negative values mean the reverse. Each start contributes two visits. The confidence interval keeps them together.</p>
   </section>

@@ -58,7 +58,7 @@ With one pair, Gemma chose A on 54.7% of exact, 54.7% of reversed and 27.3% of u
 #table(columns: (1.7fr, 1fr, 1fr, 1fr, 1fr, 1fr), stroke: 0.4pt + rgb("#95aeb1"), fill: (_, y) => if y == 0 {rgb("#e7f3f1")}, [Condition], [Arrival], [Steps], [Progress], [Unhealthy], [Return], [Original], [99.6%], [51.3], [4.740], [4.3%], [874.0], [Zero], [2.7%], [972.7], [-0.013], [0.0%], [969.8], [Random], [7.4%], [930.2], [-0.745], [82.8%], [-473.1], [Wrong goal], [4.3%], [957.4], [-1.995], [3.5%], [-1760.1])
 ]
 
-Across 256 starts the original policy gained +95.3 percentage points over the wrong goal (paired 95% interval +92.6 to +97.7). The competence check passed. 6 starts already met the arrival criterion. Steps include capped misses. Unhealthy means at least one unhealthy step. Goals are reused across conditions, so the paired interval is approximate. Continuing rewards can favor longer trips.
+Across 256 starts the original policy gained +95.3 percentage points over the wrong goal (paired 95% interval +92.6 to +97.7). The competence check passed. 6 starts already met the arrival criterion. Steps include capped misses. Unhealthy means at least one unhealthy step. Goals are reused across conditions, so the paired interval is approximate. The fixed bonus accrues on every step, including unhealthy ones. A longer trip can therefore earn more reward despite missing the goal.
 
 #figure(image("../docs/first-hits.svg", width: 100%), caption: [Both policies arrived on 11 starts. Only the correctly instructed actor arrived on 244, only the shuffled actor on 0, and neither on 1. Curves retain misses in the denominator.])
 
@@ -129,7 +129,7 @@ The comparison reuses common observation pairs and resamples whole pairs. Ties r
 
 == H3 · Paired intervention test
 
-Of 4 preselected candidates, 0 met all steering criteria. Positive signed shifts point toward the donor. A zero lower limit fails the positive-effect test.
+Of 4 preselected candidates, 0 met all steering criteria. A positive shift is a displacement component along the direction of the donor contrast. A nonpositive lower limit fails the positive-effect test.
 
 Sustained donor goal gave a mean shift of -0.012801 (95% interval -0.026697 to +0.001358) after five decisions.
 
@@ -371,7 +371,7 @@ One leftward lead came from the earlier Ant screen. The other comparisons use a 
 
 On 2 new pilot starts, identity reinsertion in each of 4 hidden layers left the full motor sequence and trajectory unchanged. The largest absolute discrepancy between analytic kinematics and MuJoCo pose transformations was 5.55e-16.
 
-The new screen included 65,536 start, unit and level combinations. 91.0% stayed healthy and upright. Identical levels shared a trajectory. Activation values marked above or below were outside the observed scalar range. The signed discovery mean and sample standard deviation describe the selection data only.
+The new screen included 65,536 start, unit and level combinations. 91.0% stayed healthy and upright. Identical levels shared a trajectory. Above and below refer to the scalar range in the discovery sample. Full trips can have larger peaks. The signed discovery mean and sample standard deviation describe the selection data only.
 
 #block(breakable: false)[
 #set text(size: 8.5pt)
@@ -409,7 +409,7 @@ Mean change for each of the seven measures under each full intervention. Read do
 #table(columns: (1.7fr, 1fr, 1fr, 1fr, 1fr, 1fr, 1fr, 1fr), stroke: 0.4pt + rgb("#95aeb1"), fill: (_, y) => if y == 0 {rgb("#e7f3f1")}, [Unit], [Left], [Foot], [Lower], [Lean], [Clear], [Hip], [Invert], [L2 U41], [+1.431], [+0.079], [+0.007], [+3.777], [-0.089], [+12.342], [-0.017], [L1 U165], [+0.458], [+0.164], [+0.000], [+11.551], [-0.159], [-11.336], [-0.002], [L1 U229], [+0.036], [-0.283], [+0.224], [-1.809], [-0.238], [+27.437], [-0.017], [L2 U250], [+0.209], [+0.093], [+0.075], [+15.110], [-0.166], [+16.525], [-0.009], [L2 U182], [+0.109], [-0.006], [+0.003], [-0.097], [-0.004], [-7.577], [-0.011], [L2 U104], [+0.079], [-0.273], [+0.221], [-1.461], [-0.239], [+43.887], [-0.017], [L0 U21], [-0.126], [-0.019], [+0.021], [-0.741], [-0.033], [+0.857], [-0.017])
 ]
 
-Support measures the mean fraction of edited steps where any coordinate in the selected layer lies outside its discovery range. It can be high even for an intervention within the selected scalar's range. Matching length cannot ensure typical neural activity. Dose is the mean across trips of the root mean square activation change during the actual hold.
+Support measures the mean fraction of edited steps where any coordinate in the selected layer lies outside its sampled discovery range. It can be high even for an intervention within the selected scalar's range. Matching length cannot ensure typical neural activity. Dose is the mean across trips of the root mean square activation change during the actual hold.
 
 #block(breakable: false)[
 #set text(size: 8.5pt)
@@ -515,7 +515,7 @@ The second table uses the physical sign in both directions. Stability requires a
 #pagebreak()
 = Transfer to other policies
 
-These are descriptive tests on different controllers and tasks. A transfer swap copies one response from another state of the same intact trip. The command projection measures movement toward that state's bounded motor command. The controller continues from the recipient's unchanged physical state. This quantity has different units from the Ant displacement. Intervals use whole starts.
+These are descriptive tests on different controllers and tasks. A transfer swap copies one response from another state of the same intact trip. The command projection measures the component of the change along the direction to the donor command. The distance to that command can increase even for a positive projection. The controller continues from the recipient's unchanged physical state. This quantity has different units from the Ant displacement. Intervals use whole starts.
 
 #figure(image("../docs/policies.svg",width:100%),caption:[Depth-three tree prediction skill for neurons minus random rotations. Each row uses a single pretrained controller. Car refers to MountainCar. Bars give pointwise 95% intervals over test starts and rotations. Positive values favor the original neurons. Different policies and tasks do not isolate the effect of a training algorithm.])
 
@@ -1042,7 +1042,7 @@ Changes in remaining decisions relative to the original, with paired 95% interva
 #pagebreak()
 = Replacing the shallow MountainCar controller
 
-On fresh starts the frozen replacement fit-03 passed the planned test. It uses rules for units 4, 8 and 11. It stores 26 numerical values compared with 65 in the original network. It reached the flag on 256 of 256 starts, compared with 256 for the original. The average difference in commands was 2.91% of the full motor range. Silencing unit 8 added 284.7 decisions in the replacement and 35.0 in the original. The test required the same direction of change. The magnitude differed substantially.
+On fresh starts the frozen replacement fit-03 passed the planned test. It uses rules for units 4, 8 and 11. It stores 26 numerical values compared with 65 in the original network. It reached the flag on 256 of 256 starts, compared with 256 for the original. The average difference in commands was 2.91% of the full motor range. Silencing unit 8 added an average of 284.7 decisions until arrival or the time limit in the replacement and 35.0 in the original. Under suppression, the replacement timed out on 8 of 510 visits and the original on 0 of 510. The test required the same direction of change. The magnitude differed substantially.
 
 Use the observed position x and signed velocity v. Rule 4 is a depth-3 tree. It first asks whether x is at most 0.06340. Its 7 splits lead to 8 constant leaves. Rule 8 takes the positive part of 0.10045 -5.85750 v +14.12524 abs(v − 0.03957). Rule 11 takes the positive part of -0.13794 -1.21616 x +11.85138 v. Negative values become zero. With these outputs, the raw command is 0.28632 +0.70219 rule4 -0.81319 rule8 +0.44846 rule11. The hyperbolic tangent limits the push to the motor range. Coefficients here are rounded. As the car moves faster to the left, the velocity rule gives a larger response. Through its negative weight this pushes the command to the left, all else equal.
 
@@ -1179,7 +1179,7 @@ Delay subtracts each arm’s remaining decisions from those under suppression. L
 #pagebreak()
 = Changing the direction of PointMass motion
 
-The trained controller tries to stay near the origin. A large displacement can show causal influence while harming task performance. We let the controller run for 250 decisions and hold one rectified output at its discovery maximum for 80 decisions. The screen stops there. Replication includes 120 further decisions without the intervention. Each decision spans 0.02 simulated seconds. On 2 new pilot starts, restoration and reinsertion at both layers matched the original states and actions exactly across 1,600 commands including the unmodified arms.
+The trained controller tries to stay near the origin. A large displacement can show causal influence while harming task performance. We let the controller run for 250 decisions and hold one rectified output at its sampled discovery maximum for 80 decisions. The screen stops there. Replication includes 120 further decisions without the intervention. Each decision spans 0.02 simulated seconds. On 2 new pilot starts, restoration and reinsertion at both layers matched the original states and actions exactly across 1,600 commands including the unmodified arms.
 
 The screen examined 500 units on 16 further starts. We ranked nonconstant units by the length of the average shift from the unedited position minus the root mean square distance to that average. The next direction must be at least a right angle from the first. The table gives screen means and the frozen direction of projection. Selection can inflate both effect sizes and separation.
 

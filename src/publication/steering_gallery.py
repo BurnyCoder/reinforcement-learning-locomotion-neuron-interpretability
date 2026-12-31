@@ -218,9 +218,9 @@ def gallery(holds, posture, car=None, point=None, switch=None, hopper=None, circ
             url = SITE + clip["name"] + ".mp4"
             explorer = f"{SITE}?clip={clip['name']}#{row['source']}"
             warning = (
-                " **Twice the observed maximum.**"
+                " **Twice the sampled discovery maximum.**"
                 if c.get("above")
-                else " **Below the observed range.**"
+                else " **Below the sampled discovery range.**"
                 if row["extrapolated"]
                 else ""
             )

@@ -3,7 +3,7 @@
 #let title = "Which neurons steer a walking agent?"
 #let project = "https://github.com/BurnyCoder/reinforcement-learning-locomotion-neuron-interpretability/blob/main/"
 #let author = "Libor “Burny” Burian"
-#let revision = "30 December 2026"
+#let revision = "31 December 2026"
 #let farama = "https://github.com/Farama-Foundation/Minari-Dataset-Generation-Scripts/blob/a8b7c7736451d422c46843876dccc0e078ec922b/scripts/D4RL/antmaze/"
 #let ink = rgb("#172c40")
 #let teal = rgb("#00655d")
@@ -63,7 +63,7 @@ The same pose can occur on trips toward different destinations. By changing the 
 
 = Frozen policy and task
 
-We use #link(farama + "GoalReachAnt_model.zip")[Farama’s released actor] on open ground. Its #link(farama + "train_ant.py")[training script] uses #link("https://proceedings.mlr.press/v80/haarnoja18b.html")[Soft Actor-Critic] with a reward for velocity toward the goal, adjusted for control and survival. We omit the separate maze planner and freeze the actor. A rectified linear unit (ReLU) replaces a negative input with zero. We study all 1,024 responses immediately after rectification.
+We use #link(farama + "GoalReachAnt_model.zip")[Farama’s frozen actor] on open ground without the maze planner. The #link(farama + "train_ant.py")[training script] uses #link("https://proceedings.mlr.press/v80/haarnoja18b.html")[Soft Actor-Critic]. The #link(farama + "reach_goal_ant.py")[reward] combines velocity toward the target, a control cost and a #link(project + "reports/reviews/independent-controller-replays.md")[fixed bonus per step], even on unhealthy steps. We study all 1,024 outputs after rectification (ReLU), which sets negative inputs to zero.
 
 #grid(columns: (1fr, 17pt, 1fr, 17pt, 1fr, 17pt, 1fr), align: center + horizon,
   node("Observation", "27 body values and 2 goal offsets"), arrow,
@@ -111,7 +111,7 @@ For each layer, center and scale varying responses using discovery data to obtai
 Use the 29 current inputs $x$ to predict each coordinate of $Q z$ with a separate depth-three regression tree. Each leaf must contain at least 1% of discovery weight. Let $f_Q$ collect these predictions. Let $A$ average first over up to 32 evenly spaced observations per trip, then equally over trips. For layer $l$ and identity $I$, define
 
 $ S_l(Q) = 1 - frac(A[norm(Q z - f_Q(x))^2], A[norm(z)^2]), quad
-  Delta = frac(1,4) sum_(l=1)^4 (S_l(I) - frac(1,32) sum_(r=1)^32 S_l(Q_(l r))). $
+  Delta = frac(1,4) sum_(l=0)^3 (S_l(I) - frac(1,32) sum_(r=1)^32 S_l(Q_(l r))). $
 
 Orthogonality preserves the denominator. A shared tree could make split gains invariant to rotation, so each output chooses its own splits. Retain negative scores and flag undefined denominators. A signed permutation should preserve the pooled score.
 
@@ -121,7 +121,7 @@ For the sole primary comparison, resample whole test starts and rotation draws s
 
 Local #link("https://huggingface.co/unsloth/Qwen3.5-4B-GGUF")[Qwen 3.5] receives four examples each of high, middle and low activity on discovery trips. It writes one description for each neuron and each matched direction from the first rotation. Freeze these descriptions before a separate local #link("https://huggingface.co/google/gemma-4-E2B-it-qat-q4_0-gguf")[Gemma 4] sees pairs of new observations. Its task is to predict the stronger response without seeing the weights, recorded values or correct answers.
 
-Use 32 common pairs across 64 distinct starts. Score ties as half credit and invalid predictions as failures. Estimate the gain over 100 reassignments of predictions within layer and target type. Resample complete pairs with all corresponding predictions. Report rare activations on a separate panel. This adapts #link("https://openai.com/index/language-models-can-explain-neurons-in-language-models/")[automated neuron explanations] to the physical setting.
+Use 32 common pairs across 64 distinct starts. Score valid ties as half credit and invalid predictions as failures. Estimate the gain over 100 reassignments of predictions within layer and target type. Resample pairs with all corresponding predictions. Eight decisions share a reply, so dependence within a reply can make these intervals too narrow. Report rare activations separately. This adapts #link("https://openai.com/index/language-models-can-explain-neurons-in-language-models/")[automated neuron explanations] to the physical setting.
 
 Check 128 balanced synthetic pairs using known rules, motivated by #link("https://proceedings.mlr.press/v267/oikarinen25a.html")[Oikarinen et al.] Require at least 80% accuracy with exact descriptions, a gain of at least ten percentage points over flawed descriptions, and 40–60% without a description. Failed calibration leaves the language test inconclusive.
 
@@ -180,7 +180,7 @@ The numerical comparison uses the same sampling cap, rule budgets and layer weig
 
 $ ((c-a) dot (b-a)) / norm(b-a), $
 
-set to zero when the two original commands coincide. Replace one response for one decision and run the recipient onward in the simulator. Both directions count equally. Select the largest positive mean projection per layer in discovery. Compare each selected unit with matched units and equal-length random changes on new starts. Also run pulse and sustained clamps at zero and the discovery mean. We report paired, pointwise intervals by reset. Moving a command toward the donor can leave the task outcome unchanged. There is no common physical unit for pooling this projection with Ant’s displacement.
+set to zero when the two original commands coincide. Replace one response for one decision and run the recipient onward in the simulator. Both directions count equally. Select the largest positive mean projection per layer in discovery. Compare each selected unit with matched units and equal-length random changes on new starts. Also run pulse and sustained clamps at zero and the discovery mean. We report paired, pointwise intervals by reset. A positive projection can coexist with a #link(project + "reports/reviews/independent-causal-claims.md")[larger distance to the donor command]. This projection and Ant’s displacement have different units.
 
 = H4 · Can a simpler circuit reproduce the behavior?
 
@@ -209,6 +209,8 @@ A genuine donor value can occur in an unusual combination with other activations
 The primary claim concerns one frozen Ant. Additional tests on MountainCar, PointMass, Swimmer, Hopper and BipedalWalker probe transfer. These agents differ in sensors, bodies, training procedures and rewards. Comparing them cannot isolate the cause of a difference in interpretability.
 
 = Reproducibility and conclusion
+
+The #link(project + "reports/reviews/independent-review.md")[independent reconstruction] checked sampled observations against full trajectories, recomputed native tree errors and tested selected controllers on CPU. It reused archived rotation losses because the fitted rotated trees were not saved. A #link(project + "reports/reviews/independent-controller-table.md")[sensitivity bound] allowing for shared goals retained the direction of the arrival advantage. The #link(project + "reports/reviews/independent-film-levels.md")[film comparison] found peaks between sampled frames. Maximum hold levels refer to the discovery sample. Both doubled holds still exceeded the corresponding full discovery peaks.
 
 The preregistration specifies split membership, matching, decision thresholds and failure handling. The #link("https://huggingface.co/collections/BurnyCoder/locomotion-neuron-interpretability-6b33b844d785d4a0848371bf")[project collection] identifies release artifacts. Prediction, steering and reconstruction each answer a different question. A neuron may be easy to describe while changing it has little observable effect on reaching the destination.
 

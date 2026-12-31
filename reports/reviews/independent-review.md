@@ -52,7 +52,9 @@ The [name-only diagnostic](../field-protocol.md) reconstructs the literal words 
 
 ## Reproduce the review
 
-Use a full Git checkout with the reviewed history. Run `uv sync --frozen` and restore the [transfer archives](../../docs/transfer.md#full-trajectories) for PointMass, Swimmer, Hopper and Walker. The [CPU replay](independent-controller-replays.md) additionally requires the original controller files and isolated reference packages. Preserve the archived checkpoints and use a separate output directory for any new study.
+The [paper](../paper.pdf), [summary](../summary.md), [experiment index](../experiments/experiments.md) and [interactive results](https://burnycoder.github.io/reinforcement-learning-locomotion-neuron-interpretability/) incorporate the corrections. The [reproduction guide](../../docs/independent-checks.md) covers the release checks. Targeted regression tests cover [manifest and sample integrity](../../tests/test_evidence_chain.py), [rule scoring](../../tests/test_rule_reconstruction.py), [language and activation data](../../tests/test_neuron_claims.py), [controller agreement](../../tests/test_independent_replay.py), [shared goals](../../tests/test_donor_dependence.py), [causal contrasts](../../tests/test_independent_causal.py) and [abstract wording](../../tests/test_opening.py).
+
+Use a full Git checkout with the reviewed history. Run `uv sync --frozen` and restore the [transfer archives](../../docs/transfer.md#full-trajectories) for PointMass, Swimmer, Hopper and Walker. The [CPU replay](independent-controller-replays.md) additionally requires the [original controller files and isolated reference packages](../../docs/independent-checks.md#additional-setup-for-controller-replay). Preserve the archived checkpoints and use a separate output directory for any new study.
 
 ```powershell
 foreach ($key in 'pointmass', 'swimmer', 'hopper', 'walker') {

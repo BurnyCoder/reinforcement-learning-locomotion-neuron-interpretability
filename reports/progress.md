@@ -1,5 +1,7 @@
 # Progress
 
+The [independent CPU review](reviews/independent-review.md) reproduced the primary estimate, checked the sampled frames and tested the selected controller replays. It found no need for GPU retraining. [Replay coverage](reviews/independent-controller-table.md) is separate from the historical experiment resource measurements below. No new language model or paid inference ran for the review.
+
 <!-- measured-progress -->
 ## Study coverage
 
@@ -50,7 +52,7 @@ Verified stages include pilot, screen, replicate. See [results](experiments/poin
 
 ### One-layer MountainCar circuit
 
-On fresh starts the frozen replacement fit-03 passed the planned test. It uses rules for units 4, 8 and 11. It stores 26 numerical values compared with 65 in the original network. It reached the flag on 256 of 256 starts, compared with 256 for the original. The average difference in commands was 2.91% of the full motor range. Silencing unit 8 added 284.7 decisions in the replacement and 35.0 in the original. The test required the same direction of change. The magnitude differed substantially. [Methods and estimates](experiments/ars-circuit/experiment.md)
+On fresh starts the frozen replacement fit-03 passed the planned test. It uses rules for units 4, 8 and 11. It stores 26 numerical values compared with 65 in the original network. It reached the flag on 256 of 256 starts, compared with 256 for the original. The average difference in commands was 2.91% of the full motor range. Silencing unit 8 added an average of 284.7 decisions until arrival or the time limit in the replacement and 35.0 in the original. Under suppression, the replacement timed out on 8 of 510 visits and the original on 0 of 510. The test required the same direction of change. The magnitude differed substantially. [Methods and estimates](experiments/ars-circuit/experiment.md)
 
 | Stage | CPU | RAM | GPU | VRAM | Simulation CPU | Simulation RAM |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -309,7 +311,7 @@ All checkpoints are pretrained. No hosted inference or GPU rental charges were i
 
 2026-12-30 03:31:59 UTC · The [shallow MountainCar curve](experiments/ars-circuit/experiment.md) has a frozen selection. Its effects agree in sign but differ substantially in magnitude on validation. The first restart check failed because the simulator stores more precision than it exposes to the controller. [The fix](reviews/37-ars-circuit.md#first-restart-check-stopped-the-run) reproduced all pre-existing fit and path digests before validation restarted. Assessment follows public verification of the frozen inputs.
 
-2026-12-30 03:12:05 UTC · The [seven-policy comparison](runs.md) now includes the [last walker](experiments/walker/experiment.md), with all signed replacements checked. Both swaps shifted the immediate motor output toward the donor, with no increase in mean speed across the remaining trip. The language reader failed its calibration for every controller. No policy weights changed. Next is the first circuit test in the shallow MountainCar controller.
+2026-12-30 03:12:05 UTC · The [seven-policy comparison](runs.md) now includes the [last walker](experiments/walker/experiment.md), with all signed replacements checked. Both swaps had a positive mean [projection along the donor direction](reviews/independent-causal-claims.md), with no increase in mean speed across the remaining trip. The language reader failed its calibration for every controller. No policy weights changed. Next is the first circuit test in the shallow MountainCar controller.
 
 2026-12-30 02:57:56 UTC · Walker’s [held-out sample](../results/transfer/walker/test/archive.json) and [independent reader audit](../results/transfer/walker/audit/reader.json) are complete. The [field diagnostic](../results/rule-fields/walker/summary.json) has an interval that includes zero. The local language runs are finished, the temporary inference server was stopped, and only byte-identical scratch copies of the original weights were removed. The paired edits and rule scoring use the CPU. The [resource table](#study-coverage) distinguishes these jobs from whole-machine utilization.
 

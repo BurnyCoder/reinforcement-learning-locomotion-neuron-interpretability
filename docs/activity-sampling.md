@@ -8,7 +8,8 @@ Use the project’s frozen environment. The Ant and MountainCar files are in the
 uv run --frozen python scripts/traces.py fetch pointmass discovery validation test
 uv run --frozen python scripts/traces.py fetch swimmer discovery validation test
 uv run --frozen python scripts/traces.py fetch hopper discovery validation test
-uv run --frozen python scripts/audit_activity.py ant-sb3 car-ars car-ppo pointmass swimmer hopper
+uv run --frozen python scripts/traces.py fetch walker discovery validation test
+uv run --frozen python scripts/audit_activity.py ant-sb3 car-ars car-ppo pointmass swimmer hopper walker
 uv run --frozen python run.py report
 ```
 

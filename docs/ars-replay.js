@@ -262,7 +262,7 @@ async function start(){
     "The delay was larger in the three-rule car on "+meta.positive+" visits, smaller on "+meta.negative+
     " and equal on "+meta.tied+". The average difference was "+signed(meta.mean,1)+
     " decisions (paired 95% interval "+signed(meta.interval[0],1)+" to "+signed(meta.interval[1],1)+").";
-  el("verdict").textContent="Mean delay · network "+signed(meta.original,1)+" decisions · three rules "+signed(meta.new,1);
+  el("verdict").textContent="Mean capped delay · network "+signed(meta.original,1)+" decisions · three rules "+signed(meta.new,1);
   createPanels();
   el("player").setAttribute("aria-busy","false");
   const params=new URLSearchParams(location.search);
