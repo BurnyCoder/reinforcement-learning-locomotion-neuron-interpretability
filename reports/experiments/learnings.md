@@ -1,5 +1,7 @@
 # Lessons by experiment
 
+The [independent checks](../reviews/independent-review.md) separate prediction, intervention and successful reconstruction. The [goal and reward controls](../reviews/independent-controller-table.md) show why cumulative reward can rank an immobile agent above a successful one. The [film comparison](../reviews/independent-film-levels.md) shows why the sample maximum should be identified explicitly.
+
 - [Ant goal handling and the distinction between activity and control](ant/learnings.md)
 
 <!-- run-record -->

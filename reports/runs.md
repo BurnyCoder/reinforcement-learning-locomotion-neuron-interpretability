@@ -1,5 +1,7 @@
 # Planned runs and implementation sequence
 
+**Independent CPU checks.** The [review](reviews/independent-review.md) and [controller replay table](reviews/independent-controller-table.md) separate checked records from new experiments. These checks used archived descriptions and reader answers and left training, language inference and reserved tests untouched.
+
 The [whole-trip Hopper follow-up](hopper-hold-protocol.md) uses the existing PPO actor and independent resets. It changes the intervention onset and matches the control durations. The [test of the missed opening response](reviews/34-hopper-holds.md) contrasts full suppression with sampling-time suppression. The [replay commands](../docs/hopper-holds.md) include CPU and system resource logging. There is no model training or paid inference.
 
 See the [current progress ledger](progress.md) for phase counts, measured hardware percentages and timing. This is the prospective run matrix. All forecast counts are derived from layer widths and design constants, subject to runtime verification.
@@ -94,7 +96,7 @@ Ant illustrates why the two questions differ. Its native tree score of 0.1759 ex
 
 ### Can three rules drive the car?
 
-On fresh starts the frozen replacement fit-03 passed the planned test. It uses rules for units 4, 8 and 11. It stores 26 numerical values compared with 65 in the original network. It reached the flag on 256 of 256 starts, compared with 256 for the original. The average difference in commands was 2.91% of the full motor range. Silencing unit 8 added 284.7 decisions in the replacement and 35.0 in the original. The test required the same direction of change. The magnitude differed substantially. [All versions, controls and interventions](experiments/ars-circuit/experiment.md)
+On fresh starts the frozen replacement fit-03 passed the planned test. It uses rules for units 4, 8 and 11. It stores 26 numerical values compared with 65 in the original network. It reached the flag on 256 of 256 starts, compared with 256 for the original. The average difference in commands was 2.91% of the full motor range. Silencing unit 8 added an average of 284.7 decisions until arrival or the time limit in the replacement and 35.0 in the original. Under suppression, the replacement timed out on 8 of 510 visits and the original on 0 of 510. The test required the same direction of change. The magnitude differed substantially. [All versions, controls and interventions](experiments/ars-circuit/experiment.md)
 
 ![Validation only. Teal replaces the least influential hidden functions first, keeping the original readout. Purple reconstructs with the most influential rules first and refits the readout. The horizontal axis counts substituted units for teal and retained rules for purple. Dashed lines mark acceptance thresholds. The outlined dot marks the frozen version. The last four panels use one-sided confidence limits, not averages.](../docs/ars-circuit.svg)
 

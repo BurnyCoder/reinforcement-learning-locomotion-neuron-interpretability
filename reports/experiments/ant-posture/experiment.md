@@ -7,7 +7,7 @@ One leftward lead came from the earlier Ant screen. The other comparisons use a 
 
 On 2 new pilot starts, identity reinsertion in each of 4 hidden layers left the full motor sequence and trajectory unchanged. The largest absolute discrepancy between analytic kinematics and MuJoCo pose transformations was 5.55e-16.
 
-The new screen included 65,536 start, unit and level combinations. 91.0% stayed healthy and upright. Identical levels shared a trajectory. Activation values marked above or below were outside the observed scalar range. The signed discovery mean and sample standard deviation describe the selection data only.
+The new screen included 65,536 start, unit and level combinations. 91.0% stayed healthy and upright. Identical levels shared a trajectory. Above and below refer to the scalar range in the discovery sample. Full trips can have larger peaks. The signed discovery mean and sample standard deviation describe the selection data only.
 
 | Outcome | Unit | Level | Value | Mean | SD | Upright and healthy |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -69,7 +69,7 @@ Mean change for each of the seven measures under each full intervention. Read do
 | L2 U104 | +0.079 | -0.273 | +0.221 | -1.461 | -0.239 | +43.887 | -0.017 |
 | L0 U21 | -0.126 | -0.019 | +0.021 | -0.741 | -0.033 | +0.857 | -0.017 |
 
-Support measures the mean fraction of edited steps where any coordinate in the selected layer lies outside its discovery range. It can be high even for an intervention within the selected scalar's range. Matching length cannot ensure typical neural activity. Dose is the mean across trips of the root mean square activation change during the actual hold.
+Support measures the mean fraction of edited steps where any coordinate in the selected layer lies outside its sampled discovery range. It can be high even for an intervention within the selected scalar's range. Matching length cannot ensure typical neural activity. Dose is the mean across trips of the root mean square activation change during the actual hold.
 
 | Outcome | Identity | Full | Peer | Random | Full dose |
 | --- | ---: | ---: | ---: | ---: | ---: |

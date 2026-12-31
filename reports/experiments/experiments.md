@@ -1,5 +1,7 @@
 # Experiment index
 
+The [independent reconstruction](../reviews/independent-review.md) links the decisions to saved observations, paired comparisons and targeted CPU replays. The replays reuse existing cases and add no independent training seeds.
+
 - [What the Ant films show after release](film-release/experiment.md) compares the same two moments across the archived starts. This descriptive comparison reuses the recorded movement tests. [Lessons](film-release/learnings.md).
 
 - [Hopper speed from start to finish](hopper-hold/experiment.md) compares whole-trip suppression with the intact policy, individual peers and random directions. [Lessons](hopper-hold/learnings.md).
@@ -44,7 +46,7 @@ Ant illustrates why the two questions differ. Its native tree score of 0.1759 ex
 
 ### Can three rules drive the car?
 
-On fresh starts the frozen replacement fit-03 passed the planned test. It uses rules for units 4, 8 and 11. It stores 26 numerical values compared with 65 in the original network. It reached the flag on 256 of 256 starts, compared with 256 for the original. The average difference in commands was 2.91% of the full motor range. Silencing unit 8 added 284.7 decisions in the replacement and 35.0 in the original. The test required the same direction of change. The magnitude differed substantially. [All versions, controls and interventions](ars-circuit/experiment.md)
+On fresh starts the frozen replacement fit-03 passed the planned test. It uses rules for units 4, 8 and 11. It stores 26 numerical values compared with 65 in the original network. It reached the flag on 256 of 256 starts, compared with 256 for the original. The average difference in commands was 2.91% of the full motor range. Silencing unit 8 added an average of 284.7 decisions until arrival or the time limit in the replacement and 35.0 in the original. Under suppression, the replacement timed out on 8 of 510 visits and the original on 0 of 510. The test required the same direction of change. The magnitude differed substantially. [All versions, controls and interventions](ars-circuit/experiment.md)
 
 ![Validation only. Teal replaces the least influential hidden functions first, keeping the original readout. Purple reconstructs with the most influential rules first and refits the readout. The horizontal axis counts substituted units for teal and retained rules for purple. Dashed lines mark acceptance thresholds. The outlined dot marks the frozen version. The last four panels use one-sided confidence limits, not averages.](../../docs/ars-circuit.svg)
 
