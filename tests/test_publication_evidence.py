@@ -5,6 +5,19 @@ import pytest
 from publication.evidence_notes import annotate_clips, precision_note
 
 
+def test_long_velocity_table_can_break_and_repeats_its_header():
+    from publication.heldout import Results
+
+    report = Results()
+    headers = ["ID", "Panel", "Larger", "Ties", "Correct", "95% interval", "Tree"]
+    rows = [[str(i), "Mixed", "Right", "0", "100%", "100.0% to 100.0%", "—"] for i in range(40)]
+    report.table(headers, rows)
+    source = report.typ[0]
+    assert "breakable: true" in source and "table.header(" in source
+    assert source.count("[100.0% to 100.0%]") == len(rows)
+    assert report.md[0].count("100.0% to 100.0%") == len(rows)
+
+
 def test_frozen_discovery_uses_the_collection_thread_count(monkeypatch, tmp_path):
     """Test the actual call boundary without requiring a controller or any weights."""
     from threadpoolctl import threadpool_info, threadpool_limits

@@ -228,10 +228,20 @@ class Results:
                 for row in [headers, ["---"] + ["---:"] * (len(headers) - 1), *rows]
             )
         )
-        cols = ", ".join(["1.7fr"] + ["1fr"] * (len(headers) - 1))
-        cells = ", ".join("[" + v + "]" for row in [headers, *rows] for v in row)
+        # A long unbreakable block can overprint the footer. Repeat its header on continuation.
+        # https://typst.app/docs/reference/model/table/#definitions-header
+        widths = ["1.7fr"] + ["1fr"] * (len(headers) - 1)
+        if headers == ["ID", "Panel", "Larger", "Ties", "Correct", "95% interval", "Tree"]:
+            widths = ["0.6fr", "1fr", "1fr", "0.7fr", "1fr", "2fr", "1fr"]
+        cols = ", ".join(widths)
+        long_table = len(rows) > 20
+        header = ", ".join(f"[{v}]" for v in headers)
+        if long_table:
+            header = f"table.header({header})"
+        body = ", ".join(f"[{v}]" for row in rows for v in row)
+        cells = ", ".join(filter(None, (header, body)))
         self.typ.append(
-            "#block(breakable: false)[\n#set text(size: 8.5pt)\n"
+            f"#block(breakable: {str(long_table).lower()})[\n#set text(size: 8.5pt)\n"
             f'#table(columns: ({cols}), stroke: 0.4pt + rgb("#95aeb1"), '
             f'fill: (_, y) => if y == 0 {{rgb("#e7f3f1")}}, {cells})\n]'
         )
