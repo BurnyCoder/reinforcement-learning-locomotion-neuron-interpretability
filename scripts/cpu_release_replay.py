@@ -71,7 +71,9 @@ def ant_sources():
         old = tempfile.tempdir
         try:
             tempfile.tempdir = str(Path(work).resolve())
-            env = GoalReachAnt(goal_threshold=0.20, continuing_task=False)
+            # The pinned release runs in continuing mode. Its unused
+            # non-continuing branch passes an extra argument to the hit test.
+            env = GoalReachAnt(goal_threshold=0.20, continuing_task=True)
         finally:
             tempfile.tempdir = old
     sb3 = official_policy(env, HUB / ARCHIVE_NAME)
@@ -201,8 +203,11 @@ def interventions(env, trip, data, ant, layers, predict):
                 command = first.action if t == 0 else predict(x).action
                 compare(errors, "commands", command, data["commands"][side, k, t])
                 if ant:
-                    x, _, stop, _, _ = env.step(command)
+                    x = env.step(command)[0]
                     state = env.ant_env.data.qpos[:2]
+                    # The wrapper replaces the goal upon arrival. Evaluate
+                    # distance against the original recipient destination.
+                    stop = env._within_goal_threshold(state, data["goals"][side])
                 else:
                     step = env.step(command)
                     x, state, stop = step.obs, step.state, step.done
