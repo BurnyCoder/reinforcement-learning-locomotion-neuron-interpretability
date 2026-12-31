@@ -9,7 +9,6 @@ import re
 from pathlib import Path
 
 import numpy as np
-
 from verify_neuron_claims import ANT, TRANSFER, close, h1_interval, inputs, panels, read, tree_values
 
 
