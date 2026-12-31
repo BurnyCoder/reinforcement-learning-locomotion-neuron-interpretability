@@ -5,6 +5,26 @@ import pytest
 from publication.evidence_notes import annotate_clips, precision_note
 
 
+def test_frozen_discovery_uses_the_collection_thread_count(monkeypatch, tmp_path):
+    """Test the actual call boundary without requiring a controller or any weights."""
+    from threadpoolctl import threadpool_info, threadpool_limits
+
+    from publication import field_examples
+
+    class Checked(Exception):
+        pass
+
+    def inspect(root, split):
+        assert root == tmp_path and split == "discovery"
+        assert all(p["num_threads"] == 1 for p in threadpool_info() if p["user_api"] == "blas")
+        raise Checked
+
+    monkeypatch.setattr(field_examples, "read", lambda _: {"entries": []})
+    monkeypatch.setattr(field_examples, "arrays", inspect)
+    with threadpool_limits(limits=2, user_api="blas"), pytest.raises(Checked):
+        field_examples.examples(tmp_path)
+
+
 def test_clip_preservation_and_stale_index():
     clips = [{"name": "ant-demo", "start": 2}]
     evidence = {"demo": {"illustration": {"published": 2, "protocol": 1}}}
