@@ -1,5 +1,7 @@
 # Reproducing the Ant study
 
+For a check of the released results, start with the [independent CPU verification guide](independent-checks.md). The full procedure below also describes collecting the original experiments.
+
 Run the following from the repository root in order. The full primary protocol is in [reports/preregistration.md](../reports/preregistration.md). The published study uses a compatible [Gymnasium 0.29.1](https://pypi.org/project/gymnasium/0.29.1/) Ant-v4 and [MuJoCo 2.3.7](https://pypi.org/project/mujoco/2.3.7/) with Python 3.11. The source archive used Gymnasium 0.29.0 and did not record its exact physics patch. Log mismatches. Model weights stay fixed.
 
 ## Environment

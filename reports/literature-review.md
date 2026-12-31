@@ -6,6 +6,8 @@ A four-legged agent can move toward a target while many of its neurons follow th
 
 This is a focused review for the experimental design. The findings below belong to the cited authors. The [comparison of existing approaches](state-of-the-art-review.md) and [methods review](standardized-methods-review.md) explain the proposed tests and their limits.
 
+For the implemented study, compare the [tree settings](standardized-methods-review.md#h1--physical-rules-at-a-fixed-complexity) with the original HalfCheetah regressors. The [independent review](reviews/independent-review.md) separates the evidence from the released controllers from findings in other environments.
+
 ## Extension to fixed goals and forward movement
 
 This section was added after Ant data collection began and before transfer policy evaluation. [Jiang et al., sections 3 and 4](https://arxiv.org/pdf/2502.00684) fitted logical expressions to thresholded neuron responses using value-guided partitions of the observed state. In their LunarLander example, editing an input changed both a named response and the selected action. This motivates reading combinations of physical measurements. An input change can affect several internal routes. To measure a particular unit's influence, we also hold the recipient's inputs fixed while transferring that unit alone. The outcome of interest may be a change in a continuous force with no change in arrival.
