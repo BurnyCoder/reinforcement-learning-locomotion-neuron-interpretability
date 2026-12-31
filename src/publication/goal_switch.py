@@ -81,7 +81,8 @@ def chapters_note(film):
         (
             f"**[Watch the {length:g}-second comparison]({url})** at half speed. Each chapter starts "
             "at the switch. East and south in the last two columns refer to the current target. "
-            "A positive number means the held foot was higher on average than the original."
+            "A positive number means the held foot was higher on average than the original. "
+            "The maximum is the highest activation in the discovery sample."
         ),
         "",
         "| Jump to | Warm-up | Neuron held at | East | South |",
@@ -91,6 +92,8 @@ def chapters_note(film):
         t = chapter["start"] // 1000
         e, s = (v - u for u, v in part["means"])
         warm, label = chapter["title"].split(" warm-up - ")
+        # Preserve the archived chapter titles while spelling out the reference in print.
+        label = {"Observed maximum": "Sample maximum", "Twice maximum": "Twice sample maximum"}[label]
         lines.append(
             f"| [{t // 60}:{t % 60:02}]({url}#t={t}) | {warm} | {label} | {e:+.3f} | {s:+.3f} |"
         )
@@ -101,7 +104,7 @@ def chapters_note(film):
         [
             "",
             (
-                "The third chapter shows a counterexample. At the observed maximum after an eastward "
+                "The third chapter shows a counterexample. At the sampled maximum after an eastward "
                 "warm-up, the foot drops for **both** targets. These rows describe a single body. "
                 "The group estimates above use all the new bodies."
             ),
@@ -133,7 +136,7 @@ def gallery_note(data):
         f"With the first four actions toward the east, the average changes across bodies were {h[0, 0]:+.3f} east "
         f"and {h[0, 1]:+.3f} south. [Switch the warm-up to south]({URL}?warm=south) "
         f"to see the other starting gait ({h[1, 0]:+.3f} east, {h[1, 1]:+.3f} south). "
-        "Use **Observed maximum** to try a weaker hold." + more
+        "Use **Sample maximum** to try a weaker hold." + more
     )
 
 

@@ -369,7 +369,8 @@ def sections(data):
         result.text(
             "These are descriptive tests on different controllers and tasks. A transfer swap "
             "copies one response from another state of the same intact trip. The command projection "
-            "measures movement toward that state's bounded motor command. The controller continues "
+            "measures the component of the change along the direction to the donor command. "
+            "The distance to that command can increase even for a positive projection. The controller continues "
             "from the recipient's unchanged physical state. This quantity has different units from "
             "the Ant displacement. Intervals use whole starts."
         )

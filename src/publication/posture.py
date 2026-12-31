@@ -147,7 +147,7 @@ def summary(r, data):
     r.text(
         f"The new screen included {s['conditions']:,} start, unit and level combinations. "
         f"{s['stable']:.1%} stayed healthy and upright. Identical levels shared a trajectory. "
-        "Activation values marked above or below were outside the observed scalar range. "
+        "Above and below refer to the scalar range in the discovery sample. Full trips can have larger peaks. "
         "The signed discovery mean and sample standard deviation describe the selection data only."
     )
     r.table(
@@ -244,7 +244,7 @@ def summary(r, data):
     )
     r.text(
         "Support measures the mean fraction of edited steps where any coordinate in the selected "
-        "layer lies outside its discovery range. It can be high even for an intervention within "
+        "layer lies outside its sampled discovery range. It can be high even for an intervention within "
         "the selected scalar's range. Matching length cannot ensure typical neural activity. "
         "Dose is the mean across trips of the root mean square activation change during the actual hold."
     )

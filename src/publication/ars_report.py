@@ -83,6 +83,7 @@ def brief(d):
     s = "circuit" if "circuit" in d else "validation"
     a = d[s]["original"]
     b = d[s][name]
+    original, replacement = (d["suffix"][s][k] for k in ("original", name))
     wires = d["configs"][name]["wire"]
     labels = ", ".join(map(str, wires[:-1])) + " and " + str(wires[-1])
     if s == "circuit":
@@ -96,8 +97,11 @@ def brief(d):
         f"compared with {a['cost']['total']} in the original network. It reached the flag on "
         f"{b['hits']} of {b['starts']} starts, compared with {a['hits']} for the original. "
         f"The average difference in commands was {b['error']['mean']:.2%} of the full motor range. "
-        f"Silencing unit 8 added {b['delay']['mean']:.1f} decisions in the replacement and "
-        f"{a['delay']['mean']:.1f} in the original. The test required the same direction of change. "
+        f"Silencing unit 8 added an average of {b['delay']['mean']:.1f} decisions until arrival or "
+        f"the time limit in the replacement and {a['delay']['mean']:.1f} in the original. "
+        f"Under suppression, the replacement timed out on {replacement['n'] - replacement['held']} "
+        f"of {replacement['n']} visits and the original on {original['n'] - original['held']} "
+        f"of {original['n']}. The test required the same direction of change. "
         "The magnitude differed substantially."
     )
 
@@ -465,7 +469,8 @@ def preview(d):
         f"({m['push_at_still']:+.3f}). It has to swing back again. It reaches the flag at decision {held}. "
         f"The extra delay is {row['original']} decisions in the network and {row['new']} in the smaller model. "
         "The numbers at the bottom compare the two cars in each row. A car that arrives freezes.\n\n"
-        f"Across {n['matches']} matched starts, the average delay was **{n['delay']['mean']:.1f} versus "
+        f"Across {n['matches']} matched starts, the average delay, capped at the original time limit, "
+        f"was **{n['delay']['mean']:.1f} versus "
         f"{c['delay']['mean']:.1f} decisions**. The preselected test required the direction to match. "
         f"The difference in size was {interval(c['delay_diff'])} decisions, with a paired 95% interval. "
         f"This film shows the visit nearest the median difference. The smaller model’s delay was larger on "

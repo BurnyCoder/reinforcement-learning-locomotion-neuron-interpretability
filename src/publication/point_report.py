@@ -59,7 +59,7 @@ def describe(r, data):
     r.text(
         "The trained controller tries to stay near the origin. A large displacement can show causal influence "
         "while harming task performance. We let the controller run for 250 decisions and hold one rectified "
-        "output at its discovery maximum for 80 decisions. The screen stops there. Replication includes "
+        "output at its sampled discovery maximum for 80 decisions. The screen stops there. Replication includes "
         "120 further decisions without the intervention. Each decision spans 0.02 simulated seconds. "
         f"On {p['starts']} new pilot starts, restoration and reinsertion at both layers matched the original "
         f"states and actions exactly across {p['actions']:,} commands including the unmodified arms."

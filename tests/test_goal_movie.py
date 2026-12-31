@@ -44,5 +44,6 @@ def test_verified_film_and_chapter_links():
     assert info["frames"] == 480
     assert [entry["start"] for entry in info["chapters"]] == [0, 6000, 12000, 18000]
     assert all(f"#t={second}" in text for second in (0, 6, 12, 18))
-    assert "both" in text.lower() and "Observed maximum" in text
+    assert "both" in text.lower() and "Sample maximum" in text
+    assert "discovery sample" in text
     assert "ant-goal-switch.mp4" in text

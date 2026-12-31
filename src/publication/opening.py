@@ -140,9 +140,12 @@ def summary(data):
             )
         sentences.append("The primary comparison awaits the held-out prediction test.")
     if extra := data.get("secondary", {}).get("first_layer_random_relu"):
+        delta = extra["delta"]
+        comparison = "more" if delta < 0 else "less" if delta > 0 else "as"
+        relation = "as" if delta == 0 else "than"
         sentences.append(
-            "The same trees predicted untrained, frequency-matched first-layer features "
-            f"more accurately than learned neurons (learned minus random {extra['delta']:+.4f})."
+            "Trees of the same depth predicted untrained, frequency-matched first-layer features "
+            f"{comparison} accurately {relation} learned neurons (learned minus random {delta:+.4f})."
         )
     language = data.get("language", {})
     calibration = data.get("ledger", {}).get("calibration")
@@ -177,16 +180,26 @@ def summary(data):
         supported = sum(r["passed"] for r in rep["outcomes"])
         sentences.append(
             f"In a separate sustained-intervention study, {supported} of {len(rep['outcomes'])} "
-            f"motion effects replicated over {rep['n']} starts with similarly directed goals. "
-            "Only slowing remained clear on average over a full circle of target directions."
+            f"motion effects replicated over {rep['n']} starts with similarly directed goals."
         )
+        # A mean over sampled directions cannot establish an effect at every angle.
+        clear = [
+            row["candidate"]["name"]
+            for row in follow["bearings"]["outcomes"]
+            if row["arms"]["full"]["effect"]["ci"][0] > 0
+        ]
+        if clear == ["delay"]:
+            sentences.append(
+                "Across varied goal directions, only the mean loss of progress along the initial "
+                "goal direction had an interval wholly above zero."
+            )
     if "circuit" in (d := data.get("ledger", {}).get("ars_circuit", {})):
         test = d["circuit"]
         row = test[d["choice"]]
         sentences.append(
             f"A {row['cost']['paths']}-rule replacement for the shallow MountainCar reached the flag on "
-            f"{row['hits']} of {row['starts']} new starts. Suppression added "
-            f"{row['delay']['mean']:.1f} decisions on average in the replacement and "
+            f"{row['hits']} of {row['starts']} new starts. Suppression added an average of "
+            f"{row['delay']['mean']:.1f} decisions until arrival or the time limit in the replacement and "
             f"{test['original']['delay']['mean']:.1f} in the original."
         )
     return " ".join(sentences)

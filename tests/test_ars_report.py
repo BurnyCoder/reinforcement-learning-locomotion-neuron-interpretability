@@ -17,6 +17,21 @@ def test_no_fit_yet(tmp_path):
     assert not assemble(tmp_path)
 
 
+def test_brief_separates_resets_from_capped_visits():
+    """Unedited arrivals can be perfect even when an edited suffix times out."""
+    controller = {"cost": {"total": 12}, "hits": 3, "starts": 3, "delay": {"mean": 5.0}}
+    data = {
+        "choice": "fit",
+        "passed": True,
+        "circuit": {"original": controller, "fit": {**controller, "error": {"mean": 0.02}}},
+        "configs": {"fit": {"wire": [1, 2, 8]}},
+        "suffix": {"circuit": {"original": {"n": 4, "held": 4}, "fit": {"n": 4, "held": 3}}},
+    }
+    caption = brief(data)
+    assert "3 of 3 starts" in caption
+    assert "1 of 4" in caption and "time limit" in caption
+
+
 def test_published_selection():
     if not (ROOT / "audit/validation.json").exists():
         pytest.skip("No verified circuit run")

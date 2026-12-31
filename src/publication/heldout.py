@@ -263,7 +263,8 @@ def _competence(r, t):
         f"over the wrong goal (paired 95% interval {100 * lo:+.1f} to {100 * hi:+.1f}). The competence "
         f"check {verdict}. {t['time_zero']} starts already met the arrival criterion. Steps include "
         "capped misses. Unhealthy means at least one unhealthy step. Goals are reused across conditions, "
-        "so the paired interval is approximate. Continuing rewards can favor longer trips."
+        "so the paired interval is approximate. The fixed bonus accrues on every step, "
+        "including unhealthy ones. A longer trip can therefore earn more reward despite missing the goal."
     )
     if audit := t.get("audit"):
         pairs = audit["pairs"]
@@ -489,7 +490,8 @@ def _steering(r, h3):
     n = sum(c["supported"] for c in h3["candidates"])
     r.text(
         f"Of {len(h3['candidates'])} preselected candidates, {n} met all steering criteria. "
-        "Positive signed shifts point toward the donor. A zero lower limit fails the positive-effect test."
+        "A positive shift is a displacement component along the direction of the donor contrast. "
+        "A nonpositive lower limit fails the positive-effect test."
     )
     for key, label in (
         ("goal_interval", "Sustained donor goal"),

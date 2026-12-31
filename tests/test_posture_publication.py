@@ -60,6 +60,6 @@ def test_gallery_keeps_failed_outcomes_and_labels_excessive_dose():
         (section,) = [s for s in page.split("\n#### ") if "docs/" + clip["name"] + ".gif" in s]
         assert clip["name"] + ".mp4" in section and clip["path"] in section
         assert ("**Did not pass.**" in section) == (not row["passed"])
-        assert ("**Twice the observed maximum.**" in section) == row["candidate"]["above"]
+        assert ("**Twice the sampled discovery maximum.**" in section) == row["candidate"]["above"]
     assert "Did not pass" in page and "twice" in page.lower() and "above" in page.lower()
     assert "<details" not in page
