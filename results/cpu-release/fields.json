@@ -1,0 +1,408 @@
+{
+  "ant-sb3": {
+    "targets": 2048,
+    "named": 1521,
+    "distinct_resets": 64,
+    "fields": {
+      "native": {
+        "gain": 0.002622548739115398,
+        "ci95": [
+          0.0009552361071109774,
+          0.004296060899893443
+        ]
+      },
+      "rotated": {
+        "gain": -7.516145706173863e-05,
+        "ci95": [
+          -0.0035237133999665286,
+          0.003312021096547475
+        ]
+      },
+      "difference": {
+        "gain": 0.002697710196177137,
+        "ci95": [
+          -0.0006813063720862312,
+          0.006089073866605727
+        ]
+      }
+    },
+    "activity": {
+      "constant": 99,
+      "any_departure": 16,
+      "splits": {
+        "discovery": {
+          "trips": 256,
+          "frames": 16616,
+          "samples": 7470,
+          "changed": 10,
+          "grid_changed": 0,
+          "changed_frames": 35
+        },
+        "validation": {
+          "trips": 128,
+          "frames": 9922,
+          "samples": 3717,
+          "changed": 6,
+          "grid_changed": 4,
+          "changed_frames": 4819
+        },
+        "test": {
+          "trips": 256,
+          "frames": 13149,
+          "samples": 7466,
+          "changed": 12,
+          "grid_changed": 7,
+          "changed_frames": 62
+        }
+      }
+    }
+  },
+  "car-ars": {
+    "targets": 32,
+    "named": 32,
+    "distinct_resets": 64,
+    "fields": {
+      "native": {
+        "gain": 0.0325927734375,
+        "ci95": [
+          0.01775970458984375,
+          0.0479736328125
+        ]
+      },
+      "rotated": {
+        "gain": 0.031005859375,
+        "ci95": [
+          0.015380859375,
+          0.045654296875
+        ]
+      },
+      "difference": {
+        "gain": 0.0015869140625,
+        "ci95": [
+          -0.01666259765625,
+          0.02081298828125
+        ]
+      }
+    },
+    "activity": {
+      "constant": 0,
+      "any_departure": 0,
+      "splits": {
+        "discovery": {
+          "trips": 256,
+          "frames": 62336,
+          "samples": 8192,
+          "changed": 0,
+          "grid_changed": 0,
+          "changed_frames": 0
+        },
+        "validation": {
+          "trips": 128,
+          "frames": 31983,
+          "samples": 4096,
+          "changed": 0,
+          "grid_changed": 0,
+          "changed_frames": 0
+        },
+        "test": {
+          "trips": 256,
+          "frames": 61981,
+          "samples": 8192,
+          "changed": 0,
+          "grid_changed": 0,
+          "changed_frames": 0
+        }
+      }
+    }
+  },
+  "car-ppo": {
+    "targets": 256,
+    "named": 256,
+    "distinct_resets": 64,
+    "fields": {
+      "native": {
+        "gain": 0.02337646484375,
+        "ci95": [
+          0.0163726806640625,
+          0.03067779541015625
+        ]
+      },
+      "rotated": {
+        "gain": 0.019153594970703125,
+        "ci95": [
+          0.013591766357421875,
+          0.02468128204345703
+        ]
+      },
+      "difference": {
+        "gain": 0.004222869873046875,
+        "ci95": [
+          -0.0009842872619628905,
+          0.009640121459960932
+        ]
+      }
+    },
+    "activity": {
+      "constant": 0,
+      "any_departure": 0,
+      "splits": {
+        "discovery": {
+          "trips": 256,
+          "frames": 77511,
+          "samples": 8192,
+          "changed": 0,
+          "grid_changed": 0,
+          "changed_frames": 0
+        },
+        "validation": {
+          "trips": 128,
+          "frames": 38060,
+          "samples": 4096,
+          "changed": 0,
+          "grid_changed": 0,
+          "changed_frames": 0
+        },
+        "test": {
+          "trips": 256,
+          "frames": 76906,
+          "samples": 8192,
+          "changed": 0,
+          "grid_changed": 0,
+          "changed_frames": 0
+        }
+      }
+    }
+  },
+  "pointmass": {
+    "targets": 1000,
+    "named": 360,
+    "distinct_resets": 64,
+    "fields": {
+      "native": {
+        "gain": 0.002833836805555554,
+        "ci95": [
+          0.0012472871093749977,
+          0.004271471354166665
+        ]
+      },
+      "rotated": {
+        "gain": 0.008596944444444452,
+        "ci95": [
+          0.00559791406250001,
+          0.011513926215277786
+        ]
+      },
+      "difference": {
+        "gain": -0.005763107638888899,
+        "ci95": [
+          -0.0080723517795139,
+          -0.0034197261284722312
+        ]
+      }
+    },
+    "activity": {
+      "constant": 221,
+      "any_departure": 0,
+      "splits": {
+        "discovery": {
+          "trips": 256,
+          "frames": 256000,
+          "samples": 8192,
+          "changed": 0,
+          "grid_changed": 0,
+          "changed_frames": 0
+        },
+        "validation": {
+          "trips": 128,
+          "frames": 128000,
+          "samples": 4096,
+          "changed": 0,
+          "grid_changed": 0,
+          "changed_frames": 0
+        },
+        "test": {
+          "trips": 256,
+          "frames": 256000,
+          "samples": 8192,
+          "changed": 0,
+          "grid_changed": 0,
+          "changed_frames": 0
+        }
+      }
+    }
+  },
+  "swimmer": {
+    "targets": 256,
+    "named": 250,
+    "distinct_resets": 64,
+    "fields": {
+      "native": {
+        "gain": -0.00440533955891924,
+        "ci95": [
+          -0.00890164375305173,
+          0.00011765162150068451
+        ]
+      },
+      "rotated": {
+        "gain": 0.004272460937500018,
+        "ci95": [
+          -0.001113923390706363,
+          0.009899234771728532
+        ]
+      },
+      "difference": {
+        "gain": -0.00867780049641926,
+        "ci95": [
+          -0.01531877517700194,
+          -0.0016981601715087729
+        ]
+      }
+    },
+    "activity": {
+      "constant": 0,
+      "any_departure": 0,
+      "splits": {
+        "discovery": {
+          "trips": 256,
+          "frames": 256000,
+          "samples": 8192,
+          "changed": 0,
+          "grid_changed": 0,
+          "changed_frames": 0
+        },
+        "validation": {
+          "trips": 128,
+          "frames": 128000,
+          "samples": 4096,
+          "changed": 0,
+          "grid_changed": 0,
+          "changed_frames": 0
+        },
+        "test": {
+          "trips": 256,
+          "frames": 256000,
+          "samples": 8192,
+          "changed": 0,
+          "grid_changed": 0,
+          "changed_frames": 0
+        }
+      }
+    }
+  },
+  "hopper": {
+    "targets": 1024,
+    "named": 977,
+    "distinct_resets": 64,
+    "fields": {
+      "native": {
+        "gain": 0.008931954701741537,
+        "ci95": [
+          0.005600515504678093,
+          0.012232828140258787
+        ]
+      },
+      "rotated": {
+        "gain": 0.0031114220619201972,
+        "ci95": [
+          -4.110376040137723e-05,
+          0.0061058312654495555
+        ]
+      },
+      "difference": {
+        "gain": 0.00582053263982134,
+        "ci95": [
+          0.0012967931230862683,
+          0.010740880966186488
+        ]
+      }
+    },
+    "activity": {
+      "constant": 100,
+      "any_departure": 4,
+      "splits": {
+        "discovery": {
+          "trips": 256,
+          "frames": 256000,
+          "samples": 8192,
+          "changed": 4,
+          "grid_changed": 0,
+          "changed_frames": 9024
+        },
+        "validation": {
+          "trips": 128,
+          "frames": 128000,
+          "samples": 4096,
+          "changed": 4,
+          "grid_changed": 0,
+          "changed_frames": 4502
+        },
+        "test": {
+          "trips": 256,
+          "frames": 256000,
+          "samples": 8192,
+          "changed": 4,
+          "grid_changed": 0,
+          "changed_frames": 9009
+        }
+      }
+    }
+  },
+  "walker": {
+    "targets": 256,
+    "named": 185,
+    "distinct_resets": 64,
+    "fields": {
+      "native": {
+        "gain": 0.0009335835774739538,
+        "ci95": [
+          -0.002909607887268071,
+          0.004820378621419265
+        ]
+      },
+      "rotated": {
+        "gain": -0.00025494893391927597,
+        "ci95": [
+          -0.006558124224344891,
+          0.005761512120564772
+        ]
+      },
+      "difference": {
+        "gain": 0.0011885325113932298,
+        "ci95": [
+          -0.006091446876525878,
+          0.008240033785502126
+        ]
+      }
+    },
+    "activity": {
+      "constant": 0,
+      "any_departure": 0,
+      "splits": {
+        "discovery": {
+          "trips": 256,
+          "frames": 309133,
+          "samples": 8192,
+          "changed": 0,
+          "grid_changed": 0,
+          "changed_frames": 0
+        },
+        "validation": {
+          "trips": 128,
+          "frames": 154740,
+          "samples": 4096,
+          "changed": 0,
+          "grid_changed": 0,
+          "changed_frames": 0
+        },
+        "test": {
+          "trips": 256,
+          "frames": 309351,
+          "samples": 8192,
+          "changed": 0,
+          "grid_changed": 0,
+          "changed_frames": 0
+        }
+      }
+    }
+  }
+}
