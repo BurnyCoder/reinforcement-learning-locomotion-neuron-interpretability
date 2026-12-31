@@ -15,11 +15,11 @@ def test_reset_in_another_split_is_not_an_independent_trial():
 
 def test_frames_are_matched_to_episode_and_time():
     obs = np.arange(120).reshape(60, 2)
-    sample = dict(start=np.zeros(32), obs=obs[np.linspace(0, 59, 32).round().astype(int)])
-    checks["verify_frames"](sample, dict(obs=obs, action=obs), 0)
+    sample = {"start": np.zeros(32), "obs": obs[np.linspace(0, 59, 32).round().astype(int)]}
+    checks["verify_frames"](sample, {"obs": obs, "action": obs}, 0)
     sample["obs"][1, 0] += 1
     with pytest.raises(AssertionError):
-        checks["verify_frames"](sample, dict(obs=obs, action=obs), 0)
+        checks["verify_frames"](sample, {"obs": obs, "action": obs}, 0)
 
 
 def test_only_text_line_endings_may_change(tmp_path):

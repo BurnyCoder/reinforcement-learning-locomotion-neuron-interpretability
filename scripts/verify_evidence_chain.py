@@ -98,9 +98,12 @@ def publication_history(locks):
             ).returncode
             == 0
         )
-        history[lock.as_posix()] = dict(
-            lock=start, outcome=test.as_posix(), result=end, lock_precedes_summary=earlier
-        )
+        history[lock.as_posix()] = {
+            "lock": start,
+            "outcome": test.as_posix(),
+            "result": end,
+            "lock_precedes_summary": earlier,
+        }
     return history
 
 
@@ -162,9 +165,11 @@ def validate_policy(root):
         # Equal measured starts could be legitimate, especially for discrete tasks. Report them.
         initial = sample["obs"][np.unique(sample["start"], return_index=True)[1]]
         current = {tuple(obs) for obs in initial}
-        summary[split] = dict(
-            trips=count, rows=len(sample["start"]), repeated_initial_observations=len(origins & current)
-        )
+        summary[split] = {
+            "trips": count,
+            "rows": len(sample["start"]),
+            "repeated_initial_observations": len(origins & current),
+        }
         origins.update(current)
         print(root.name, split, summary[split], flush=True)
     return summary
@@ -178,7 +183,7 @@ def main():
     out = RESULTS / "independent/evidence_chain.json"
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(
-        json.dumps(dict(snapshot=SNAPSHOT, history=history, samples=samples), indent=2) + "\n",
+        json.dumps({"snapshot": SNAPSHOT, "history": history, "samples": samples}, indent=2) + "\n",
         encoding="utf-8",
     )
 
