@@ -1041,7 +1041,7 @@ function showFields(studies) {
     for (const [j,sign] of names) {
       const item=node(list,"li");
       node(item,"code",s.names[j]);
-      node(item,"span",sign===0?"No direction":sign>0?"↑ Higher input, higher response":"↓ Higher input, lower response");
+      node(item,"span",sign===0?"No direction":sign>0?"↑ Positive discovery covariance":"↓ Negative discovery covariance");
     }
     if (!names.length) node(list,"li","No exact input name in this rule.");
     const path=s.key==="ant-sb3"?s.key:"transfer/"+s.key;
@@ -1193,7 +1193,7 @@ function showTransfer(data) {
       put("transfer-reader",u?.language?"Gemma accuracy "+percent(u.language.accuracy)+" versus "+percent(u.language.shuffled_accuracy)+
         " with reassigned descriptions. "+(r.calibration.passed?"":"Reader calibration failed."):"");
       if (u?.language && d.precision_note) {
-        $("transfer-reader").append(" Across all targets, "+d.precision_note+" ");
+        $("transfer-reader").append(" "+d.precision_note+" ");
         node($("transfer-reader"),"a","Check the printed pairs").href =
           "https://github.com/BurnyCoder/reinforcement-learning-locomotion-neuron-interpretability/blob/main/reports/reviews/reader-evidence.md#what-the-pointmass-reader-could-see";
       }

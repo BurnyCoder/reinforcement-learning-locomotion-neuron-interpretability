@@ -134,7 +134,9 @@ def describe(r, studies):
     r.text(
         "Named counts targets with a literal field. Assigned is the mean accuracy using each target’s own list. "
         "Shuffled is the exact expectation after reassigning lists within a layer and basis. Uniform uses all fields equally. "
-        "Half credit corresponds to 50%. Gains are in percentage points with paired 95% bootstrap intervals."
+        "Only varying responses were mixed. Discovery-constant targets remain in both denominators "
+        "as unrotated placeholders. Half credit corresponds to 50%. Gains are in percentage points "
+        "with paired 95% bootstrap intervals."
     )
     rows = []
     for study in studies:

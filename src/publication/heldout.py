@@ -128,8 +128,8 @@ def attach_steering(folder, inventory, result):
 
 def attach(root, data):
     """Keep the original discovery values visible alongside any held-out evidence."""
-    from .evidence_notes import attach_checks
     from .activity_report import load_activity
+    from .evidence_notes import attach_checks
     from .field_report import load_fields
     from .goal_switch import load as load_goal
     from .hopper_report import load as load_hopper
@@ -479,6 +479,12 @@ def _text(r, h2):
             f"{label} included {group['ties']:,} exact tied comparisons. "
             f"Reversed descriptions covered {group['wrong_n']} targets with accuracy {fmt(group['wrong_accuracy'])}. "
             f"Active versus quiet pairs covered {group['sparse_n']} targets with mean accuracy {fmt(group['sparse_accuracy'])}."
+        )
+    if sparse := h2.get("sparse_coverage"):
+        r.text(
+            f"Of {sparse['eligible']} eligible native targets, {sparse['scored']} had at least one "
+            f"active versus quiet comparison. The other {len(sparse['empty_ids'])} had none. "
+            f"The mean weights each scored target equally across {sparse['pairs']:,} pairs in total."
         )
     r.text(
         "The comparison reuses common observation pairs and resamples whole pairs. Ties receive half credit. "

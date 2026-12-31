@@ -30,6 +30,11 @@ def precision_note(check):
 def attach_checks(results, data):
     """Add checks only to the matching complete release, so pilot reports still work."""
     folder = results / "cpu-release"
+    if (folder / "secondary.json").is_file() and data.get("language", {}).get("complete"):
+        coverage = read(folder / "secondary.json")["sparse"]
+        if coverage["scored"] != data["language"]["native"]["sparse_n"]:
+            raise ValueError("Sparse panel coverage differs from the scored target count")
+        data["language"]["sparse_coverage"] = coverage
     if (folder / "holds.json").is_file():
         checks = read(folder / "holds.json")
         for key, study in (("holds", "ant-hold"), ("posture", "ant-posture")):

@@ -34,7 +34,7 @@ def statement(row):
     return (
         f"Hopper neuron L1 U172 had a positive response on every one of {starts:,} recorded "
         "discovery, validation and test trips. Across all trips, positive responses occurred only "
-        f"from decision index {min(frames)} through {max(frames)}. "
+        f"within the range of decision indices {min(frames)} to {max(frames)}. "
         f"The sample went straight from index 0 to {stop}, so every recorded example sent to Qwen showed zero."
     )
 

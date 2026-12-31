@@ -42,7 +42,7 @@ Withholding goal inputs, changing to body coordinates and comparing frequency-ma
 
 ## H2 · Blinded use of descriptions
 
-Adapt [Goodfire’s detection task](https://www.goodfire.com/research/neurons-as-an-interpretable-basis) to ordered activation comparisons. Freeze descriptions from high, middle and low discovery observations before exposing new pairs. Use the same randomized pair order for all targets, with no unit names, example responses, timestamps, future outcomes or correct labels available to the reader.
+Adapt [Goodfire’s detection task](https://www.goodfire.com/research/neurons-as-an-interpretable-basis) to ranking activations on physical observations. Freeze descriptions from high, middle and low discovery observations before exposing new pairs. Use the same randomized pair order for all targets, with no unit names, example responses, future outcomes or correct labels available to the reader. Ant omits timestamps. [Swimmer](../src/transfer/prompts.py) includes the remaining time fraction because the controller observes it.
 
 Because each row of reader predictions uses the same observations, permuting prediction rows within layer and target type estimates performance with reassigned descriptions. This control relies on identical prompts apart from the description and independent reader contexts. Also test missing and deliberately flawed descriptions. Calibrate on known physical rules as motivated by [explanation sanity checks](https://proceedings.mlr.press/v267/oikarinen25a.html).
 
