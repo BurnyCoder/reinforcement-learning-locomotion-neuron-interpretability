@@ -2,7 +2,7 @@
 
 A fitted rule uses a subset of the recorded states. This audit asks whether a response that was constant on those states ever departed from that value in the full recordings. It uses no new policy calls. Read the [design and limits](../reports/reviews/29-constant-responses.md) and [measured counts](../reports/experiments/activity-sampling/experiment.md).
 
-Use the project’s frozen environment. The Ant and MountainCar files are in the repository. For other completed policies, restore [the full actor archives](transfer.md) before recomputing. For example, from a clone with PointMass and Swimmer results, run
+Use the project’s frozen environment. The Ant and MountainCar files are in the repository. Restore [the full actor archives](transfer.md) for PointMass, Swimmer, Hopper and Walker before checking all policies.
 
 ```powershell
 uv run --frozen python scripts/traces.py fetch pointmass discovery validation test

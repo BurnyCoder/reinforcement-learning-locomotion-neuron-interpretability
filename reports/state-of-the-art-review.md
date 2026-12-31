@@ -24,7 +24,7 @@ The [goal environment](https://github.com/Farama-Foundation/Minari-Dataset-Gener
 
 ## Why use both rules and language?
 
-[Network Dissection](https://netdissect.csail.mit.edu/final-network-dissection.pdf#page=5) compares individual units with random mixtures while preserving the original network’s predictions. [Goodfire](https://www.goodfire.com/research/neurons-as-an-interpretable-basis) extends comparisons with random directions to circuit properties in a language model. Here the primary test uses a fixed budget of physical decision rules on both sets of coordinates. It measures ease of prediction under that budget.
+[Network Dissection](https://arxiv.org/pdf/1704.05796#page=5) compares individual units with random mixtures while preserving the original network’s predictions. [Goodfire](https://www.goodfire.com/research/neurons-as-an-interpretable-basis) extends comparisons with random directions to circuit properties in a language model. Here the primary test uses a fixed budget of physical decision rules on both sets of coordinates. It measures ease of prediction under that budget.
 
 [Bills et al.](https://openai.com/index/language-models-can-explain-neurons-in-language-models/) separate the model that proposes an explanation from the process that simulates responses. [Paulo et al., sections 3–4 and Appendix A.4](https://arxiv.org/html/2410.13928v2) show that cheaper detection tasks can scale across features, while different scores can disagree. Asking which of two observations produces a larger response tests a narrower claim than recovering its numerical value.
 

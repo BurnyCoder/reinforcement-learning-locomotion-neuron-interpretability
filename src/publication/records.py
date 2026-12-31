@@ -229,6 +229,15 @@ def notebooks(base, data):
     if not data.get("transfer") or not (notebook / "experiments.md").exists():
         return
     insert(base / "README.md", matrix(data, "reports/experiments/"), "## Prior work and replication")
+    for detail in data["transfer"]:
+        if note := detail.get("precision_note"):
+            insert(
+                base / "README.md",
+                "**What could the PointMass reader see?** " + note
+                + " [Check the printed inputs and sensitivity analysis](reports/reviews/reader-evidence.md).",
+                "**Can a shorter calculation keep the same behavior?**",
+                label="pointmass-precision",
+            )
     insert(reports / "runs.md", matrix(data, "experiments/"), "## Milestones and checks")
     insert(notebook / "experiments.md", matrix(data, ""))
     lessons = []

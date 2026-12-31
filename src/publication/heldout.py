@@ -128,6 +128,7 @@ def attach_steering(folder, inventory, result):
 
 def attach(root, data):
     """Keep the original discovery values visible alongside any held-out evidence."""
+    from .evidence_notes import attach_checks
     from .activity_report import load_activity
     from .field_report import load_fields
     from .goal_switch import load as load_goal
@@ -147,6 +148,7 @@ def attach(root, data):
         from .transfer import attach as attach_transfer
 
         attach_transfer(root, data)
+    attach_checks(root.parent, data)
     if data.get("test", {}).get("complete"):
         from .competence import verify
 

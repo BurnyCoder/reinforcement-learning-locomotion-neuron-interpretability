@@ -64,8 +64,12 @@ def guide(rows):
         "On a time plot, the shaded band marks the hold. The gold arrow on the robot follows its torso. "
         "The upper number at right compares orange with teal for this start. The mean below it averages that "
         "difference across the main test. A positive change points in the predicted direction, even for a drop "
-        "in height or a loss of progress. Each clip shows the start closest to the median effect. "
-        "Select an animation for the full MP4."
+        "in height or a loss of progress. Each clip shows a start closest to the median effect. "
+        "Select an animation for the full MP4.\n\n"
+        "**Which start was filmed?** The middle two effects are equally close to the exact median. "
+        "Rounding favored the later start for the rightward shift, torso tilt and hip rotation. "
+        "We kept those clips. [Replay the earlier tied starts](docs/video-evidence.md#tied-examples) "
+        "specified by the protocols. All starts contribute to the estimates."
     )
 
 

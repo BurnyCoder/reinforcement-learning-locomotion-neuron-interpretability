@@ -189,6 +189,16 @@ def _language(r, row, detail):
         f"Gemma produced {lang['native']['profile']['answer_patterns']} distinct sequences "
         f"over {row['n']} native targets. Untied accuracy excludes exact activation ties."
     )
+    if note := detail.get("precision_note"):
+        r.text(note)
+        distinct = detail["distinct_pairs"]
+        native = distinct["native"]
+        r.text(
+            f"A post hoc check kept the {distinct['pairs']} numerically distinct pairs and the "
+            f"original reassignments. Native accuracy was {native['accuracy']:.3%} versus "
+            f"{native['shuffled_accuracy']:.3%} after reassignment. The reader still failed its "
+            "separate known-answer check. This subset cannot establish explanation quality."
+        )
 
 
 def _interventions(r, row, detail):
