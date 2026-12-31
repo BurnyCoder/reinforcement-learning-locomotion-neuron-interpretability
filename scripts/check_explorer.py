@@ -4,6 +4,7 @@ Run with uv run --isolated --no-project --with playwright python scripts/check_e
 The remote site is static. The live feed is available only on the local dashboard.
 """
 
+import json
 import sys
 from pathlib import Path
 
@@ -19,9 +20,10 @@ def main():
         page = browser.new_page()
         errors = []
         page.on("pageerror", lambda exc: errors.append(str(exc)))
-        with page.expect_response(lambda r: r.url.endswith("/data.json")) as expected:
-            page.goto(url, wait_until="domcontentloaded")
-        data = expected.value.json()
+        # Compare what the visitor sees to the published source file, as in check_films.
+        # Chrome can evict a large response from the inspector before we can read it.
+        data = json.loads(Path("docs/data.json").read_bytes())
+        page.goto(url, wait_until="domcontentloaded")
         page.locator("#response").wait_for(timeout=5500)
         if panel := data.get("language", {}).get("panel"):
             for basis, offset in (("native", 0), ("rotated", len(data["inventory"]))):
@@ -79,10 +81,9 @@ def main():
                             )
                         assert page.locator("#transfer-plot svg").count() == 1
                         page.locator("#transfer-step").fill(str(len(detail["example"]["frame"]) - 1))
-                        assert (
-                            str(detail["example"]["frame"][-1])
-                            in page.locator("#transfer-decision").inner_text()
-                        )
+                        # The UI groups thousands in en-US, including Walker's final frame.
+                        expected_frame = detail["example"]["frame"][-1]
+                        assert page.locator("#transfer-decision").inner_text() == f"{expected_frame:,}"
                         if detail.get("motion"):
                             current = detail["example"]["frame"][-1]
                             assert page.locator("#transfer-motion svg").count() == 1
