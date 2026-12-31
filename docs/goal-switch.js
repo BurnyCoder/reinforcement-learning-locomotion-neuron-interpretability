@@ -128,7 +128,7 @@ function show(){
   $("player").setAttribute("aria-busy","false");
   $("verdict").textContent=strength===1?
     "Both warm-ups · "+meta.rows.length+" bodies · Mean east minus south "+fixed(meta.contrasts.interaction.mean):
-    "Observed maximum · Descriptive dose check";
+    "Sample maximum · Descriptive dose check";
   query.set("body",id); query.set("warm",directions[h].toLowerCase());
   query.set("hold",strength===1?"double":"maximum");
   query.set("view",$("camera").value);

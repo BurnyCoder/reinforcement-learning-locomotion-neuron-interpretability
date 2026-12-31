@@ -6,11 +6,13 @@ We test these possibilities in [Farama's GoalReachAnt](https://github.com/Farama
 
 The controllers have already learned from rewards. We keep their weights fixed. Across the [planned agents](reports/runs.md) we ask how much of a learned movement strategy can be described, predicted, changed and eventually reconstructed.
 
-**Can a shorter calculation keep the same behavior?** We replaced the smallest MountainCar controller with three rules. Both reached the flag on every new start. Silencing the corresponding signal delayed the climb much more in the smaller model. [Watch the four cars](#mountaincar--same-direction-different-delay) or [inspect the rules and controls](reports/experiments/ars-circuit/experiment.md).
+**What held up under independent checks?** On this Ant, short decision trees predicted the original neurons better in aggregate than random mixtures. The advantage persisted when we omitted each start or layer in turn. The language reader failed its known-answer checks on every controller. No candidate passed the original short steering test, and even changing the whole goal gave an uncertain early shift. The longer holds below test a different question. See the [independent review and reproduction commands](reports/reviews/independent-review.md), [statistical checks](reports/reviews/independent-neuron-claims.md) and [CPU replays](reports/reviews/independent-controller-table.md).
+
+**Can a shorter calculation keep the same behavior?** We replaced the smallest MountainCar controller with three rules. Both unedited controllers reached the flag on every reserved start. Silencing the corresponding signal delayed the climb much more in the smaller model, which sometimes timed out. The [paired analysis](reports/reviews/independent-causal-claims.md) counts decisions up to arrival or the time limit. [Watch the four cars](#mountaincar--same-direction-different-delay) or [inspect the rules and controls](reports/experiments/ars-circuit/experiment.md).
 
 The same foot can rise on one walk and fall on another. [Watch the same body try both targets](https://burnycoder.github.io/reinforcement-learning-locomotion-neuron-interpretability/goal-switch.html). Holding one neuron high raised the marked foot on average when the goal was east. With the goal to the south the whole body crouched, bringing all four feet closer to the floor. [See the paired test and its limits](reports/experiments/foot-goal/experiment.md).
 
-**[Watch Ant change its gait](https://burnycoder.github.io/reinforcement-learning-locomotion-neuron-interpretability/ant-highlights.mp4).** Holding different neurons made Ant veer left, crouch or change the angle of a hip. A stronger intervention, twice the largest activation we saw while it was walking normally, raised a foot or tilted its torso. The foot rose while the rest of the body stayed close to the ground. Separate attempts to increase whole-body clearance or make Ant tip over [failed their tests](reports/experiments/ant-posture/experiment.md).
+**[Watch Ant change its gait](https://burnycoder.github.io/reinforcement-learning-locomotion-neuron-interpretability/ant-highlights.mp4).** Holding different neurons made Ant veer left, crouch or change the angle of a hip. A stronger intervention, twice the largest activation in the discovery sample, raised a foot or tilted its torso. The films use this sampled maximum as the reference. Some [full recordings contain higher peaks](reports/reviews/independent-film-levels.md). The foot rose while the rest of the body stayed close to the ground. Separate attempts to increase whole-body clearance or make Ant tip over [failed their tests](reports/experiments/ant-posture/experiment.md).
 
 The target direction mattered. With targets all around Ant, the lower stance and hip change remained clear on average. The tilt weakened, and the leftward shift and foot lift became uncertain. Some edits moved several body parts at once. These [experiments](reports/ant-posture-protocol.md) show what we can change in this one trained controller. They leave open how it uses those neurons during ordinary walking.
 
@@ -98,7 +100,7 @@ Watch the orange dot on the map. Its legs move and its body turns, but the dot b
 
 #### L2 U250 · Torso tilt
 
-**Passed.** **Twice the observed maximum.** The effect had the predicted sign on 98.4% of paired starts in the main test. The full-circle mean stayed positive at +5.9°. Its lower bound fell short of the original size requirement.
+**Passed.** **Twice the sampled discovery maximum.** The effect had the predicted sign on 98.4% of paired starts in the main test. The full-circle mean stayed positive at +5.9°. Its lower bound fell short of the original size requirement.
 
 Follow the gold arrow fixed to the torso. It tilts upward on the orange body and the orange line settles above the other two. The body’s X axis averages 17.2° above horizontal, versus 2.9° for teal and -2.0° for purple. This measures the tilt of the body while its legs can still touch the floor.
 
@@ -192,7 +194,7 @@ Imagine facing the gold circle to the right of the map. Your right is now **down
 
 #### L1 U165 · Foot 1 lift
 
-**Passed.** **Twice the observed maximum.** The effect had the predicted sign on 92.2% of paired starts in the main test. The average across the full circle was uncertain.
+**Passed.** **Twice the sampled discovery maximum.** The effect had the predicted sign on 92.2% of paired starts in the main test. The average across the full circle was uncertain.
 
 The ring tracks the tip of the same leg even when the torso hides it. That foot rises and falls in each panel. Across the hold the marked foot averages 0.463 units above the floor for orange, 0.298 for teal and 0.275 for purple. Other legs remain available for support. Orange turns and misses the target within this clip.
 
@@ -218,18 +220,18 @@ The ring tracks the tip of the same leg even when the torso hides it. That foot 
 
 The two rows use different targets. Compare orange with teal **within each row**. The gold ring identifies foot 1. The tiny charts trace its height above the ground. The numbers beside the robots change as you play. The means use the whole hold. In the screenshot, body 017 shows a small mean rise (+0.016) in the top row even though the orange foot is lower at this instant. The bottom row shows a mean change of -0.150.
 
-With the first four actions toward the east, the average changes across bodies were +0.120 east and -0.147 south. [Switch the warm-up to south](https://burnycoder.github.io/reinforcement-learning-locomotion-neuron-interpretability/goal-switch.html?warm=south) to see the other starting gait (+0.143 east, -0.107 south). Use **Observed maximum** to try a weaker hold.
+With the first four actions toward the east, the average changes across bodies were +0.120 east and -0.147 south. [Switch the warm-up to south](https://burnycoder.github.io/reinforcement-learning-locomotion-neuron-interpretability/goal-switch.html?warm=south) to see the other starting gait (+0.143 east, -0.107 south). Use **Sample maximum** to try a weaker hold.
 
-**[Watch the 24-second comparison](https://burnycoder.github.io/reinforcement-learning-locomotion-neuron-interpretability/ant-goal-switch.mp4?v=69059fa2)** at half speed. Each chapter starts at the switch. East and south in the last two columns refer to the current target. A positive number means the held foot was higher on average than the original.
+**[Watch the 24-second comparison](https://burnycoder.github.io/reinforcement-learning-locomotion-neuron-interpretability/ant-goal-switch.mp4?v=69059fa2)** at half speed. Each chapter starts at the switch. East and south in the last two columns refer to the current target. A positive number means the held foot was higher on average than the original. The maximum is the highest activation in the discovery sample.
 
 | Jump to | Warm-up | Neuron held at | East | South |
 | --- | --- | --- | ---: | ---: |
-| [0:00](https://burnycoder.github.io/reinforcement-learning-locomotion-neuron-interpretability/ant-goal-switch.mp4?v=69059fa2#t=0) | East | Twice maximum | +0.016 | -0.150 |
-| [0:06](https://burnycoder.github.io/reinforcement-learning-locomotion-neuron-interpretability/ant-goal-switch.mp4?v=69059fa2#t=6) | South | Twice maximum | +0.199 | -0.109 |
-| [0:12](https://burnycoder.github.io/reinforcement-learning-locomotion-neuron-interpretability/ant-goal-switch.mp4?v=69059fa2#t=12) | East | Observed maximum | -0.212 | -0.092 |
-| [0:18](https://burnycoder.github.io/reinforcement-learning-locomotion-neuron-interpretability/ant-goal-switch.mp4?v=69059fa2#t=18) | South | Observed maximum | +0.087 | -0.050 |
+| [0:00](https://burnycoder.github.io/reinforcement-learning-locomotion-neuron-interpretability/ant-goal-switch.mp4?v=69059fa2#t=0) | East | Twice sample maximum | +0.016 | -0.150 |
+| [0:06](https://burnycoder.github.io/reinforcement-learning-locomotion-neuron-interpretability/ant-goal-switch.mp4?v=69059fa2#t=6) | South | Twice sample maximum | +0.199 | -0.109 |
+| [0:12](https://burnycoder.github.io/reinforcement-learning-locomotion-neuron-interpretability/ant-goal-switch.mp4?v=69059fa2#t=12) | East | Sample maximum | -0.212 | -0.092 |
+| [0:18](https://burnycoder.github.io/reinforcement-learning-locomotion-neuron-interpretability/ant-goal-switch.mp4?v=69059fa2#t=18) | South | Sample maximum | +0.087 | -0.050 |
 
-The third chapter shows a counterexample. At the observed maximum after an eastward warm-up, the foot drops for **both** targets. These rows describe a single body. The group estimates above use all the new bodies.
+The third chapter shows a counterexample. At the sampled maximum after an eastward warm-up, the foot drops for **both** targets. These rows describe a single body. The group estimates above use all the new bodies.
 
 **What made this neuron fire?** [Inspect Qwen’s examples](https://burnycoder.github.io/reinforcement-learning-locomotion-neuron-interpretability/?example=ant-sb3.421#rule-fields). In rows 4 and 5, the goal lies toward positive x (`goal_dx` above zero) and the torso is moving down (`vz` below zero). Yet the responses are +3.97 and -1.78 standard deviations from the mean. Those signs alone cannot predict the response. The rows are separate observations from discovery. The film asks a different question about what happens when we force the response high.
 
@@ -245,7 +247,7 @@ The original network and a smaller model made from three rules both push the car
 
 **Pause at 4.64 seconds** (decision 116). The original cars reached the flag in 105 and 116 decisions. The lower-left car took 108. The lower-right car is rolling left at -0.0070 even as its next push points right (+0.646). It has to swing back again. It reaches the flag at decision 402. The extra delay is 11 decisions in the network and 294 in the smaller model. The numbers at the bottom compare the two cars in each row. A car that arrives freezes.
 
-Across 255 matched starts, the average delay was **35.0 versus 284.7 decisions**. The preselected test required the direction to match. The difference in size was +249.629 (+228.842 to +270.722) decisions, with a paired 95% interval. This film shows the visit nearest the median difference. The smaller model’s delay was larger on 396 visits, smaller on 40 and equal on 74. It ran out of time on 8 silenced visits. In the viewer, **Time limit** shows one of those misses.
+Across 255 matched starts, the average delay, capped at the original time limit, was **35.0 versus 284.7 decisions**. The preselected test required the direction to match. The difference in size was +249.629 (+228.842 to +270.722) decisions, with a paired 95% interval. This film shows the visit nearest the median difference. The smaller model’s delay was larger on 396 visits, smaller on 40 and equal on 74. It ran out of time on 8 silenced visits. In the viewer, **Time limit** shows one of those misses.
 
 [Full MP4](https://burnycoder.github.io/reinforcement-learning-locomotion-neuron-interpretability/ars-suppression.mp4) · [Replay this visit and counterexamples](https://burnycoder.github.io/reinforcement-learning-locomotion-neuron-interpretability/ars-replay.html?start=170&visit=2) · [Exact rules and controls](reports/experiments/ars-circuit/experiment.md) · [How we chose the visit](docs/ars-circuit.md#how-the-illustration-will-be-chosen)
 
@@ -396,7 +398,7 @@ The [source inventory](reports/controller-sources.md) gives the measured layer s
 
 The [transfer design](reports/transfer-protocol.md) tests fixed goals and forward movement with pairs of actual observations. For example, a mountain car can return to almost the same position while travelling in the opposite direction. We can transfer a response between those visits and test the resulting push.
 
-**Ant follows the requested destination.** In the [held-out comparison](reports/summary.md#locked-goal-reaching-check) the original controller reached almost every target. Giving it another goal from the same set sharply reduced arrivals at the scored target. Sending no motor commands earned a higher cumulative reward because unsuccessful episodes lasted longer and the environment rewards survival. The [trial review](reports/reviews/09-goal-use.md) explains the distinction.
+**Ant follows the requested destination.** In the [held-out comparison](reports/summary.md#locked-goal-reaching-check) the original controller reached almost every target. Giving it another goal from the same set sharply reduced arrivals at the scored target. Sending zero commands earned a higher cumulative reward. Misses ran longer and the [per-step bonus](reports/reviews/independent-controller-replays.md) accrued even on unhealthy steps. The [trial review](reports/reviews/09-goal-use.md) explains why first arrival matters.
 
 ![Fraction reaching the scored goal by each decision on matched held-out starts](docs/first-hits.svg)
 
@@ -552,7 +554,7 @@ Ant illustrates why the two questions differ. Its native tree score of 0.1759 ex
 
 ### Can three rules drive the car?
 
-On fresh starts the frozen replacement fit-03 passed the planned test. It uses rules for units 4, 8 and 11. It stores 26 numerical values compared with 65 in the original network. It reached the flag on 256 of 256 starts, compared with 256 for the original. The average difference in commands was 2.91% of the full motor range. Silencing unit 8 added 284.7 decisions in the replacement and 35.0 in the original. The test required the same direction of change. The magnitude differed substantially. [All versions, controls and interventions](reports/experiments/ars-circuit/experiment.md)
+On fresh starts the frozen replacement fit-03 passed the planned test. It uses rules for units 4, 8 and 11. It stores 26 numerical values compared with 65 in the original network. It reached the flag on 256 of 256 starts, compared with 256 for the original. The average difference in commands was 2.91% of the full motor range. Silencing unit 8 added an average of 284.7 decisions until arrival or the time limit in the replacement and 35.0 in the original. Under suppression, the replacement timed out on 8 of 510 visits and the original on 0 of 510. The test required the same direction of change. The magnitude differed substantially. [All versions, controls and interventions](reports/experiments/ars-circuit/experiment.md)
 
 ![Validation only. Teal replaces the least influential hidden functions first, keeping the original readout. Purple reconstructs with the most influential rules first and refits the readout. The horizontal axis counts substituted units for teal and retained rules for purple. Dashed lines mark acceptance thresholds. The outlined dot marks the frozen version. The last four panels use one-sided confidence limits, not averages.](docs/ars-circuit.svg)
 
