@@ -145,6 +145,8 @@ Neurons included 21,594 exact tied comparisons. Reversed descriptions covered 4 
 
 Rotation panel included 3,168 exact tied comparisons. Reversed descriptions covered 4 targets with accuracy 46.094%. Active versus quiet pairs covered 0 targets with mean accuracy —.
 
+Of 336 eligible native targets, 329 had at least one active versus quiet comparison. The other 7 had none. The mean weights each scored target equally across 2,417 pairs in total.
+
 The comparison reuses common observation pairs and resamples whole pairs. Ties receive half credit. Invalid predictions receive zero. Discovery-constant placeholders stay in both inventories. Only varying coordinates were mixed. The two diagnostic panels cover subsets of targets.
 
 ## H3 · Paired intervention test
@@ -339,6 +341,8 @@ Accept the smallest expression within 0.01 discovery variances of the lowest val
 
 ## Sustained single-neuron interventions in Ant
 
+The two central effects are equally close to the exact median. Rounding the midpoint favored a later reset in the following clips. ant-sideways filmed 035, protocol 031. The films are preserved. All starts contribute to the estimates.
+
 The goal remains fixed. After 4 ordinary decisions, one hidden output is held for 40 decisions, then released for up to 80 more. A success ends the trial. These additional experiments follow the negative five-step target-swap test. They ask whether changing one response for longer produces a visible, repeatable movement.
 
 Identity reinsertion reproduced the original poses, commands and health records in all 4 layers on 2 pilot starts.
@@ -367,7 +371,7 @@ Replication used 128 new starts with targets within 15 degrees of the positive h
 
 ## L0 U217 · Rightward shift
 
-Signed effect +0.958 (+0.820 to +1.091). Advantage over matched peers +1.206 (+1.102 to +1.306) and random directions +1.112 (+1.003 to +1.216). The median change was +0.983. The predicted sign appeared on 93.0% of starts. The representative start is 35, closest to the median signed change. Each row below shows the three raw changes from the intact controller at release. Arrival is measured through the end of the limited recovery window.
+Signed effect +0.958 (+0.820 to +1.091). Advantage over matched peers +1.206 (+1.102 to +1.306) and random directions +1.112 (+1.003 to +1.216). The median change was +0.983. The predicted sign appeared on 93.0% of starts. We show start 35, one of the starts closest to the median signed change. Each row below shows the three raw changes from the intact controller at release. Arrival is measured through the end of the limited recovery window.
 
 | Intervention | Left | Turn (°) | Lost | Stable | Arrival | Outside |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -385,7 +389,7 @@ Signed effect +0.958 (+0.820 to +1.091). Advantage over matched peers +1.206 (+1
 
 ## L3 U34 · Counterclockwise turn
 
-Signed effect +55.539 (+45.748 to +68.341). Advantage over matched peers +68.313 (+63.032 to +73.083) and random directions +40.770 (+35.036 to +46.274). The median change was +54.490. The predicted sign appeared on 94.5% of starts. The representative start is 14, closest to the median signed change. Each row below shows the three raw changes from the intact controller at release. Arrival is measured through the end of the limited recovery window.
+Signed effect +55.539 (+45.748 to +68.341). Advantage over matched peers +68.313 (+63.032 to +73.083) and random directions +40.770 (+35.036 to +46.274). The median change was +54.490. The predicted sign appeared on 94.5% of starts. We show start 14, one of the starts closest to the median signed change. Each row below shows the three raw changes from the intact controller at release. Arrival is measured through the end of the limited recovery window.
 
 | Intervention | Left | Turn (°) | Lost | Stable | Arrival | Outside |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -403,7 +407,7 @@ Signed effect +55.539 (+45.748 to +68.341). Advantage over matched peers +68.313
 
 ## L1 U3 · Reduced progress
 
-Signed effect +5.984 (+5.776 to +6.171). Advantage over matched peers +2.489 (+2.363 to +2.616) and random directions +1.988 (+1.877 to +2.097). The median change was +6.216. The predicted sign appeared on 99.2% of starts. The representative start is 71, closest to the median signed change. Each row below shows the three raw changes from the intact controller at release. Arrival is measured through the end of the limited recovery window.
+Signed effect +5.984 (+5.776 to +6.171). Advantage over matched peers +2.489 (+2.363 to +2.616) and random directions +1.988 (+1.877 to +2.097). The median change was +6.216. The predicted sign appeared on 99.2% of starts. We show start 71, one of the starts closest to the median signed change. Each row below shows the three raw changes from the intact controller at release. Arrival is measured through the end of the limited recovery window.
 
 | Intervention | Left | Turn (°) | Lost | Stable | Arrival | Outside |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -444,6 +448,8 @@ Narrow sector. Excluding start 16 (+651.9 degrees) gives a mean of +50.8 degrees
 Full circle. Excluding start 22 (+374.9 degrees) gives a mean of -1.5 degrees. Restricting to the 60 starts with a stable original gives -0.9 degrees.
 
 ## More Ant interventions and changes in posture
+
+The two central effects are equally close to the exact median. Rounding the midpoint favored a later reset in the following clips. ant-lean filmed 107, protocol 095. ant-hip filmed 040, protocol 018. The films are preserved. All starts contribute to the estimates.
 
 One leftward lead came from the earlier Ant screen. The other comparisons use a new screen. We exclude each of the three previously illustrated units. Torso tilt, the height of one foot and the clearance of the entire robot are separate quantities. Inversion is an adverse outcome.
 
@@ -1056,6 +1062,10 @@ Gemma failed calibration. Accuracy was 60.9% for a known rule, 49.2% for its rev
 | Rotated | 50.29% | 50.05% | 0.24% | -0.03% | 0.53% | 50.52% |
 
 The native description advantage is inconclusive. Gemma produced 155 distinct sequences over 500 native targets. Untied accuracy excludes exact activation ties.
+
+At the precision shown to the reader, 9 of 32 pairs had equal numeric inputs. In 3 of those pairs, even the printed field values were identical. Those identical inputs carried 1,266 unequal response labels across the native and rotated targets. The other numeric ties differed only in the signs of rounded zeros. The registered score includes all pairs.
+
+A post hoc check kept the 23 numerically distinct pairs and the original reassignments. Native accuracy was 49.948% versus 49.854% after reassignment. The reader still failed its separate known-answer check. This subset cannot establish explanation quality.
 
 Matching covered 128 of 128 scheduled test starts. The estimates below condition on a match. Both directions count equally within each start.
 
@@ -1766,7 +1776,7 @@ The collection workers averaged 23.2% of CPU capacity and 4.7% of system memory.
 
 We kept only literal observation names in each rule. For example, a rule mentioning velocity gives the predictor that field. Discovery data supply the sign of its association with the response. The predictor then ranks two new observations. We average over named fields. Missing names, zero signs and ties receive half credit. This tests variable selection. It cannot establish that the written sign is correct or that Gemma understands the rule.
 
-Named counts targets with a literal field. Assigned is the mean accuracy using each target’s own list. Shuffled is the exact expectation after reassigning lists within a layer and basis. Uniform uses all fields equally. Half credit corresponds to 50%. Gains are in percentage points with paired 95% bootstrap intervals.
+Named counts targets with a literal field. Assigned is the mean accuracy using each target’s own list. Shuffled is the exact expectation after reassigning lists within a layer and basis. Uniform uses all fields equally. Only varying responses were mixed. Discovery-constant targets remain in both denominators as unrotated placeholders. Half credit corresponds to 50%. Gains are in percentage points with paired 95% bootstrap intervals.
 
 | Basis | Named | Assigned | Shuffled | Uniform | Gain (pp) |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -1838,7 +1848,7 @@ The first two columns count changes from the discovery reference across all fram
 
 Random is the expected count under uniform sampling without replacement from the interior of each saved trip, keeping both endpoints and the original budget. For M interior frames, d changes and k draws, the probability of missing every change is C(M−d, k) divided by C(M, k) unless an endpoint already shows a change. C counts subsets. The original grid necessarily misses these neurons on discovery by selection. Random timing can miss changes that the grid captured on new trips.
 
-Hopper neuron L1 U172 fired on every one of 640 recorded discovery, validation and test trips. It fired only at decision indices 6 to 12. The sample went straight from index 0 to 32, so every recorded example sent to Qwen showed zero.
+Hopper neuron L1 U172 had a positive response on every one of 640 recorded discovery, validation and test trips. Across all trips, positive responses occurred only within the range of decision indices 6 to 12. The sample went straight from index 0 to 32, so every recorded example sent to Qwen showed zero.
 
 ![Hopper on held-out trips. Each bar counts active trips at one decision. The last column counts later active frames.](../docs/hopper-activity.svg)
 

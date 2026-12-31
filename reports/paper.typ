@@ -3,7 +3,7 @@
 #let title = "Which neurons steer a walking agent?"
 #let project = "https://github.com/BurnyCoder/reinforcement-learning-locomotion-neuron-interpretability/blob/main/"
 #let author = "Libor “Burny” Burian"
-#let revision = "31 December 2026"
+#let revision = "1 January 2027"
 #let farama = "https://github.com/Farama-Foundation/Minari-Dataset-Generation-Scripts/blob/a8b7c7736451d422c46843876dccc0e078ec922b/scripts/D4RL/antmaze/"
 #let ink = rgb("#172c40")
 #let teal = rgb("#00655d")

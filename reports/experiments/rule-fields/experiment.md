@@ -5,7 +5,7 @@
 
 We kept only literal observation names in each rule. For example, a rule mentioning velocity gives the predictor that field. Discovery data supply the sign of its association with the response. The predictor then ranks two new observations. We average over named fields. Missing names, zero signs and ties receive half credit. This tests variable selection. It cannot establish that the written sign is correct or that Gemma understands the rule.
 
-Named counts targets with a literal field. Assigned is the mean accuracy using each target’s own list. Shuffled is the exact expectation after reassigning lists within a layer and basis. Uniform uses all fields equally. Half credit corresponds to 50%. Gains are in percentage points with paired 95% bootstrap intervals.
+Named counts targets with a literal field. Assigned is the mean accuracy using each target’s own list. Shuffled is the exact expectation after reassigning lists within a layer and basis. Uniform uses all fields equally. Only varying responses were mixed. Discovery-constant targets remain in both denominators as unrotated placeholders. Half credit corresponds to 50%. Gains are in percentage points with paired 95% bootstrap intervals.
 
 | Basis | Named | Assigned | Shuffled | Uniform | Gain (pp) |
 | --- | ---: | ---: | ---: | ---: | ---: |
