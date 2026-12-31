@@ -65,7 +65,12 @@ def summarize(values, split):
     assert x.ndim == 1 and np.isfinite(x).all()
     means = x[draws(len(x), split)].mean(axis=1)
     limits = np.percentile(means, [2.5, 5, 95, 97.5])
-    return dict(mean=x.mean(), lower=limits[1], upper=limits[2], interval=limits[[0, 3]].tolist())
+    return {
+        "mean": x.mean(),
+        "lower": limits[1],
+        "upper": limits[2],
+        "interval": limits[[0, 3]].tolist(),
+    }
 
 
 def check_reserved(trials):
@@ -106,7 +111,7 @@ def compare(split, trials, table):
         hits = np.array([r["hit"] for r in records], int)
         bound = lower_difference(hits - original)
         assert sum(hits) == saved["hits"] and abs(bound - saved["success_lower"]) < 1e-10
-        row = dict(hits=int(hits.sum()), success_lower=bound)
+        row = {"hits": int(hits.sum()), "success_lower": bound}
         for key in ("error", "projection", "delay", "steps", "score"):
             paired = key in ("projection", "delay")
             panel = [r for r in records if not paired or len(r[key])]

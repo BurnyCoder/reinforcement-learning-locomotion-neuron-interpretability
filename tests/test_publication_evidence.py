@@ -54,6 +54,11 @@ def test_no_warning_without_indistinguishable_pairs():
 
 def test_identical_text_is_a_subset_of_numeric_ties():
     note = precision_note(
-        dict(pairs=7, identical_numeric_pairs=3, identical_text_pairs=2, identical_text_untied=11)
+        {
+            "pairs": 7,
+            "identical_numeric_pairs": 3,
+            "identical_text_pairs": 2,
+            "identical_text_untied": 11,
+        }
     )
     assert "3 of 7" in note and "2 of those" in note and "11" in note
