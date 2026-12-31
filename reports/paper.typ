@@ -3,7 +3,7 @@
 #let title = "Which neurons steer a walking agent?"
 #let project = "https://github.com/BurnyCoder/reinforcement-learning-locomotion-neuron-interpretability/blob/main/"
 #let author = "Libor “Burny” Burian"
-#let revision = "31 December 2026"
+#let revision = "1 January 2027"
 #let farama = "https://github.com/Farama-Foundation/Minari-Dataset-Generation-Scripts/blob/a8b7c7736451d422c46843876dccc0e078ec922b/scripts/D4RL/antmaze/"
 #let ink = rgb("#172c40")
 #let teal = rgb("#00655d")
@@ -59,7 +59,7 @@
 
 The same pose can occur on trips toward different destinations. By changing the goal while holding the pose fixed, we can isolate how the policy responds to the new instruction. By changing just one internal value while keeping the original goal, we can ask which part of that response the agent uses.
 
-#link("https://www.goodfire.com/research/neurons-as-an-interpretable-basis")[Tigges et al.] tested neuron descriptions and replacements in language models. #link("https://proceedings.mlr.press/v229/wang23c/wang23c.pdf#page=18")[Wang et al.] fit shallow trees to hidden units in locomotion controllers. #link("https://doi.org/10.3389/frobt.2024.1324404")[Rush et al.] studied how neural ablations affect recovery in a quadruped. Our proposed contribution is to link prediction, intervention and later reconstruction for the same units, tracking what each line of evidence permits us to claim.
+#link("https://www.goodfire.com/research/neurons-as-an-interpretable-basis")[Tigges et al.] tested neuron descriptions and replacements in language models. #link("https://proceedings.mlr.press/v229/wang23c/wang23c.pdf#page=19")[Wang et al.] fit shallow trees to hidden units in locomotion controllers. #link("https://doi.org/10.3389/frobt.2024.1324404")[Rush et al.] studied how neural ablations affect recovery in a quadruped. Our proposed contribution is to link prediction, intervention and later reconstruction for the same units, tracking what each line of evidence permits us to claim.
 
 = Frozen policy and task
 
@@ -106,18 +106,20 @@ Keep all frames, goal variants and edited replays of a starting state in the sam
 
 = H1 · Are individual neurons easier to predict?
 
-For each layer, center and scale varying responses using discovery data to obtain $z$. Track constant responses separately. Compare the original basis with 32 independent #link("https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.ortho_group.html")[uniform orthogonal transformations] $Q$ per layer. Inverting each transformation before continuing through the network must preserve its action, following #link("https://openaccess.thecvf.com/content_cvpr_2017/papers/Bau_Network_Dissection_Quantifying_CVPR_2017_paper.pdf#page=5")[Bau et al.]
+For each layer, center and scale varying responses using discovery data to obtain $z$. Track constant responses separately. Compare the original basis with 32 independent #link("https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.ortho_group.html")[uniform orthogonal transformations] $Q$ per layer. Inverting each transformation before continuing through the network must preserve its action, adapting the change of basis in #link("https://arxiv.org/pdf/1704.05796#page=5")[Bau et al.] to standardized responses.
 
 Use the 29 current inputs $x$ to predict each coordinate of $Q z$ with a separate depth-three regression tree. Each leaf must contain at least 1% of discovery weight. Let $f_Q$ collect these predictions. Let $A$ average first over up to 32 evenly spaced observations per trip, then equally over trips. For layer $l$ and identity $I$, define
 
 $ S_l(Q) = 1 - frac(A[norm(Q z - f_Q(x))^2], A[norm(z)^2]), quad
   Delta = frac(1,4) sum_(l=0)^3 (S_l(I) - frac(1,32) sum_(r=1)^32 S_l(Q_(l r))). $
 
-Orthogonality preserves the denominator. A shared tree could make split gains invariant to rotation, so each output chooses its own splits. Retain negative scores and flag undefined denominators. A signed permutation should preserve the pooled score.
+Orthogonality preserves the denominator. The #link(project + "src/locomotion/rules.py#L141-L155")[numerical inversion check] tests the first rotation on the first 32 discovery observations per layer. A shared tree could make split gains invariant to rotation, so each output chooses its own splits. Retain negative scores and flag undefined denominators. A signed permutation should preserve the pooled score.
 
 For the sole primary comparison, resample whole test starts and rotation draws separately in 10,000 paired replicates, recomputing ratios each time. This adapts #link("https://arxiv.org/abs/0712.1111")[Owen’s crossed resampling]. A 95% percentile interval entirely above zero supports a native advantage. An upper endpoint at or below zero contradicts it. Otherwise the result remains uncertain. Report whether the lower bound also exceeds 0.02. Intervals condition on the fitted rules and checkpoint.
 
 = H2 · Can a reader use the written explanation?
+
+Each comparison concerns the controller’s response to two observations. The #link(project + "src/locomotion/rules.py#L244-L267")[Ant sampling code] includes the initial observation for trips already at the target. In that case the study records a response without applying a motor command.
 
 Local #link("https://huggingface.co/unsloth/Qwen3.5-4B-GGUF")[Qwen 3.5] receives four examples each of high, middle and low activity on discovery trips. It writes one description for each neuron and each matched direction from the first rotation. Freeze these descriptions before a separate local #link("https://huggingface.co/google/gemma-4-E2B-it-qat-q4_0-gguf")[Gemma 4] sees pairs of new observations. Its task is to predict the stronger response without seeing the weights, recorded values or correct answers.
 
@@ -209,6 +211,8 @@ A genuine donor value can occur in an unusual combination with other activations
 The primary claim concerns one frozen Ant. Additional tests on MountainCar, PointMass, Swimmer, Hopper and BipedalWalker probe transfer. These agents differ in sensors, bodies, training procedures and rewards. Comparing them cannot isolate the cause of a difference in interpretability.
 
 = Reproducibility and conclusion
+
+The #link(project + "reports/reviews/cpu-release.md")[CPU verification] separates fixed-input action checks from short edited trajectories. The #link(project + "reports/reviews/reader-evidence.md")[reader analysis] checks printed inputs against labels and keeps the original scores. The #link(project + "reports/reviews/hold-evidence.md")[illustration check] identifies ties where the archived movie shows the later reset. The paired estimates use the full panels.
 
 The #link(project + "reports/reviews/independent-review.md")[independent reconstruction] checked sampled observations against full trajectories, recomputed native tree errors and tested selected controllers on CPU. It reused archived rotation losses because the fitted rotated trees were not saved. A #link(project + "reports/reviews/independent-controller-table.md")[sensitivity bound] allowing for shared goals retained the direction of the arrival advantage. The #link(project + "reports/reviews/independent-film-levels.md")[film comparison] found peaks between sampled frames. Maximum hold levels refer to the discovery sample. Both doubled holds still exceeded the corresponding full discovery peaks.
 

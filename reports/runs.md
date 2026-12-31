@@ -1,5 +1,7 @@
 # Planned runs and implementation sequence
 
+The [current replay design](reviews/cpu-replay-design.md) fixes the tested cases. The [observed comparisons](reviews/cpu-replay.md) use existing checkpoints and archived starts. They add no new training seeds or scientific test panels.
+
 **Independent CPU checks.** The [review](reviews/independent-review.md) and [controller replay table](reviews/independent-controller-table.md) separate checked records from new experiments. These checks used archived descriptions and reader answers and left training, language inference and reserved tests untouched.
 
 The [whole-trip Hopper follow-up](hopper-hold-protocol.md) uses the existing PPO actor and independent resets. It changes the intervention onset and matches the control durations. The [test of the missed opening response](reviews/34-hopper-holds.md) contrasts full suppression with sampling-time suppression. The [replay commands](../docs/hopper-holds.md) include CPU and system resource logging. There is no model training or paid inference.
@@ -104,7 +106,7 @@ Validation only. Teal replaces the least influential hidden functions first, kee
 
 **Did we miss any activity?** 99 Ant neurons stayed constant in the discovery sample. 10 changed between sampled frames on those same trips. On new test trips we saw 7 change in the sample and 12 in the full recordings. Across discovery, validation and test, 16 distinct neurons changed from their sampled value. [All checked policies and recording counts](experiments/activity-sampling/experiment.md)
 
-**A burst that the sampling missed.** Hopper neuron L1 U172 fired on every one of 640 recorded discovery, validation and test trips. It fired only at decision indices 6 to 12. The sample went straight from index 0 to 32, so every recorded example sent to Qwen showed zero. [See the prompt](https://burnycoder.github.io/reinforcement-learning-locomotion-neuron-interpretability/?example=hopper.428#rule-fields).
+**A burst that the sampling missed.** Hopper neuron L1 U172 had a positive response on every one of 640 recorded discovery, validation and test trips. Across all trips, positive responses occurred only within the range of decision indices 6 to 12. The sample went straight from index 0 to 32, so every recorded example sent to Qwen showed zero. [See the prompt](https://burnycoder.github.io/reinforcement-learning-locomotion-neuron-interpretability/?example=hopper.428#rule-fields).
 
 ![Hopper activity by decision. Orange lines mark the observations kept for the rules.](../docs/hopper-activity.svg)
 

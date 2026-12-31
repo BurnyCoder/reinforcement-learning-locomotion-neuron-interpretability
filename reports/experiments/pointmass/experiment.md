@@ -59,6 +59,10 @@ Gemma failed calibration. Accuracy was 60.9% for a known rule, 49.2% for its rev
 
 The native description advantage is inconclusive. Gemma produced 155 distinct sequences over 500 native targets. Untied accuracy excludes exact activation ties.
 
+At the precision shown to the reader, 9 of 32 pairs had equal numeric inputs. In 3 of those pairs, even the printed field values were identical. Those identical inputs carried 1,266 unequal response labels across the native and rotated targets. The other numeric ties differed only in the signs of rounded zeros. The registered score includes all pairs.
+
+A post hoc check kept the 23 numerically distinct pairs and the original reassignments. Native accuracy was 49.948% versus 49.854% after reassignment. The reader still failed its separate known-answer check. This subset cannot establish explanation quality.
+
 Matching covered 128 of 128 scheduled test starts. The estimates below condition on a match. Both directions count equally within each start.
 
 Commands were identical on 0.0% of matches. Those projections count as zero. Each registered comparison uses the same recipients.

@@ -16,7 +16,9 @@ uv run --frozen python scripts/rule_fields.py score $key
 uv run --frozen python run.py report
 ```
 
-The [transfer samples](transfer.md) use the already selected frames and the original first rotation. Ant reuses its full pre-action test trips to recover the common pair indices. The scoring command checks that their labels and reset order match the original H2 artifacts. An isolated checkout must contain the selected key's committed discovery, test, rules and language records. The script refuses to recreate a missing prospective field plan after test data exist.
+The [transfer samples](transfer.md) use the already selected frames and the original first rotation. Ant uses all recorded test observations to recover the common pair indices. The [frozen sampling code](../src/locomotion/rules.py#L244-L267) includes the initial observation when a trip ends at reset. Its earlier description of every row as a pre-action frame misses this case. [Check the reset records](../reports/reviews/fields-evidence.md). These observations support comparisons of responses even when the policy took no action.
+
+The scoring command checks that the labels and reset order match the original H2 artifacts. An isolated checkout must contain the selected key's committed discovery, test, rules and language records. The script refuses to recreate a missing prospective field plan after test data exist.
 
 ## In a new study
 

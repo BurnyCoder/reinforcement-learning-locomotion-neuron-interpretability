@@ -128,9 +128,12 @@ def level(c):
 
 def summary(r, data):
     """Both the paper and the experiment notebook are rebuilt from verified records."""
+    from .evidence_notes import example_note
+
     name = "More Ant interventions and changes in posture"
     r.md.append("## " + name)
     r.typ.append("#pagebreak()\n= " + name)
+    example_note(r, data)
     r.text(
         "One leftward lead came from the earlier Ant screen. The other comparisons use a new screen. "
         "We exclude each of the three previously illustrated units. Torso tilt, the height of one "

@@ -6,6 +6,16 @@ The [README gallery](../README.md#steering-videos-by-strength-of-evidence) asks 
 
 Evidence depends on a paired comparison over many starts. The median-nearest clip illustrates a time course and the purple trajectory shows just one random draw. We use neither the visual impact of a clip nor a comparison of raw magnitudes across degrees, lengths, fractions of time and numbers of decisions. The [NeurIPS reporting guidance](https://neurips.cc/public/guides/PaperChecklist) and [Agarwal et al.](https://arxiv.org/abs/2108.13264) motivate reporting uncertainty and the source of variability. They do not prescribe this ordering. Here the resampling units are resets within a single trained policy. Training-seed uncertainty is unknown.
 
+## Tied examples
+
+The [path](../reports/ant-clamp-protocol.md#video-and-negative-controls) and [posture](../reports/ant-posture-protocol.md#controls-and-decision-rule) protocols prefer the lower reset ID when two effects are equally close to the median. Floating-point rounding of the midpoint favored a later reset in the clips below. The [independent calculation](../reports/reviews/hold-evidence.md) compares the middle values directly and links the recorded trajectories. The full paired comparisons are unchanged.
+
+| Movement | Original film | Earlier tied start in the replay |
+| --- | --- | --- |
+| Rightward shift | [Watch](ant-sideways.mp4) | [Replay](https://burnycoder.github.io/reinforcement-learning-locomotion-neuron-interpretability/replay.html?clip=ant-sideways&set=replicate&start=31) |
+| Torso tilt | [Watch](ant-lean.mp4) | [Replay](https://burnycoder.github.io/reinforcement-learning-locomotion-neuron-interpretability/replay.html?clip=ant-lean&set=replicate&start=95) |
+| Hip rotation | [Watch](ant-hip.mp4) | [Replay](https://burnycoder.github.io/reinforcement-learning-locomotion-neuron-interpretability/replay.html?clip=ant-hip&set=replicate&start=18) |
+
 ## Reading the groups
 
 - **Strongest support across directions.** The effect passed its original criteria, including comparisons with matched neurons and matched random directions. The held value lies in the range observed for that neuron. In the additional full-circle check, the entire descriptive interval for the average effect lies above the original minimum effect size, and the fraction of stable starts meets the original stability target.

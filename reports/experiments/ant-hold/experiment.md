@@ -3,6 +3,8 @@
 
 [Protocol](../../ant-clamp-protocol.md) · [Raw records](../../../results/ant-hold/) · [Reproduction](../../../docs/ant-holds.md) · [Review](../../reviews/17-ant-clamp-design.md)
 
+The two central effects are equally close to the exact median. Rounding the midpoint favored a later reset in the following clips. ant-sideways filmed 035, protocol 031. The films are preserved. All starts contribute to the estimates.
+
 The goal remains fixed. After 4 ordinary decisions, one hidden output is held for 40 decisions, then released for up to 80 more. A success ends the trial. These additional experiments follow the negative five-step target-swap test. They ask whether changing one response for longer produces a visible, repeatable movement.
 
 Identity reinsertion reproduced the original poses, commands and health records in all 4 layers on 2 pilot starts.
@@ -31,7 +33,7 @@ Replication used 128 new starts with targets within 15 degrees of the positive h
 
 ## L0 U217 · Rightward shift
 
-Signed effect +0.958 (+0.820 to +1.091). Advantage over matched peers +1.206 (+1.102 to +1.306) and random directions +1.112 (+1.003 to +1.216). The median change was +0.983. The predicted sign appeared on 93.0% of starts. The representative start is 35, closest to the median signed change. Each row below shows the three raw changes from the intact controller at release. Arrival is measured through the end of the limited recovery window.
+Signed effect +0.958 (+0.820 to +1.091). Advantage over matched peers +1.206 (+1.102 to +1.306) and random directions +1.112 (+1.003 to +1.216). The median change was +0.983. The predicted sign appeared on 93.0% of starts. We show start 35, one of the starts closest to the median signed change. Each row below shows the three raw changes from the intact controller at release. Arrival is measured through the end of the limited recovery window.
 
 | Intervention | Left | Turn (°) | Lost | Stable | Arrival | Outside |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -49,7 +51,7 @@ Signed effect +0.958 (+0.820 to +1.091). Advantage over matched peers +1.206 (+1
 
 ## L3 U34 · Counterclockwise turn
 
-Signed effect +55.539 (+45.748 to +68.341). Advantage over matched peers +68.313 (+63.032 to +73.083) and random directions +40.770 (+35.036 to +46.274). The median change was +54.490. The predicted sign appeared on 94.5% of starts. The representative start is 14, closest to the median signed change. Each row below shows the three raw changes from the intact controller at release. Arrival is measured through the end of the limited recovery window.
+Signed effect +55.539 (+45.748 to +68.341). Advantage over matched peers +68.313 (+63.032 to +73.083) and random directions +40.770 (+35.036 to +46.274). The median change was +54.490. The predicted sign appeared on 94.5% of starts. We show start 14, one of the starts closest to the median signed change. Each row below shows the three raw changes from the intact controller at release. Arrival is measured through the end of the limited recovery window.
 
 | Intervention | Left | Turn (°) | Lost | Stable | Arrival | Outside |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -67,7 +69,7 @@ Signed effect +55.539 (+45.748 to +68.341). Advantage over matched peers +68.313
 
 ## L1 U3 · Reduced progress
 
-Signed effect +5.984 (+5.776 to +6.171). Advantage over matched peers +2.489 (+2.363 to +2.616) and random directions +1.988 (+1.877 to +2.097). The median change was +6.216. The predicted sign appeared on 99.2% of starts. The representative start is 71, closest to the median signed change. Each row below shows the three raw changes from the intact controller at release. Arrival is measured through the end of the limited recovery window.
+Signed effect +5.984 (+5.776 to +6.171). Advantage over matched peers +2.489 (+2.363 to +2.616) and random directions +1.988 (+1.877 to +2.097). The median change was +6.216. The predicted sign appeared on 99.2% of starts. We show start 71, one of the starts closest to the median signed change. Each row below shows the three raw changes from the intact controller at release. Arrival is measured through the end of the limited recovery window.
 
 | Intervention | Left | Turn (°) | Lost | Stable | Arrival | Outside |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |

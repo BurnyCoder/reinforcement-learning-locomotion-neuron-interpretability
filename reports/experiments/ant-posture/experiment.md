@@ -3,6 +3,8 @@
 
 [Protocol](../../ant-posture-protocol.md) · [Raw records](../../../results/ant-posture/) · [Reproduction](../../../docs/ant-posture.md) · [Review](../../reviews/23-ant-posture.md)
 
+The two central effects are equally close to the exact median. Rounding the midpoint favored a later reset in the following clips. ant-lean filmed 107, protocol 095. ant-hip filmed 040, protocol 018. The films are preserved. All starts contribute to the estimates.
+
 One leftward lead came from the earlier Ant screen. The other comparisons use a new screen. We exclude each of the three previously illustrated units. Torso tilt, the height of one foot and the clearance of the entire robot are separate quantities. Inversion is an adverse outcome.
 
 On 2 new pilot starts, identity reinsertion in each of 4 hidden layers left the full motor sequence and trajectory unchanged. The largest absolute discrepancy between analytic kinematics and MuJoCo pose transformations was 5.55e-16.

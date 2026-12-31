@@ -8,6 +8,15 @@ const percent = v => finite(v) ? number(100 * v, 1) + "%" : "—";
 const signed = (v, n = 3) => (v > 0 ? "+" : "") + number(v, n);
 const show = (id, value) => { $(id).hidden = !value; };
 const put = (id, value) => { $(id).textContent = value; };
+
+// Keep the archived video and expose the lower reset ID when rounding broke a median tie.
+function showTiedStart(id, clip) {
+  if (!Number.isInteger(clip.protocol_start) || clip.protocol_start === clip.start) return;
+  const start = clip.protocol_start;
+  $(id).append(" Rounding favored this clip over an equally central start. ");
+  const link = node($(id), "a", "Replay start "+String(start).padStart(3,"0")+" under the protocol tie rule.");
+  link.href = "replay.html?"+new URLSearchParams({clip:clip.name, set:"replicate", start});
+}
 const pair = xy => Array.isArray(xy) && xy.length === 2 && xy.every(finite);
 const pathOK = points => Array.isArray(points) && points.length && points.every(pair);
 const app = {layer:0, unit:0, frame:0, signal:27, timer:null, example:null, units:null};
@@ -1032,7 +1041,7 @@ function showFields(studies) {
     for (const [j,sign] of names) {
       const item=node(list,"li");
       node(item,"code",s.names[j]);
-      node(item,"span",sign===0?"No direction":sign>0?"↑ Higher input, higher response":"↓ Higher input, lower response");
+      node(item,"span",sign===0?"No direction":sign>0?"↑ Positive discovery covariance":"↓ Negative discovery covariance");
     }
     if (!names.length) node(list,"li","No exact input name in this rule.");
     const path=s.key==="ant-sb3"?s.key:"transfer/"+s.key;
@@ -1183,6 +1192,11 @@ function showTransfer(data) {
       put("transfer-effect",note.join(" "));
       put("transfer-reader",u?.language?"Gemma accuracy "+percent(u.language.accuracy)+" versus "+percent(u.language.shuffled_accuracy)+
         " with reassigned descriptions. "+(r.calibration.passed?"":"Reader calibration failed."):"");
+      if (u?.language && d.precision_note) {
+        $("transfer-reader").append(" "+d.precision_note+" ");
+        node($("transfer-reader"),"a","Check the printed pairs").href =
+          "https://github.com/BurnyCoder/reinforcement-learning-locomotion-neuron-interpretability/blob/main/reports/reviews/reader-evidence.md#what-the-pointmass-reader-could-see";
+      }
     }
     select.onchange=step.oninput=()=>{stopReplay();update();};
     play.onclick=()=>{
@@ -1425,6 +1439,7 @@ function showPosture(h) {
       "Below the sampled discovery range. ":"Within the sampled discovery range. ";
     put("post-brief",tag+" held at "+number(c.value,3)+". "+high+notes[key]+
       " Start "+String(clip.start).padStart(3,"0")+" changed by "+format(clip.effect)+".");
+    showTiedStart("post-brief", clip);
     $("post-mp4").href=player.src;
     $("post-path").href=raw+"replicate/"+String(clip.start).padStart(3,"0")+".npz";
     put("post-unit","Inspect "+tag+" →");
@@ -1758,9 +1773,10 @@ function showFilms(h) {
     const seen=["Right relative to the goal direction appears downward on the map.",
       "The arrow tracks the projected torso axis, even when the Ant moves sideways.",
       "The edited Ant stays near the start, then reaches the goal after release."];
-    put("film-example","Start "+clip.start+" was closest to the median effect. "+seen[j]+
+    put("film-example","Start "+clip.start+" was among the closest to the median effect. "+seen[j]+
         " Its change at release was "+signed(clip.effect,2)+suffix+
         ". The random control is the first draw. The same goal is used throughout.");
+    showTiedStart("film-example", clip);
     const bands=$("film-bands");
     bands.replaceChildren();
     put("film-effect",names[j]+" at release");

@@ -9,6 +9,7 @@ from itertools import pairwise
 from pathlib import Path
 
 import numpy as np
+from threadpoolctl import threadpool_limits
 
 from locomotion import language as lm
 from locomotion import prompts
@@ -51,7 +52,11 @@ def examples(root):
     folder = root / "language"
     frozen = read(folder / "frozen.json")
     entries = frozen["entries"]
-    x, y, start = arrays(root, "discovery")
+    # Match the collection context in run.py. Parallel reductions can change the
+    # low bits of rotated responses and invalidate the exact data digest.
+    # https://github.com/joblib/threadpoolctl#setting-the-maximum-size-of-thread-pools
+    with threadpool_limits(limits=1, user_api="blas"):
+        x, y, start = arrays(root, "discovery")
     if lm.digest(x, y, start) != frozen["inputs"]["data_sha256"] or y.shape[1] != len(entries):
         raise ValueError("Discovery record changed")
     names = list(lm.OBS_NAMES if ant else other.FEATURES[key])

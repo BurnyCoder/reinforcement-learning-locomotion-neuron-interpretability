@@ -134,8 +134,11 @@ def summary(r, data):
     """Use the same tables in the full paper, online report and experiment notebook."""
     from sustained.design import FREE, HOLD, WARM
 
+    from .evidence_notes import example_note
+
     r.md.append("## Sustained single-neuron interventions in Ant")
     r.typ.append("#pagebreak()\n= Sustained single-neuron interventions in Ant")
+    example_note(r, data)
     r.text(
         f"The goal remains fixed. After {WARM} ordinary decisions, one hidden output is held "
         f"for {HOLD} decisions, then released for up to {FREE} more. A success ends the trial. "
@@ -212,8 +215,8 @@ def summary(r, data):
             f"Signed effect {span(ctrl['original'])}. Advantage over matched peers {span(ctrl['peer'])} "
             f"and random directions {span(ctrl['random'])}. The median change was "
             f"{ctrl['original']['median']:+.3f}. The predicted sign appeared on "
-            f"{ctrl['original']['positive']:.1%} of starts. The representative start is "
-            f"{row['illustration']}, closest to the median signed change. Each row below shows "
+            f"{ctrl['original']['positive']:.1%} of starts. We show start "
+            f"{row['illustration']}, one of the starts closest to the median signed change. Each row below shows "
             "the three raw changes from the intact controller at release. Arrival is measured "
             "through the end of the limited recovery window."
         )

@@ -1,5 +1,7 @@
 # Neuron interpretability in locomotion agents, starting with Ant
 
+The [release verification plan and findings](reviews/cpu-release.md) cover independent checks of the archived evidence, targeted CPU inference and corrections to the publications. The [original research plan](preregistration.md) and its experiment sequence remain unchanged.
+
 The [independent CPU review](reviews/independent-review.md) checked the existing evidence and selected controller replays. The original research sequence below gives the intended order. See [progress](progress.md) for completed stages. The audit did not start the planned deeper MountainCar circuit experiment, resume language inference or retrain any checkpoint.
 
 The [sustained Ant follow-up](ant-clamp-protocol.md) prioritizes a visible test of distinct single-unit effects with side-by-side video after the first MountainCar. Preserve the earlier one-step test and its negative outcome. Resume the remaining roster in the order below.

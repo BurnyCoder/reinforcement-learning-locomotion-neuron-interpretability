@@ -24,7 +24,7 @@ The [Ant protocol](preregistration.md#h1--primary-test-of-individual-neurons) al
 
 **Scale and direction.** Positive rescaling of a ReLU and inverse rescaling of its outgoing weights preserve the network’s function ([Neyshabur et al.](https://proceedings.neurips.cc/paper_files/paper/2015/file/eaa32c96f620053cf442ad32258076b9-Paper.pdf#page=2)). Center and scale each varying unit with discovery data. Call this vector $z$. Track exactly constant discovery units outside the rotation and report any that later vary. Keep their original values when checking that the transformation preserves the policy.
 
-Compare $z$ with $Qz$ for independent [Haar orthogonal matrices](https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.ortho_group.html), which sample orientations uniformly and can include reflections. Apply $Q^\top$ and undo standardization before continuing through the actor, following the [change of basis in Network Dissection](https://netdissect.csail.mit.edu/final-network-dissection.pdf#page=5). Check the original action and use signed permutations as a control for the score.
+Compare $z$ with $Qz$ for independent [Haar orthogonal matrices](https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.ortho_group.html), which sample orientations uniformly and can include reflections. Apply $Q^\top$ and undo standardization before continuing through the actor, adapting the [change of basis in Network Dissection](https://arxiv.org/pdf/1704.05796#page=5). Check the original action and use signed permutations as a control for the score.
 
 **Why separate trees matter.** For any fixed leaf, its weighted mean transforms from $\bar z$ to $Q\bar z$. Orthogonality gives $\|Q(z-\bar z)\|^2=\|z-\bar z\|^2$. A tree sharing all splits across outputs can therefore give every candidate split the same aggregate gain before and after rotation. Separate trees let each coordinate choose its own splits.
 
@@ -42,7 +42,7 @@ Withholding goal inputs, changing to body coordinates and comparing frequency-ma
 
 ## H2 · Blinded use of descriptions
 
-Adapt [Goodfire’s detection task](https://www.goodfire.com/research/neurons-as-an-interpretable-basis) to ordered activation comparisons. Freeze descriptions from high, middle and low discovery observations before exposing new pairs. Use the same randomized pair order for all targets, with no unit names, example responses, timestamps, future outcomes or correct labels available to the reader.
+Adapt [Goodfire’s detection task](https://www.goodfire.com/research/neurons-as-an-interpretable-basis) to ranking activations on physical observations. Freeze descriptions from high, middle and low discovery observations before exposing new pairs. Use the same randomized pair order for all targets, with no unit names, example responses, future outcomes or correct labels available to the reader. Ant omits timestamps. [Swimmer](../src/transfer/prompts.py) includes the remaining time fraction because the controller observes it.
 
 Because each row of reader predictions uses the same observations, permuting prediction rows within layer and target type estimates performance with reassigned descriptions. This control relies on identical prompts apart from the description and independent reader contexts. Also test missing and deliberately flawed descriptions. Calibrate on known physical rules as motivated by [explanation sanity checks](https://proceedings.mlr.press/v267/oikarinen25a.html).
 

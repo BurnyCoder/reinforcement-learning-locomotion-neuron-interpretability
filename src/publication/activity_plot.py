@@ -32,8 +32,9 @@ def statement(row):
     if not 0 < min(frames) <= max(frames) < stop:
         raise ValueError("Expected changes between the initial observations")
     return (
-        f"Hopper neuron L1 U172 fired on every one of {starts:,} recorded discovery, validation and test trips. "
-        f"It fired only at decision indices {min(frames)} to {max(frames)}. "
+        f"Hopper neuron L1 U172 had a positive response on every one of {starts:,} recorded "
+        "discovery, validation and test trips. Across all trips, positive responses occurred only "
+        f"within the range of decision indices {min(frames)} to {max(frames)}. "
         f"The sample went straight from index 0 to {stop}, so every recorded example sent to Qwen showed zero."
     )
 

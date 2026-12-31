@@ -125,6 +125,8 @@ Neurons included 21,594 exact tied comparisons. Reversed descriptions covered 4 
 
 Rotation panel included 3,168 exact tied comparisons. Reversed descriptions covered 4 targets with accuracy 46.094%. Active versus quiet pairs covered 0 targets with mean accuracy —.
 
+Of 336 eligible native targets, 329 had at least one active versus quiet comparison. The other 7 had none. The mean weights each scored target equally across 2,417 pairs in total.
+
 The comparison reuses common observation pairs and resamples whole pairs. Ties receive half credit. Invalid predictions receive zero. Discovery-constant placeholders stay in both inventories. Only varying coordinates were mixed. The two diagnostic panels cover subsets of targets.
 
 == H3 · Paired intervention test
@@ -276,6 +278,8 @@ Accept the smallest expression within 0.01 discovery variances of the lowest val
 #pagebreak()
 = Sustained single-neuron interventions in Ant
 
+The two central effects are equally close to the exact median. Rounding the midpoint favored a later reset in the following clips. ant-sideways filmed 035, protocol 031. The films are preserved. All starts contribute to the estimates.
+
 The goal remains fixed. After 4 ordinary decisions, one hidden output is held for 40 decisions, then released for up to 80 more. A success ends the trial. These additional experiments follow the negative five-step target-swap test. They ask whether changing one response for longer produces a visible, repeatable movement.
 
 Identity reinsertion reproduced the original poses, commands and health records in all 4 layers on 2 pilot starts.
@@ -304,7 +308,7 @@ Replication used 128 new starts with targets within 15 degrees of the positive h
 
 == L0 U217 · Rightward shift
 
-Signed effect +0.958 (+0.820 to +1.091). Advantage over matched peers +1.206 (+1.102 to +1.306) and random directions +1.112 (+1.003 to +1.216). The median change was +0.983. The predicted sign appeared on 93.0% of starts. The representative start is 35, closest to the median signed change. Each row below shows the three raw changes from the intact controller at release. Arrival is measured through the end of the limited recovery window.
+Signed effect +0.958 (+0.820 to +1.091). Advantage over matched peers +1.206 (+1.102 to +1.306) and random directions +1.112 (+1.003 to +1.216). The median change was +0.983. The predicted sign appeared on 93.0% of starts. We show start 35, one of the starts closest to the median signed change. Each row below shows the three raw changes from the intact controller at release. Arrival is measured through the end of the limited recovery window.
 
 #block(breakable: false)[
 #set text(size: 8.5pt)
@@ -317,7 +321,7 @@ Signed effect +0.958 (+0.820 to +1.091). Advantage over matched peers +1.206 (+1
 
 == L3 U34 · Counterclockwise turn
 
-Signed effect +55.539 (+45.748 to +68.341). Advantage over matched peers +68.313 (+63.032 to +73.083) and random directions +40.770 (+35.036 to +46.274). The median change was +54.490. The predicted sign appeared on 94.5% of starts. The representative start is 14, closest to the median signed change. Each row below shows the three raw changes from the intact controller at release. Arrival is measured through the end of the limited recovery window.
+Signed effect +55.539 (+45.748 to +68.341). Advantage over matched peers +68.313 (+63.032 to +73.083) and random directions +40.770 (+35.036 to +46.274). The median change was +54.490. The predicted sign appeared on 94.5% of starts. We show start 14, one of the starts closest to the median signed change. Each row below shows the three raw changes from the intact controller at release. Arrival is measured through the end of the limited recovery window.
 
 #block(breakable: false)[
 #set text(size: 8.5pt)
@@ -330,7 +334,7 @@ Signed effect +55.539 (+45.748 to +68.341). Advantage over matched peers +68.313
 
 == L1 U3 · Reduced progress
 
-Signed effect +5.984 (+5.776 to +6.171). Advantage over matched peers +2.489 (+2.363 to +2.616) and random directions +1.988 (+1.877 to +2.097). The median change was +6.216. The predicted sign appeared on 99.2% of starts. The representative start is 71, closest to the median signed change. Each row below shows the three raw changes from the intact controller at release. Arrival is measured through the end of the limited recovery window.
+Signed effect +5.984 (+5.776 to +6.171). Advantage over matched peers +2.489 (+2.363 to +2.616) and random directions +1.988 (+1.877 to +2.097). The median change was +6.216. The predicted sign appeared on 99.2% of starts. We show start 71, one of the starts closest to the median signed change. Each row below shows the three raw changes from the intact controller at release. Arrival is measured through the end of the limited recovery window.
 
 #block(breakable: false)[
 #set text(size: 8.5pt)
@@ -366,6 +370,8 @@ Full circle. Excluding start 22 (+374.9 degrees) gives a mean of -1.5 degrees. R
 
 #pagebreak()
 = More Ant interventions and changes in posture
+
+The two central effects are equally close to the exact median. Rounding the midpoint favored a later reset in the following clips. ant-lean filmed 107, protocol 095. ant-hip filmed 040, protocol 018. The films are preserved. All starts contribute to the estimates.
 
 One leftward lead came from the earlier Ant screen. The other comparisons use a new screen. We exclude each of the three previously illustrated units. Torso tilt, the height of one foot and the clearance of the entire robot are separate quantities. Inversion is an adverse outcome.
 
@@ -595,7 +601,7 @@ Exploratory direction check on 127 opposite passes. After seeing Qwen’s exampl
 
 #block(breakable: false)[
 #set text(size: 8.5pt)
-#table(columns: (1.7fr, 1fr, 1fr, 1fr, 1fr, 1fr, 1fr), stroke: 0.4pt + rgb("#95aeb1"), fill: (_, y) => if y == 0 {rgb("#e7f3f1")}, [ID], [Panel], [Larger], [Ties], [Correct], [95% interval], [Tree], [0], [Native], [Right], [39], [15.4%], [11.4% to 19.3%], [78.7%], [7], [Native], [Left], [93], [63.4%], [59.4% to 67.3%], [57.1%], [8], [Native], [Left], [0], [100.0%], [100.0% to 100.0%], [100.0%], [12], [Native], [Right], [0], [100.0%], [100.0% to 100.0%], [100.0%], [21], [Mixed], [Left], [0], [79.5%], [72.4% to 86.6%], [—], [23], [Mixed], [Right], [0], [61.4%], [52.8% to 70.1%], [—], [25], [Mixed], [Right], [0], [96.1%], [92.1% to 99.2%], [—], [26], [Mixed], [Right], [0], [78.0%], [70.1% to 85.0%], [—], [29], [Mixed], [Right], [0], [100.0%], [100.0% to 100.0%], [—])
+#table(columns: (0.6fr, 1fr, 1fr, 0.7fr, 1fr, 2fr, 1fr), stroke: 0.4pt + rgb("#95aeb1"), fill: (_, y) => if y == 0 {rgb("#e7f3f1")}, [ID], [Panel], [Larger], [Ties], [Correct], [95% interval], [Tree], [0], [Native], [Right], [39], [15.4%], [11.4% to 19.3%], [78.7%], [7], [Native], [Left], [93], [63.4%], [59.4% to 67.3%], [57.1%], [8], [Native], [Left], [0], [100.0%], [100.0% to 100.0%], [100.0%], [12], [Native], [Right], [0], [100.0%], [100.0% to 100.0%], [100.0%], [21], [Mixed], [Left], [0], [79.5%], [72.4% to 86.6%], [—], [23], [Mixed], [Right], [0], [61.4%], [52.8% to 70.1%], [—], [25], [Mixed], [Right], [0], [96.1%], [92.1% to 99.2%], [—], [26], [Mixed], [Right], [0], [78.0%], [70.1% to 85.0%], [—], [29], [Mixed], [Right], [0], [100.0%], [100.0% to 100.0%], [—])
 ]
 
 #block(breakable: false)[
@@ -686,14 +692,14 @@ Changes in remaining decisions relative to the original, with paired 95% interva
 
 Exploratory direction check on 128 opposite passes. After seeing some examples and before opening the test, a fixed grammar selected complete velocity predictions in the first rule field. The selection covered 37 of 256 targets. The table gives the predicted side, fraction correct with half credit for ties, uncorrected 95% reset intervals and the tree’s ordering accuracy for native targets. Mixed targets use the writer’s original rotated panel. The IDs are from the complete writer list. This checks only one ordering in selected statements.
 
-#block(breakable: false)[
+#block(breakable: true)[
 #set text(size: 8.5pt)
-#table(columns: (1.7fr, 1fr, 1fr, 1fr, 1fr, 1fr, 1fr), stroke: 0.4pt + rgb("#95aeb1"), fill: (_, y) => if y == 0 {rgb("#e7f3f1")}, [ID], [Panel], [Larger], [Ties], [Correct], [95% interval], [Tree], [1], [Native], [Right], [0], [100.0%], [100.0% to 100.0%], [100.0%], [7], [Native], [Left], [0], [100.0%], [100.0% to 100.0%], [99.2%], [11], [Native], [Left], [0], [100.0%], [100.0% to 100.0%], [100.0%], [19], [Native], [Left], [0], [100.0%], [100.0% to 100.0%], [94.9%], [27], [Native], [Right], [0], [100.0%], [100.0% to 100.0%], [100.0%], [33], [Native], [Right], [0], [100.0%], [100.0% to 100.0%], [100.0%], [36], [Native], [Right], [0], [100.0%], [100.0% to 100.0%], [81.6%], [45], [Native], [Right], [0], [100.0%], [100.0% to 100.0%], [96.9%], [46], [Native], [Left], [0], [100.0%], [100.0% to 100.0%], [94.9%], [49], [Native], [Right], [0], [100.0%], [100.0% to 100.0%], [76.2%], [56], [Native], [Left], [0], [100.0%], [100.0% to 100.0%], [92.6%], [70], [Native], [Left], [0], [100.0%], [100.0% to 100.0%], [100.0%], [76], [Native], [Left], [0], [99.2%], [97.7% to 100.0%], [67.6%], [84], [Native], [Left], [0], [100.0%], [100.0% to 100.0%], [77.3%], [89], [Native], [Right], [0], [12.5%], [7.0% to 18.8%], [60.5%], [122], [Native], [Right], [0], [0.0%], [0.0% to 0.0%], [99.6%], [134], [Mixed], [Right], [0], [100.0%], [100.0% to 100.0%], [—], [137], [Mixed], [Right], [0], [100.0%], [100.0% to 100.0%], [—], [144], [Mixed], [Left], [0], [0.0%], [0.0% to 0.0%], [—], [147], [Mixed], [Right], [0], [100.0%], [100.0% to 100.0%], [—], [151], [Mixed], [Left], [0], [100.0%], [100.0% to 100.0%], [—], [154], [Mixed], [Right], [0], [100.0%], [100.0% to 100.0%], [—], [156], [Mixed], [Right], [0], [100.0%], [100.0% to 100.0%], [—], [163], [Mixed], [Left], [0], [100.0%], [100.0% to 100.0%], [—], [167], [Mixed], [Left], [0], [100.0%], [100.0% to 100.0%], [—], [168], [Mixed], [Left], [0], [84.4%], [77.3% to 90.6%], [—], [188], [Mixed], [Left], [0], [100.0%], [100.0% to 100.0%], [—], [202], [Mixed], [Right], [0], [96.9%], [93.8% to 99.2%], [—], [208], [Mixed], [Left], [0], [100.0%], [100.0% to 100.0%], [—], [209], [Mixed], [Right], [0], [10.2%], [5.5% to 15.6%], [—], [214], [Mixed], [Right], [0], [58.6%], [50.0% to 67.2%], [—], [219], [Mixed], [Left], [0], [95.3%], [91.4% to 98.4%], [—], [225], [Mixed], [Left], [0], [96.9%], [93.8% to 99.2%], [—], [236], [Mixed], [Left], [0], [99.2%], [97.7% to 100.0%], [—], [240], [Mixed], [Left], [0], [100.0%], [100.0% to 100.0%], [—], [245], [Mixed], [Left], [0], [100.0%], [100.0% to 100.0%], [—], [246], [Mixed], [Right], [0], [31.2%], [23.4% to 39.8%], [—])
+#table(columns: (0.6fr, 1fr, 1fr, 0.7fr, 1fr, 2fr, 1fr), stroke: 0.4pt + rgb("#95aeb1"), fill: (_, y) => if y == 0 {rgb("#e7f3f1")}, table.header([ID], [Panel], [Larger], [Ties], [Correct], [95% interval], [Tree]), [1], [Native], [Right], [0], [100.0%], [100.0% to 100.0%], [100.0%], [7], [Native], [Left], [0], [100.0%], [100.0% to 100.0%], [99.2%], [11], [Native], [Left], [0], [100.0%], [100.0% to 100.0%], [100.0%], [19], [Native], [Left], [0], [100.0%], [100.0% to 100.0%], [94.9%], [27], [Native], [Right], [0], [100.0%], [100.0% to 100.0%], [100.0%], [33], [Native], [Right], [0], [100.0%], [100.0% to 100.0%], [100.0%], [36], [Native], [Right], [0], [100.0%], [100.0% to 100.0%], [81.6%], [45], [Native], [Right], [0], [100.0%], [100.0% to 100.0%], [96.9%], [46], [Native], [Left], [0], [100.0%], [100.0% to 100.0%], [94.9%], [49], [Native], [Right], [0], [100.0%], [100.0% to 100.0%], [76.2%], [56], [Native], [Left], [0], [100.0%], [100.0% to 100.0%], [92.6%], [70], [Native], [Left], [0], [100.0%], [100.0% to 100.0%], [100.0%], [76], [Native], [Left], [0], [99.2%], [97.7% to 100.0%], [67.6%], [84], [Native], [Left], [0], [100.0%], [100.0% to 100.0%], [77.3%], [89], [Native], [Right], [0], [12.5%], [7.0% to 18.8%], [60.5%], [122], [Native], [Right], [0], [0.0%], [0.0% to 0.0%], [99.6%], [134], [Mixed], [Right], [0], [100.0%], [100.0% to 100.0%], [—], [137], [Mixed], [Right], [0], [100.0%], [100.0% to 100.0%], [—], [144], [Mixed], [Left], [0], [0.0%], [0.0% to 0.0%], [—], [147], [Mixed], [Right], [0], [100.0%], [100.0% to 100.0%], [—], [151], [Mixed], [Left], [0], [100.0%], [100.0% to 100.0%], [—], [154], [Mixed], [Right], [0], [100.0%], [100.0% to 100.0%], [—], [156], [Mixed], [Right], [0], [100.0%], [100.0% to 100.0%], [—], [163], [Mixed], [Left], [0], [100.0%], [100.0% to 100.0%], [—], [167], [Mixed], [Left], [0], [100.0%], [100.0% to 100.0%], [—], [168], [Mixed], [Left], [0], [84.4%], [77.3% to 90.6%], [—], [188], [Mixed], [Left], [0], [100.0%], [100.0% to 100.0%], [—], [202], [Mixed], [Right], [0], [96.9%], [93.8% to 99.2%], [—], [208], [Mixed], [Left], [0], [100.0%], [100.0% to 100.0%], [—], [209], [Mixed], [Right], [0], [10.2%], [5.5% to 15.6%], [—], [214], [Mixed], [Right], [0], [58.6%], [50.0% to 67.2%], [—], [219], [Mixed], [Left], [0], [95.3%], [91.4% to 98.4%], [—], [225], [Mixed], [Left], [0], [96.9%], [93.8% to 99.2%], [—], [236], [Mixed], [Left], [0], [99.2%], [97.7% to 100.0%], [—], [240], [Mixed], [Left], [0], [100.0%], [100.0% to 100.0%], [—], [245], [Mixed], [Left], [0], [100.0%], [100.0% to 100.0%], [—], [246], [Mixed], [Right], [0], [31.2%], [23.4% to 39.8%], [—])
 ]
 
-#block(breakable: false)[
+#block(breakable: true)[
 #set text(size: 8.5pt)
-#table(columns: (1.7fr, 1fr, 1fr, 1fr, 1fr), stroke: 0.4pt + rgb("#95aeb1"), fill: (_, y) => if y == 0 {rgb("#e7f3f1")}, [ID], [Untied accuracy], [Mean signed gap], [Low 95%], [High 95%], [1], [100.0%], [+1.6463], [+1.5027], [+1.7960], [7], [100.0%], [+1.4380], [+1.2921], [+1.5868], [11], [100.0%], [+1.6788], [+1.5589], [+1.8028], [19], [100.0%], [+1.5915], [+1.4803], [+1.7047], [27], [100.0%], [+1.4007], [+1.2653], [+1.5415], [33], [100.0%], [+1.7142], [+1.6009], [+1.8293], [36], [100.0%], [+0.8819], [+0.8002], [+0.9676], [45], [100.0%], [+0.9758], [+0.8682], [+1.0894], [46], [100.0%], [+1.0181], [+0.9046], [+1.1402], [49], [100.0%], [+1.3062], [+1.1717], [+1.4455], [56], [100.0%], [+1.2011], [+1.0995], [+1.3030], [70], [100.0%], [+1.6476], [+1.4998], [+1.7994], [76], [99.2%], [+0.5247], [+0.4500], [+0.6064], [84], [100.0%], [+1.4395], [+1.3108], [+1.5724], [89], [12.5%], [-0.7225], [-0.8527], [-0.5954], [122], [0.0%], [-1.3902], [-1.5017], [-1.2822], [134], [100.0%], [+0.6760], [+0.6081], [+0.7496], [137], [100.0%], [+2.1010], [+1.9261], [+2.2806], [144], [0.0%], [-1.1990], [-1.2953], [-1.1022], [147], [100.0%], [+1.0616], [+0.9887], [+1.1377], [151], [100.0%], [+0.9801], [+0.8900], [+1.0734], [154], [100.0%], [+1.2411], [+1.1281], [+1.3587], [156], [100.0%], [+2.7408], [+2.5011], [+2.9864], [163], [100.0%], [+0.6257], [+0.5838], [+0.6685], [167], [100.0%], [+1.3016], [+1.1899], [+1.4174], [168], [84.4%], [+0.3234], [+0.2581], [+0.3939], [188], [100.0%], [+1.1859], [+1.0527], [+1.3276], [202], [96.9%], [+1.2989], [+1.1761], [+1.4218], [208], [100.0%], [+1.5563], [+1.4195], [+1.6978], [209], [10.2%], [-0.3360], [-0.3898], [-0.2820], [214], [58.6%], [+0.0710], [+0.0329], [+0.1115], [219], [95.3%], [+1.2003], [+1.0653], [+1.3339], [225], [96.9%], [+1.1397], [+1.0270], [+1.2499], [236], [99.2%], [+0.9226], [+0.8029], [+1.0492], [240], [100.0%], [+2.9922], [+2.7527], [+3.2370], [245], [100.0%], [+1.6826], [+1.5880], [+1.7788], [246], [31.2%], [-0.0290], [-0.0940], [+0.0390])
+#table(columns: (1.7fr, 1fr, 1fr, 1fr, 1fr), stroke: 0.4pt + rgb("#95aeb1"), fill: (_, y) => if y == 0 {rgb("#e7f3f1")}, table.header([ID], [Untied accuracy], [Mean signed gap], [Low 95%], [High 95%]), [1], [100.0%], [+1.6463], [+1.5027], [+1.7960], [7], [100.0%], [+1.4380], [+1.2921], [+1.5868], [11], [100.0%], [+1.6788], [+1.5589], [+1.8028], [19], [100.0%], [+1.5915], [+1.4803], [+1.7047], [27], [100.0%], [+1.4007], [+1.2653], [+1.5415], [33], [100.0%], [+1.7142], [+1.6009], [+1.8293], [36], [100.0%], [+0.8819], [+0.8002], [+0.9676], [45], [100.0%], [+0.9758], [+0.8682], [+1.0894], [46], [100.0%], [+1.0181], [+0.9046], [+1.1402], [49], [100.0%], [+1.3062], [+1.1717], [+1.4455], [56], [100.0%], [+1.2011], [+1.0995], [+1.3030], [70], [100.0%], [+1.6476], [+1.4998], [+1.7994], [76], [99.2%], [+0.5247], [+0.4500], [+0.6064], [84], [100.0%], [+1.4395], [+1.3108], [+1.5724], [89], [12.5%], [-0.7225], [-0.8527], [-0.5954], [122], [0.0%], [-1.3902], [-1.5017], [-1.2822], [134], [100.0%], [+0.6760], [+0.6081], [+0.7496], [137], [100.0%], [+2.1010], [+1.9261], [+2.2806], [144], [0.0%], [-1.1990], [-1.2953], [-1.1022], [147], [100.0%], [+1.0616], [+0.9887], [+1.1377], [151], [100.0%], [+0.9801], [+0.8900], [+1.0734], [154], [100.0%], [+1.2411], [+1.1281], [+1.3587], [156], [100.0%], [+2.7408], [+2.5011], [+2.9864], [163], [100.0%], [+0.6257], [+0.5838], [+0.6685], [167], [100.0%], [+1.3016], [+1.1899], [+1.4174], [168], [84.4%], [+0.3234], [+0.2581], [+0.3939], [188], [100.0%], [+1.1859], [+1.0527], [+1.3276], [202], [96.9%], [+1.2989], [+1.1761], [+1.4218], [208], [100.0%], [+1.5563], [+1.4195], [+1.6978], [209], [10.2%], [-0.3360], [-0.3898], [-0.2820], [214], [58.6%], [+0.0710], [+0.0329], [+0.1115], [219], [95.3%], [+1.2003], [+1.0653], [+1.3339], [225], [96.9%], [+1.1397], [+1.0270], [+1.2499], [236], [99.2%], [+0.9226], [+0.8029], [+1.0492], [240], [100.0%], [+2.9922], [+2.7527], [+3.2370], [245], [100.0%], [+1.6826], [+1.5880], [+1.7788], [246], [31.2%], [-0.0290], [-0.0940], [+0.0390])
 ]
 
 The signed gap subtracts the standardized response on the other pass from the one on the predicted side. The ordering test is descriptive. These statements represent a selected subset of the explanations. Neither a positive nor a negative result settles the blind reading question.
@@ -743,6 +749,10 @@ Gemma failed calibration. Accuracy was 60.9% for a known rule, 49.2% for its rev
 ]
 
 The native description advantage is inconclusive. Gemma produced 155 distinct sequences over 500 native targets. Untied accuracy excludes exact activation ties.
+
+At the precision shown to the reader, 9 of 32 pairs had equal numeric inputs. In 3 of those pairs, even the printed field values were identical. Those identical inputs carried 1,266 unequal response labels across the native and rotated targets. The other numeric ties differed only in the signs of rounded zeros. The registered score includes all pairs.
+
+A post hoc check kept the 23 numerically distinct pairs and the original reassignments. Native accuracy was 49.948% versus 49.854% after reassignment. The reader still failed its separate known-answer check. This subset cannot establish explanation quality.
 
 Matching covered 128 of 128 scheduled test starts. The estimates below condition on a match. Both directions count equally within each start.
 
@@ -1249,7 +1259,7 @@ The collection workers averaged 23.2% of CPU capacity and 4.7% of system memory.
 
 We kept only literal observation names in each rule. For example, a rule mentioning velocity gives the predictor that field. Discovery data supply the sign of its association with the response. The predictor then ranks two new observations. We average over named fields. Missing names, zero signs and ties receive half credit. This tests variable selection. It cannot establish that the written sign is correct or that Gemma understands the rule.
 
-Named counts targets with a literal field. Assigned is the mean accuracy using each target’s own list. Shuffled is the exact expectation after reassigning lists within a layer and basis. Uniform uses all fields equally. Half credit corresponds to 50%. Gains are in percentage points with paired 95% bootstrap intervals.
+Named counts targets with a literal field. Assigned is the mean accuracy using each target’s own list. Shuffled is the exact expectation after reassigning lists within a layer and basis. Uniform uses all fields equally. Only varying responses were mixed. Discovery-constant targets remain in both denominators as unrotated placeholders. Half credit corresponds to 50%. Gains are in percentage points with paired 95% bootstrap intervals.
 
 #block(breakable: false)[
 #set text(size: 8.5pt)
@@ -1295,7 +1305,7 @@ The first two columns count changes from the discovery reference across all fram
 
 Random is the expected count under uniform sampling without replacement from the interior of each saved trip, keeping both endpoints and the original budget. For M interior frames, d changes and k draws, the probability of missing every change is C(M−d, k) divided by C(M, k) unless an endpoint already shows a change. C counts subsets. The original grid necessarily misses these neurons on discovery by selection. Random timing can miss changes that the grid captured on new trips.
 
-Hopper neuron L1 U172 fired on every one of 640 recorded discovery, validation and test trips. It fired only at decision indices 6 to 12. The sample went straight from index 0 to 32, so every recorded example sent to Qwen showed zero.
+Hopper neuron L1 U172 had a positive response on every one of 640 recorded discovery, validation and test trips. Across all trips, positive responses occurred only within the range of decision indices 6 to 12. The sample went straight from index 0 to 32, so every recorded example sent to Qwen showed zero.
 
 #figure(image("../docs/hopper-activity.svg",width:100%),caption:[Hopper on held-out trips. Each bar counts active trips at one decision. The last column counts later active frames.])
 

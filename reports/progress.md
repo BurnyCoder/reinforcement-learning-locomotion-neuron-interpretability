@@ -1,5 +1,7 @@
 # Progress
 
+**Release verification, 1 January 2027.** The [new checks](reviews/cpu-release.md) cover recorded trials, [selected controller replays](reviews/cpu-replay.md), [printed reader inputs](reviews/reader-evidence.md) and [visual examples](reviews/hold-evidence.md). The reader limitation and the illustration tie rule affect interpretation. The registered decisions stand. This review used CPU resources only. No training, language generation or paid model calls ran. Unfinished experiments remain paused.
+
 The [independent CPU review](reviews/independent-review.md) reproduced the primary estimate, checked the sampled frames and tested the selected controller replays. It found no need for GPU retraining. [Replay coverage](reviews/independent-controller-table.md) is separate from the historical experiment resource measurements below. No new language model or paid inference ran for the review.
 
 <!-- measured-progress -->

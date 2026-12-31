@@ -1,5 +1,7 @@
 # Reproducing the transfer setup
 
+**PointMass measurement limit.** [Amendment 02](../reports/amendment-02.md) changed the synthetic validation panel only. In the held-out comparison, rounding sometimes made distinct observations look identical to the reader. The [precision check](../reports/reviews/reader-evidence.md#what-the-pointmass-reader-could-see) counts those pairs and reports a separate descriptive analysis using only pairs with different printed numbers. The [original scores](../results/transfer/pointmass/language/summary.json) still include all pairs. A future test should verify distinguishability at the chosen precision before collecting answers and use fresh data.
+
 Start in the project root. Install the pinned study dependencies with `uv sync --frozen` and set `MODEL_DIR` in the local `.env` file to the shared model cache. The [actor inventory](../reports/controller-sources.md) gives the saved releases and the [configuration](../configs/transfer.json) gives the content checksums. These commands do not call a trained controller.
 
 ```powershell
